@@ -57,6 +57,12 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 
 ## 次（ローカル）
 
+0. **T26 の前に：利用者が分割計画（tch-fpc の DESIGN 8.21）を確認する。** データの作業を専用のリポジトリ
+   `pascal-dialects-sft` に移す（共通の `gen/`、`data-spec/`、`verify/`、`dataset/`、`eval/`。生成器の系統ごとに
+   `data/qwen/`、`data/mistral/`。`gen.bb` は系統の外のものを拒む）。手順 S1〜S5（写してビルド、UT と ITa が同じ結果、
+   データの移動、系統の層 T29、tch-fpc の片付けとトークナイザの照合 T28）の後、新しいリポジトリで T26 と T27。
+   このディレクトリはその後そこへ取り込む（8.21 の質問 2）。
+   決定：リポジトリは `tankoha/pascal-dialects-sft`、public。GitHub で作るのは利用者。8.21 の質問 2〜4 は未回答。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
    Jaccard、次に話題、同点は MD5(ジョブ ID ‖ レコード ID)、同じジョブは選ばない、`generator.fewshot`）と、
    合格した実行からプールのファイルを書く `pool` コマンド。
@@ -79,4 +85,5 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 設計を tch-fpc の DESIGN 8.20 として書いた（ブランチ `claude/modest-rubin-d5h0jz` のコミット `3ac28a9`）。
 利用者の回答：ヒントはそのまま、段階 0 の予算は承認、この作業用に別のディレクトリを作る。同じ日のその後：
 devstral-small-2 のライセンスを確認（Apache-2.0）、rawpaco を不合格の門にした。
+その後、利用者がデータの作業を専用のリポジトリに分けることを提案。計画は DESIGN 8.21。
 実装も生成もしていない。

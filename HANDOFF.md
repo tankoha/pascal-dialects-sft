@@ -70,6 +70,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 
 ## Next (local)
 
+0. **Before T26: the user reviews the split plan, tch-fpc DESIGN 8.21.** The
+   data work moves to its own repository `pascal-dialects-sft` (shared
+   `gen/`, `data-spec/`, `verify/`, `dataset/`, `eval/`; `data/qwen/`,
+   `data/mistral/`, one directory per generator family; `gen.bb` refuses
+   anything outside the family). Steps S1–S5 (copy and build, same UT and
+   ITa results, move the data, the family layer T29, tch-fpc cleanup with
+   the tokenizer check T28), then T26 and T27 in the new repository. This
+   directory is then folded into it (question 2 of 8.21).
+   Decided: the repository is `tankoha/pascal-dialects-sft`, public; the user
+   creates it on GitHub. Questions 2–4 of 8.21 are open.
 1. **T26** in `gen/gen.bb`: retrieval few-shot (`GEN_FEWSHOT_POOL`,
    `GEN_FEWSHOT_K` default 2, selection by `features` Jaccard, then topic,
    ties by MD5(job id ‖ record id), never the same job; `generator.fewshot`)
@@ -100,4 +110,5 @@ Design written as tch-fpc DESIGN 8.20 (commit `3ac28a9` on branch
 `claude/modest-rubin-d5h0jz`). The user answered: hints kept, stage-0
 budget approved, and asked for this separate directory. Later the same day:
 devstral-small-2 licence confirmed (Apache-2.0), rawpaco made a rejection gate. Nothing
-implemented, nothing generated.
+implemented, nothing generated. Then the user proposed
+splitting the data work into its own repository; the plan is DESIGN 8.21.
