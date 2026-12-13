@@ -89,6 +89,11 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
        （`report.md` は H49 だけ違う。M5 のものは `--speed-ratio 0.875` で作り直してあるため）。
      - v1.2：tch-fpc の `work/dataset-v1.2/run.sh` と同じ引数の `qlora_dataset`（トークナイザ照合を含む、35 分）と
        `make-v12.bb`：実行の 5 ファイルとデータセット v1.2 の 5 ファイルがバイト単位で一致。
+   - **次は S3**（新しいセッションはここから）：tch-fpc の `samples/qwen-lora/data/dataset-v1`、`-v1.1`、`-v1.2`
+     （git にある 14 ファイル、約 61 MB）をコミット `9486080` から `data/qwen/` へ写し（S1 と同じく `git archive`）、
+     `data/qwen/family.edn`（混在：Qwen と Mistral Large 3、8.21）と `data/mistral/`（空、`family.edn` だけ）を足す。
+     Hugging Face のデータセットは変えない。写したものが tch-fpc のものとバイト単位で同じか確かめる。
+     Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。push は利用者が頼んだときだけ。
    - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
      コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の

@@ -119,6 +119,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
        `work/dataset-v1.2/run.sh` (tokenizer check included, 35 min), then
        `make-v12.bb`: the run's five files and data set v1.2's five files
        byte-identical.
+   - **S3 next** (start here in a new session): copy tch-fpc's
+     `samples/qwen-lora/data/dataset-v1`, `-v1.1`, `-v1.2` (14 files in git,
+     about 61 MB) from commit `9486080` into `data/qwen/` (`git archive`,
+     as S1), add `data/qwen/family.edn` (mixed: Qwen and Mistral Large 3,
+     8.21) and `data/mistral/` (empty, `family.edn` only); the Hugging Face
+     data sets stay unchanged. Check that the copies are byte-identical to
+     tch-fpc's. Hermes runs only through `tasks/run-task.sh` (profile
+     `pdsft`); push only when the user asks.
    - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
      512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
      `eval/work/` is ignored here. Whether to remove it there: S5.
