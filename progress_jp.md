@@ -18,7 +18,7 @@ Mistral Large 3。どのレコードもコンパイルして実行し、リー�
 | 段階 0 の予算 | **承認**：約 $5〜9 | 利用者、2026-12-13 |
 | devstral-small-2 のライセンス | **確認済み**：Apache-2.0 | 利用者、2026-12-13 |
 | rawpaco の門 | **決定**：段階 0 から不合格の門（MEM-001/003/004/005、DEFENSE-001） | 利用者、2026-12-13 |
-| `pascal-dialects-sft` への分割（S1〜S5、T28、T29） | **計画済み**。リポジトリは `tankoha/pascal-dialects-sft`、public（利用者、2026-12-13）。質問 2〜4 は未回答 | tch-fpc DESIGN 8.21 |
+| `pascal-dialects-sft` への分割（S1〜S5、T28、T29） | **計画済み、すべて決定**：リポジトリは `tankoha/pascal-dialects-sft`、public。質問 2〜4 は提案どおり（利用者、2026-12-13） | tch-fpc DESIGN 8.21 |
 | T26 検索による few-shot、`pool` コマンド | 未着手 | |
 | T27 ドライバに rawpaco | 未着手 | |
 | data-spec の spec-v5 | 未着手 | |

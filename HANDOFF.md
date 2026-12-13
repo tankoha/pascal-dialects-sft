@@ -60,6 +60,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   SEC-001/002 and HALLUC-001 are report-only. Every hit in the pilot is still
   read; a false hit is reported to the user, who decides whether that rule
   leaves the gate.
+- 2026-12-13: **split into `pascal-dialects-sft`, tch-fpc DESIGN 8.21** (user):
+  the repository is `tankoha/pascal-dialects-sft`, public, created by the user
+  (S1 starts from an empty repository). Questions 2–4 as proposed: this
+  directory becomes the new repository's root `HANDOFF.md`/`progress.md`
+  (with `_jp`) and the old directory is deleted; `eval/` moves too; the
+  tokenizer check moves to tch-fpc's training side (T28). Recorded in tch-fpc
+  commit `9486080` (#4).
 
 ## Open questions for the user
 
@@ -70,16 +77,17 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 
 ## Next (local)
 
-0. **Before T26: the user reviews the split plan, tch-fpc DESIGN 8.21.** The
+0. **Before T26: the split, tch-fpc DESIGN 8.21 (all decided).** The
    data work moves to its own repository `pascal-dialects-sft` (shared
    `gen/`, `data-spec/`, `verify/`, `dataset/`, `eval/`; `data/qwen/`,
    `data/mistral/`, one directory per generator family; `gen.bb` refuses
    anything outside the family). Steps S1–S5 (copy and build, same UT and
    ITa results, move the data, the family layer T29, tch-fpc cleanup with
    the tokenizer check T28), then T26 and T27 in the new repository. This
-   directory is then folded into it (question 2 of 8.21).
+   directory is then folded into it (decided, question 2 of 8.21).
    Decided: the repository is `tankoha/pascal-dialects-sft`, public; the user
-   creates it on GitHub. Questions 2–4 of 8.21 are open.
+   creates it on GitHub. Questions 2–4 of 8.21 were answered as proposed (see
+   Decisions); 8.21 is fully decided.
 1. **T26** in `gen/gen.bb`: retrieval few-shot (`GEN_FEWSHOT_POOL`,
    `GEN_FEWSHOT_K` default 2, selection by `features` Jaccard, then topic,
    ties by MD5(job id ‖ record id), never the same job; `generator.fewshot`)
@@ -111,4 +119,5 @@ Design written as tch-fpc DESIGN 8.20 (commit `3ac28a9` on branch
 budget approved, and asked for this separate directory. Later the same day:
 devstral-small-2 licence confirmed (Apache-2.0), rawpaco made a rejection gate. Nothing
 implemented, nothing generated. Then the user proposed
-splitting the data work into its own repository; the plan is DESIGN 8.21.
+splitting the data work into its own repository; the plan is DESIGN 8.21,
+all of whose questions the user answered as proposed.
