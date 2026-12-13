@@ -56,6 +56,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 - 2026-12-14：**このディレクトリを新しいリポジトリにする**（利用者）。ブランチは `main`、リモート `origin` は
   `tankoha/pascal-dialects-sft`。引き継ぎの履歴は残す。**GgufFile、GgufQuant、QwenTokenizer はひとまず写す**（利用者）。
   S2 で変えていないコードどうしを比べるため。T28 で消える。
+- 2026-12-14：**Hermes のメインエージェントは Mistral Large 3**（利用者）。tch-fpc の `tasks/run-task.sh` は既定が GLM 5。
+  ここに写した `tasks/run-task.sh` は既定を `mistral.mistral-large-3-675b-instruct` にした。このリポジトリのタスクを
+  tch-fpc の台本で始めない。
 
 ## 利用者への質問
 

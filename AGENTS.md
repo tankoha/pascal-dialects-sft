@@ -3,9 +3,9 @@
 Japanese version: [AGENTS_jp.md](AGENTS_jp.md). English is canonical.
 
 This project is developed with phases and owners kept apart. The main agent
-(GLM 5 on Bedrock from T03; Mistral Large 3 until T02) and the sub-agent
-(the local Qwen3.8 27B (128k) again from T14, GLM 5 on Bedrock T05b3–T13, started
-with `delegate_task`; the local Qwen3.8 until T02, other models in between)
+(Mistral Large 3 on Bedrock, `tasks/run-task.sh`; in tch-fpc GLM 5 from T03)
+and the sub-agent (`delegation.*` of `~/.hermes/config.yaml`, started
+with `delegate_task`)
 both follow these rules. Part of them is enforced by a shell hook
 (`sdlc.bb`). When the hook blocks you, do what the reason says; do not work
 around it.
@@ -44,12 +44,12 @@ re-think.
 
 | Phase | Owner | Output |
 |---|---|---|
-| External design | main (GPT-OSS) | `docs/external-design/`, `docs/system-flow/` |
-| ITa / ITb / ST test cases | main (GPT-OSS) | `tests/ita/cases/`, `tests/itb/cases/`, `tests/st/cases/` |
-| Detailed design | sub (Qwen Coder) | `docs/detailed-design/`, `docs/program-flow/` |
-| UT cases, implementation, UT run | sub (Qwen Coder) | `tests/ut/`, `src/`, `test-results/ut.md` |
-| ITa / ITb run | sub (Qwen Coder) | `test-results/ita.md`, `test-results/itb.md` |
-| Confirming ITa / ITb NG results, isolating the cause | main (GPT-OSS) | `docs/defects.md` |
+| External design | main | `docs/external-design/`, `docs/system-flow/` |
+| ITa / ITb / ST test cases | main | `tests/ita/cases/`, `tests/itb/cases/`, `tests/st/cases/` |
+| Detailed design | sub | `docs/detailed-design/`, `docs/program-flow/` |
+| UT cases, implementation, UT run | sub | `tests/ut/`, `src/`, `test-results/ut.md` |
+| ITa / ITb run | sub | `test-results/ita.md`, `test-results/itb.md` |
+| Confirming ITa / ITb NG results, isolating the cause | main | `docs/defects.md` |
 
 - The main agent does not write anything from detailed design on (`src/`,
   `docs/detailed-design/`, `docs/program-flow/`, `tests/ut/`) itself. It

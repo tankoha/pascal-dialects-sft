@@ -2,8 +2,8 @@
 
 （[AGENTS.md](AGENTS.md) の日本語訳です。内容が食い違う場合は英語版が正です。）
 
-このプロジェクトは工程と担当モデルを分けて開発する。メインエージェント (T03 から Bedrock の GLM 5。T02 までは Mistral Large 3) と
-サブエージェント (T14 から再びローカルの Qwen3.8 27B (128k)、T05b3〜T13 は Bedrock の GLM 5、`delegate_task` で起動。T02 まではローカルの Qwen3.8、その間は別モデル) の両方がこの規約に従う。
+このプロジェクトは工程と担当モデルを分けて開発する。メインエージェント (Bedrock の Mistral Large 3、`tasks/run-task.sh`。tch-fpc では T03 から GLM 5) と
+サブエージェント (`~/.hermes/config.yaml` の `delegation.*`、`delegate_task` で起動) の両方がこの規約に従う。
 規約の一部はシェルフック (`sdlc.bb`) が機械的に強制する。フックにブロックされたら、
 回避せずにブロック理由に従うこと。
 
@@ -32,12 +32,12 @@
 
 | 工程 | 担当 | 成果物 |
 |---|---|---|
-| 外部設計 | メイン (GPT-OSS) | `docs/external-design/`、`docs/system-flow/` |
-| ITa / ITb / ST テストケース作成 | メイン (GPT-OSS) | `tests/ita/cases/`、`tests/itb/cases/`、`tests/st/cases/` |
-| 詳細設計 | サブ (Qwen Coder) | `docs/detailed-design/`、`docs/program-flow/` |
-| UT ケース作成・実装・UT 実施 | サブ (Qwen Coder) | `tests/ut/`、`src/`、`test-results/ut.md` |
-| ITa / ITb 実施 | サブ (Qwen Coder) | `test-results/ita.md`、`test-results/itb.md` |
-| ITa / ITb の NG 判定の確定・原因の切り分け | メイン (GPT-OSS) | `docs/defects.md` |
+| 外部設計 | メイン | `docs/external-design/`、`docs/system-flow/` |
+| ITa / ITb / ST テストケース作成 | メイン | `tests/ita/cases/`、`tests/itb/cases/`、`tests/st/cases/` |
+| 詳細設計 | サブ | `docs/detailed-design/`、`docs/program-flow/` |
+| UT ケース作成・実装・UT 実施 | サブ | `tests/ut/`、`src/`、`test-results/ut.md` |
+| ITa / ITb 実施 | サブ | `test-results/ita.md`、`test-results/itb.md` |
+| ITa / ITb の NG 判定の確定・原因の切り分け | メイン | `docs/defects.md` |
 
 - メインは詳細設計以降 (`src/`、`docs/detailed-design/`、`docs/program-flow/`、`tests/ut/`) を
   自分で書かない。必ず `delegate_task` で委任する。

@@ -71,6 +71,10 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   `main`, remote `origin` = `tankoha/pascal-dialects-sft`; the handoff
   history stays. **GgufFile, GgufQuant and QwenTokenizer are copied for
   now** (user), so that S2 compares unchanged code; they leave with T28.
+- 2026-12-14: **Hermes main agent is Mistral Large 3** (user). tch-fpc's
+  `tasks/run-task.sh` defaults to GLM 5; the copy here,
+  `tasks/run-task.sh`, defaults to `mistral.mistral-large-3-675b-instruct`.
+  Never start a task with tch-fpc's script for this repository.
 
 ## Open questions for the user
 
