@@ -18,7 +18,7 @@ leak-checked, and statically checked by rawpaco. Five dialects, one at a time.
 | Stage-0 budget | **approved**: about $5–9 | user, 2026-12-13 |
 | devstral-small-2 licence | **confirmed**: Apache-2.0 | user, 2026-12-13 |
 | rawpaco gate | **decided**: rejection gate (MEM-001/003/004/005, DEFENSE-001) from stage 0 | user, 2026-12-13 |
-| Split into `pascal-dialects-sft` (S1–S5, T28, T29) | **S1, S2, S3 done** (2026-12-14: copied, builds; UT, ITa, M5 and v1.2 the same as tch-fpc; data sets v1–v1.2 in `data/qwen/`, byte-identical; `family.edn` for `qwen` and `mistral`); S4 (T29) next. All decided (user, 2026-12-13) | tch-fpc DESIGN 8.21 |
+| Split into `pascal-dialects-sft` (S1–S5, T28, T29) | **S1–S4 done** (2026-12-14: copied, builds; UT, ITa, M5 and v1.2 the same as tch-fpc; data sets v1–v1.2 in `data/qwen/`, byte-identical; `family.edn` for `qwen` and `mistral`; S4 = T29, the family guard in `gen.bb`, 21 tests pass); S5 (in tch-fpc, with T28) next. All decided (user, 2026-12-13) | tch-fpc DESIGN 8.21 |
 | T26 retrieval few-shot, `pool` command | not started | |
 | T27 rawpaco in the driver | not started | |
 | data-spec spec-v5 | not started | |
@@ -33,7 +33,7 @@ leak-checked, and statically checked by rawpaco. Five dialects, one at a time.
 | What | Value | Source |
 |---|---|---|
 | Qwen share of data set v1.2 | 4 991 of 5 055 records | v1.2 `manifest.jsonl` |
-| Mistral Large 3 Unleashed records today | 3 few-shot examples + 1 record | `data-spec/fewshot.jsonl`, v1.2 |
+| Mistral Large 3 Unleashed records today | 3 few-shot examples + 1 record | `data/mistral/pools/fewshot-spec-v4.jsonl`, v1.2 |
 | Unleashed accepted, Mistral Large 3, no few-shot (spec-v3) | 24 % | DESIGN 8.16 |
 | Unleashed accepted, Qwen with few-shot (spec-v4) | 35 % | DESIGN 8.16 |
 | Unleashed accepted, devstral with few-shot and hints | 9/20 | `pilot-devstral-hint` |

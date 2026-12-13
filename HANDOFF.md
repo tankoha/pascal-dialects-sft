@@ -22,8 +22,9 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | What | Where |
 |---|---|
 | Design and rationale | tch-fpc `docs/DESIGN.md` section **8.20** (Japanese: `DESIGN_jp.md`) |
-| Generator driver | tch-fpc `samples/qwen-lora/gen/gen.bb` |
-| Data specification | tch-fpc `samples/qwen-lora/data-spec/` (becomes spec-v5) |
+| Generator driver | `gen/gen.bb`, families in `gen/family.bb` (tests `bash tests/gen/run.sh`) |
+| Data specification | `data-spec/` (becomes spec-v5); repair hints `data-spec/repair-hints.edn` |
+| Few-shot pool of the new family | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | Verifier | tch-fpc `samples/qwen-lora/work/bin/T25-eval/qlora_verify` (`--leak-check`) |
 | Static checker | rawpaco, built from `7524a15` or later |
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
@@ -138,13 +139,50 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `#"..."`: `gen.bb` reads EDN with `clojure.edn`, which has no regex
      literal; S4 compiles them with `re-pattern`. The Hugging Face data sets
      are unchanged. Not pushed.
-   - **S4 next** (T29, start here in a new session): the family layer in
-     `gen/gen.bb`: read `data/<family>/family.edn`, the guard (`GEN_FAMILY`
-     or an `OUT` under `data/<family>/runs/`), `check-family DIR`, move
-     `data-spec/fewshot.jsonl` to `data/mistral/pools/fewshot-spec-v4.jsonl`,
-     repair hints to `data-spec/repair-hints.edn`; with its own tests.
-     Hermes runs only through `tasks/run-task.sh` (profile `pdsft`); push
-     only when the user asks.
+   - **S4 done (2026-12-14, T29)**: written by Claude directly (`gen.bb` is
+     harness code, not a Hermes task). `gen/family.bb` (pure functions)
+     and the guard in `gen/gen.bb`:
+     - Every command needs `GEN_FAMILY=<family>` or an OUT under
+       `data/<family>/runs/`; both must agree; names compared literally;
+       paths normalised (`..`, symbolic links). A refusal exits 2.
+     - `GEN_MODEL` defaults to the family's `:gen-model` (no built-in
+       default any more), the few-shot file to its `:pool`.
+     - `run` refuses, before any call: a model the family does not allow, a
+       few-shot file outside `data/<family>/`, **a missing few-shot file**
+       (it used to run silently without examples; `GEN_FEWSHOT=0` for
+       none), and any example by a model not allowed. `fewshot` refuses a
+       source record by such a model and writes nothing then.
+     - **A historical family (`qwen`) refuses `plan`, `plan-more`, `run`,
+       `fewshot`**; `stats`, `quota`, `reverify`, `check-family` work.
+     - New commands: `check-family DIR` (every `*.jsonl` of DIR and the
+       pool: a record's model, each `generator.fewshot` source looked up in
+       the pool's `:source`, then in `OUT/raw.jsonl`; unknown origin is a
+       hit; exit 1 on hits, historical: report only, exit 0) and `family`
+       (what is in effect).
+     - `data-spec/fewshot.jsonl` moved unchanged (`git mv`) to
+       `data/mistral/pools/fewshot-spec-v4.jsonl`; the repair hints moved
+       out of the code to `data-spec/repair-hints.edn` (patterns as
+       strings, generated from the old definition; SHA-256 of patterns and
+       texts equal to the old code's, checked by the test). The spec stays
+       spec-v4 (no content changed).
+     - `data-spec/` is now read from the repository root, so `gen.bb` runs
+       from any working directory.
+     - Tests: `tests/gen/cases/family.cases.md` (GEN-FAM-001–021, written
+       first), `bash tests/gen/run.sh`: 21 tests, 86 assertions, all pass.
+     - Real data: `GEN_FAMILY=mistral check-family data/mistral/pools`
+       0 hits; tch-fpc's `work/gen/pilot-devstral-hint` 0 hits (its few-shot
+       sources resolve through the pool); `GEN_FAMILY=qwen check-family
+       data/qwen/dataset-v1.2` 22 754 hits, all "few-shot … unresolved"
+       (the pilots' raw runs stay in tch-fpc; no model hit), report only.
+     - Not wired yet: the data set step runs `check-family` first and stops
+       on a hit (8.21). `qlora_dataset` is Pascal; the call belongs in the
+       build script of step 7 below.
+   - **S5 next** (in tch-fpc, start here in a new session): tch-fpc removes
+     the moved files, `docs/` gets a pointer, its training scripts use this
+     repository's `qlora_verify`/`qlora_eval`; T28 (tokenizer check to the
+     training side) goes with it. Then T26 and T27 here. Hermes runs only
+     through `tasks/run-task.sh` (profile `pdsft`); push only when the user
+     asks.
    - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
      512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
      `eval/work/` is ignored here. Whether to remove it there: S5.
@@ -190,3 +228,6 @@ Nothing pushed.
 S2: UT, the five ITa, M5 rejudged and v1.2 rebuilt, all the same as tch-fpc.
 S3: data sets v1–v1.2 copied into `data/qwen/` (byte-identical), the two
 `family.edn` written. Nothing generated; no record touched.
+S4 (T29): the family layer in `gen/gen.bb` (`gen/family.bb`, guard,
+`check-family`, `family`), few-shot file and repair hints moved, 21 tests
+pass. Nothing generated.

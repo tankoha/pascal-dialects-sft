@@ -20,8 +20,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 何 | どこ |
 |---|---|
 | 設計と理由 | tch-fpc の `docs/DESIGN_jp.md` **8.20 節**（英語版は `DESIGN.md`） |
-| 生成ドライバ | tch-fpc の `samples/qwen-lora/gen/gen.bb` |
-| データ仕様 | tch-fpc の `samples/qwen-lora/data-spec/`（spec-v5 にする） |
+| 生成ドライバ | `gen/gen.bb`、系統は `gen/family.bb`（テスト `bash tests/gen/run.sh`） |
+| データ仕様 | `data-spec/`（spec-v5 にする）。修復ヒントは `data-spec/repair-hints.edn` |
+| 新しい系統の few-shot のプール | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | 検証器 | tch-fpc の `samples/qwen-lora/work/bin/T25-eval/qlora_verify`（`--leak-check`） |
 | 静的検査 | rawpaco。`7524a15` 以降からビルドする |
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
@@ -102,10 +103,35 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      `:pool`、`:hints`、`:card-notes`、`:data-sets`。**`:allow` の型は文字列**で `#"..."` ではない：`gen.bb` は EDN を
      `clojure.edn` で読み、これには正規表現のリテラルがない。S4 で `re-pattern` にする。Hugging Face のデータセットは
      変えていない。push はしていない。
-   - **次は S4**（T29、新しいセッションはここから）：`gen/gen.bb` に系統の層：`data/<系統>/family.edn` を読む、
-     混ぜない門（`GEN_FAMILY` か `data/<系統>/runs/` の下の `OUT`）、`check-family DIR`、`data-spec/fewshot.jsonl` を
-     `data/mistral/pools/fewshot-spec-v4.jsonl` へ移す、修復ヒントを `data-spec/repair-hints.edn` へ。テストも付ける。
-     Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。push は利用者が頼んだときだけ。
+   - **S4 完了（2026-12-14、T29）**：Claude が直接書いた（`gen.bb` はハーネスのコードで、Hermes のタスクではない）。
+     `gen/family.bb`（純粋な関数）と `gen/gen.bb` の門：
+     - どのコマンドも `GEN_FAMILY=<系統>` か `data/<系統>/runs/` の下の OUT が要る。両方あれば一致が要る。名前はそのまま
+       比べ、パスは正規化する（`..`、シンボリックリンク）。拒むときは exit 2。
+     - `GEN_MODEL` の既定は系統の `:gen-model`（決め打ちの既定はなくした）、few-shot のファイルの既定は `:pool`。
+     - `run` は呼び出しの前に拒む：系統が許さないモデル、`data/<系統>/` の外の few-shot ファイル、**ない few-shot ファイル**
+       （前は黙って例なしで動いた。例なしは `GEN_FEWSHOT=0`）、許されないモデルの例。`fewshot` はそういうモデルの
+       元レコードを拒み、そのときは何も書かない。
+     - **過去の系統（`qwen`）では `plan`、`plan-more`、`run`、`fewshot` を拒む**。`stats`、`quota`、`reverify`、
+       `check-family` は動く。
+     - 新しいコマンド：`check-family DIR`（DIR のすべての `*.jsonl` とプール：レコードのモデル、`generator.fewshot` の
+       各ソースをプールの `:source`、次に `OUT/raw.jsonl` で引く。出どころ不明も指摘。指摘があれば exit 1、過去の系統は
+       報告だけで exit 0）と `family`（効いている設定を出す）。
+     - `data-spec/fewshot.jsonl` を中身を変えずに（`git mv`）`data/mistral/pools/fewshot-spec-v4.jsonl` へ。修復ヒントは
+       コードから `data-spec/repair-hints.edn` へ（パターンは文字列。前の定義から機械的に作り、パターンと文の SHA-256 が
+       前のコードと同じことをテストで確かめる）。中身は変えていないので spec-v4 のまま。
+     - `data-spec/` はリポジトリのルートから読むようにした。`gen.bb` はどの作業ディレクトリからでも動く。
+     - テスト：`tests/gen/cases/family.cases.md`（GEN-FAM-001〜021、先に書いた）、`bash tests/gen/run.sh`：
+       21 テスト、86 アサーション、すべて通る。
+     - 実データ：`GEN_FAMILY=mistral check-family data/mistral/pools` は指摘 0。tch-fpc の
+       `work/gen/pilot-devstral-hint` も 0（few-shot のソースはプールで引ける）。`GEN_FAMILY=qwen check-family
+       data/qwen/dataset-v1.2` は 22 754 件、すべて「few-shot … unresolved」（試行の raw は tch-fpc にある。モデルの
+       指摘はない）、報告だけ。
+     - まだつないでいないもの：データセットを組む手順で最初に `check-family` を動かし、指摘があれば止める（8.21）。
+       `qlora_dataset` は Pascal なので、下の手順 7 の組む台本に入れる。
+   - **次は S5**（tch-fpc で、新しいセッションはここから）：tch-fpc から移したファイルを消し、`docs/` に案内を置き、
+     学習の台本はこのリポジトリの `qlora_verify`/`qlora_eval` を使う。T28（トークナイザ照合を学習側へ）も一緒に。
+     その後ここで T26 と T27。Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。
+     push は利用者が頼んだときだけ。
    - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
      コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
@@ -140,3 +166,5 @@ UT を動かした（331 件が通り、行 100 %）。push はしていない�
 S2：UT、ITa 5 本、M5 の判定し直し、v1.2 の組み直しがすべて tch-fpc と同じ。
 S3：データセット v1〜v1.2 を `data/qwen/` に写し（バイト単位で一致）、`family.edn` を 2 つ書いた。生成はしておらず、
 レコードには触れていない。
+S4（T29）：`gen/gen.bb` に系統の層（`gen/family.bb`、門、`check-family`、`family`）。few-shot のファイルと修復ヒントを
+移し、テスト 21 件が通る。生成はしていない。

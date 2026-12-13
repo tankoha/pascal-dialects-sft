@@ -13,7 +13,7 @@ harness; read by the generator, Mistral Large 3 (DESIGN 8.16).
 The specification is instructions and lists. It contains **no example
 programs written by Claude**: nothing in the `pascal-dialects` or
 `tch-fpc` skills is handed to the generator. The only examples are in
-`fewshot.jsonl`: replies that the generator (Mistral Large 3) wrote
+the few-shot file: replies that the generator (Mistral Large 3) wrote
 itself in pilots 2 and 3 and that the verifier accepted, chosen by the
 harness owner and not edited (DESIGN 8.16).
 
@@ -22,13 +22,20 @@ harness owner and not edited (DESIGN 8.16).
 | [spec.md](spec.md) | what a sample is, the record format, task types and quotas, prompt language, prohibitions, the generation protocol |
 | [dialects.md](dialects.md) | per dialect: how a source declares it, the allowed libraries, the feature list with minimum counts |
 | [topics.md](topics.md) | topics and the length distribution |
-| [fewshot.jsonl](fewshot.jsonl) | per dialect two or three example exchanges (job line, accepted reply), each with its source run and record; made by `gen.bb fewshot` |
+| [repair-hints.edn](repair-hints.edn) | repair hints: a sentence added to a repair request when the compiler's first error matches a pattern (Oxygene, Unleashed); moved out of `gen.bb`'s code in T29, unchanged |
+
+The few-shot examples are no longer here: since T29 (tch-fpc DESIGN 8.21)
+each generator family keeps its own, and `fewshot.jsonl` moved unchanged to
+[`data/mistral/pools/fewshot-spec-v4.jsonl`](../data/mistral/pools/fewshot-spec-v4.jsonl)
+(per dialect two or three example exchanges, job line and accepted reply,
+each with its source run and record; made by `gen.bb fewshot`). The move
+changes no content, so the specification stays spec-v4.
 
 How it is used:
 1. The driver `gen.bb` (harness owner, M3) sends the generator one job
    at a time: the three Markdown files above as the system
    text, the example exchanges of the job's dialect from
-   `fewshot.jsonl`, and a job line (dialect, task type, topic, features to use,
+   the family's few-shot file (`family.edn` `:pool`), and a job line (dialect, task type, topic, features to use,
    prompt language, job id).
 2. The generator answers with one record (spec.md, "Record").
 3. The driver compiles and runs the record with `qlora_verify` (T06,

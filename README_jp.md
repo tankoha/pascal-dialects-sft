@@ -9,6 +9,8 @@ Pascal の方言 (Unleashed Pascal、FPC の objfpc と delphi モード、Delph
 **生成器の系統。** `data/<系統>/` のデータセットは、その `family.edn` が許すモデルの出力だけで
 できている。名前は 1 つのモデルではなく系統を表す。`data/qwen/`（公開したままの v1、v1.1、v1.2）は過去のもので混在
 （Qwen と Mistral Large 3）。`data/mistral/` が新しい系統。
+`gen/gen.bb` がこれを守らせる：どのコマンドも `GEN_FAMILY=<系統>` か `data/<系統>/runs/` の下の OUT が要り、
+`check-family DIR` は系統が許さないモデルのレコードや few-shot の例を挙げる（テスト：`bash tests/gen/run.sh`）。
 
 | パス | 何 |
 |---|---|

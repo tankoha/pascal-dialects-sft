@@ -1,0 +1,25 @@
+;; Repair hints (DESIGN 8.16, 2026-11-27; moved out of gen/gen.bb in T29,
+;; tch-fpc DESIGN 8.21). Written by the harness owner: prose with single
+;; constructs, each checked against the dialect's compiler. When a compile
+;; error's first message matches a pattern (a Java regular expression,
+;; written as a string), the repair request adds the sentence after it.
+;; The first matching pattern of the dialect wins. A family's
+;; family.edn :hints come first and replace a shared entry of the same
+;; pattern. Oxygene: the errors Mistral Large 3 repeated in run 1;
+;; Unleashed (2026-12-09): those devstral-small-2 repeated in
+;; pilot-devstral-fs, checked against ~/unleashed/fpc.
+{
+ "oxygene"
+  [["expected, got \\\"implementation\\\"" "The file has an `implementation` section but no `interface` line. An Oxygene file uses one of two layouts: `namespace X;` `interface` `uses ...;` `type ...` (declarations only) `implementation` (the bodies, named `Type.Method`) `end.`, or no `interface`/`implementation` at all and every method body inside its type. Add `interface` on its own line after the namespace line, or remove `implementation` and move each body into its type."]
+   ["\\\"implementation\\\" or interface section members" "After `interface` the types hold declarations only. Move each method body below an `implementation` line (as `method Type.Name(...)`), or remove the `interface` line and keep the bodies inside the types."]
+   ["identifier expected, got \\\"result\\\"" "`result` is the reserved name of a method's return value: do not declare a variable called `result`; assign `result := ...` directly or give the variable another name."]
+   ["cannot find operator to evaluate \\\"T\\\" [-+*/<>]" "A generic `T` has no arithmetic or comparison operators; use a concrete type such as `Double` or `Integer` for values you compute with."]
+   ["cannot find operator to evaluate \\\"[^\\\"]+\\\" [-+]=" "In Oxygene `+=` and `-=` are only for events; for numbers and strings write `x := x + y` (`inc(x)` adds 1 to an integer)."]
+   ["Unknown identifier \\\"base\\\"" "Oxygene has no `base`; call the parent with `inherited` (in a constructor: `inherited constructor(args)`)."]
+   ["identifier expected, got \\\"set\\\"" "Oxygene properties have no `get`/`set` blocks: write `property X: Integer read fX write fX;`, or `write SetX` with a method `SetX(value: Integer)`."]]
+ "unleashed"
+  [["Identifier not found \\\"(specialize|generic)\\\"" "`{$mode unleashed}` writes generics as Delphi does, without the `generic` and `specialize` keywords: `TBox<T> = class ... end;` to declare, `TList<Integer>` (unit `Generics.Collections`) to use."]
+   ["Identifier not found \\\"Exception\\\"" "`Exception` and its descendants are declared in `SysUtils`: add `SysUtils` to the `uses` clause."]
+   ["Type identifier expected" "A parameter's type must be a type name: declare a procedural type first, e.g. `type TExtract = function(const S: string): TIntArray;`, and write `F: TExtract` in the parameter list."]
+   ["\\\"identifier\\\" expected but \\\"END\\\" found" "`end` is a reserved word and cannot name a parameter, variable or field: rename it (e.g. `AEnd` or `Stop`)."]]
+}

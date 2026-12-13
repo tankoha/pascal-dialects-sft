@@ -11,6 +11,10 @@ moved files stays in tch-fpc. Training stays in tch-fpc.
 the output of models its `family.edn` allows. The name stands for a family,
 not one model. `data/qwen/` (v1, v1.1, v1.2 as published) is historical and
 mixed: Qwen and Mistral Large 3; `data/mistral/` is the new family.
+`gen/gen.bb` enforces it: every command needs `GEN_FAMILY=<family>` or an
+OUT under `data/<family>/runs/`, and `check-family DIR` lists any record or
+few-shot example by a model the family does not allow (tests:
+`bash tests/gen/run.sh`).
 
 | Path | What |
 |---|---|

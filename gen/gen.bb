@@ -1,17 +1,27 @@
 ;; The generator driver of M3 (DESIGN 8.16; written by the harness owner).
-;; Sends Mistral Large 3 (Bedrock Converse through the AWS CLI) one job at a
-;; time with data-spec/ as the system text, checks the returned record with
+;; Sends the family's generator (below) one job at a time with data-spec/
+;; as the system text, checks the returned record with
 ;; qlora_verify, and returns the verifier's message for at most three
 ;; repairs. A record that compiled only after a repair also gives a `fix`
 ;; record (the broken source, the verifier's message, the repaired source).
 ;; For wrong-output the repair message carries the program's actual output.
-;; Writes, under OUT (outside the repository):
+;; Writes, under OUT (data/<family>/runs/<name>, not in git, or elsewhere
+;; outside the repository with GEN_FAMILY):
 ;;   raw.jsonl   every final record, accepted or not, as the generator wrote
 ;;               it plus "verify" (the verifier's outcome) and the fix records
 ;;   log.jsonl   one line per request: job, attempt, tokens, latency, outcome,
 ;;               the verifier's detail and the actual output (wrong-output)
 ;;   jobs.edn    the job list (made once; a rerun skips finished jobs)
-;; Usage (from the sample's root):
+;; Generator families (tch-fpc DESIGN 8.21, T29; gen/family.bb): every
+;; command needs one, GEN_FAMILY=<family> or an OUT under
+;; data/<family>/runs/ (both: they must agree). data/<family>/family.edn
+;; gives the models allowed (:allow, on generator.model), the default
+;; GEN_MODEL (:gen-model), the few-shot file (:pool) and extra repair hints
+;; (:hints). Before the first call `run` refuses a model the family does
+;; not allow, a few-shot file outside data/<family>/ or missing, and an
+;; example by a model not allowed; plan, plan-more, run and fewshot refuse
+;; a historical family (data/qwen). Exit 2 on a refusal.
+;; Usage (from anywhere; data-spec/ is read from the repository):
 ;;   bb gen/gen.bb plan COUNTS OUT [SEED]
 ;;                                     write OUT/jobs.edn: COUNTS is N (jobs
 ;;                                     per dialect) or objfpc=N,oxygene=M,...
@@ -29,18 +39,26 @@
 ;;   bb gen/gen.bb reverify OUT VERIFY verify the rejected records again
 ;;                                     (no Bedrock): errors, actual output
 ;;   bb gen/gen.bb stats OUT            counts, yield, tokens
-;;   bb gen/gen.bb fewshot OUT:ID...    write data-spec/fewshot.jsonl from
-;;                                     accepted records of earlier runs
+;;   bb gen/gen.bb fewshot OUT:ID...    write the few-shot file from accepted
+;;                                     records of earlier runs
+;;   bb gen/gen.bb check-family DIR     records in DIR/*.jsonl, their
+;;                                     generator.fewshot sources and the pool
+;;                                     by a model the family does not allow
+;;                                     or of unknown origin: exit 1 on a hit
+;;                                     (historical family: report only)
+;;   bb gen/gen.bb family               the family, model, few-shot file, hints
 ;; Few-shot: before each job the driver puts the example exchanges of the
-;; job's dialect from data-spec/fewshot.jsonl (a job line and the accepted
+;; job's dialect from the few-shot file (a job line and the accepted
 ;; reply), all of them generator output, never Claude's (GEN_FEWSHOT=0: none;
-;; GEN_FEWSHOT_FILE=F: F instead of data-spec/fewshot.jsonl, also for the
-;; fewshot command, e.g. for a pilot with other examples).
+;; GEN_FEWSHOT_FILE=F: F instead of the family's :pool, also for the
+;; fewshot command, e.g. for a pilot with other examples; F must be under
+;; data/<family>/).
 ;; Examples with "topics" (fewshot OUT:ID@T1+T2) are shown, with
 ;; GEN_TOPIC_FEWSHOT=1 only, before the jobs of those topics (none in the
 ;; committed file; tested and not used in run 1, DESIGN 8.16).
-;; Repair hints: for compile errors the generator repeated (repair-hints,
-;; Oxygene only) the repair request adds one explaining sentence; the log
+;; Repair hints: for compile errors the generator repeated
+;; (data-spec/repair-hints.edn, Oxygene and Unleashed, plus the family's
+;; :hints) the repair request adds one explaining sentence; the log
 ;; marks such repairs "hint", the record counts them in
 ;; generator.repair_hints (GEN_HINTS=0: none).
 ;; Leak check (T24, 2026-12-10): the verifier runs with --leak-check, so a
@@ -48,15 +66,46 @@
 ;; a repair request; needs a qlora_verify built with T24 or later
 ;; (GEN_LEAK_CHECK=0: off, for an older verifier). The record says
 ;; generator.leak_check.
-;; The generator: Mistral Large 3 on Bedrock by default; with
+;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
+;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
 ;; the model's own renderer), thinking off unless GEN_THINK=1 (the
 ;; thinking text is not kept; the record has the answer only).
 (require '[clojure.string :as str] '[cheshire.core :as json] '[babashka.process :as p]
-         '[clojure.java.io :as io] '[clojure.edn :as edn] '[babashka.http-client :as http])
+         '[clojure.java.io :as io] '[clojure.edn :as edn] '[babashka.http-client :as http]
+         '[babashka.fs :as fs])
 
-(def gen-model (or (System/getenv "GEN_MODEL") "mistral.mistral-large-3-675b-instruct"))
-(def ollama-model (when (str/starts-with? gen-model "ollama:") (subs gen-model 7)))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "family.bb")))
+
+(def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
+(def cli *command-line-args*)
+(def cmd (first cli))
+
+(defn die [msg]
+  (binding [*out* *err*] (println msg))
+  (System/exit 2))
+
+(def usage
+  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family ...\n"
+       "(the comment at the head of gen/gen.bb explains each; every command needs a family:\n"
+       " GEN_FAMILY=<family> or an OUT under data/<family>/runs/)"))
+
+(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family"})
+(when-not (commands cmd) (die usage))
+
+(def out-arg
+  ;; the OUT argument that may name the family
+  (case cmd
+    ("plan" "plan-more") (nth cli 2 nil)
+    ("run" "quota" "reverify" "stats" "check-family") (nth cli 1 nil)
+    "fewshot" (some-> (second cli) (str/split #"@") first (str/split #":" 2) first)
+    nil))
+
+(def fam (try (read-family root (resolve-family root (System/getenv "GEN_FAMILY") out-arg))
+              (catch clojure.lang.ExceptionInfo e (die (ex-message e)))))
+
+(def gen-model (or (System/getenv "GEN_MODEL") (:gen-model fam)))
+(def ollama-model (when (and gen-model (str/starts-with? gen-model "ollama:")) (subs gen-model 7)))
 (def think (= "1" (System/getenv "GEN_THINK")))
 (def model (or ollama-model gen-model))
 (def ollama-url (or (System/getenv "OLLAMA_URL") "http://127.0.0.1:11434"))
@@ -77,14 +126,14 @@
                      "delphi" "delphi." "oxygene" "oxygene."})
 
 (defn spec-text []
-  (str/join "\n\n" (map #(slurp (str "data-spec/" %)) ["spec.md" "dialects.md" "topics.md"])))
+  (str/join "\n\n" (map #(slurp (str root "/data-spec/" %)) ["spec.md" "dialects.md" "topics.md"])))
 
 (defn features-of [dialect]
   (vec (distinct (re-seq (re-pattern (str "`(" (str/replace (feature-prefix dialect) "." "\\.") "[a-z0-9-]+)`"))
-                         (slurp "data-spec/dialects.md")))))
+                         (slurp (str root "/data-spec/dialects.md"))))))
 
 (defn topics []
-  (vec (map second (re-seq #"(?m)^\| `([a-z-]+)` \|" (slurp "data-spec/topics.md")))))
+  (vec (map second (re-seq #"(?m)^\| `([a-z-]+)` \|" (slurp (str root "/data-spec/topics.md"))))))
 
 ;; task types in proportion 50/15/15/10/10; fix jobs are write jobs whose
 ;; first answer failed (spec 8), so the plan asks for write instead of fix
@@ -306,43 +355,11 @@
 
 ;; Repair hints (DESIGN 8.16, 2026-11-27): a sentence added to the repair
 ;; request when the compiler's first error matches, for mistakes the
-;; generator repeated and did not fix from the message alone (the counts of
-;; run 1). Prose with single constructs, as in dialects.md's "Common
-;; mistakes"; checked against the compiler.
-(def repair-hints
-  {"oxygene"
-   [[#"expected, got \"implementation\""
-     (str "The file has an `implementation` section but no `interface` line. An Oxygene file uses one of two layouts: "
-          "`namespace X;` `interface` `uses ...;` `type ...` (declarations only) `implementation` (the bodies, named "
-          "`Type.Method`) `end.`, or no `interface`/`implementation` at all and every method body inside its type. "
-          "Add `interface` on its own line after the namespace line, or remove `implementation` and move each body into its type.")]
-    [#"\"implementation\" or interface section members"
-     (str "After `interface` the types hold declarations only. Move each method body below an `implementation` line "
-          "(as `method Type.Name(...)`), or remove the `interface` line and keep the bodies inside the types.")]
-    [#"identifier expected, got \"result\""
-     (str "`result` is the reserved name of a method's return value: do not declare a variable called `result`; "
-          "assign `result := ...` directly or give the variable another name.")]
-    [#"cannot find operator to evaluate \"T\" [-+*/<>]"
-     "A generic `T` has no arithmetic or comparison operators; use a concrete type such as `Double` or `Integer` for values you compute with."]
-    [#"cannot find operator to evaluate \"[^\"]+\" [-+]="
-     "In Oxygene `+=` and `-=` are only for events; for numbers and strings write `x := x + y` (`inc(x)` adds 1 to an integer)."]
-    [#"Unknown identifier \"base\""
-     "Oxygene has no `base`; call the parent with `inherited` (in a constructor: `inherited constructor(args)`)."]
-    [#"identifier expected, got \"set\""
-     "Oxygene properties have no `get`/`set` blocks: write `property X: Integer read fX write fX;`, or `write SetX` with a method `SetX(value: Integer)`."]]
-   ;; Unleashed (2026-12-09): the errors devstral-small-2 repeated in
-   ;; pilot-devstral-fs; each checked against ~/unleashed/fpc
-   "unleashed"
-   [[#"Identifier not found \"(specialize|generic)\""
-     (str "`{$mode unleashed}` writes generics as Delphi does, without the `generic` and `specialize` keywords: "
-          "`TBox<T> = class ... end;` to declare, `TList<Integer>` (unit `Generics.Collections`) to use.")]
-    [#"Identifier not found \"Exception\""
-     "`Exception` and its descendants are declared in `SysUtils`: add `SysUtils` to the `uses` clause."]
-    [#"Type identifier expected"
-     (str "A parameter's type must be a type name: declare a procedural type first, e.g. "
-          "`type TExtract = function(const S: string): TIntArray;`, and write `F: TExtract` in the parameter list.")]
-    [#"\"identifier\" expected but \"END\" found"
-     "`end` is a reserved word and cannot name a parameter, variable or field: rename it (e.g. `AEnd` or `Stop`)."]]})
+;; generator repeated and did not fix from the message alone. Prose with
+;; single constructs, as in dialects.md's "Common mistakes"; checked against
+;; the compiler. Kept in data-spec/repair-hints.edn (T29), with the family's
+;; :hints first (family.bb).
+(def repair-hints (hints root fam))
 
 (def hints-on (not= "0" (System/getenv "GEN_HINTS")))
 
@@ -389,7 +406,9 @@
     (.write w (str (json/generate-string o) "\n"))
     (.flush w)))
 
-(def fewshot-file (or (System/getenv "GEN_FEWSHOT_FILE") "data-spec/fewshot.jsonl"))
+;; the few-shot file: GEN_FEWSHOT_FILE, else the family's pool (family.edn)
+(def fewshot-file (or (System/getenv "GEN_FEWSHOT_FILE") (pool-path root fam)))
+(def fewshot-on (and fewshot-file (not= "0" (System/getenv "GEN_FEWSHOT"))))
 
 (defn reply-text [rec]
   ;; a record back in the reply format of spec.md section 2
@@ -398,30 +417,38 @@
        (str/join ", " (:features rec)) "\n"))
 
 (defn fewshot [srcs]
-  ;; writes data-spec/fewshot.jsonl from accepted generator records, each
-  ;; SRC as OUT:ID (e.g. work/gen/pilot3:objfpc-00012); the example's job
-  ;; line asks only for the job's features the record really lists, and its
-  ;; id is example-N (not a real job's id). OUT:ID@T1+T2 makes a topic
-  ;; example: shown only for jobs of those topics (fewshot-entries)
-  (with-open [w (io/writer fewshot-file)]
-    (doseq [[i src0] (map-indexed vector srcs)]
-      (let [[src tps] (str/split src0 #"@")
-            [out id] (str/split src #":")
-            rec (first (for [l (str/split-lines (slurp (str out "/raw.jsonl")))
-                             :let [r (json/parse-string l true)] :when (= id (:id r))] r))
-            _ (when-not (= "accepted" (:verify rec)) (throw (ex-info (str src ": not an accepted record") {})))
-            fs (filter (set (:features rec)) (get-in rec [:job :features]))
-            job (assoc (:job rec) :id (format "example-%02d" (inc i))
-                       :features (vec (if (seq fs) fs (take 3 (:features rec)))))]
-        (.write w (str (json/generate-string (cond-> {:source src :generator (:generator rec)
-                                                      :job job :reply (reply-text rec)}
-                                               tps (assoc :topics (str/split tps #"\+"))))
-                       "\n"))))))
+  ;; writes the few-shot file (the family's pool) from accepted generator
+  ;; records, each SRC as OUT:ID (e.g. data/mistral/runs/pilot:unleashed-00012);
+  ;; the example's job line asks only for the job's features the record
+  ;; really lists, and its id is example-N (not a real job's id).
+  ;; OUT:ID@T1+T2 makes a topic example: shown only for jobs of those topics
+  ;; (fewshot-entries). A record by a model the family does not allow stops
+  ;; it before anything is written
+  (let [es (vec (for [[i src0] (map-indexed vector srcs)]
+                  (let [[src tps] (str/split src0 #"@")
+                        [out id] (str/split src #":")
+                        rec (first (for [l (str/split-lines (slurp (str out "/raw.jsonl")))
+                                         :when (not (str/blank? l))
+                                         :let [r (json/parse-string l true)] :when (= id (:id r))] r))
+                        _ (when-not (= "accepted" (:verify rec)) (throw (ex-info (str src ": not an accepted record") {})))
+                        _ (when-not (model-allowed? fam (get-in rec [:generator :model]))
+                            (throw (ex-info (str src ": generator.model " (get-in rec [:generator :model])
+                                                 " is not allowed in family " (:family fam)) {})))
+                        fs (filter (set (:features rec)) (get-in rec [:job :features]))
+                        job (assoc (:job rec) :id (format "example-%02d" (inc i))
+                                   :features (vec (if (seq fs) fs (take 3 (:features rec)))))]
+                    (cond-> {:source src :generator (:generator rec) :job job :reply (reply-text rec)}
+                      tps (assoc :topics (str/split tps #"\+"))))))]
+    (io/make-parents fewshot-file)
+    (with-open [w (io/writer fewshot-file)]
+      (doseq [e es] (.write w (str (json/generate-string e) "\n"))))
+    (println (count es) "examples in" fewshot-file)))
 
 (def fewshots
-  ;; dialect -> the example exchanges put before the job (empty without the file
-  ;; or with GEN_FEWSHOT=0)
-  (delay (if (or (= "0" (System/getenv "GEN_FEWSHOT")) (not (.exists (io/file fewshot-file))))
+  ;; dialect -> the example exchanges put before the job (empty with
+  ;; GEN_FEWSHOT=0 or a family without a pool; a missing file is refused
+  ;; by guard-generate)
+  (delay (if-not fewshot-on
            {}
            (group-by #(get-in % [:job :dialect])
                      (for [l (str/split-lines (slurp fewshot-file)) :when (not (str/blank? l))]
@@ -654,12 +681,58 @@
              "output tokens" (reduce + (map #(get-in % [:usage :outputTokens] 0) log)))
     (println "repairs per job" (frequencies (vals (frequencies (map :job log)))))))
 
-(let [[cmd a b c d e] *command-line-args*]
-  (case cmd
-    "plan" (plan a b (parse-long (or c "1")))
-    "plan-more" (plan-more a b (parse-long (or c "1")) d)
-    "quota" (quota-report a (parse-long b))
-    "run" (run a b (some-> c parse-long) (parse-long (or d "1")) (some-> e parse-long))
-    "reverify" (reverify a b)
-    "stats" (stats a)
-    "fewshot" (fewshot (rest *command-line-args*))))
+;; The family guard (tch-fpc DESIGN 8.21, T29): nothing is generated into a
+;; historical family, and before the first call the generator model and
+;; every few-shot example must be of a model the family allows, the
+;; few-shot file under data/<family>/.
+(defn guard-make []
+  (when (:historical fam)
+    (die (str "family " (:family fam) " is historical: nothing new is made in it"))))
+
+(defn guard-generate []
+  (guard-make)
+  (when-not model
+    (die (str "no generator model: set GEN_MODEL or :gen-model in data/" (:family fam) "/family.edn")))
+  (when-not (model-allowed? fam model)
+    (die (str "generator model " model " is not allowed in family " (:family fam)
+              " (allow: " (str/join ", " (:allow fam)) ")")))
+  (when fewshot-on
+    (when-not (fs/exists? fewshot-file)
+      (die (str "no few-shot file " fewshot-file " (GEN_FEWSHOT=0 for none)")))
+    (when-not (under-family? fam fewshot-file)
+      (die (str "few-shot file " fewshot-file " is not under data/" (:family fam) "/")))
+    (when-let [hs (seq (check-examples fam fewshot-file))]
+      (die (str/join "\n" (cons (str "few-shot examples outside family " (:family fam) ":")
+                                (for [h hs] (str "  " (:file h) ":" (:line h) " " (:id h) " " (:hit h)))))))))
+
+(defn check-family-cmd [dir]
+  (let [hs (check-family root fam dir)]
+    (doseq [h hs] (println (str (:file h) ":" (:line h) " " (:id h) " " (:hit h))))
+    (println (count hs) "hits, family" (:family fam) (if (:historical fam) "(historical: report only)" ""))
+    (when (and (seq hs) (not (:historical fam))) (System/exit 1))))
+
+(defn family-cmd []
+  (println "family" (:family fam) (if (:historical fam) "(historical)" ""))
+  (println "allow" (str/join ", " (:allow fam)))
+  (println "model" (or model "-") (if ollama-model "(Ollama)" ""))
+  (println "few-shot file" (if fewshot-on fewshot-file "-")
+           (if (and fewshot-on (fs/exists? fewshot-file))
+             (str (count (str/split-lines (str/trim (slurp fewshot-file)))) " examples") ""))
+  (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v))))))
+
+(let [[_ a b c d e] cli]
+  (try
+    (case cmd
+      "plan" (do (guard-make) (plan a b (parse-long (or c "1"))))
+      "plan-more" (do (guard-make) (plan-more a b (parse-long (or c "1")) d))
+      "quota" (quota-report a (parse-long b))
+      "run" (do (guard-generate) (run a b (some-> c parse-long) (parse-long (or d "1")) (some-> e parse-long)))
+      "reverify" (reverify a b)
+      "stats" (stats a)
+      "fewshot" (do (guard-make) (when-not fewshot-file (die (str "family " (:family fam) " has no :pool; set GEN_FEWSHOT_FILE")))
+                    (when-not (under-family? fam fewshot-file)
+                      (die (str "few-shot file " fewshot-file " is not under data/" (:family fam) "/")))
+                    (fewshot (rest cli)))
+      "check-family" (if a (check-family-cmd a) (die "usage: bb gen/gen.bb check-family DIR"))
+      "family" (family-cmd))
+    (catch clojure.lang.ExceptionInfo e (die (ex-message e)))))

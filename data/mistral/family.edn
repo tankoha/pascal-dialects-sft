@@ -11,17 +11,17 @@
 ;;   "devstral-small-2-64k:latest"            (local Ollama, the records)
 ;;
 ;; Planned layout (8.21): pools/, jobs/, runs/ (not in git), dataset-v1/.
-;; Only this file exists so far (step S3); the guard and check-family come
-;; with S4 (T29), the pool with stage 0.
+;; gen/gen.bb enforces this file (S4, T29: GEN_FAMILY, the guard,
+;; check-family); the stage-0 pool comes with T26.
 {:family     "mistral"
  :historical false
  :allow      ["^mistral\\." "^devstral"]
  ;; the records: devstral-small-2 on the local Ollama
  :gen-model  "ollama:devstral-small-2-64k:latest"
- ;; the few-shot pool; data-spec/fewshot.jsonl (11 examples, all Mistral
- ;; Large 3) moves here in S4, the stage-0 pool joins it (T26)
+ ;; the few-shot pool: data-spec/fewshot.jsonl moved here unchanged in S4
+ ;; (11 examples, all Mistral Large 3); the stage-0 pool joins it (T26)
  :pool       "data/mistral/pools/fewshot-spec-v4.jsonl"
- ;; repair hints: the shared ones of gen/gen.bb (the four Unleashed hints
+ ;; repair hints: the shared data-spec/repair-hints.edn (the four Unleashed hints
  ;; as they are, user 2026-12-13), no overrides
  :hints      {}
  :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0); few-shot seed pool by Mistral Large 3. No output of a Qwen model."
