@@ -138,20 +138,28 @@ ITa / ITb / ST are complete at 100 % execution (`sdlc.bb gate ita` etc.).
 - A gate prints OK also when NG rows carry a defect ID. Report the numbers
   (cases run, OK, NG, open defects), never "passed" while NG rows remain.
 
-## This project: Pascal and tch-fpc
+## This project: Pascal data sets
 
-The sample fine-tunes Qwen3.8 27B with LoRA on two GPUs, in Pascal on top of
-tch-fpc. Its design is `../../docs/DESIGN.md`, sections 8.9–8.19; the task
-list with the acceptance oracle of each task is 8.18.
+This repository builds and checks the Pascal dialect SFT data sets. It was
+split from tch-fpc's `samples/qwen-lora` (tch-fpc DESIGN 8.21); the
+history of the moved files stays in tch-fpc. The design is tch-fpc's
+`docs/DESIGN.md`, sections 8.12–8.21; the task list with the acceptance
+oracle of each task is 8.18. Training (LoRA, the Qwen model, GPUs) stays in
+tch-fpc.
 
 - Everything is Free Pascal 3.2.2, `{$mode objfpc}{$H+}` in every file.
-  Units `Tch`, `TchNN` (tch-fpc, in `../../src`); HTTP and JSON with
-  `fphttpclient`, `fpjson`; processes with `process`. No Python, no
-  Node.js, also not through a script file (the guard hook blocks
-  `python*`, `node`, `nodejs` in `terminal`: `:forbidden-commands` of
-  `.sdlc/config.edn`); bash, grep, awk and sed for one-line work.
-- One unit per file in `src/`, named as in DESIGN 8.12 (`GgufFile`,
-  `GgufQuant`, ...). Programs are `src/qlora_*.pas`.
+  The units of `src/` need nothing outside this repository: no tch-fpc
+  units, no libtorch. HTTP and JSON with `fphttpclient`, `fpjson`;
+  processes with `process`. No Python, no Node.js, also not through a
+  script file (the guard hook blocks `python*`, `node`, `nodejs` in
+  `terminal`: `:forbidden-commands` of `.sdlc/config.edn`); bash, grep,
+  awk and sed for one-line work.
+- One unit per file in `src/`, named as in DESIGN 8.12 (`DialectVerify`,
+  `DatasetFilter`, ...). Programs are `src/qlora_*.pas`; `build.sh` builds
+  them into `work/bin/`.
+- `GgufFile`, `GgufQuant` and `QwenTokenizer` are here only for the
+  optional tokenizer check of `qlora_dataset`. They leave with T28, when
+  that check moves to tch-fpc's training side.
 - Unit tests use fpcunit: `tests/ut/<Unit>_test.pas` is a program with a
   `TTestCase` class whose published methods are `procedure Test...`, run by
   `consoletestrunner`. Case IDs are `UT-<UNIT>-NNN`.
@@ -160,12 +168,8 @@ list with the acceptance oracle of each task is 8.18.
   without `-Sa`, which the build does not use, so the check never fails.
   `.sdlc/ut-coverage.sh` refuses such a line.
 - Build line (what `.sdlc/ut-coverage.sh` uses):
-  `fpc -Mobjfpc -Sh -gl -Fusrc -Fu../../src -FU<units> -Fl<libtch> -k-rpath=<libtch> <file.pas>`.
+  `fpc -Mobjfpc -Sh -gl -Fusrc -Futests/ut -FU<units> <file.pas>`.
 - Tests that need a model file read its path from an environment variable
   (`QLORA_MODEL` for the rehearsal GGUF) and are skipped without it.
 - Never write generated data, model files or results into the repository:
   they go to `work/` (git-ignored).
-- The GPUs are not used by tests. `.sdlc/ut-coverage.sh` hides them.
-- Numeric code is checked against an oracle written first (DESIGN 8.18):
-  a hand-computed case, a slow scalar version, or a reference from
-  `llama-server`.

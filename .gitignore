@@ -1,0 +1,17 @@
+# FPC build artifacts
+*.o
+*.ppu
+*.a
+*.so
+*.compiled
+*.res
+lib/
+backup/
+# build output, generator runs, verifier scratch, UT and ITa work, coverage
+work/
+eval/work/
+coverage/
+data/*/runs/
+# test executables built next to their sources
+tests/ut/*_test
+!tests/ut/*_test.pas

@@ -110,19 +110,22 @@ ITa / ITb / ST の完了は消化率 100% (`sdlc.bb gate ita` など) で判定�
 - ゲートは、NG の行に不具合 ID があれば OK と表示する。報告には数 (実行したケース、OK、NG、
   未対応の不具合) を書き、NG が残っているのに「合格」とは書かない。
 
-## このプロジェクト：Pascal と tch-fpc
+## このプロジェクト：Pascal のデータセット
 
-このサンプルは、Qwen3.8 27B を 2 枚の GPU で LoRA ファインチューニングするもので、tch-fpc の
-上に Pascal で書く。設計は `../../docs/DESIGN.md` の 8.9〜8.19 にある。タスクの一覧と、
-タスクごとの受け入れの基準 (オラクル) は 8.18。
+このリポジトリは、Pascal の方言の SFT データセットを組み、確かめる。tch-fpc の `samples/qwen-lora`
+から分けた (tch-fpc の DESIGN 8.21)。移したファイルの履歴は tch-fpc に残る。設計は tch-fpc の
+`docs/DESIGN.md` の 8.12〜8.21 にある。タスクの一覧と、タスクごとの受け入れの基準 (オラクル) は 8.18。
+学習 (LoRA、Qwen のモデル、GPU) は tch-fpc に残る。
 
-- すべて Free Pascal 3.2.2 で、どのファイルも `{$mode objfpc}{$H+}`。ユニットは `Tch`、
-  `TchNN` (tch-fpc。`../../src` にある)。HTTP と JSON は `fphttpclient`、`fpjson`、プロセスは
-  `process`。Python と Node.js は、スクリプトファイル経由でも使わない (guard フックが
-  `terminal` での `python*`、`node`、`nodejs` を止める。`.sdlc/config.edn` の
+- すべて Free Pascal 3.2.2 で、どのファイルも `{$mode objfpc}{$H+}`。`src/` のユニットは
+  このリポジトリの外のものを使わない：tch-fpc のユニットも libtorch も要らない。HTTP と JSON は
+  `fphttpclient`、`fpjson`、プロセスは `process`。Python と Node.js は、スクリプトファイル経由でも
+  使わない (guard フックが `terminal` での `python*`、`node`、`nodejs` を止める。`.sdlc/config.edn` の
   `:forbidden-commands`)。1 行で済む作業は bash、grep、awk、sed。
-- `src/` は 1 ファイル 1 ユニットで、名前は DESIGN 8.12 のとおり (`GgufFile`、`GgufQuant` など)。
-  プログラムは `src/qlora_*.pas`。
+- `src/` は 1 ファイル 1 ユニットで、名前は DESIGN 8.12 のとおり (`DialectVerify`、`DatasetFilter` など)。
+  プログラムは `src/qlora_*.pas`。`build.sh` がそれらを `work/bin/` にビルドする。
+- `GgufFile`、`GgufQuant`、`QwenTokenizer` は、`qlora_dataset` の任意のトークナイザ照合のためだけに
+  ここにある。その照合を tch-fpc の学習側に移す T28 で消える。
 - UT は fpcunit で書く。`tests/ut/<ユニット>_test.pas` は、published なメソッド
   `procedure Test...` を持つ `TTestCase` のクラスを含むプログラムで、`consoletestrunner` で動かす。
   ケース ID は `UT-<ユニット>-NNN`。
@@ -130,10 +133,7 @@ ITa / ITb / ST の完了は消化率 100% (`sdlc.bb gate ita` など) で判定�
   素の `Assert(cond, msg)` は書かない：`System.Assert` は `-Sa` なしでは何もせず、ビルドは
   `-Sa` を使わないので、その確認は決して失敗しない。`.sdlc/ut-coverage.sh` はそういう行を拒む。
 - ビルドの行 (`.sdlc/ut-coverage.sh` が使うもの)：
-  `fpc -Mobjfpc -Sh -gl -Fusrc -Fu../../src -FU<units> -Fl<libtch> -k-rpath=<libtch> <file.pas>`。
+  `fpc -Mobjfpc -Sh -gl -Fusrc -Futests/ut -FU<units> <file.pas>`。
 - モデルのファイルが要るテストは、パスを環境変数 (リハーサル用の GGUF なら `QLORA_MODEL`)
   から読み、無ければ飛ばす。
 - 生成したデータ、モデルのファイル、結果はリポジトリに書かない。`work/` (git 管理外) に置く。
-- テストは GPU を使わない。`.sdlc/ut-coverage.sh` が GPU を隠す。
-- 数値計算のコードは、先に書いたオラクルで確かめる (DESIGN 8.18)：手で計算した例、遅い
-  スカラー版、または `llama-server` からの参照値。
