@@ -1,0 +1,42 @@
+# 進み具合：pascal-dialects-sft-mistral
+
+（[progress.md](progress.md) の日本語訳です。内容が食い違う場合は英語版が正です。）
+詳細は [HANDOFF_jp.md](HANDOFF_jp.md)、設計は tch-fpc の `docs/DESIGN_jp.md` 8.20。
+
+## 目標
+
+Qwen の出力を含まない Pascal 方言の SFT データセット：レコードは devstral-small-2、種のプールは
+Mistral Large 3。どのレコードもコンパイルして実行し、リークを検査し、rawpaco で静的に確かめる。
+5 方言を 1 つずつ。
+
+## 状況
+
+| 項目 | 状況 | メモ |
+|---|---|---|
+| 設計 | **完了**（2026-12-13） | tch-fpc DESIGN 8.20 |
+| Unleashed のヒント | **決定**：既存の 4 つをそのまま使う | 利用者、2026-12-13 |
+| 段階 0 の予算 | **承認**：約 $5〜9 | 利用者、2026-12-13 |
+| devstral-small-2 のライセンス | **確認済み**：Apache-2.0 | 利用者、2026-12-13 |
+| rawpaco の門 | **決定**：段階 0 から不合格の門（MEM-001/003/004/005、DEFENSE-001） | 利用者、2026-12-13 |
+| T26 検索による few-shot、`pool` コマンド | 未着手 | |
+| T27 ドライバに rawpaco | 未着手 | |
+| data-spec の spec-v5 | 未着手 | |
+| 段階 0：Unleashed の種のプール（Mistral Large 3） | 未着手 | 目標は約 60〜80 件 |
+| 段階 1：Unleashed の試行（devstral、20 ジョブ） | 未着手 | 基準は 9/20（`pilot-devstral-hint`） |
+| 段階 2：Unleashed の本番 | 未着手 | 見積もり約 60〜70 時間 |
+| データセット：config `unleashed` | 未着手 | |
+| Oxygene、fpc-delphi、Delphi、objfpc | 未着手 | 順番は未定（質問 1） |
+
+## 覚えておく数字
+
+| 何 | 値 | 出典 |
+|---|---|---|
+| データセット v1.2 のうち Qwen 製 | 5 055 件中 4 991 件 | v1.2 の `manifest.jsonl` |
+| 今ある Mistral Large 3 製の Unleashed | few-shot の例 3 件 + レコード 1 件 | `data-spec/fewshot.jsonl`、v1.2 |
+| Unleashed の合格率、Mistral Large 3、few-shot なし（spec-v3） | 24 % | DESIGN 8.16 |
+| Unleashed の合格率、Qwen、few-shot あり（spec-v4） | 35 % | DESIGN 8.16 |
+| Unleashed の合格、devstral、few-shot とヒントあり | 9/20 | `pilot-devstral-hint` |
+| objfpc での devstral | 合格 1 件あたり 7.3 呼び出し、2 ワーカーで 1 呼び出しあたり実時間約 33 秒 | tch-fpc HANDOFF ローカルセッション17 |
+| Mistral Large 3 の費用 | 1 呼び出しあたり約 $0.0065 | Bedrock、11 月の単価 |
+| 評価の回答での rawpaco `7524a15` | リーク 16 件中 14 件を検出、合格 786 件で指摘 0 | tch-fpc HANDOFF ローカルセッション19 |
+| tree-sitter の ERROR を含む Unleashed の回答 | 67 %（209 件中 141 件） | rawpaco DESIGN 2.8 |

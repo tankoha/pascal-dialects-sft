@@ -1,0 +1,42 @@
+# Progress: pascal-dialects-sft-mistral
+
+Japanese version: [progress_jp.md](progress_jp.md). Details: [HANDOFF.md](HANDOFF.md);
+design: tch-fpc `docs/DESIGN.md` 8.20.
+
+## Goal
+
+A Pascal dialects SFT data set with no Qwen output: records by
+devstral-small-2, seed pool by Mistral Large 3, every record compiled and run,
+leak-checked, and statically checked by rawpaco. Five dialects, one at a time.
+
+## Status
+
+| Item | Status | Notes |
+|---|---|---|
+| Design | **done** (2026-12-13) | tch-fpc DESIGN 8.20 |
+| Hints for Unleashed | **decided**: the four existing hints kept | user, 2026-12-13 |
+| Stage-0 budget | **approved**: about $5–9 | user, 2026-12-13 |
+| devstral-small-2 licence | **confirmed**: Apache-2.0 | user, 2026-12-13 |
+| rawpaco gate | **decided**: rejection gate (MEM-001/003/004/005, DEFENSE-001) from stage 0 | user, 2026-12-13 |
+| T26 retrieval few-shot, `pool` command | not started | |
+| T27 rawpaco in the driver | not started | |
+| data-spec spec-v5 | not started | |
+| Stage 0: Unleashed seed pool (Mistral Large 3) | not started | target about 60–80 records |
+| Stage 1: Unleashed pilot (devstral, 20 jobs) | not started | baseline 9/20 (`pilot-devstral-hint`) |
+| Stage 2: Unleashed full run | not started | about 60–70 h estimated |
+| Data set: config `unleashed` | not started | |
+| Oxygene, fpc-delphi, Delphi, objfpc | not started | order open (question 1) |
+
+## Numbers to keep in mind
+
+| What | Value | Source |
+|---|---|---|
+| Qwen share of data set v1.2 | 4 991 of 5 055 records | v1.2 `manifest.jsonl` |
+| Mistral Large 3 Unleashed records today | 3 few-shot examples + 1 record | `data-spec/fewshot.jsonl`, v1.2 |
+| Unleashed accepted, Mistral Large 3, no few-shot (spec-v3) | 24 % | DESIGN 8.16 |
+| Unleashed accepted, Qwen with few-shot (spec-v4) | 35 % | DESIGN 8.16 |
+| Unleashed accepted, devstral with few-shot and hints | 9/20 | `pilot-devstral-hint` |
+| devstral on objfpc | 7.3 calls per accepted record, about 33 s wall per call with 2 workers | HANDOFF tch-fpc local session 17 |
+| Mistral Large 3 cost | about $0.0065 per call | Bedrock, November prices |
+| rawpaco `7524a15` on evaluation answers | 14/16 leaks found, 0/786 hits on accepted | tch-fpc HANDOFF local session 19 |
+| Unleashed answers with a tree-sitter ERROR | 67 % (141 of 209) | rawpaco DESIGN 2.8 |
