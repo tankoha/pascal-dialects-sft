@@ -9,7 +9,8 @@ moved files stays in tch-fpc. Training stays in tch-fpc.
 
 **Generator families.** A data set under `data/<family>/` is made only of
 the output of models its `family.edn` allows. The name stands for a family,
-not one model. (`data/` arrives with step S3 of the split.)
+not one model. `data/qwen/` (v1, v1.1, v1.2 as published) is historical and
+mixed: Qwen and Mistral Large 3; `data/mistral/` is the new family.
 
 | Path | What |
 |---|---|

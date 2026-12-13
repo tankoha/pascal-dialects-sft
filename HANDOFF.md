@@ -27,7 +27,9 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | Verifier | tch-fpc `samples/qwen-lora/work/bin/T25-eval/qlora_verify` (`--leak-check`) |
 | Static checker | rawpaco, built from `7524a15` or later |
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
-| Built data set | tch-fpc `samples/qwen-lora/data/dataset-mistral-v1/` |
+| Qwen data sets v1–v1.2 (historical, mixed) | `data/qwen/` (since S3) |
+| Family of the new data set | `data/mistral/family.edn` |
+| Built data set | `data/mistral/dataset-v1/` |
 | This directory | handoff and progress of this work only |
 
 ## Rules (from tch-fpc DESIGN 8.7 and 8.20)
@@ -119,14 +121,30 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
        `work/dataset-v1.2/run.sh` (tokenizer check included, 35 min), then
        `make-v12.bb`: the run's five files and data set v1.2's five files
        byte-identical.
-   - **S3 next** (start here in a new session): copy tch-fpc's
-     `samples/qwen-lora/data/dataset-v1`, `-v1.1`, `-v1.2` (14 files in git,
-     about 61 MB) from commit `9486080` into `data/qwen/` (`git archive`,
-     as S1), add `data/qwen/family.edn` (mixed: Qwen and Mistral Large 3,
-     8.21) and `data/mistral/` (empty, `family.edn` only); the Hugging Face
-     data sets stay unchanged. Check that the copies are byte-identical to
-     tch-fpc's. Hermes runs only through `tasks/run-task.sh` (profile
-     `pdsft`); push only when the user asks.
+   - **S3 done (2026-12-14)**: tch-fpc's `samples/qwen-lora/data/dataset-v1`,
+     `-v1.1`, `-v1.2` (14 files, 60 MB) copied from `9486080` into
+     `data/qwen/` with `git archive`. All 14 byte-identical: the git blob
+     hashes equal those of `9486080`'s tree, and `cmp` with tch-fpc's working
+     tree finds no difference (no tch-fpc commit after `9486080` touches the
+     data). Added `data/qwen/family.edn` (historical and mixed, allows
+     `^qwen` and `^mistral\.`; the v1.2 manifest has 4 991
+     `qwen3.8-27b-128k:latest` and 64 `mistral.mistral-large-3-675b-instruct`)
+     and `data/mistral/family.edn` (allows `^mistral\.` and `^devstral`,
+     `:gen-model` `ollama:devstral-small-2-64k:latest` as in
+     `pilot-devstral-hint`, `:pool` the planned
+     `data/mistral/pools/fewshot-spec-v4.jsonl`). Keys: `:family`,
+     `:historical`, `:allow`, `:gen-model`, `:pool`, `:hints`,
+     `:card-notes`, `:data-sets`. **The `:allow` patterns are strings**, not
+     `#"..."`: `gen.bb` reads EDN with `clojure.edn`, which has no regex
+     literal; S4 compiles them with `re-pattern`. The Hugging Face data sets
+     are unchanged. Not pushed.
+   - **S4 next** (T29, start here in a new session): the family layer in
+     `gen/gen.bb`: read `data/<family>/family.edn`, the guard (`GEN_FAMILY`
+     or an `OUT` under `data/<family>/runs/`), `check-family DIR`, move
+     `data-spec/fewshot.jsonl` to `data/mistral/pools/fewshot-spec-v4.jsonl`,
+     repair hints to `data-spec/repair-hints.edn`; with its own tests.
+     Hermes runs only through `tasks/run-task.sh` (profile `pdsft`); push
+     only when the user asks.
    - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
      512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
      `eval/work/` is ignored here. Whether to remove it there: S5.
@@ -149,7 +167,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 6. **Stage 2**: full Unleashed run, the v1 quota (900 non-fix, 8.16's type
    and topic quotas, fix cut to 15 %). Estimate about 60–70 h; the user stops
    `qwen-pascal-lora.service` first.
-7. `qlora_dataset` into `data/dataset-mistral-v1/`, card, Hugging Face config
+7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
 ## Session log
@@ -170,3 +188,5 @@ S1 of the split: copied the shared parts from tch-fpc `9486080`, built
 them without tch-fpc and libtorch, ran the UT (331 pass, 100 % lines).
 Nothing pushed.
 S2: UT, the five ITa, M5 rejudged and v1.2 rebuilt, all the same as tch-fpc.
+S3: data sets v1–v1.2 copied into `data/qwen/` (byte-identical), the two
+`family.edn` written. Nothing generated; no record touched.

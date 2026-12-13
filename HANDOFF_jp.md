@@ -25,7 +25,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 検証器 | tch-fpc の `samples/qwen-lora/work/bin/T25-eval/qlora_verify`（`--leak-check`） |
 | 静的検査 | rawpaco。`7524a15` 以降からビルドする |
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
-| 組んだデータセット | tch-fpc の `samples/qwen-lora/data/dataset-mistral-v1/` |
+| Qwen のデータセット v1〜v1.2（過去のもの、混在） | `data/qwen/`（S3 から） |
+| 新しいデータセットの系統 | `data/mistral/family.edn` |
+| 組んだデータセット | `data/mistral/dataset-v1/` |
 | このディレクトリ | この作業の引き継ぎと進み具合だけ |
 
 ## 規則（tch-fpc DESIGN 8.7 と 8.20 から）
@@ -89,10 +91,20 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
        （`report.md` は H49 だけ違う。M5 のものは `--speed-ratio 0.875` で作り直してあるため）。
      - v1.2：tch-fpc の `work/dataset-v1.2/run.sh` と同じ引数の `qlora_dataset`（トークナイザ照合を含む、35 分）と
        `make-v12.bb`：実行の 5 ファイルとデータセット v1.2 の 5 ファイルがバイト単位で一致。
-   - **次は S3**（新しいセッションはここから）：tch-fpc の `samples/qwen-lora/data/dataset-v1`、`-v1.1`、`-v1.2`
-     （git にある 14 ファイル、約 61 MB）をコミット `9486080` から `data/qwen/` へ写し（S1 と同じく `git archive`）、
-     `data/qwen/family.edn`（混在：Qwen と Mistral Large 3、8.21）と `data/mistral/`（空、`family.edn` だけ）を足す。
-     Hugging Face のデータセットは変えない。写したものが tch-fpc のものとバイト単位で同じか確かめる。
+   - **S3 完了（2026-12-14）**：tch-fpc の `samples/qwen-lora/data/dataset-v1`、`-v1.1`、`-v1.2`
+     （14 ファイル、60 MB）を `9486080` から `git archive` で `data/qwen/` へ写した。14 件すべてバイト単位で一致：
+     git の blob ハッシュが `9486080` のツリーと同じで、tch-fpc の作業ツリーとの `cmp` でも違いはない
+     （`9486080` の後にデータに触れた tch-fpc のコミットはない）。`data/qwen/family.edn`（過去のもので混在、
+     `^qwen` と `^mistral\.` を許す。v1.2 の manifest は `qwen3.8-27b-128k:latest` が 4 991 件、
+     `mistral.mistral-large-3-675b-instruct` が 64 件）と `data/mistral/family.edn`（`^mistral\.` と `^devstral` を許す。
+     `:gen-model` は `pilot-devstral-hint` と同じ `ollama:devstral-small-2-64k:latest`、`:pool` は予定の
+     `data/mistral/pools/fewshot-spec-v4.jsonl`）を足した。キーは `:family`、`:historical`、`:allow`、`:gen-model`、
+     `:pool`、`:hints`、`:card-notes`、`:data-sets`。**`:allow` の型は文字列**で `#"..."` ではない：`gen.bb` は EDN を
+     `clojure.edn` で読み、これには正規表現のリテラルがない。S4 で `re-pattern` にする。Hugging Face のデータセットは
+     変えていない。push はしていない。
+   - **次は S4**（T29、新しいセッションはここから）：`gen/gen.bb` に系統の層：`data/<系統>/family.edn` を読む、
+     混ぜない門（`GEN_FAMILY` か `data/<系統>/runs/` の下の `OUT`）、`check-family DIR`、`data-spec/fewshot.jsonl` を
+     `data/mistral/pools/fewshot-spec-v4.jsonl` へ移す、修復ヒントを `data-spec/repair-hints.edn` へ。テストも付ける。
      Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。push は利用者が頼んだときだけ。
    - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
      コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
@@ -109,7 +121,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    合格数、合格 1 件あたりの呼び出し回数、例の近似重複、rawpaco の指摘（すべて読む）を測る。rawpaco の誤検知は利用者に報告する（決定事項を参照）。
 6. **段階 2**：Unleashed の本番。v1 の枠（fix 以外 900 件、8.16 の課題の種類と話題の枠、fix は 15 % に削る）。
    約 60〜70 時間の見積もり。先に利用者が `qwen-pascal-lora.service` を止める。
-7. `qlora_dataset` で `data/dataset-mistral-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
+7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
 
@@ -126,3 +138,5 @@ devstral-small-2 のライセンスを確認（Apache-2.0）、rawpaco を不合
 分割の S1：tch-fpc の `9486080` から共通の部分を写し、tch-fpc と libtorch なしでビルドし、
 UT を動かした（331 件が通り、行 100 %）。push はしていない。
 S2：UT、ITa 5 本、M5 の判定し直し、v1.2 の組み直しがすべて tch-fpc と同じ。
+S3：データセット v1〜v1.2 を `data/qwen/` に写し（バイト単位で一致）、`family.edn` を 2 つ書いた。生成はしておらず、
+レコードには触れていない。

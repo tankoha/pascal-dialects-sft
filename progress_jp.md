@@ -18,7 +18,7 @@ Mistral Large 3。どのレコードもコンパイルして実行し、リー�
 | 段階 0 の予算 | **承認**：約 $5〜9 | 利用者、2026-12-13 |
 | devstral-small-2 のライセンス | **確認済み**：Apache-2.0 | 利用者、2026-12-13 |
 | rawpaco の門 | **決定**：段階 0 から不合格の門（MEM-001/003/004/005、DEFENSE-001） | 利用者、2026-12-13 |
-| `pascal-dialects-sft` への分割（S1〜S5、T28、T29） | **S1、S2 完了**（2026-12-14：写してビルド。UT、ITa、M5、v1.2 が tch-fpc と同じ）。次は S3。すべて決定済み（利用者、2026-12-13） | tch-fpc DESIGN 8.21 |
+| `pascal-dialects-sft` への分割（S1〜S5、T28、T29） | **S1、S2、S3 完了**（2026-12-14：写してビルド。UT、ITa、M5、v1.2 が tch-fpc と同じ。データセット v1〜v1.2 を `data/qwen/` に、バイト単位で一致。`qwen` と `mistral` の `family.edn`）。次は S4（T29）。すべて決定済み（利用者、2026-12-13） | tch-fpc DESIGN 8.21 |
 | T26 検索による few-shot、`pool` コマンド | 未着手 | |
 | T27 ドライバに rawpaco | 未着手 | |
 | data-spec の spec-v5 | 未着手 | |

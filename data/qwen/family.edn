@@ -1,0 +1,28 @@
+;; Generator family `qwen` (tch-fpc docs/DESIGN.md 8.21).
+;; HISTORICAL AND MIXED: the data sets here were made in tch-fpc
+;; (samples/qwen-lora/data, copied from tch-fpc commit 9486080 in step S3)
+;; and are kept as published. They contain records by the local Qwen and
+;; by Mistral Large 3 (v1.2: 4 991 Qwen, 64 Mistral Large 3), and few-shot
+;; examples by Mistral Large 3. This file therefore allows both; the guard
+;; against mixing (S4, T29) is meant for new families. No new records are
+;; generated into this family.
+;;
+;; :allow holds regular expressions on a record's generator.model, written
+;; as strings (EDN has no regex literal; gen.bb compiles them with
+;; re-pattern). generator.model values in the manifests:
+;;   "qwen3.8-27b-128k:latest"                (local Ollama)
+;;   "mistral.mistral-large-3-675b-instruct"  (Bedrock)
+{:family     "qwen"
+ :historical true
+ :allow      ["^qwen" "^mistral\\."]
+ ;; the model the Qwen records were made with (Ollama); historical, for
+ ;; reproducing a run only
+ :gen-model  "ollama:qwen3.8-27b-128k:latest"
+ ;; the examples were data-spec/fewshot.jsonl in tch-fpc (all Mistral
+ ;; Large 3); this family keeps no pool of its own
+ :pool       nil
+ ;; repair hints: the shared ones of gen/gen.bb, no overrides
+ :hints      {}
+ :card-notes ["Historical and mixed: records by the local Qwen (qwen3.8-27b-128k) and by Mistral Large 3; few-shot examples by Mistral Large 3."
+              "Published on Hugging Face as datasets/Tankoha/pascal-dialects-sft-v1; unchanged by the move to this repository."]
+ :data-sets  ["dataset-v1" "dataset-v1.1" "dataset-v1.2"]}

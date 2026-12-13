@@ -7,7 +7,8 @@ Pascal の方言 (Unleashed Pascal、FPC の objfpc と delphi モード、Delph
 8.21)。移したファイルの履歴は tch-fpc に残る。学習は tch-fpc に残る。
 
 **生成器の系統。** `data/<系統>/` のデータセットは、その `family.edn` が許すモデルの出力だけで
-できている。名前は 1 つのモデルではなく系統を表す。(`data/` は分割の手順 S3 で入る。)
+できている。名前は 1 つのモデルではなく系統を表す。`data/qwen/`（公開したままの v1、v1.1、v1.2）は過去のもので混在
+（Qwen と Mistral Large 3）。`data/mistral/` が新しい系統。
 
 | パス | 何 |
 |---|---|
