@@ -18,7 +18,7 @@ leak-checked, and statically checked by rawpaco. Five dialects, one at a time.
 | Stage-0 budget | **approved**: about $5–9 | user, 2026-12-13 |
 | devstral-small-2 licence | **confirmed**: Apache-2.0 | user, 2026-12-13 |
 | rawpaco gate | **decided**: rejection gate (MEM-001/003/004/005, DEFENSE-001) from stage 0 | user, 2026-12-13 |
-| Split into `pascal-dialects-sft` (S1–S5, T28, T29) | **planned, all decided**: repository `tankoha/pascal-dialects-sft`, public; questions 2–4 as proposed (user, 2026-12-13) | tch-fpc DESIGN 8.21 |
+| Split into `pascal-dialects-sft` (S1–S5, T28, T29) | **S1 done** (2026-12-14: copied, builds, 331 UT pass, 100 % lines); S2 next. All decided (user, 2026-12-13) | tch-fpc DESIGN 8.21 |
 | T26 retrieval few-shot, `pool` command | not started | |
 | T27 rawpaco in the driver | not started | |
 | data-spec spec-v5 | not started | |

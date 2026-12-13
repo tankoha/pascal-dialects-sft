@@ -67,6 +67,10 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   (with `_jp`) and the old directory is deleted; `eval/` moves too; the
   tokenizer check moves to tch-fpc's training side (T28). Recorded in tch-fpc
   commit `9486080` (#4).
+- 2026-12-14: **this directory is the new repository** (user): branch
+  `main`, remote `origin` = `tankoha/pascal-dialects-sft`; the handoff
+  history stays. **GgufFile, GgufQuant and QwenTokenizer are copied for
+  now** (user), so that S2 compares unchanged code; they leave with T28.
 
 ## Open questions for the user
 
@@ -77,17 +81,23 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 
 ## Next (local)
 
-0. **Before T26: the split, tch-fpc DESIGN 8.21 (all decided).** The
-   data work moves to its own repository `pascal-dialects-sft` (shared
-   `gen/`, `data-spec/`, `verify/`, `dataset/`, `eval/`; `data/qwen/`,
-   `data/mistral/`, one directory per generator family; `gen.bb` refuses
-   anything outside the family). Steps S1–S5 (copy and build, same UT and
-   ITa results, move the data, the family layer T29, tch-fpc cleanup with
-   the tokenizer check T28), then T26 and T27 in the new repository. This
-   directory is then folded into it (decided, question 2 of 8.21).
-   Decided: the repository is `tankoha/pascal-dialects-sft`, public; the user
-   creates it on GitHub. Questions 2–4 of 8.21 were answered as proposed (see
-   Decisions); 8.21 is fully decided.
+0. **The split, tch-fpc DESIGN 8.21 (all decided).** The data work moves
+   into this repository, `tankoha/pascal-dialects-sft` (public; the user
+   created it on GitHub). Steps S1–S5, then T26 and T27 here.
+   - **S1 done (2026-12-14)**: commits `da29bdd` (verbatim copy of tch-fpc
+     `9486080`) and `eb7040b` (build without tch-fpc). Units stay flat in
+     `src/`, not in `verify/`, `dataset/`, `eval/` (`eval/src` already
+     holds the task sources). `./build.sh` builds the three programs; with
+     `bash .sdlc/ut-coverage.sh` all 331 UT pass and every unit of `src/`
+     is at 100 % lines (without `QLORA_MODEL`). Not pushed yet.
+   - **S2 next**: compare with tch-fpc (UT, ITa T19, T20, T22, T24, T25).
+     The ITa scripts still assume tch-fpc's layout: `root=$P/../..` and
+     libtch (T19, T22, T24, T25); T24 and T25 build the old units with
+     `git show $BASE:samples/qwen-lora/src/...`, which needs tch-fpc's
+     history; T25 reads tch-fpc's `work/m5/eval/` (git-ignored there).
+   - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
+     512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
+     `eval/work/` is ignored here. Whether to remove it there: S5.
 1. **T26** in `gen/gen.bb`: retrieval few-shot (`GEN_FEWSHOT_POOL`,
    `GEN_FEWSHOT_K` default 2, selection by `features` Jaccard, then topic,
    ties by MD5(job id ‖ record id), never the same job; `generator.fewshot`)
@@ -121,3 +131,9 @@ devstral-small-2 licence confirmed (Apache-2.0), rawpaco made a rejection gate. 
 implemented, nothing generated. Then the user proposed
 splitting the data work into its own repository; the plan is DESIGN 8.21,
 all of whose questions the user answered as proposed.
+
+### Local session (2026-12-14)
+
+S1 of the split: copied the shared parts from tch-fpc `9486080`, built
+them without tch-fpc and libtorch, ran the UT (331 pass, 100 % lines).
+Nothing pushed.

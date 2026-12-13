@@ -53,6 +53,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
   `tankoha/pascal-dialects-sft`、public で、作るのは利用者（S1 は空のリポジトリから始める）。質問 2〜4 は提案どおり：
   このディレクトリは新しいリポジトリのルートの `HANDOFF.md`/`progress.md`（と `_jp`）として取り込み、古いディレクトリは消す。
   `eval/` も移す。トークナイザの照合は tch-fpc の学習側に移す（T28）。tch-fpc のコミット `9486080`（#4）に記録。
+- 2026-12-14：**このディレクトリを新しいリポジトリにする**（利用者）。ブランチは `main`、リモート `origin` は
+  `tankoha/pascal-dialects-sft`。引き継ぎの履歴は残す。**GgufFile、GgufQuant、QwenTokenizer はひとまず写す**（利用者）。
+  S2 で変えていないコードどうしを比べるため。T28 で消える。
 
 ## 利用者への質問
 
@@ -61,13 +64,19 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 
 ## 次（ローカル）
 
-0. **T26 の前に：分割（tch-fpc の DESIGN 8.21、すべて決定済み）。** データの作業を専用のリポジトリ
-   `pascal-dialects-sft` に移す（共通の `gen/`、`data-spec/`、`verify/`、`dataset/`、`eval/`。生成器の系統ごとに
-   `data/qwen/`、`data/mistral/`。`gen.bb` は系統の外のものを拒む）。手順 S1〜S5（写してビルド、UT と ITa が同じ結果、
-   データの移動、系統の層 T29、tch-fpc の片付けとトークナイザの照合 T28）の後、新しいリポジトリで T26 と T27。
-   このディレクトリはその後そこへ取り込む（決定済み、8.21 の質問 2）。
-   決定：リポジトリは `tankoha/pascal-dialects-sft`、public。GitHub で作るのは利用者。8.21 の質問 2〜4 も提案どおり
-   （決定事項を参照）。8.21 はすべて決まった。
+0. **分割（tch-fpc の DESIGN 8.21、すべて決定済み）。** データの作業をこのリポジトリ
+   `tankoha/pascal-dialects-sft`（public。GitHub で作ったのは利用者）に移す。手順 S1〜S5 の後、ここで T26 と T27。
+   - **S1 完了（2026-12-14）**：コミット `da29bdd`（tch-fpc の `9486080` からそのまま写した）と `eb7040b`
+     （tch-fpc なしでビルド）。ユニットは `verify/`、`dataset/`、`eval/` に分けず `src/` に平らに置いた
+     （`eval/src` はすでにタスクの元が使っている）。`./build.sh` で 3 つのプログラムがビルドでき、
+     `bash .sdlc/ut-coverage.sh` で UT 331 件がすべて通り、`src/` のどのユニットも行 100 %（`QLORA_MODEL` なし）。
+     まだ push していない。
+   - **次は S2**：tch-fpc と比べる（UT、ITa の T19、T20、T22、T24、T25）。ITa の台本はまだ tch-fpc の配置を
+     前提にしている：`root=$P/../..` と libtch（T19、T22、T24、T25）。T24 と T25 は古いユニットを
+     `git show $BASE:samples/qwen-lora/src/...` で作るので tch-fpc の履歴が要る。T25 は tch-fpc の
+     `work/m5/eval/`（そちらでは git の対象外）を読む。
+   - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
+     コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
    Jaccard、次に話題、同点は MD5(ジョブ ID ‖ レコード ID)、同じジョブは選ばない、`generator.fewshot`）と、
    合格した実行からプールのファイルを書く `pool` コマンド。
@@ -92,3 +101,8 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 devstral-small-2 のライセンスを確認（Apache-2.0）、rawpaco を不合格の門にした。
 その後、利用者がデータの作業を専用のリポジトリに分けることを提案。計画は DESIGN 8.21 で、質問はすべて提案どおりに決まった。
 実装も生成もしていない。
+
+### ローカルのセッション（2026-12-14）
+
+分割の S1：tch-fpc の `9486080` から共通の部分を写し、tch-fpc と libtorch なしでビルドし、
+UT を動かした（331 件が通り、行 100 %）。push はしていない。
