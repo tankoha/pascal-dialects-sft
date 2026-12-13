@@ -75,6 +75,12 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   `tasks/run-task.sh` defaults to GLM 5; the copy here,
   `tasks/run-task.sh`, defaults to `mistral.mistral-large-3-675b-instruct`.
   Never start a task with tch-fpc's script for this repository.
+- 2026-12-14: **Hermes sub-agent is devstral-small-2** (user), in a profile of
+  its own so that tch-fpc's runs keep theirs: `~/.hermes/profiles/pdsft`
+  (clone of the default; `delegation.model: devstral-small-2-64k` on Ollama
+  `localhost:11434`). `tasks/run-task.sh` runs there and refuses a Qwen
+  sub-agent or hooks that are not allowlisted. **The user approves the six
+  hooks in that profile once** (on a terminal: `hermes -p pdsft chat`).
 
 ## Open questions for the user
 

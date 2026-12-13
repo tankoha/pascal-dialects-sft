@@ -59,6 +59,10 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 - 2026-12-14：**Hermes のメインエージェントは Mistral Large 3**（利用者）。tch-fpc の `tasks/run-task.sh` は既定が GLM 5。
   ここに写した `tasks/run-task.sh` は既定を `mistral.mistral-large-3-675b-instruct` にした。このリポジトリのタスクを
   tch-fpc の台本で始めない。
+- 2026-12-14：**Hermes のサブエージェントは devstral-small-2**（利用者）。tch-fpc の実行に影響しないよう専用のプロファイル
+  `~/.hermes/profiles/pdsft` に置く（既定の複製。`delegation.model: devstral-small-2-64k`、Ollama の `localhost:11434`）。
+  `tasks/run-task.sh` はそこで動き、サブが Qwen のとき、またはフックが許可されていないときは始めない。
+  **そのプロファイルの 6 つのフックは利用者が一度承認する**（端末で `hermes -p pdsft chat`）。
 
 ## 利用者への質問
 

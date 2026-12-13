@@ -2,15 +2,19 @@
 # Hand one task to the Hermes SDLC process and keep the transcript. Copied
 # from tch-fpc's samples/qwen-lora/tasks/run-task.sh (9486080); here the
 # main agent defaults to Mistral Large 3 on Bedrock (user, 2026-12-14), not
-# tch-fpc's GLM 5. The sub-agent is delegation.* of ~/.hermes/config.yaml.
+# tch-fpc's GLM 5. Runs in the Hermes profile pdsft (user, 2026-12-14), whose
+# delegation.* uses the local devstral-small-2: no Qwen model takes part.
 # Usage: tasks/run-task.sh <Txx>      (reads tasks/<Txx>.md)
 #   TURNS  max turns of the main agent (default 150)
 #   MAIN_MODEL  main agent model id (default
 #               mistral.mistral-large-3-675b-instruct; "config" uses
-#               model.default of ~/.hermes/config.yaml). In tch-fpc Mistral
+#               model.default of the profile's config.yaml). In tch-fpc Mistral
 #               sometimes printed a tool call as text; the check at the end
 #               reports such a run.
 #   MAIN_PROVIDER  its provider (default bedrock)
+#   HERMES_HOME  the Hermes profile (default ~/.hermes/profiles/pdsft). The
+#            run refuses a profile whose delegation model is a Qwen, or whose
+#            hooks are not allowlisted.
 #   TCH_FPC  the tch-fpc checkout holding docs/DESIGN.md (default ../tch-fpc
 #            next to this repository)
 # Output: work/tasks/<Txx>-<time>.txt; then run the oracle of the task by hand.
@@ -19,6 +23,18 @@ proj=$(cd "$(dirname "$0")/.." && pwd)
 t=${1:?usage: run-task.sh <Txx>}
 tch=$(cd "${TCH_FPC:-$proj/../tch-fpc}" && pwd)
 [ -f "$tch/docs/DESIGN.md" ] || { echo "no $tch/docs/DESIGN.md (set TCH_FPC)" >&2; exit 2; }
+export HERMES_HOME=${HERMES_HOME:-$HOME/.hermes/profiles/pdsft}
+[ -f "$HERMES_HOME/config.yaml" ] || { echo "no Hermes profile $HERMES_HOME (hermes profile create pdsft --clone)" >&2; exit 2; }
+# No Qwen in this repository (DESIGN 8.20): the sub-agent must not be one.
+sub=$(sed -n '/^delegation:/,/^[a-z]/s/^  model: *\([^ #]*\).*/\1/p' "$HERMES_HOME/config.yaml")
+case $sub in
+  *[Qq]wen*|'') echo "the delegation model of $HERMES_HOME is '$sub'; it must not be a Qwen." >&2; exit 2 ;;
+esac
+# A hook that is not allowlisted does not run, and the SDLC rules go unenforced.
+if hermes hooks list 2>&1 | grep -q 'not allowlisted'; then
+  echo "hooks of $HERMES_HOME are not allowlisted: approve them first (hermes hooks doctor)." >&2
+  exit 2
+fi
 spec=$proj/tasks/$t.md
 [ -f "$spec" ] || { echo "no $spec" >&2; exit 2; }
 mkdir -p "$proj/work/tasks"
@@ -56,7 +72,7 @@ fi
 # It reads the task file from ~/.hermes/sdlc/current-task, not from the
 # environment: hooks may run in a resident Hermes gateway whose environment
 # is that of the run that started it. One run at a time.
-cur=${HERMES_HOME:-$HOME/.hermes}/sdlc/current-task
+cur=$HERMES_HOME/sdlc/current-task
 mkdir -p "$(dirname "$cur")"
 printf '%s\n' "$spec" > "$cur"
 # A review left pending by an earlier, interrupted run does not carry over.
