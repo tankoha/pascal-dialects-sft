@@ -99,12 +99,26 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `src/`, not in `verify/`, `dataset/`, `eval/` (`eval/src` already
      holds the task sources). `./build.sh` builds the three programs; with
      `bash .sdlc/ut-coverage.sh` all 331 UT pass and every unit of `src/`
-     is at 100 % lines (without `QLORA_MODEL`). Not pushed yet.
-   - **S2 next**: compare with tch-fpc (UT, ITa T19, T20, T22, T24, T25).
-     The ITa scripts still assume tch-fpc's layout: `root=$P/../..` and
-     libtch (T19, T22, T24, T25); T24 and T25 build the old units with
-     `git show $BASE:samples/qwen-lora/src/...`, which needs tch-fpc's
-     history; T25 reads tch-fpc's `work/m5/eval/` (git-ignored there).
+     is at 100 % lines (without `QLORA_MODEL`). Pushed 2026-12-14.
+   - **S2 done (2026-12-14)**: the same results as tch-fpc `9486080`, run
+     side by side the same day.
+     - UT: the 11 moved tests, the same passed tests (331, 0 errors, 0
+       failures).
+     - ITa T19, T20, T22, T24, T25 (`QLORA_MODEL` =
+       tch-fpc's `build/models/Qwen3.5-0.8B-Q4_K_M.gguf`): the same
+       summaries; T19's data set files, T20's `results.tsv` and `report.md`,
+       T24's verifier outcomes byte-identical. **ITa-T24-001 is NG in both**
+       (1 of 10 lines): the filter before T24 (`1a3fff7`) now gives
+       `oxy-ok.pas` run-error 150, the .NET mismatch T25 fixed; not the
+       split. The scripts now take the old units and M5's answers from
+       `TCH_FPC` (default `../tch-fpc`) and need no libtch.
+     - M5: all 1 840 replies rejudged by `qlora_eval`: `results.tsv`
+       byte-identical to M5's (`report.md` differs only in H49, since M5's
+       was rebuilt with `--speed-ratio 0.875`).
+     - v1.2: `qlora_dataset` with the arguments of tch-fpc's
+       `work/dataset-v1.2/run.sh` (tokenizer check included, 35 min), then
+       `make-v12.bb`: the run's five files and data set v1.2's five files
+       byte-identical.
    - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
      512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
      `eval/work/` is ignored here. Whether to remove it there: S5.
@@ -147,3 +161,4 @@ all of whose questions the user answered as proposed.
 S1 of the split: copied the shared parts from tch-fpc `9486080`, built
 them without tch-fpc and libtorch, ran the UT (331 pass, 100 % lines).
 Nothing pushed.
+S2: UT, the five ITa, M5 rejudged and v1.2 rebuilt, all the same as tch-fpc.

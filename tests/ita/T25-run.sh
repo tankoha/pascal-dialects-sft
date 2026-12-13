@@ -5,7 +5,7 @@
 # Then, each verifier run from a fresh directory outside the project:
 #   the precondition: the host's .NET runtime patch above the flatpak's;
 #   the T22 ITa (Oxygene files, T19 ITa) with this src/;
-#   the 159 Oxygene answers of M5 (work/m5/eval/, written out by
+#   the 159 Oxygene answers of M5 (tch-fpc's samples/qwen-lora/work/m5/eval/, written out by
 #   tests/ita/T25/m5files.bb) with --dialect oxygene;
 #   the T24 ITa files with the old and the new filter, without and with
 #   --leak-check;
@@ -15,6 +15,8 @@
 # (OK when value <= limit), then the exit codes and the count of stderr
 # lines other than the GPU warnings. Takes about 20 minutes.
 # Usage: QLORA_MODEL=<absolute path of the rehearsal GGUF> tests/ita/T25-run.sh
+# TCH_FPC: the tch-fpc checkout (default ../tch-fpc next to this repository);
+# the old units are built from its history, as before the split (DESIGN 8.21).
 # T25_RESULTS, T25_UNITS, T25_EXTRA_FU are for the harness owner's own check
 # against a reference unit; agents leave them unset (T25_EXTRA_FU builds
 # qlora_verify from a copy in T25_UNITS and is passed on to the T22 and T20
@@ -22,7 +24,8 @@
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
 M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
-root=$(cd "$P/../.." && pwd)
+# The old units (BASE) are in tch-fpc's history, before the split (DESIGN 8.21).
+TCH=$(cd "${TCH_FPC:-$P/../tch-fpc}" && pwd)
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 ids="001 002 003 004 005 006 007"
 BASE=112f3ad
@@ -32,10 +35,10 @@ U=${T25_UNITS:-$P/work/bin/T25}
 mkdir -p "$R" "$U/new" "$U/old/src"
 rm -rf "$R/summary.tsv" "$R/ours.tsv" "$R/errors.txt" "$R/errors-other.txt" "$R/t22" "$R/t20" "$R/m5" \
   "$R"/m5-expected.tsv "$R"/m5.tsv "$R"/old-plain.tsv "$R"/new-plain.tsv "$R"/old-leak.tsv "$R"/new-leak.tsv
-for f in $(git -C "$P" ls-tree --name-only "$BASE" -- src/ | sed 's|^.*/||'); do
-  git -C "$P" show "$BASE:samples/qwen-lora/src/$f" > "$U/old/src/$f"
+for f in $(git -C "$TCH/samples/qwen-lora" ls-tree --name-only "$BASE" -- src/ | sed 's|^.*/||'); do
+  git -C "$TCH/samples/qwen-lora" show "$BASE:samples/qwen-lora/src/$f" > "$U/old/src/$f"
 done
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$U/old/src" -Fu"$root/src" -FU"$U/old" \
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$U/old/src" -FU"$U/old" \
      "$U/old/src/qlora_verify.pas" -o"$U/old/qlora_verify" > "$R/build-old.log" 2>&1; then
   echo "build of the old filter failed: $R/build-old.log" >&2
   exit 1
@@ -45,7 +48,7 @@ if [ -n "${T25_EXTRA_FU:-}" ]; then
   cp "$prog" "$U/new/qlora_verify.pas"
   prog=$U/new/qlora_verify.pas
 fi
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T25_EXTRA_FU:+-Fu"$T25_EXTRA_FU"} -Fu"$P/src" -Fu"$root/src" \
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T25_EXTRA_FU:+-Fu"$T25_EXTRA_FU"} -Fu"$P/src" \
      -FU"$U/new" "$prog" -o"$U/new/qlora_verify" > "$R/build-new.log" 2>&1; then
   echo "build failed: $R/build-new.log" >&2
   exit 1
@@ -68,8 +71,8 @@ env T22_RESULTS="$R/t22" T22_UNITS="$R/t22-units" ${T25_EXTRA_FU:+T22_EXTRA_FU="
   QLORA_MODEL="$M" bash "$P/tests/ita/T22-run.sh" > "$R/t22-run.txt" 2>> "$R/errors.txt" || rc=$?
 codes="$codes t22 $rc"
 rc=0
-bb "$P/tests/ita/T25/m5files.bb" "$P/eval/tasks.jsonl" "$P/work/m5/eval/after.jsonl" \
-  "$P/work/m5/eval/report/results.tsv" "$R/m5" 2>> "$R/errors.txt" || rc=$?
+bb "$P/tests/ita/T25/m5files.bb" "$P/eval/tasks.jsonl" "$TCH/samples/qwen-lora/work/m5/eval/after.jsonl" \
+  "$TCH/samples/qwen-lora/work/m5/eval/report/results.tsv" "$R/m5" 2>> "$R/errors.txt" || rc=$?
 codes="$codes m5files $rc"
 rc=$(run "$R/m5.tsv" "$U/new/qlora_verify" --dialect oxygene "$R/m5"); codes="$codes m5 $rc"
 rc=$(run "$R/old-plain.tsv" "$U/old/qlora_verify" "$F"); codes="$codes oldplain $rc"

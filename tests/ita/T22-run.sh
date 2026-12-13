@@ -18,7 +18,6 @@
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
 M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
-root=$(cd "$P/../.." && pwd)
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 ids="001 002 003 004 005 006"
 R=${T22_RESULTS:-$P/work/ita/T22}
@@ -31,7 +30,7 @@ if [ -n "${T22_EXTRA_FU:-}" ]; then
   cp "$prog" "$U/qlora_verify.pas"
   prog=$U/qlora_verify.pas
 fi
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T22_EXTRA_FU:+-Fu"$T22_EXTRA_FU"} -Fu"$P/src" -Fu"$root/src" \
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T22_EXTRA_FU:+-Fu"$T22_EXTRA_FU"} -Fu"$P/src" \
      -FU"$U" "$prog" -o"$U/qlora_verify" > "$R/build-qlora_verify.log" 2>&1; then
   echo "build failed: $R/build-qlora_verify.log" >&2
   exit 1

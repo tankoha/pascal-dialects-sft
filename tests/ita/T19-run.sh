@@ -21,9 +21,6 @@
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
 M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
-root=$(cd "$P/../.." && pwd)
-lib=${TCH_LIBTCH:-$root/build/libtch}
-[ -d "$lib" ] || lib=$root/build/libtch-rocm
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 T=$P/tests/ita/T19
 ids="001 002 003 004 005 006"
@@ -36,8 +33,8 @@ if [ -n "${T19_EXTRA_FU:-}" ]; then
   cp "$prog" "$U/qlora_dataset.pas"
   prog=$U/qlora_dataset.pas
 fi
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T19_EXTRA_FU:+-Fu"$T19_EXTRA_FU"} -Fu"$P/src" -Fu"$root/src" \
-     -FU"$U" -Fl"$lib" -k-rpath="$lib" "$prog" -o"$U/qlora_dataset" > "$R/build-qlora_dataset.log" 2>&1; then
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- ${T19_EXTRA_FU:+-Fu"$T19_EXTRA_FU"} -Fu"$P/src" \
+     -FU"$U" "$prog" -o"$U/qlora_dataset" > "$R/build-qlora_dataset.log" 2>&1; then
   echo "build failed: $R/build-qlora_dataset.log" >&2
   exit 1
 fi

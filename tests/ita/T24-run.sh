@@ -15,12 +15,15 @@
 # (OK when value <= limit), then the exit codes and the count of stderr
 # lines other than the GPU warnings. Takes a few minutes.
 # Usage: QLORA_MODEL=<absolute path of the rehearsal GGUF> tests/ita/T24-run.sh
+# TCH_FPC: the tch-fpc checkout (default ../tch-fpc next to this repository);
+# the old units are built from its history, as before the split (DESIGN 8.21).
 # T24_RESULTS and T24_UNITS are for the harness owner's own check; agents
 # leave them unset.
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
 M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
-root=$(cd "$P/../.." && pwd)
+# The old units (BASE) are in tch-fpc's history, before the split (DESIGN 8.21).
+TCH=$(cd "${TCH_FPC:-$P/../tch-fpc}" && pwd)
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 ids="001 002 003 004 005 006 007 008"
 BASE=1a3fff7
@@ -32,15 +35,15 @@ rm -rf "$R/summary.tsv" "$R/ours.tsv" "$R/errors.txt" "$R/errors-other.txt" "$R/
   "$R"/base.tsv "$R"/new.tsv "$R"/leak.tsv "$R"/leakok.tsv "$R"/help.txt "$R"/twice.tsv
 # the old filter: its src/ from git, built from that copy (FPC takes units
 # next to the main source first)
-for f in $(git -C "$P" ls-tree --name-only "$BASE" -- src/ | sed 's|^.*/||'); do
-  git -C "$P" show "$BASE:samples/qwen-lora/src/$f" > "$U/old/src/$f"
+for f in $(git -C "$TCH/samples/qwen-lora" ls-tree --name-only "$BASE" -- src/ | sed 's|^.*/||'); do
+  git -C "$TCH/samples/qwen-lora" show "$BASE:samples/qwen-lora/src/$f" > "$U/old/src/$f"
 done
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$U/old/src" -Fu"$root/src" -FU"$U/old" \
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$U/old/src" -FU"$U/old" \
      "$U/old/src/qlora_verify.pas" -o"$U/old/qlora_verify" > "$R/build-old.log" 2>&1; then
   echo "build of the old filter failed: $R/build-old.log" >&2
   exit 1
 fi
-if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$P/src" -Fu"$root/src" -FU"$U/new" \
+if ! fpc -B -Mobjfpc -Sh -O2 -vew -l- -Fu"$P/src" -FU"$U/new" \
      "$P/src/qlora_verify.pas" -o"$U/new/qlora_verify" > "$R/build-new.log" 2>&1; then
   echo "build failed: $R/build-new.log" >&2
   exit 1

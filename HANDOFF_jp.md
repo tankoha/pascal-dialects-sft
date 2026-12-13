@@ -77,11 +77,18 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      （tch-fpc なしでビルド）。ユニットは `verify/`、`dataset/`、`eval/` に分けず `src/` に平らに置いた
      （`eval/src` はすでにタスクの元が使っている）。`./build.sh` で 3 つのプログラムがビルドでき、
      `bash .sdlc/ut-coverage.sh` で UT 331 件がすべて通り、`src/` のどのユニットも行 100 %（`QLORA_MODEL` なし）。
-     まだ push していない。
-   - **次は S2**：tch-fpc と比べる（UT、ITa の T19、T20、T22、T24、T25）。ITa の台本はまだ tch-fpc の配置を
-     前提にしている：`root=$P/../..` と libtch（T19、T22、T24、T25）。T24 と T25 は古いユニットを
-     `git show $BASE:samples/qwen-lora/src/...` で作るので tch-fpc の履歴が要る。T25 は tch-fpc の
-     `work/m5/eval/`（そちらでは git の対象外）を読む。
+     2026-12-14 に push した。
+   - **S2 完了（2026-12-14）**：tch-fpc の `9486080` と同じ日に並べて動かし、同じ結果。
+     - UT：移した 11 本で、通ったテストが同じ（331 件、エラー 0、失敗 0）。
+     - ITa の T19、T20、T22、T24、T25（`QLORA_MODEL` は tch-fpc の `build/models/Qwen3.5-0.8B-Q4_K_M.gguf`）：
+       要約が同じ。T19 のデータセットのファイル、T20 の `results.tsv` と `report.md`、T24 の検証器の判定はバイト単位で一致。
+       **ITa-T24-001 は両方で NG**（10 行中 1 行）：T24 より前の検証器（`1a3fff7`）が今は `oxy-ok.pas` を
+       run-error 150 にする。T25 で直した .NET の食い違いで、分割とは関係ない。台本は古いユニットと M5 の回答を
+       `TCH_FPC`（既定 `../tch-fpc`）から取り、libtch は要らない。
+     - M5：1 840 件の回答すべてを `qlora_eval` で判定し直し、`results.tsv` は M5 のものとバイト単位で一致
+       （`report.md` は H49 だけ違う。M5 のものは `--speed-ratio 0.875` で作り直してあるため）。
+     - v1.2：tch-fpc の `work/dataset-v1.2/run.sh` と同じ引数の `qlora_dataset`（トークナイザ照合を含む、35 分）と
+       `make-v12.bb`：実行の 5 ファイルとデータセット v1.2 の 5 ファイルがバイト単位で一致。
    - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
      コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
@@ -113,3 +120,4 @@ devstral-small-2 のライセンスを確認（Apache-2.0）、rawpaco を不合
 
 分割の S1：tch-fpc の `9486080` から共通の部分を写し、tch-fpc と libtorch なしでビルドし、
 UT を動かした（331 件が通り、行 100 %）。push はしていない。
+S2：UT、ITa 5 本、M5 の判定し直し、v1.2 の組み直しがすべて tch-fpc と同じ。
