@@ -145,15 +145,32 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      動かせない。tch-fpc のローカルセッション19 から既知）。
      v1.2 を照合なしで再構築した（`work/v12-rebuild/`）：`valid.jsonl` は同一。1 件だけ違う：`unleashed-00345`
      （raw 1304 行目）が `verify: wrong-output` で拒否された（受理 5 503、拒否 33。照合ありでは 5 504 と 32）。
-     単独で検証すると 3 回中 3 回受理。原因は切り分け待ち。カードの違いはそこと照合の行だけ。`data/qwen/` の
-     v1.2 は変えていない。
+     単独で検証すると 3 回中 3 回受理。切り分け済み（`work/u345-probe.sh`、`.txt`）：プログラムは `for parallel` で
+     0..9 をロック付きのスタックに積み、整列せずに取り出し順で出力するので、出力はスレッドの順に左右される。
+     検証器と同じコンパイラとフラグで作り、標準出力をファイルにして単独 300 回中 34 回、全 CPU に負荷をかけて 300 回中 6 回が
+     `expected_stdout` と違った（例 `1 9 8 7 6 5 4 3 2 0`）。このレコードは v1、v1.1、v1.2 の train に入っている
+     （どれも 1 回の検証で受理）。カードの違いはそこと照合の行だけ。`data/qwen/` の v1.2 は変えていない
+     （レコードには触れていない）。
+     v1.2 の `unleashed.parallel`（185 件）と `unleashed.async`（198 件）の全件（`work/par-scan/`、検証器と同じビルド、
+     各 1000 回、4 並列、標準出力と標準エラーは検証器の `poUsePipes`/`poStderrToOutPut` と同じくパイプ）：12 件が
+     少なくとも 1 回 `expected_stdout` と違う出力を出した。すべて train。parallel：00261（69 回）、00345（62）、
+     00568（40）、01677（10）、00868（7）、00076、00712（各 5）、00004、00004-fix、00784（各 4）。async：01203-fix（5）、
+     01203（3）。出力は実行ごとに変わる（順序、合計、件数、状態名）。00261 は反復の間で大域変数 `EqPos` と `P` を
+     共有している（`role=min` のような値）。コードを読んだのは 00345 と 00261 だけ。標準出力をファイルにすると、
+     タスクの中から出力する async のレコードは順序が変わる（01143 は 1000/1000、00164 は 421/1000。パイプでは各
+     0/200）：FPC の `Output` はスレッドごと。検証器は 1 件を 1 回しか動かさないので、こうしたレコードは偶然通る。
+     レコードには触れていない。データ仕様はすでに出力の順序を固定するよう求めている（`data-spec/dialects.md` の
+     unleashed の規則）。
      Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。push は利用者が頼んだときだけ。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
    Jaccard、次に話題、同点は MD5(ジョブ ID ‖ レコード ID)、同じジョブは選ばない、`generator.fewshot`）と、
    合格した実行からプールのファイルを書く `pool` コマンド。
 2. **T27**（`gen/gen.bb`）：合格の後に rawpaco（`GEN_RAWPACO=<バイナリ>`、`GEN_RAWPACO_REJECT=0/1`、
    レコードの欄 `lint` にコミット・ルール・指摘、不合格にするときの判定は `lint`）。
-3. data-spec を spec-v5 に（README、spec.md の 8 節）。
+3. **T30**（tch-fpc DESIGN 8.18、利用者の判断 2026-12-15）：検証器が並行プログラム（ソースに `for parallel`、`async`、
+   `await`、`lock(`、`TThread`、`BeginThread` のどれか）を最大 N 回実行する（`--repeat N`、既定 100）。出力が違えば
+   `flaky-output`。データセットを組む前（手順 7）に要る。その後 data-spec を spec-v5 に（README、spec.md の 8 節、
+   `verify: flaky-output`）。
 4. **段階 0**：プールの目標（Unleashed の 8 機能がそれぞれ 5 件以上、各話題 2 件以上、
    write/extend/convert/unit がそろう。約 60〜80 件）を網羅する Unleashed のジョブを Mistral Large 3 向けに組み、
    リーク検査付きで実行し、`pool` でプールのファイルを作る。プールに入れるのは rawpaco の指摘がないものだけ。

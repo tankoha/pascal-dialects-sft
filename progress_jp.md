@@ -21,6 +21,7 @@ Mistral Large 3。どのレコードもコンパイルして実行し、リー�
 | `pascal-dialects-sft` への分割（S1〜S5、T28、T29） | **S1〜S4 完了**（2026-12-14：写してビルド。UT、ITa、M5、v1.2 が tch-fpc と同じ。データセット v1〜v1.2 を `data/qwen/` に、バイト単位で一致。`qwen` と `mistral` の `family.edn`。S4 = T29、`gen.bb` の系統の門、テスト 21 件が通る）。**S5 と T28 完了**（2026-12-14：tch-fpc の `8d566db`、`7b71f28`。ここからトークナイザ照合と `GgufFile`、`GgufQuant`、`QwenTokenizer` が離れた。UT ゲート 190/190、ITa は OK 42 と NG 1（BUG-012））。次は T26、T27。すべて決定済み（利用者、2026-12-13） | tch-fpc DESIGN 8.21 |
 | T26 検索による few-shot、`pool` コマンド | 未着手 | |
 | T27 ドライバに rawpaco | 未着手 | |
+| T30 検証器で並行プログラムを繰り返し実行（`--repeat N`、`flaky-output`） | 未着手。v1.2 の train の 12 件が実行ごとに違う出力を出したため 2026-12-15 に追加 | 利用者、2026-12-15。tch-fpc DESIGN 8.18、8.21 |
 | data-spec の spec-v5 | 未着手 | |
 | 段階 0：Unleashed の種のプール（Mistral Large 3） | 未着手 | 目標は約 60〜80 件 |
 | 段階 1：Unleashed の試行（devstral、20 ジョブ） | 未着手 | 基準は 9/20（`pilot-devstral-hint`） |

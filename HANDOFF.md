@@ -202,8 +202,30 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      identical; one record differs, `unleashed-00345` (raw line 1304) was
      rejected `verify: wrong-output` (5 503 accepted, 33 rejected; with the
      check 5 504 and 32), while verified alone it was accepted 3 of 3
-     times; cause to be isolated (切り分け待ち). The card differs only there
-     and in the tokenizer line; `data/qwen/` v1.2 is unchanged.
+     times. Isolated (`work/u345-probe.sh`, `.txt`): the program pushes
+     0..9 from a `for parallel` loop onto a locked stack and prints it in
+     pop order, unsorted, so its output depends on thread scheduling; built
+     with the verifier's compiler and flags, stdout to a file: 34 of 300 runs alone and 6 of
+     300 with all CPUs busy differed from `expected_stdout` (e.g.
+     `1 9 8 7 6 5 4 3 2 0`). The record is in the train split of v1, v1.1
+     and v1.2 (accepted once each time). The card differs only there and in
+     the tokenizer line; `data/qwen/` v1.2 is unchanged (no record touched).
+     All `unleashed.parallel` (185) and `unleashed.async` (198) records of
+     v1.2 (`work/par-scan/`, built as the verifier does, run 1000 times
+     each, 4 at a time, stdout and stderr through a pipe as the verifier's
+     `poUsePipes`/`poStderrToOutPut`): 12 gave output other than
+     `expected_stdout` at least once, all in train. Parallel: 00261 (69),
+     00345 (62), 00568 (40), 01677 (10), 00868 (7), 00076, 00712 (5 each),
+     00004, 00004-fix, 00784 (4 each); async: 01203-fix (5), 01203 (3).
+     The outputs differ between runs (order, totals, counts, a state name);
+     00261 also shares the globals `EqPos` and `P` between iterations
+     (values like `role=min`). Only 00345 and 00261 were read. With stdout
+     to a file instead, async records that print from their tasks change
+     order (01143 1000/1000, 00164 421/1000; 0/200 each through a pipe):
+     FPC's `Output` is per thread. The verifier runs each record once, so
+     such records pass by chance; no record touched. The data
+     specification already asks for a fixed output order
+     (`data-spec/dialects.md`, unleashed rules).
      Hermes runs only through `tasks/run-task.sh` (profile `pdsft`); push
      only when the user asks.
 1. **T26** in `gen/gen.bb`: retrieval few-shot (`GEN_FEWSHOT_POOL`,
@@ -213,7 +235,12 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 2. **T27** in `gen/gen.bb`: rawpaco after acceptance
    (`GEN_RAWPACO=<binary>`, `GEN_RAWPACO_REJECT=0/1`, record field `lint`
    with commit, rules and hits; outcome `lint` when rejecting).
-3. data-spec → spec-v5 (README, spec.md section 8).
+3. **T30** (tch-fpc DESIGN 8.18, user's decision 2026-12-15): the verifier
+   runs a concurrent program (`for parallel`, `async`, `await`, `lock(`,
+   `TThread`, `BeginThread` in its source) up to N times (`--repeat N`,
+   default 100); a differing output is `flaky-output`. Needed before any
+   data set is built (step 7). Then data-spec → spec-v5 (README, spec.md
+   section 8, and `verify: flaky-output`).
 4. **Stage 0**: plan Unleashed jobs for Mistral Large 3 that cover the pool
    target (each of the 8 Unleashed features in ≥ 5 records, each topic ≥ 2,
    write/extend/convert/unit present; about 60–80 records), leak check on;
