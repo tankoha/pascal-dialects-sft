@@ -275,6 +275,48 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 2. **T27** in `gen/gen.bb`: rawpaco after acceptance
    (`GEN_RAWPACO=<binary>`, `GEN_RAWPACO_REJECT=0/1`, record field `lint`
    with commit, rules and hits; outcome `lint` when rejecting).
+   **Done 2026-12-15** (written by Claude directly; not committed):
+   - `gen/lint.bb`: rawpaco runs on an accepted record's sources (units
+     sorted, then `main.pas`, as written for the verifier) with
+     `--format=json --fail-on=warning --only=` MEM-001…005, DEFENSE-001,
+     SEC-001/002, HALLUC-001. Gate: MEM-001/003/004/005, DEFENSE-001.
+     Exit 0/1 is a result; any other exit or no JSON array stops the run
+     (exit 4, `rawpaco failed`). rawpaco prints a banner line on stdout
+     before the JSON; the parser skips it.
+   - `gen/gen.bb`: `GEN_RAWPACO` (a path, or a bare name on `PATH`;
+     resolved to an absolute path because rawpaco runs in the work
+     directory), `GEN_RAWPACO_REJECT` 1 (default, per the decision) or 0.
+     Before the first call: the binary exists and is executable, and a
+     probe with the driver's arguments passes (an older rawpaco without
+     MEM-005 exits 2 on `--only` and is refused). With reject on, a gate hit
+     gives outcome `lint`, detail `<rule> <file>:<line> <message>; ...`,
+     and **the general repair request** ("The reply was not accepted (lint
+     …)"): no new prompt text was written; a wording of its own is the
+     user's call, as for `flaky-output`. The record (and its `-fix`
+     record) stores `lint` = `{rawpaco <commit, -dirty>, rawpaco_sha256,
+     rules, gate, reject, hits}`. **Oxygene is not linted** (not measured
+     there). `family` prints the rawpaco line. `pool` (T26) keeps `lint` on
+     its entries and prints `without lint (rawpaco not run): N`.
+   - rawpaco has no `--version`: the commit is that of the git tree
+     holding the binary (`7524a15` here; the binary's mtime, Dec 13 17:32,
+     is after the MEM-005 sources and the tree is clean), plus the
+     binary's SHA-256.
+   - Tests: `tests/gen/cases/lint.cases.md` (GEN-LINT-001–015, written
+     first) and GEN-FS-019; `tests/gen/lint_test.bb` with a fake rawpaco
+     script; `GEN_TEST_RAWPACO=~/claude-work/rawpaco/src/rawpaco bash
+     tests/gen/run.sh`: T29 21/86, T26 19/111, T27 15/94 (013 real), all
+     pass; without the variable 013 is skipped.
+   - Real data (`work/t27/pilot-lint.*`, `pilot-leak.*`): the accepted
+     records of `pilot-devstral-hint` with rawpaco `7524a15` and with
+     `work/bin/qlora_verify --leak-check`. Gate hits: 00011 MEM-003
+     `Account` (heaptrc leak 1), 00012 MEM-003 ×3 `Account1..3` (leak 3),
+     00018 MEM-004 `FItems` without destructor (leak 2); all read, all real
+     leaks, no false hit. The 5 others clean; of those, 00001 leaks 2
+     blocks that rawpaco misses, and 00020 is now `flaky-output` 35/100
+     (T30). That pilot ran before T24, so its 9/20 counts records that
+     today's driver rejects (leak, lint, flaky).
+   - Not done: no generation run with rawpaco on (Ollama/Bedrock); the
+     wording of a `lint` repair request (user).
 3. **T30** (tch-fpc DESIGN 8.18, user's decision 2026-12-15): the verifier
    runs a concurrent program (`for parallel`, `async`, `await`, `lock(`,
    `TThread`, `BeginThread` in its source) up to N times (`--repeat N`,

@@ -200,6 +200,13 @@
         (is (str/includes? (:err r) QW))
         (is (not (fs/exists? (str M "/pool12q.jsonl"))))))))
 
+(deftest GEN-FS-019
+  (let [o (str R "/run19") f (str M "/pool19.jsonl")
+        _ (put o "raw.jsonl" (apply jl (raw-lines ML)))
+        r (gen {:env {"GEN_FAMILY" "mistral"}} "pool" o f)]
+    (is (= 0 (:exit r)) (:err r))
+    (is (str/includes? (:out r) "without lint (rawpaco not run): 1"))))
+
 (deftest GEN-FS-018
   (let [o (str R "/run18") f (str M "/pool18.jsonl")
         ;; 010's lines without the two that make entries

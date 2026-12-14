@@ -10,7 +10,8 @@
 ;;
 ;; A pool entry (one JSON line) is a few-shot example with two more keys:
 ;; source, generator, job (the example's job line), reply, plus features
-;; (the record's own list) and origin_job (the job that made the record).
+;; (the record's own list) and origin_job (the job that made the record), and
+;; lint when the record has one (T27).
 ;; A line of a static few-shot file has neither; its job.features stand in.
 (require '[clojure.string :as str] '[babashka.fs :as fs])
 
@@ -80,19 +81,23 @@
         sorted (doall sorted)
         oks (map second (filter #(= :ok (first %)) sorted))]
     {:entries (vec (for [[i r] (map-indexed vector oks)]
-                     {:source (str so ":" (:id r)) :generator (:generator r)
-                      :job (example-job r (inc i)) :features (:features r)
-                      :origin_job (:job r) :reply (reply-text r)}))
+                     (cond-> {:source (str so ":" (:id r)) :generator (:generator r)
+                              :job (example-job r (inc i)) :features (:features r)
+                              :origin_job (:job r) :reply (reply-text r)}
+                       (:lint r) (assoc :lint (:lint r)))))
      :skipped (into {:not-accepted 0 :fix 0 :no-leak-check 0 :lint 0}
                     (frequencies (remove #{:ok} (map first sorted))))}))
 
 (defn pool-report [entries skipped]
-  ;; lines: skipped counts, then per dialect the entries, feature, topic and
+  ;; lines: skipped counts, the entries rawpaco never saw (a run without
+  ;; GEN_RAWPACO, T27), then per dialect the entries, feature, topic and
   ;; task-type counts (the coverage target of 8.20)
   (let [cnt (fn [xs] (str/join ", " (for [[k n] (sort (frequencies xs))] (str k " " n))))]
-    (cons (str "skipped: not accepted " (:not-accepted skipped) ", fix " (:fix skipped)
-               ", no leak check " (:no-leak-check skipped) ", lint " (:lint skipped))
-          (for [[d es] (sort-by key (group-by #(get-in % [:job :dialect]) entries))]
-            (str d " " (count es) " entries; features " (cnt (mapcat :features es))
-                 "; topics " (cnt (map #(get-in % [:job :topic]) es))
-                 "; task types " (cnt (map #(get-in % [:job :task_type]) es)))))))
+    (concat
+     [(str "skipped: not accepted " (:not-accepted skipped) ", fix " (:fix skipped)
+           ", no leak check " (:no-leak-check skipped) ", lint " (:lint skipped))
+      (str "without lint (rawpaco not run): " (count (remove :lint entries)))]
+     (for [[d es] (sort-by key (group-by #(get-in % [:job :dialect]) entries))]
+       (str d " " (count es) " entries; features " (cnt (mapcat :features es))
+            "; topics " (cnt (map #(get-in % [:job :topic]) es))
+            "; task types " (cnt (map #(get-in % [:job :task_type]) es)))))))

@@ -192,6 +192,33 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      tch-fpc DESIGN 8.18 に T26 の行がない。ケース表を基準とし、8.20 の「レコード ID」は出所と読む（上記）。設計への申し送り。
 2. **T27**（`gen/gen.bb`）：合格の後に rawpaco（`GEN_RAWPACO=<バイナリ>`、`GEN_RAWPACO_REJECT=0/1`、
    レコードの欄 `lint` にコミット・ルール・指摘、不合格にするときの判定は `lint`）。
+   **2026-12-15 完了**（Claude が直接書いた。未コミット）：
+   - `gen/lint.bb`：受理されたレコードのソース（ユニットを名前順、最後に `main.pas`。検証器に渡すのと同じ）に
+     rawpaco を `--format=json --fail-on=warning --only=` MEM-001〜005、DEFENSE-001、SEC-001/002、HALLUC-001 で
+     かける。門は MEM-001/003/004/005、DEFENSE-001。exit 0/1 は結果、それ以外の exit や JSON 配列がない出力は
+     実行を止める（exit 4、`rawpaco failed`）。rawpaco は JSON の前に stdout へバナーを 1 行出すので読み飛ばす。
+   - `gen/gen.bb`：`GEN_RAWPACO`（パス、または `PATH` 上の名前。rawpaco は作業ディレクトリで動くので絶対パスに
+     直す）、`GEN_RAWPACO_REJECT` は 1（既定。決定事項どおり）か 0。最初の呼び出しの前に、ファイルがあり実行
+     でき、ドライバの引数での試し実行が通ることを確かめる（MEM-005 のない古い rawpaco は `--only` で exit 2 に
+     なり拒否される）。門が有効なとき、門のルールの指摘は判定 `lint`、detail は `<ルール> <ファイル>:<行>
+     <メッセージ>; ...`、修正依頼は**一般の文**（"The reply was not accepted (lint …)"）。新しいプロンプトの文は
+     書いていない。専用の文面は `flaky-output` と同じく利用者の判断。レコード（とその `-fix`）には `lint` =
+     `{rawpaco <コミット、-dirty>, rawpaco_sha256, rules, gate, reject, hits}`。**Oxygene は検査しない**（測って
+     いない）。`family` は rawpaco の行を出す。`pool`（T26）は項目に `lint` を残し、
+     `without lint (rawpaco not run): N` を出す。
+   - rawpaco には `--version` がない。コミットはバイナリのある git の作業ツリーのもの（ここでは `7524a15`。
+     バイナリの更新時刻 12/13 17:32 は MEM-005 のソースより後で、ツリーは変更なし）と、バイナリの SHA-256。
+   - テスト：`tests/gen/cases/lint.cases.md`（GEN-LINT-001〜015、先に書いた）と GEN-FS-019。
+     `tests/gen/lint_test.bb` は偽の rawpaco スクリプトを使う。
+     `GEN_TEST_RAWPACO=~/claude-work/rawpaco/src/rawpaco bash tests/gen/run.sh`：T29 21/86、T26 19/111、
+     T27 15/94（013 は実物）、すべて通る。変数がなければ 013 は飛ばす。
+   - 実データ（`work/t27/pilot-lint.*`、`pilot-leak.*`）：`pilot-devstral-hint` の受理レコードに rawpaco
+     `7524a15` と `work/bin/qlora_verify --leak-check`。門の指摘：00011 MEM-003 `Account`（heaptrc のリーク 1）、
+     00012 MEM-003 ×3 `Account1..3`（リーク 3）、00018 MEM-004 デストラクタのない `FItems`（リーク 2）。
+     すべて読み、すべて本当のリークで、誤検知はない。残り 5 件は指摘なし。そのうち 00001 は 2 ブロックの
+     リークを rawpaco が見逃し、00020 はいまは `flaky-output` 35/100（T30）。あの試行は T24 より前なので、
+     その 9/20 には今のドライバなら不合格にするレコード（leak、lint、flaky）が含まれる。
+   - 未実施：rawpaco を有効にした生成（Ollama/Bedrock）。`lint` の修正依頼の文面（利用者）。
 3. **T30**（tch-fpc DESIGN 8.18、利用者の判断 2026-12-15）：検証器が並行プログラム（ソースに `for parallel`、`async`、
    `await`、`lock(`、`TThread`、`BeginThread` のどれか）を最大 N 回実行する（`--repeat N`、既定 100）。出力が違えば
    `flaky-output`。データセットを組む前（手順 7）に要る。その後 data-spec を spec-v5 に（README、spec.md の 8 節、

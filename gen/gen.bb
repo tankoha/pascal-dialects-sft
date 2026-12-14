@@ -84,6 +84,14 @@
 ;; (for parallel, async, await, lock(, TThread, BeginThread) up to 100
 ;; times (its default; gen.bb passes no --repeat); a differing run is
 ;; `flaky-output` with detail k/N and gets its own repair request.
+;; rawpaco (T27, tch-fpc DESIGN 8.20, gen/lint.bb): with GEN_RAWPACO=<binary>
+;; (a path, or a bare name on PATH) an accepted record's sources (main.pas
+;; and its units; not Oxygene) are linted with the rules of lint-rules. With
+;; GEN_RAWPACO_REJECT=1 (the default) a hit of a gate rule (MEM-001/003/004/
+;; 005, DEFENSE-001) gives the outcome `lint` (detail: rule, file:line,
+;; rawpaco's message) and the general repair request; 0: report only. The
+;; record says `lint`: rawpaco's commit and SHA-256, rules, gate, reject,
+;; hits. The binary is probed before the first call.
 ;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
 ;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
@@ -95,6 +103,7 @@
 
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "family.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "fewshot.bb")))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "lint.bb")))
 
 (def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
 (def cli *command-line-args*)
@@ -139,6 +148,13 @@
 (def temperature 0.7)
 (def max-repairs 3)
 (def leak-check-on (not= "0" (System/getenv "GEN_LEAK_CHECK")))
+;; rawpaco (T27): GEN_RAWPACO (empty = unset), GEN_RAWPACO_REJECT 1 (default) or 0
+(def rawpaco-env (let [v (System/getenv "GEN_RAWPACO")] (when (seq v) v)))
+(def rawpaco-bin (when rawpaco-env (resolve-bin rawpaco-env)))
+(def lint-reject-env (System/getenv "GEN_RAWPACO_REJECT"))
+(def lint-reject (case (not-empty lint-reject-env) (nil "1") true "0" false nil))
+(def rawpaco-info (delay {:rawpaco (rawpaco-commit rawpaco-bin) :rawpaco_sha256 (sha256-file rawpaco-bin)}))
+(def lint-on? #(and rawpaco-env (not= "oxygene" %)))
 (declare fewshots fewshot-entries)
 (def dialects ["objfpc" "fpc-delphi" "unleashed" "delphi" "oxygene"])
 (def feature-prefix {"objfpc" "objfpc." "fpc-delphi" "fpcdelphi." "unleashed" "unleashed."
@@ -360,8 +376,20 @@
                          (case (:outcome v)
                            "wrong-output" (assoc v :actual (actual-output w dialect prog))
                            "compile-error" (assoc v :context (error-context (:detail v) bs prog))
-                           v)))]
-              (if (= dialect "oxygene") (locking oxy-lock (go)) (go)))))
+                           v)))
+                  v (if (= dialect "oxygene") (locking oxy-lock (go)) (go))]
+              (if (and (= "accepted" (:outcome v)) (lint-on? dialect))
+                ;; T27: rawpaco on the sources the verifier accepted
+                (let [files (concat (sort (for [f (fs/list-dir w) :let [n (str (fs/file-name f))]
+                                               :when (and (str/ends-with? n ".pas") (not= n "main.pas"))] n))
+                                    ["main.pas"])
+                      hits (lint-files rawpaco-bin w files)
+                      lint (merge @rawpaco-info {:rules lint-rules :gate gate-rules :reject lint-reject :hits hits})
+                      gs (gate-hits hits)]
+                  (if (and lint-reject (seq gs))
+                    {:outcome "lint" :detail (lint-detail gs) :program prog :lint lint}
+                    (assoc v :lint lint)))
+                v))))
       (finally (p/sh "rm" "-rf" w)))))
 
 (defn job-text [job]
@@ -575,16 +603,18 @@
                         :actual (:actual v) :hint hint?})
       (let [first-fail (or first-fail (when (= "compile-error" (:outcome v)) {:v v :rec rec}))]
         (if (or ok (>= attempt max-repairs))
-          (do (write-line raww (assoc (or rec {:id (:id job) :raw (:text r)})
-                                      :verify (:outcome v) :job job))
+          (do (write-line raww (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
+                                              :verify (:outcome v) :job job)
+                                 (:lint v) (assoc :lint (:lint v))))
               (when (and ok first-fail (contains? #{"write" "extend"} (:task_type job)))
                 (let [broken (get-in first-fail [:v :program])
                       msg (get-in first-fail [:v :detail])]
-                  (write-line raww (assoc rec :id (str (:id job) "-fix") :task_type "fix"
+                  (write-line raww (cond-> (assoc rec :id (str (:id job) "-fix") :task_type "fix"
                                           :prompt (str "This program does not compile:\n\n```pascal\n" broken "```\n\n"
                                                        "The compiler says: " msg "\nFix it.")
                                           :broken_source broken :compiler_message msg
-                                          :verify "accepted" :job job))))
+                                          :verify "accepted" :job job)
+                                     (:lint v) (assoc :lint (:lint v))))))
               (:outcome v))
           (recur (conj messages {:role "assistant" :content [{:text (:text r)}]}
                        {:role "user" :content [{:text (repair-text (:dialect job) v prev)}]})
@@ -739,6 +769,19 @@
       (die (str/join "\n" (cons (str "few-shot examples outside family " (:family fam) ":")
                                 (for [h hs] (str "  " (:file h) ":" (:line h) " " (:id h) " " (:hit h)))))))))
 
+(defn guard-lint []
+  ;; T27: GEN_RAWPACO names an executable that takes the driver's arguments
+  ;; (probe), GEN_RAWPACO_REJECT is 0 or 1
+  (when (nil? lint-reject)
+    (die (str "GEN_RAWPACO_REJECT must be 0 or 1, got " (pr-str lint-reject-env))))
+  (when rawpaco-env
+    (when-not rawpaco-bin
+      (die (str "GEN_RAWPACO=" rawpaco-env ": no such file (a bare name is looked up on PATH)")))
+    (when-not (fs/executable? rawpaco-bin)
+      (die (str "GEN_RAWPACO=" rawpaco-env ": not executable")))
+    (when-let [m (probe rawpaco-bin)]
+      (die (str "rawpaco " rawpaco-bin " refused the driver's arguments (an older rawpaco?): " m)))))
+
 (defn guard-generate []
   (guard-make)
   (when-not model
@@ -746,7 +789,8 @@
   (when-not (model-allowed? fam model)
     (die (str "generator model " model " is not allowed in family " (:family fam)
               " (allow: " (str/join ", " (:allow fam)) ")")))
-  (when fewshot-on (guard-examples)))
+  (when fewshot-on (guard-examples))
+  (guard-lint))
 
 (defn pool-cmd [out file]
   ;; T26: the retrieval pool FILE (a new file under data/<family>/) from the
@@ -804,6 +848,9 @@
                     (if (fs/exists? pool-file) (str (n pool-file) " entries") "missing")
                     ", k " (or fewshot-k (pr-str fewshot-k-env))))
       (println "few-shot pool -")))
+  (println (if rawpaco-bin
+             (str "rawpaco " rawpaco-bin " " (:rawpaco @rawpaco-info) " reject " (case lint-reject true 1 false 0 (pr-str lint-reject-env)))
+             (str "rawpaco " (if rawpaco-env (str rawpaco-env " (not found)") "-"))))
   (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v))))))
 
 (let [[_ a b c d e] cli]
