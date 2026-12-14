@@ -47,6 +47,20 @@
 ;;                                     or of unknown origin: exit 1 on a hit
 ;;                                     (historical family: report only)
 ;;   bb gen/gen.bb family               the family, model, few-shot file, hints
+;;   bb gen/gen.bb pool OUT FILE        write the retrieval pool FILE (new,
+;;                                     under data/<family>/) from the accepted
+;;                                     records of OUT (T26): not fix records,
+;;                                     leak check on, no rawpaco hit; exit 1
+;;                                     and nothing written when none is left
+;;   bb gen/gen.bb pick OUT             with GEN_FEWSHOT_POOL: the examples
+;;                                     each job of OUT/jobs.edn would get
+;;                                     (no call)
+;; Retrieval few-shot (T26, tch-fpc DESIGN 8.20): with GEN_FEWSHOT_POOL=F
+;; (a pool written by `pool`, under data/<family>/) each job gets the k
+;; entries of its dialect (GEN_FEWSHOT_K, default 2) chosen by gen/fewshot.bb:
+;; features Jaccard, then the job's topic, ties by MD5 of job id and source;
+;; never an entry made by the same job. Without GEN_FEWSHOT_POOL the static
+;; few-shot file below is used, as before.
 ;; Few-shot: before each job the driver puts the example exchanges of the
 ;; job's dialect from the few-shot file (a job line and the accepted
 ;; reply), all of them generator output, never Claude's (GEN_FEWSHOT=0: none;
@@ -80,6 +94,7 @@
          '[babashka.fs :as fs])
 
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "family.bb")))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "fewshot.bb")))
 
 (def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
 (def cli *command-line-args*)
@@ -90,18 +105,18 @@
   (System/exit 2))
 
 (def usage
-  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family ...\n"
+  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family|pool|pick ...\n"
        "(the comment at the head of gen/gen.bb explains each; every command needs a family:\n"
        " GEN_FAMILY=<family> or an OUT under data/<family>/runs/)"))
 
-(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family"})
+(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family" "pool" "pick"})
 (when-not (commands cmd) (die usage))
 
 (def out-arg
   ;; the OUT argument that may name the family
   (case cmd
     ("plan" "plan-more") (nth cli 2 nil)
-    ("run" "quota" "reverify" "stats" "check-family") (nth cli 1 nil)
+    ("run" "quota" "reverify" "stats" "check-family" "pool" "pick") (nth cli 1 nil)
     "fewshot" (some-> (second cli) (str/split #"@") first (str/split #":" 2) first)
     nil))
 
@@ -421,13 +436,19 @@
 
 ;; the few-shot file: GEN_FEWSHOT_FILE, else the family's pool (family.edn)
 (def fewshot-file (or (System/getenv "GEN_FEWSHOT_FILE") (pool-path root fam)))
-(def fewshot-on (and fewshot-file (not= "0" (System/getenv "GEN_FEWSHOT"))))
 
-(defn reply-text [rec]
-  ;; a record back in the reply format of spec.md section 2
-  (str "### prompt\n" (:prompt rec) "\n### answer\n" (:answer rec)
-       "\n### expected_stdout\n```text\n" (:expected_stdout rec) "```\n### features\n"
-       (str/join ", " (:features rec)) "\n"))
+;; the retrieval pool (T26): GEN_FEWSHOT_POOL (empty = unset) takes the
+;; place of the few-shot file; GEN_FEWSHOT_K examples per job, default 2
+;; (nil when the value is not a positive whole number: refused by guard-pool)
+(def pool-file (let [v (System/getenv "GEN_FEWSHOT_POOL")] (when (seq v) v)))
+(def fewshot-k-env (let [v (System/getenv "GEN_FEWSHOT_K")] (when (seq v) v)))
+(def fewshot-k (if fewshot-k-env
+                 (when (re-matches #"[1-9][0-9]{0,5}" fewshot-k-env) (parse-long fewshot-k-env))
+                 2))
+;; the file the run takes its examples from
+(def shown-file (or pool-file fewshot-file))
+(def fewshot-on (and shown-file (not= "0" (System/getenv "GEN_FEWSHOT"))))
+;; reply-text is in gen/fewshot.bb
 
 (defn fewshot [srcs]
   ;; writes the few-shot file (the family's pool) from accepted generator
@@ -458,13 +479,13 @@
     (println (count es) "examples in" fewshot-file)))
 
 (def fewshots
-  ;; dialect -> the example exchanges put before the job (empty with
-  ;; GEN_FEWSHOT=0 or a family without a pool; a missing file is refused
-  ;; by guard-generate)
+  ;; dialect -> the example exchanges of the few-shot file or the retrieval
+  ;; pool (empty with GEN_FEWSHOT=0 or a family without a pool; a missing
+  ;; file is refused by guard-generate)
   (delay (if-not fewshot-on
            {}
            (group-by #(get-in % [:job :dialect])
-                     (for [l (str/split-lines (slurp fewshot-file)) :when (not (str/blank? l))]
+                     (for [l (str/split-lines (slurp shown-file)) :when (not (str/blank? l))]
                        (json/parse-string l true))))))
 
 (def topic-fewshot (= "1" (System/getenv "GEN_TOPIC_FEWSHOT")))
@@ -472,13 +493,14 @@
 (defn fewshot-entries [job]
   ;; the dialect's examples without :topics; with GEN_TOPIC_FEWSHOT=1 a job
   ;; whose topic has topic examples gets those first, filled up to three
-  ;; with the dialect's examples (DESIGN 8.16)
+  ;; with the dialect's examples (DESIGN 8.16). With a retrieval pool: the
+  ;; k entries select-examples picks (T26, gen/fewshot.bb)
   (let [es (get @fewshots (:dialect job))
         general (vec (remove :topics es))
         scoped (when topic-fewshot (filter #(some #{(:topic job)} (:topics %)) es))]
-    (if (seq scoped)
-      (vec (concat scoped (take (max 0 (- 3 (count scoped))) general)))
-      general)))
+    (cond pool-file (select-examples es job fewshot-k)
+          (seq scoped) (vec (concat scoped (take (max 0 (- 3 (count scoped))) general)))
+          :else general)))
 
 (defn fewshot-messages [job]
   (vec (mapcat (fn [e] [{:role "user" :content [{:text (job-text (:job e))}]}
@@ -702,6 +724,21 @@
   (when (:historical fam)
     (die (str "family " (:family fam) " is historical: nothing new is made in it"))))
 
+(defn guard-examples []
+  ;; the file the examples come from (the retrieval pool or the few-shot
+  ;; file) exists, lies under data/<family>/ and holds only examples by
+  ;; models the family allows; with a pool, GEN_FEWSHOT_K is valid
+  (let [what (if pool-file "few-shot pool" "few-shot file")]
+    (when (and pool-file (nil? fewshot-k))
+      (die (str "GEN_FEWSHOT_K must be a positive whole number, got " (pr-str fewshot-k-env))))
+    (when-not (fs/exists? shown-file)
+      (die (str "no " what " " shown-file (if pool-file " (GEN_FEWSHOT_POOL)" " (GEN_FEWSHOT=0 for none)"))))
+    (when-not (under-family? fam shown-file)
+      (die (str what " " shown-file " is not under data/" (:family fam) "/")))
+    (when-let [hs (seq (check-examples fam shown-file))]
+      (die (str/join "\n" (cons (str "few-shot examples outside family " (:family fam) ":")
+                                (for [h hs] (str "  " (:file h) ":" (:line h) " " (:id h) " " (:hit h)))))))))
+
 (defn guard-generate []
   (guard-make)
   (when-not model
@@ -709,14 +746,43 @@
   (when-not (model-allowed? fam model)
     (die (str "generator model " model " is not allowed in family " (:family fam)
               " (allow: " (str/join ", " (:allow fam)) ")")))
-  (when fewshot-on
-    (when-not (fs/exists? fewshot-file)
-      (die (str "no few-shot file " fewshot-file " (GEN_FEWSHOT=0 for none)")))
-    (when-not (under-family? fam fewshot-file)
-      (die (str "few-shot file " fewshot-file " is not under data/" (:family fam) "/")))
-    (when-let [hs (seq (check-examples fam fewshot-file))]
-      (die (str/join "\n" (cons (str "few-shot examples outside family " (:family fam) ":")
-                                (for [h hs] (str "  " (:file h) ":" (:line h) " " (:id h) " " (:hit h)))))))))
+  (when fewshot-on (guard-examples)))
+
+(defn pool-cmd [out file]
+  ;; T26: the retrieval pool FILE (a new file under data/<family>/) from the
+  ;; accepted records of the run OUT (gen/fewshot.bb pool-entries); a record
+  ;; by a model the family does not allow stops it before anything is written
+  (guard-make)
+  (when-not (and out file) (die "usage: bb gen/gen.bb pool OUT FILE"))
+  (when (fs/exists? file) (die (str file " exists; a new pool needs a new file")))
+  (when-not (under-family? fam file)
+    (die (str "pool " file " is not under data/" (:family fam) "/")))
+  (let [recs (map second (read-lines (str out "/raw.jsonl")))
+        {:keys [entries skipped]} (pool-entries fam root out recs)]
+    (when (empty? entries)
+      ;; an empty pool would run every job without examples
+      (doseq [l (pool-report entries skipped)] (println l))
+      (binding [*out* *err*] (println (str "no entries for a pool in " out "; nothing written")))
+      (System/exit 1))
+    (io/make-parents file)
+    (with-open [w (io/writer file)]
+      (doseq [e entries] (.write w (str (json/generate-string e) "\n"))))
+    (println (count entries) "entries in" file)
+    (doseq [l (pool-report entries skipped)] (println l))))
+
+(defn pick-cmd [out]
+  ;; T26: per job of OUT/jobs.edn the pool entries it would be shown, one
+  ;; line each: job id, source, Jaccard, same-topic/other-topic; "-" for none
+  (when-not pool-file (die "pick needs GEN_FEWSHOT_POOL=<pool file>"))
+  (when-not out (die "usage: bb gen/gen.bb pick OUT"))
+  (guard-examples)
+  (let [pool (for [l (str/split-lines (slurp pool-file)) :when (not (str/blank? l))] (json/parse-string l true))]
+    (doseq [job (edn/read-string (slurp (str out "/jobs.edn")))
+            :let [rs (take fewshot-k (ranked pool job))]]
+      (if (seq rs)
+        (doseq [[e j t] rs]
+          (println (str (:id job) "\t" (:source e) "\t" (format "%.3f" (double j)) "\t" (if t "same-topic" "other-topic"))))
+        (println (str (:id job) "\t-"))))))
 
 (defn check-family-cmd [dir]
   (let [hs (check-family root fam dir)]
@@ -728,9 +794,16 @@
   (println "family" (:family fam) (if (:historical fam) "(historical)" ""))
   (println "allow" (str/join ", " (:allow fam)))
   (println "model" (or model "-") (if ollama-model "(Ollama)" ""))
-  (println "few-shot file" (if fewshot-on fewshot-file "-")
-           (if (and fewshot-on (fs/exists? fewshot-file))
-             (str (count (str/split-lines (str/trim (slurp fewshot-file)))) " examples") ""))
+  (let [n (fn [f] (count (remove str/blank? (str/split-lines (slurp f)))))]
+    (if pool-file
+      (println "few-shot file - (GEN_FEWSHOT_POOL is used)")
+      (println "few-shot file" (if fewshot-on fewshot-file "-")
+               (if (and fewshot-on (fs/exists? fewshot-file)) (str (n fewshot-file) " examples") "")))
+    (if (and pool-file fewshot-on)
+      (println (str "few-shot pool " pool-file " "
+                    (if (fs/exists? pool-file) (str (n pool-file) " entries") "missing")
+                    ", k " (or fewshot-k (pr-str fewshot-k-env))))
+      (println "few-shot pool -")))
   (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v))))))
 
 (let [[_ a b c d e] cli]
@@ -747,5 +820,7 @@
                       (die (str "few-shot file " fewshot-file " is not under data/" (:family fam) "/")))
                     (fewshot (rest cli)))
       "check-family" (if a (check-family-cmd a) (die "usage: bb gen/gen.bb check-family DIR"))
-      "family" (family-cmd))
+      "family" (family-cmd)
+      "pool" (pool-cmd a b)
+      "pick" (pick-cmd a))
     (catch clojure.lang.ExceptionInfo e (die (ex-message e)))))

@@ -20,7 +20,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 何 | どこ |
 |---|---|
 | 設計と理由 | tch-fpc の `docs/DESIGN_jp.md` **8.20 節**（英語版は `DESIGN.md`） |
-| 生成ドライバ | `gen/gen.bb`、系統は `gen/family.bb`（テスト `bash tests/gen/run.sh`） |
+| 生成ドライバ | `gen/gen.bb`、系統は `gen/family.bb`、検索による few-shot は `gen/fewshot.bb`（テスト `bash tests/gen/run.sh`） |
 | データ仕様 | `data-spec/`（spec-v5 にする）。修復ヒントは `data-spec/repair-hints.edn` |
 | 新しい系統の few-shot のプール | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | 検証器 | `work/bin/qlora_verify`（`--leak-check`）、`./build.sh` で作る（S5 までは tch-fpc の `work/bin/T25-eval/`） |
@@ -165,6 +165,31 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
    Jaccard、次に話題、同点は MD5(ジョブ ID ‖ レコード ID)、同じジョブは選ばない、`generator.fewshot`）と、
    合格した実行からプールのファイルを書く `pool` コマンド。
+   **2026-12-15 完了**（Claude が直接書いた。未コミット）：
+   - `gen/fewshot.bb`（純粋な関数）：`select-examples` はジョブの方言のプール項目から、`origin_job` がジョブと
+     等しいもの（ID、方言、課題の種類、話題、features、言語。ID が同じだけでは同じジョブではない）を除き、
+     Jaccard、同じ話題、`<ジョブ ID>\t<source>` の MD5 の順に並べる。**「レコード ID」には出所 `OUT:ID` を使う**：
+     レコード ID は実行をまたいで重なるため。タブは `a`+`bc` と `ab`+`c` を分ける。`features` のない項目（静的な
+     few-shot の行）は `job.features` を使うので、spec-v4 のファイルもプールとして使える。
+   - `gen/gen.bb`：`GEN_FEWSHOT_POOL=F` が静的なファイルに代わる（空文字は未設定と同じ）。ファイルがない、
+     `data/<family>/` の外、許されないモデルの例を含む、`GEN_FEWSHOT_K` が正の整数でない、のどれでも呼び出しの前に
+     拒否する。`generator.fewshot` には選んだ出所が入る（これまでどおり）。`pool OUT FILE`：OUT のレコードのうち、
+     受理、fix 以外、`generator.leak_check` が true、`lint.hits` が空（T27 はこのキーを保つこと）のものから、
+     `data/<family>/` の下の新しい FILE を書く。許されないモデルのレコードがあれば止まる。項目が 1 つも残らなければ
+     exit 1 で何も書かない。除外の件数と、方言ごとの機能・話題・課題の種類の件数（段階 0 の網羅の目標）を出す。
+     `pick OUT`：`OUT/jobs.edn` の各ジョブが受け取る例を出す（呼び出しなし）。`family` はプールと k を出す。
+   - `gen/family.bb`：`check-family` は `generator.fewshot` の出所を `:pool` だけでなく
+     `data/<family>/pools/*.jsonl` のすべてで引く。
+   - テスト：`tests/gen/cases/fewshot.cases.md`（GEN-FS-001〜018、先に書いた。018 は下の試行の後に追加）、
+     `tests/gen/fewshot_test.bb`。`bash tests/gen/run.sh`：T29 は 21 件／アサーション 86、T26 は 18 件／109、
+     すべて通る。`run` のケースは偽の Ollama（127.0.0.1 の http-kit）と偽の検証器を使い、レコードの
+     `generator.fewshot` と chat の要求の例の組がちょうど期待どおり（k 2 と 1）。
+   - 実データ：`pilot-devstral-hint` の 20 ジョブに spec-v4 のファイルをプールとして `pick`：40 行、再実行で同一。
+     数行を手で確認した（例：ジョブ 00008 は `async`+`inline-var`、functional → pilot3:00008 が Jaccard 1、同じ話題）。
+     その実行に `pool`：項目 0（24 行：不合格 11、fix 4、受理だが **`generator.leak_check` なし** 9。T24 より前の実行）
+     → exit 1。`check-family`：`data/mistral/pools` も試行も指摘 0。
+   - 未実施：実レコードで項目のできる `pool`（リーク検査付きのレコードがまだない。段階 0 で作る）、プールを使った生成。
+     tch-fpc DESIGN 8.18 に T26 の行がない。ケース表を基準とし、8.20 の「レコード ID」は出所と読む（上記）。設計への申し送り。
 2. **T27**（`gen/gen.bb`）：合格の後に rawpaco（`GEN_RAWPACO=<バイナリ>`、`GEN_RAWPACO_REJECT=0/1`、
    レコードの欄 `lint` にコミット・ルール・指摘、不合格にするときの判定は `lint`）。
 3. **T30**（tch-fpc DESIGN 8.18、利用者の判断 2026-12-15）：検証器が並行プログラム（ソースに `for parallel`、`async`、
@@ -177,7 +202,8 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 4. **段階 0**：プールの目標（Unleashed の 8 機能がそれぞれ 5 件以上、各話題 2 件以上、
    write/extend/convert/unit がそろう。約 60〜80 件）を網羅する Unleashed のジョブを Mistral Large 3 向けに組み、
    リーク検査付きで実行し、`pool` でプールのファイルを作る。プールに入れるのは rawpaco の指摘がないものだけ。
-5. **段階 1**：`work/gen/pilot-devstral-hint` の 20 ジョブをプール（k = 2）付きで。あの実行の 9/20 と比べる。
+5. **段階 1**：`work/gen/pilot-devstral-hint` の 20 ジョブをプール（k = 2：`GEN_FEWSHOT_POOL=<段階 0 のプール>`、
+   先に `pick` で確かめる）付きで。あの実行の 9/20 と比べる。
    合格数、合格 1 件あたりの呼び出し回数、例の近似重複、rawpaco の指摘（すべて読む）を測る。rawpaco の誤検知は利用者に報告する（決定事項を参照）。
 6. **段階 2**：Unleashed の本番。v1 の枠（fix 以外 900 件、8.16 の課題の種類と話題の枠、fix は 15 % に削る）。
    約 60〜70 時間の見積もり。先に利用者が `qwen-pascal-lora.service` を止める。

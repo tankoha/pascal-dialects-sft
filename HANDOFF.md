@@ -22,7 +22,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | What | Where |
 |---|---|
 | Design and rationale | tch-fpc `docs/DESIGN.md` section **8.20** (Japanese: `DESIGN_jp.md`) |
-| Generator driver | `gen/gen.bb`, families in `gen/family.bb` (tests `bash tests/gen/run.sh`) |
+| Generator driver | `gen/gen.bb`, families in `gen/family.bb`, retrieval few-shot in `gen/fewshot.bb` (tests `bash tests/gen/run.sh`) |
 | Data specification | `data-spec/` (becomes spec-v5); repair hints `data-spec/repair-hints.edn` |
 | Few-shot pool of the new family | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | Verifier | `work/bin/qlora_verify` (`--leak-check`), built by `./build.sh` (until S5: tch-fpc `work/bin/T25-eval/`) |
@@ -232,6 +232,46 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    `GEN_FEWSHOT_K` default 2, selection by `features` Jaccard, then topic,
    ties by MD5(job id ‖ record id), never the same job; `generator.fewshot`)
    and a `pool` command that writes the pool file from an accepted run.
+   **Done 2026-12-15** (written by Claude directly; not committed):
+   - `gen/fewshot.bb` (pure): `select-examples` takes the pool entries of
+     the job's dialect, drops one whose `origin_job` equals the job (id,
+     dialect, task type, topic, features, language; the same id alone is
+     not the same job), orders by Jaccard, then same topic, then MD5 of
+     `<job id>\t<source>`. **The source `OUT:ID` stands for "record id"**:
+     record ids repeat across runs; the tab keeps `a`+`bc` from `ab`+`c`.
+     An entry without `features` (a static few-shot line) uses its
+     `job.features`, so the spec-v4 file also works as a pool.
+   - `gen/gen.bb`: `GEN_FEWSHOT_POOL=F` replaces the static file (empty =
+     unset; refused before any call when missing, outside `data/<family>/`,
+     holding an example by a model not allowed, or with a `GEN_FEWSHOT_K`
+     that is not a positive whole number). `generator.fewshot` lists the
+     chosen sources, as before. `pool OUT FILE`: a new FILE under
+     `data/<family>/` from OUT's records that are accepted, not fix
+     records, with `generator.leak_check` true and no `lint.hits` (T27
+     must keep that key); a record by a model not allowed stops it; no
+     entry left → exit 1, nothing written. It prints the skipped counts
+     and per dialect the feature, topic and task-type counts (the stage-0
+     coverage target). `pick OUT` prints the examples each job of
+     `OUT/jobs.edn` would get (no call). `family` prints the pool and k.
+   - `gen/family.bb`: `check-family` resolves `generator.fewshot` sources
+     through every `data/<family>/pools/*.jsonl`, not only `:pool`.
+   - Tests: `tests/gen/cases/fewshot.cases.md` (GEN-FS-001–018, written
+     first; 018 added after the pilot below), `tests/gen/fewshot_test.bb`;
+     `bash tests/gen/run.sh`: T29 21 tests / 86 assertions, T26 18 / 109,
+     all pass. The `run` case uses a fake Ollama (http-kit on 127.0.0.1)
+     and a fake verifier: the record's `generator.fewshot` and the chat
+     request's example pairs are exactly the expected entries, k 2 and 1.
+   - Real data: `pick` on `pilot-devstral-hint`'s 20 jobs with the spec-v4
+     file as pool: 40 lines, identical on a rerun; rows checked by hand
+     (e.g. job 00008 `async`+`inline-var`, functional → pilot3:00008
+     Jaccard 1, same topic). `pool` on that run: 0 entries (24 lines: 11
+     not accepted, 4 fix, 9 accepted **without `generator.leak_check`**,
+     the run is older than T24) → exit 1. `check-family`: 0 hits on
+     `data/mistral/pools` and on the pilot.
+   - Not done: no positive `pool` on real records (none exist with the
+     leak check; stage 0 makes them); no generation with a pool. tch-fpc
+     DESIGN 8.18 has no T26 row; the case table is the oracle, and 8.20's
+     "record id" reads as the source (above), a note for the design.
 2. **T27** in `gen/gen.bb`: rawpaco after acceptance
    (`GEN_RAWPACO=<binary>`, `GEN_RAWPACO_REJECT=0/1`, record field `lint`
    with commit, rules and hits; outcome `lint` when rejecting).
@@ -251,7 +291,8 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    write/extend/convert/unit present; about 60–80 records), leak check on;
    run; `pool` → pool file. Only records with no rawpaco hit enter the pool.
 5. **Stage 1**: the 20 jobs of `work/gen/pilot-devstral-hint` with the pool
-   (k = 2). Compare with that run's 9/20. Measure accepted, calls per
+   (k = 2: `GEN_FEWSHOT_POOL=<stage-0 pool>`, check first with `pick`).
+   Compare with that run's 9/20. Measure accepted, calls per
    accepted record, near-duplicates of the examples, rawpaco hits (read
    every one). A false rawpaco hit goes to the user (see Decisions).
 6. **Stage 2**: full Unleashed run, the v1 quota (900 non-fix, 8.16's type

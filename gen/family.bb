@@ -1,7 +1,8 @@
 ;; Generator families (tch-fpc docs/DESIGN.md 8.21; T29, written by the
 ;; harness owner). The data set in data/<family>/ is made only of output of
 ;; the models its family.edn allows; this file holds the pure part of that
-;; guard, loaded by gen/gen.bb and by tests/gen/family_test.bb.
+;; guard, loaded by gen/gen.bb and by tests/gen/family_test.bb (and
+;; tests/gen/fewshot_test.bb, T26).
 ;; family.edn: :family, :historical, :allow (regular expressions on
 ;; generator.model, as strings: EDN has no regex literal), :gen-model (the
 ;; default GEN_MODEL), :pool (the few-shot file, a path from the repository
@@ -97,11 +98,15 @@
   ;; hits in every *.jsonl of DIR and in the family's pool: a record or
   ;; example by a model the family does not allow, and a generator.fewshot
   ;; source by such a model or of unknown origin. A source OUT:ID is looked
-  ;; up in the pool's :source, then in OUT/raw.jsonl (OUT from the
-  ;; repository root or absolute)
+  ;; up in the :source of the family's pool and of every
+  ;; data/<family>/pools/*.jsonl (retrieval pools, T26), then in
+  ;; OUT/raw.jsonl (OUT from the repository root or absolute)
   (let [pool (pool-path root fam)
         pool-lines (when (and pool (fs/exists? pool)) (read-lines pool))
-        by-source (into {} (for [[_ o] pool-lines :when (:source o)] [(:source o) (get-in o [:generator :model])]))
+        pool-dir (fs/path (:dir fam) "pools")
+        other-pools (when (fs/exists? pool-dir) (sort (map str (fs/glob pool-dir "*.jsonl"))))
+        by-source (into {} (for [[_ o] (concat (mapcat read-lines other-pools) pool-lines) :when (:source o)]
+                             [(:source o) (get-in o [:generator :model])]))
         raw-cache (atom {})
         raw-model (fn [src]
                     (let [[out id] (str/split src #":" 2)
