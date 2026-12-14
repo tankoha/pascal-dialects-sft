@@ -23,7 +23,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 |---|---|
 | Design and rationale | tch-fpc `docs/DESIGN.md` section **8.20** (Japanese: `DESIGN_jp.md`) |
 | Generator driver | `gen/gen.bb`, families in `gen/family.bb`, retrieval few-shot in `gen/fewshot.bb` (tests `bash tests/gen/run.sh`) |
-| Data specification | `data-spec/` (becomes spec-v5); repair hints `data-spec/repair-hints.edn` |
+| Data specification | `data-spec/` (spec-v5 since 2026-12-15); repair hints `data-spec/repair-hints.edn` |
 | Few-shot pool of the new family | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | Verifier | `work/bin/qlora_verify` (`--leak-check`), built by `./build.sh` (until S5: tch-fpc `work/bin/T25-eval/`) |
 | Tokenizer check before training | tch-fpc `qlora_tokenize --check` (T28); not here |
@@ -326,8 +326,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    **Done 2026-12-15** (not committed): docs `T30-*`, ITa `tests/ita/T30-run.sh`
    (12/12 OK; the 12 v1.2 records with the default: 00261, 00568, 00868,
    00076, 00784 `flaky-output`, 00345 `wrong-output` on its first run, 6
-   accepted). Open: spec-v5; gen.bb has no repair message of its own for
-   `flaky-output` (it gets the general one; prompt text is the user's).
+   accepted). spec-v5 **done 2026-12-15** (not committed): README (heading,
+   spec-v5 row, few-shot file and pool under `data/mistral/pools/`), spec.md
+   section 8 (retrieval, leak check, repeated runs, rawpaco and `lint`) and the
+   `lint` field of section 2; version headings of spec.md, dialects.md,
+   topics.md. gen.bb has its own repair request for
+   `flaky-output` since `1734f47` (wording drafted by Devstral; the `lint`
+   repair request is still the general one, its wording is the user's).
+   Note: `qlora_dataset` does not run rawpaco and does not read a record's
+   `verify`, so the data set build must start from records gen.bb accepted
+   (a `lint` record would otherwise pass the verifier again).
 4. **Stage 0**: plan Unleashed jobs for Mistral Large 3 that cover the pool
    target (each of the 8 Unleashed features in ≥ 5 records, each topic ≥ 2,
    write/extend/convert/unit present; about 60–80 records), leak check on;

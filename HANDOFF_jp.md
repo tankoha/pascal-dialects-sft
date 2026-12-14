@@ -21,7 +21,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 |---|---|
 | 設計と理由 | tch-fpc の `docs/DESIGN_jp.md` **8.20 節**（英語版は `DESIGN.md`） |
 | 生成ドライバ | `gen/gen.bb`、系統は `gen/family.bb`、検索による few-shot は `gen/fewshot.bb`（テスト `bash tests/gen/run.sh`） |
-| データ仕様 | `data-spec/`（spec-v5 にする）。修復ヒントは `data-spec/repair-hints.edn` |
+| データ仕様 | `data-spec/`（2026-12-15 から spec-v5）。修復ヒントは `data-spec/repair-hints.edn` |
 | 新しい系統の few-shot のプール | `data/mistral/pools/fewshot-spec-v4.jsonl` |
 | 検証器 | `work/bin/qlora_verify`（`--leak-check`）、`./build.sh` で作る（S5 までは tch-fpc の `work/bin/T25-eval/`） |
 | 学習前のトークナイザ照合 | tch-fpc の `qlora_tokenize --check`（T28）。ここには無い |
@@ -224,8 +224,13 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    `flaky-output`。データセットを組む前（手順 7）に要る。その後 data-spec を spec-v5 に（README、spec.md の 8 節、
    `verify: flaky-output`）。
    **2026-12-15 完了**（未コミット）：文書 `T30-*`、ITa `tests/ita/T30-run.sh`（12/12 OK。v1.2 の 12 件を既定で：
-   00261、00568、00868、00076、00784 が `flaky-output`、00345 は 1 回目で `wrong-output`、6 件は受理）。残り：spec-v5。
-   gen.bb には `flaky-output` 専用の修正依頼文がない（一般の文になる。プロンプトの文は利用者の担当）。
+   00261、00568、00868、00076、00784 が `flaky-output`、00345 は 1 回目で `wrong-output`、6 件は受理）。
+   spec-v5 は **2026-12-15 完了**（未コミット）：README（見出し、spec-v5 の行、`data/mistral/pools/` の few-shot ファイルと
+   プール）、spec.md の 8 節（検索による few-shot、リーク検査、繰り返し実行、rawpaco と `lint`）と 2 節の欄 `lint`、
+   spec.md・dialects.md・topics.md の版の見出し。
+   gen.bb には `1734f47` から `flaky-output` 専用の修正依頼文がある（Devstral が下書き）。`lint` の修正依頼は一般の文の
+   まま（文面は利用者の担当）。注意：`qlora_dataset` は rawpaco をかけず、レコードの `verify` も読まないので、
+   データセットは gen.bb が受理したレコードから組むこと（`lint` のレコードは検証器をもう一度通ってしまう）。
 4. **段階 0**：プールの目標（Unleashed の 8 機能がそれぞれ 5 件以上、各話題 2 件以上、
    write/extend/convert/unit がそろう。約 60〜80 件）を網羅する Unleashed のジョブを Mistral Large 3 向けに組み、
    リーク検査付きで実行し、`pool` でプールのファイルを作る。プールに入れるのは rawpaco の指摘がないものだけ。
