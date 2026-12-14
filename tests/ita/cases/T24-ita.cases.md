@@ -14,7 +14,7 @@
 ## Command
 
 ```sh
-QLORA_MODEL=<rehearsal GGUF> <project root>/tests/ita/T24-run.sh
+<project root>/tests/ita/T24-run.sh
 ```
 
 ## Result File

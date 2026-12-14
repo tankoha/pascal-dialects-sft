@@ -24,7 +24,7 @@ x-compile	verify
 x-output	verify
 x-run	verify
 x-dialect	dialect
-x-tokenizer	tokenizer
+x-tokenizer	accepted
 o1	duplicate-id
 x-no-generator	schema
 x-bad-dialect	schema

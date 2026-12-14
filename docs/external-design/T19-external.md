@@ -18,9 +18,6 @@ Arguments:
 - `OUTDIR`: directory for the output files (created if missing)
 
 Options (in order of parsing, all optional):
-- `--model F`: GGUF model file for tokenizer check
-- `--ref-tokens F`: reference token file (JSONL from llama-server)
-  - Both `--model` and `--ref-tokens` must be given together, or neither
 - `--eval F`: evaluation task file (repeatable, JSONL with `id`, `prompt`, `reference`)
 - `--leak-dir D`: example directory to check for leaks (repeatable)
 - `--seed N`: random seed for the split (default: 1)
@@ -33,7 +30,7 @@ Defaults:
 - ValidPercent: 5
 - Timeout: 10
 - SpecVersion: `v1`
-- Model, RefTokens, Evals, LeakDirs: empty
+- Evals, LeakDirs: empty
 
 ## Record Schema
 
@@ -67,8 +64,7 @@ Checks are applied in order; the first failing check is the reject reason:
 6. **Leak against example files**: source shingles vs `*.pas`/`*.dpr` in `--leak-dir` directories (recursive)
 7. **Exact duplicate**: `SourceKey` (MD5 of normalized blocks) matches an earlier accepted record
 8. **Near duplicate**: Jaccard of 5-gram shingles ≥ 0.5 with an earlier accepted record
-9. **Tokenizer**: if `--model` and `--ref-tokens` given, token IDs must match the reference
-10. **Verification**: program compiles/runs, outcome `accepted` with class `compiled-run` or `fpc-approx`, no `expect-error:` marker
+9. **Verification**: program compiles/runs, outcome `accepted` with class `compiled-run` or `fpc-approx`, no `expect-error:` marker
 
 A duplicate (exact or near) keeps the earlier record; the later one is rejected.
 
@@ -83,16 +79,17 @@ A duplicate (exact or near) keeps the earlier record; the later one is rejected.
 - Shingles: FNV-1a 64-bit hashes of 5-grams (joined by space), sorted unique
 - Jaccard: `|A ∩ B| / |A ∪ B|`, threshold 0.5 or higher
 
-## Tokenizer Check
+## Tokenizer Check: Not Here (T28)
 
-Requires both `--model` and `--ref-tokens`:
-- Reference file: one JSON object per line with `id`, `prompt` (token array), `answer` (token array)
-- Made by bundled `llama-server` `/tokenize` endpoint (special tokens parsed, no BOS)
-- Compare: `QwenTokenizer.Encode` of prompt and answer vs reference token IDs
-- Missing `id` or token mismatch → reject
-- First line of an `id` is used; later lines ignored
-
-Without both options, the check is skipped (recorded in card).
+Until T28 (2026-12-14) `--model F --ref-tokens F` compared every record's
+prompt and answer, encoded by `QwenTokenizer`, with a `/tokenize` reference
+and rejected a mismatch (`tokenizer`, `tokenizer: no reference`). The check
+belongs to training a model, not to the data (tch-fpc DESIGN 8.21): it is
+now tch-fpc's `qlora_tokenize --check REF MODEL DATA...`, run on the built
+data set before training. `--model` and `--ref-tokens` are unknown options
+now (usage error, exit 2), and the card says
+`Tokenizer check: by the training side.` Data sets v1–v1.2 were built with
+the check; it rejected no record.
 
 ## Verification
 
@@ -124,6 +121,7 @@ All files written to `OUTDIR`:
    - Fields: `line` (1-based), `id`, `reason`, `detail`
 5. `card.md`: summary statistics
    - Totals, yield percentage
+   - Specification, seed, valid percentage, and `Tokenizer check: by the training side.`
    - Table: dialect × task type × class with train/valid counts
    - Reject reasons up to colon with counts
 
@@ -132,7 +130,7 @@ All files written to `OUTDIR`:
 | Code | Meaning |
 |---|---|
 | 0 | Success: records processed, files written |
-| 1 | Runtime error: file not found, GGUF error, tokenizer error, etc. |
+| 1 | Runtime error: file not found, unreadable evaluation file, etc. |
 | 2 | Usage error: wrong arguments, unknown option, missing value |
 
 ## Error Conditions
@@ -146,16 +144,13 @@ From `ParseDatasetArgs`:
 - `--timeout: an integer in 1..3600, got "<value>"`
 - `unknown option <arg>`
 - `expected RAW OUTDIR, got <n> arguments`
-- `--model and --ref-tokens go together`
 
 ### Runtime Errors (exit 1)
 
 From `RunDatasetCLI`:
 - `no raw file <path>`
-- `no file <path>` (evaluation or reference file)
+- `no file <path>` (evaluation file)
 - `no leak directory <path>`
-- GGUF errors
-- Tokenizer errors
 
 ### Reject Reasons
 
@@ -170,9 +165,7 @@ Written to `rejects.jsonl` in check order:
 8. `leak-example: <file path>`
 9. `duplicate: <earlier id>`
 10. `near-duplicate: <earlier id>`
-11. `tokenizer: no reference`
-12. `tokenizer`
-13. `verify: <outcome>`
+11. `verify: <outcome>`
 
 ## Success Output
 
@@ -184,8 +177,6 @@ On success (exit 0), stdout contains:
 ## Units Used
 
 - `DialectVerify` (T06): `DetectDialect`, `VerifyFile`, `OUT_ACCEPTED`, `VS_COMPILED_RUN`, `VS_FPC_APPROX`
-- `QwenTokenizer` (T05): `TQwenTokenizer`, `Encode`
-- `GgufFile` (T01): `TGgufFile`, opens the GGUF model
 
 ## Environment
 

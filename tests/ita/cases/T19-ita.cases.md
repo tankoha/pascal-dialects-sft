@@ -12,7 +12,10 @@
 ## Test Execution
 
 ```
-QLORA_MODEL=<rehearsal GGUF> <project root>/tests/ita/T19-run.sh
+<project root>/tests/ita/T19-run.sh
 ```
+
+Since T28 (2026-12-14) no model and no tokenizer reference: the check moved
+to tch-fpc (`qlora_tokenize --check`); `x-tokenizer` is expected `accepted`.
 
 Result file: `<project root>/work/ita/T19/summary.tsv`

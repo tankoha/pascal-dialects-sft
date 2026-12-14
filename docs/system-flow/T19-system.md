@@ -5,8 +5,11 @@
 | Component | Purpose |
 |---|---|
 | `DialectVerify` | Detect dialect, verify programs, `VerifyFile` |
-| `QwenTokenizer` | Encode text to token IDs for tokenizer check |
-| `GgufFile` | Open GGUF model for tokenizer |
+
+Until T28 (2026-12-14) also `QwenTokenizer` and `GgufFile`, for the optional
+tokenizer check (`--model`, `--ref-tokens`). The check is now tch-fpc's
+`qlora_tokenize --check`, run on the built data set before training;
+the card says `Tokenizer check: by the training side.`
 
 ## Who Runs It
 
@@ -16,8 +19,8 @@
 - Creates training-ready JSONL files
 
 ### Harness Owner
-- Unit tests with stock FPC and tiny tokenizer (T19b)
-- ITa with rehearsal model (T19c)
+- Unit tests with stock FPC (T19b)
+- ITa (T19c); no model since T28
 
 ### User
 - Preparing final training data from generated records
@@ -35,11 +38,6 @@
 ### Example Directories (optional, `--leak-dir`)
 - Pascal source files (`*.pas`, `*.dpr`) checked recusively
 - Compared against record sources for near-duplicate leaks
-
-### Tokenizer Reference (optional, `--model` + `--ref-tokens`)
-- GGUF model file for `QwenTokenizer`
-- Reference tokens: JSONL from bundled `llama-server` `/tokenize` endpoint
-- Made by `tests/ita/T19/make-ref.bb`
 
 ## Outputs
 
@@ -70,9 +68,8 @@
 - `tests/ut/DatasetFilter_test.pas`: helpers for `DatasetFilter`
 - `tests/ut/DatasetCli_test.pas`: helpers for `DatasetCli`
 
-### Tiny Model
-- Tiny tokenizer from T05 (`TinyPath` from `QwenBlocksFixture`)
-- GPUs hidden with `HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1`
+### No Model
+- Since T28 the UT need no model (the tiny tokenizer of T05 left with the check)
 
 ### Test Cases
 - `DatasetFilter`: rows UT-DatasetFilter-001 to 010 (T19b1)
@@ -80,8 +77,8 @@
 
 Build and run:
 ```
-fpc -Mobjfpc -Sh -vew -l- -Fu<src> -Fu<tests/ut> -FU<work/bin> -Fl<libtch> -k-rpath=<libtch> tests/ut/<Unit>_test.pas
-HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 work/bin/<Unit>_test --all --format=plain
+fpc -Mobjfpc -Sh -vew -l- -Fu<src> -Fu<tests/ut> -FU<work/bin> tests/ut/<Unit>_test.pas
+work/bin/<Unit>_test --all --format=plain
 ```
 
 ## ITa Environment
@@ -92,16 +89,14 @@ HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 work/bin/<Unit>_test --all --form
 - Runs twice from fresh directories outside the project
 
 ### Test Data
-- `tests/ita/T19/raw.jsonl`: 16 good records in four dialects + 17 planted faults
+- `tests/ita/T19/raw.jsonl`: 16 good records in four dialects + 17 planted records (`x-tokenizer` is accepted since T28)
 - Made by `make-raw.bb`
 - `eval.jsonl`: evaluation tasks
 - `examples/`: example Pascal files
-- `ref-tokens.jsonl`: tokenizer reference (one record altered)
-- Made by `make-ref.bb` from bundled `llama-server`
 
 ### Command
 ```
-QLORA_MODEL=<rehearsal GGUF> <project root>/tests/ita/T19-run.sh
+<project root>/tests/ita/T19-run.sh
 ```
 
 ### Result File
@@ -131,5 +126,5 @@ From DESIGN 8.18: "on a synthetic raw set with planted duplicates, leaks and fai
 
 Measured with prototype:
 - All ITa cases: 0 (limit 0)
-- 16 of 33 records accepted, 17 rejected as planted
+- 16 of 33 records accepted, 17 rejected as planted (until T28); since T28 17 accepted, 16 rejected
 - Approximately 3 seconds per run

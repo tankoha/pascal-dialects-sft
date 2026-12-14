@@ -23,7 +23,8 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 生成ドライバ | `gen/gen.bb`、系統は `gen/family.bb`（テスト `bash tests/gen/run.sh`） |
 | データ仕様 | `data-spec/`（spec-v5 にする）。修復ヒントは `data-spec/repair-hints.edn` |
 | 新しい系統の few-shot のプール | `data/mistral/pools/fewshot-spec-v4.jsonl` |
-| 検証器 | tch-fpc の `samples/qwen-lora/work/bin/T25-eval/qlora_verify`（`--leak-check`） |
+| 検証器 | `work/bin/qlora_verify`（`--leak-check`）、`./build.sh` で作る（S5 までは tch-fpc の `work/bin/T25-eval/`） |
+| 学習前のトークナイザ照合 | tch-fpc の `qlora_tokenize --check`（T28）。ここには無い |
 | 静的検査 | rawpaco。`7524a15` 以降からビルドする |
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
 | Qwen のデータセット v1〜v1.2（過去のもの、混在） | `data/qwen/`（S3 から） |
@@ -128,12 +129,25 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
        指摘はない）、報告だけ。
      - まだつないでいないもの：データセットを組む手順で最初に `check-family` を動かし、指摘があれば止める（8.21）。
        `qlora_dataset` は Pascal なので、下の手順 7 の組む台本に入れる。
-   - **次は S5**（tch-fpc で、新しいセッションはここから）：tch-fpc から移したファイルを消し、`docs/` に案内を置き、
-     学習の台本はこのリポジトリの `qlora_verify`/`qlora_eval` を使う。T28（トークナイザ照合を学習側へ）も一緒に。
-     その後ここで T26 と T27。Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。
-     push は利用者が頼んだときだけ。
-   - tch-fpc では `samples/qwen-lora/eval/work/verify/`（1 040 件、約 512 MB、ほとんど検証器のバイナリ）が
-     コミットされている（`5748465`）。写していない。ここでは `eval/work/` を無視する。tch-fpc から消すかは S5 で。
+   - **S5 と T28 は済み（2026-12-14）**。tch-fpc（push していない）：`8d566db` T28、
+     `qlora_tokenize --check REF MODEL DATA...`（データセットを `/tokenize` の参照と照合。v1.2 を 27B の参照と比べて
+     5 055 / 5 055）。`7b71f28` S5（このリポジトリと照合した後、移した 1 631 ファイルを削除。利用者の判断で
+     `eval/work/` も。`samples/qwen-lora/pdsft.sh` と README がここを指す。再利用する work の台本はこのリポジトリの
+     データセット、`eval/`、`work/bin/` のバイナリを読む。あちらの UT ゲート 693/693）。
+     ここ（T28 の残り半分、利用者の了承 2026-12-14）：`qlora_dataset` から `--model`/`--ref-tokens`（今は未知の
+     オプション）と拒否理由 `tokenizer`、`tokenizer: no reference` を外した。カードは `Tokenizer check: by the
+     training side.`。`GgufFile`、`GgufQuant`、`QwenTokenizer` とその UT、ケース表、フィクスチャ、T01/T02/T05 の
+     文書を削除（tch-fpc のものと同一）。UT-DatasetCli-108 を廃止、111 と 112 を追加（Sonnet のサブエージェント）。
+     T19 の ITa はもうモデルを使わず、`x-tokenizer` は `accepted`（33 件中 17 件）。tch-fpc から写したもの：T06 の
+     ITa のケースと証跡、移したユニットの結果行（`test-results/ut.md`、`ita.md`、ここでは新規）、
+     BUG-001/002/003/010/011（`docs/defects.md`、ここでは新規）。UT ゲート 190/190、行 100 %。ITa ゲートは
+     43/43 件実行、OK 42、NG 1：ITa-T24-001（BUG-012：T25 より前の比較用フィルタはこのホストで Oxygene を
+     動かせない。tch-fpc のローカルセッション19 から既知）。
+     v1.2 を照合なしで再構築した（`work/v12-rebuild/`）：`valid.jsonl` は同一。1 件だけ違う：`unleashed-00345`
+     （raw 1304 行目）が `verify: wrong-output` で拒否された（受理 5 503、拒否 33。照合ありでは 5 504 と 32）。
+     単独で検証すると 3 回中 3 回受理。原因は切り分け待ち。カードの違いはそこと照合の行だけ。`data/qwen/` の
+     v1.2 は変えていない。
+     Hermes は `tasks/run-task.sh`（プロファイル `pdsft`）からだけ動かす。push は利用者が頼んだときだけ。
 1. **T26**（`gen/gen.bb`）：検索による few-shot（`GEN_FEWSHOT_POOL`、`GEN_FEWSHOT_K` 既定 2、`features` の
    Jaccard、次に話題、同点は MD5(ジョブ ID ‖ レコード ID)、同じジョブは選ばない、`generator.fewshot`）と、
    合格した実行からプールのファイルを書く `pool` コマンド。
@@ -168,3 +182,5 @@ S3：データセット v1〜v1.2 を `data/qwen/` に写し（バイト単位�
 レコードには触れていない。
 S4（T29）：`gen/gen.bb` に系統の層（`gen/family.bb`、門、`check-family`、`family`）。few-shot のファイルと修復ヒントを
 移し、テスト 21 件が通る。生成はしていない。
+S5 と T28：tch-fpc は移したファイルを消し、`qlora_tokenize --check` を得た。ここでは構築器からトークナイザの
+照合を外し、3 つのユニットが離れた。生成はしておらず、レコードには触れていない。

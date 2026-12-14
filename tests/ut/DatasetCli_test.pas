@@ -1,7 +1,7 @@
 { UT program for src/DatasetCli.pas: the rows UT-DatasetCli-NNN of
   tests/ut/cases/DatasetCli.cases.md. Compiles and runs small objfpc
-  programs with the stock fpc (as DialectVerify's UT); the tokenizer is
-  the tiny one of tests/ut/QwenBlocksFixture.pas.
+  programs with the stock fpc (as DialectVerify's UT). The tokenizer check
+  moved to tch-fpc's qlora_tokenize --check (T28, 2026-12-14).
   Invoked with `--all --format=plain` (see .sdlc/ut-coverage.sh).
 
   Skeleton by the harness owner; the test methods are written in T19b2. }
@@ -10,8 +10,8 @@ program DatasetCli_test;
 {$mode objfpc}{$H+}
 
 uses
-  SysUtils, Classes, fpjson, jsonparser, GgufFile, QwenTokenizer, DialectVerify, DatasetFilter,
-  DatasetCli, QwenBlocksFixture, fpcunit, testregistry, consoletestrunner;
+  SysUtils, Classes, fpjson, jsonparser, DialectVerify, DatasetFilter,
+  DatasetCli, fpcunit, testregistry, consoletestrunner;
 
 type
   TDatasetCliTest = class(TTestCase)
@@ -23,15 +23,16 @@ type
     procedure TestUT_DatasetCli_105;
     procedure TestUT_DatasetCli_106;
     procedure TestUT_DatasetCli_107;
-    procedure TestUT_DatasetCli_108;
     procedure TestUT_DatasetCli_109;
     procedure TestUT_DatasetCli_110;
+    procedure TestUT_DatasetCli_111;
+    procedure TestUT_DatasetCli_112;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
 
 var
-  TmpDir, TinyPath: string;
+  TmpDir: string;
   Env: TEnvRec;
   Fresh: Integer = 0;
 
@@ -167,23 +168,6 @@ begin
   end;
 end;
 
-{ The tiny tokenizer's tokens of AText as a JSON array. }
-function TokJson(T: TQwenTokenizer; const AText: string): string;
-var
-  A: TTokenArray;
-  I: Integer;
-begin
-  A := T.Encode(AText);
-  Result := '[';
-  for I := 0 to High(A) do
-  begin
-    if I > 0 then
-      Result := Result + ',';
-    Result := Result + IntToStr(A[I]);
-  end;
-  Result := Result + ']';
-end;
-
 { RunDatasetCLI with Env and the work root <TmpDir>work; AOut / AErr the
   lines joined by #10; the exit code. }
 function RunCli(const AArgs: array of string; out AOut, AErr: string): Integer;
@@ -229,8 +213,6 @@ begin
   AssertEquals('v1', C.SpecVersion);
   AssertEquals('', C.Raw);
   AssertEquals('', C.OutDir);
-  AssertEquals('', C.Model);
-  AssertEquals('', C.RefTokens);
   AssertEquals(0, Length(C.Evals));
   AssertEquals(0, Length(C.LeakDirs));
 end;
@@ -239,12 +221,10 @@ procedure TDatasetCliTest.TestUT_DatasetCli_102;
 var
   C: TDatasetConfig;
 begin
-  AssertEquals('', ParseDatasetArgs(['--model', 'm.gguf', '--ref-tokens', 'r.jsonl',
+  AssertEquals('', ParseDatasetArgs([
     '--eval', 'e1', '--leak-dir', 'x', '--eval', 'e2', '--leak-dir', '/abs/y',
     '--seed', '-4', '--valid-percent', '0', '--timeout', '3600',
     '--spec-version', 'v2', 'raw.jsonl', 'out'], C));
-  AssertEquals('m.gguf', C.Model);
-  AssertEquals('r.jsonl', C.RefTokens);
   AssertEquals(2, Length(C.Evals));
   AssertEquals('e1', C.Evals[0]);
   AssertEquals('e2', C.Evals[1]);
@@ -281,10 +261,6 @@ begin
     ParseDatasetArgs(['only'], C));
   AssertEquals('expected RAW OUTDIR, got 3 arguments',
     ParseDatasetArgs(['a', 'b', 'c'], C));
-  AssertEquals('--model and --ref-tokens go together',
-    ParseDatasetArgs(['--model', 'm.gguf', 'raw.jsonl', 'out'], C));
-  AssertEquals('--model and --ref-tokens go together',
-    ParseDatasetArgs(['--ref-tokens', 'r.jsonl', 'raw.jsonl', 'out'], C));
 end;
 
 procedure TDatasetCliTest.TestUT_DatasetCli_104;
@@ -432,38 +408,6 @@ begin
     Reasons(Dir + 'o/'));
 end;
 
-procedure TDatasetCliTest.TestUT_DatasetCli_108;
-var
-  Dir, Out, Err, PA, PB, LA, LB, Card: string;
-  G: TGgufFile;
-  Tok: TQwenTokenizer;
-begin
-  Dir := NewDir();
-  PA := 'sum the first 4 numbers';
-  PB := 'add one to three';
-  G := TGgufFile.Open(TinyPath);
-  Tok := TQwenTokenizer.Create(G);
-  try
-    LA := '{"id":"a","prompt":' + TokJson(Tok, PA) + ',"answer":' +
-      TokJson(Tok, 'Code:' + #10 + Fence(PSum)) + '}';
-    LB := '{"id":"b","prompt":' + TokJson(Tok, PB) + ',"answer":[1,2,3]}';
-  finally
-    Tok := nil;
-    G := nil;
-  end;
-  SaveLines(Dir + 'ref.jsonl', [LA, LB, '', '{"answer":[],"id":"a","prompt":[]}']);
-  SaveLines(Dir + 'raw.jsonl', [
-    Rec('a', PA, [PSum], PSumOut),
-    Rec('b', PB, [PHello], PHelloOut),
-    Rec('c', 'count down from 3 to 1', [PLoop], PLoopOut)]);
-  AssertEquals(0, RunCli(['--model', TinyPath, '--ref-tokens', Dir + 'ref.jsonl',
-    Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
-  AssertEquals('tokenizer|tokenizer: no reference', Reasons(Dir + 'o/'));
-  Card := FileText(Dir + 'o/card.md');
-  AssertEquals(True, Pos('Tokenizer check: QwenTokenizer against ref.jsonl.',
-    Card) > 0);
-end;
-
 procedure TDatasetCliTest.TestUT_DatasetCli_109;
 var
   Dir, Out, Err: string;
@@ -526,13 +470,37 @@ begin
   AssertEquals(True, Pos('| objfpc | write | compiled-run | 2 | 0 |', Card) > 0);
 end;
 
+procedure TDatasetCliTest.TestUT_DatasetCli_111;
+var
+  Dir, Out, Err: string;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  AssertEquals(2, RunCli(['--model', 'x', Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  AssertEquals('unknown option --model' + #10 + K_DATASET_USAGE, Err);
+  AssertEquals('', Out);
+  AssertEquals(2, RunCli(['--ref-tokens', 'x', Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  AssertEquals('unknown option --ref-tokens' + #10 + K_DATASET_USAGE, Err);
+  AssertEquals('', Out);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_112;
+var
+  Dir, Out, Err, Card: string;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  AssertEquals(0, RunCli([Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  Card := FileText(Dir + 'o/card.md');
+  AssertEquals(True, Pos('Valid: 5 % per dialect × task type. Tokenizer check: by the training side.' + #10, Card) > 0);
+  AssertEquals(False, Pos('not run', Card) > 0);
+end;
+
 var
   App: TTestRunner;
 begin
   TmpDir := GetTempDir + 'datasetcli-ut-' + IntToStr(GetProcessID) + PathDelim;
   ForceDirectories(TmpDir);
-  TinyPath := TmpDir + 'tiny.gguf';
-  WriteTinyQwenModel(TinyPath, 5, thTied, False);
   Env := ReadEnvRec('', '', GetEnvironmentVariable('HOME'));
   RegisterTest(TDatasetCliTest);
   App := TTestRunner.Create(nil);

@@ -23,7 +23,7 @@ no source code and no tests are written in this task.
     `UnitNameOf`), the verification (`VerifyRecord`, with the local
     helper `SaveText`), the local helpers of the run (`ShOf`,
     `JoinBlocks`, `ReadLines`, `LoadEvals`, `LoadExamples`, `Near`,
-    `TokensOf`, `EncodeText`, `JsonStr`) and the run itself
+    `JsonStr`) and the run itself
     (`RunDatasetCLI`), as in the facts.
   - `src/qlora_dataset.pas`, the program — the harness owner's thin
     wrapper, **complete** (like `qlora_verify`): it reads the verifier's
@@ -36,9 +36,9 @@ no source code and no tests are written in this task.
   - `DialectVerify` (T06): `DetectDialect`, `VerifyFile`,
     `ExtractExpectErrorText`, the outcomes and classes `OUT_ACCEPTED`,
     `VS_COMPILED_RUN`, `VS_FPC_APPROX`, the environment block `TEnvRec`.
-  - `QwenTokenizer` (T05): `TQwenTokenizer` — `Create(G)` against a GGUF,
-    `Encode`.
-  - `GgufFile` (T01): `TGgufFile.Open`.
+  - `QwenTokenizer` (T05) and `GgufFile` (T01) are **no longer used**
+    (T28, 2026-12-14): the tokenizer check moved to tch-fpc's
+    `qlora_tokenize --check`; `DatasetCli` has neither unit in its `uses`.
   - Support units, as in the facts' code: `fpjson` (`GetJSON`,
     `TJSONObject`, `Arrays`, `Strings`, `Objects`, `AsJSON`,
     `StringToJSONString`), the FPC MD5 unit (`MD5Print`, `MD5String`),
@@ -636,7 +636,6 @@ const
 type
   TDatasetConfig = record
     Raw, OutDir: string;          { OutDir ends with the path delimiter }
-    Model, RefTokens: string;     { both or neither }
     Evals, LeakDirs: TStringArray;
     Seed: Int64;
     ValidPercent, Timeout: Integer;
@@ -652,8 +651,8 @@ type
 ```
 
 - `TDatasetConfig`: the parsed command line (`OutDir` is stored with a
-  trailing path delimiter; `Model` and `RefTokens` go **both or
-  neither**); the arrays `Evals` and `LeakDirs` are the repeatable
+  trailing path delimiter; the former `Model` and `RefTokens` fields
+  are gone, T28); the arrays `Evals` and `LeakDirs` are the repeatable
   `--eval` files and `--leak-dir` directories, in the order given.
 - `TLeakText` / `TLeakTexts`: the texts a leak check compares against —
   a name (the eval's `id`, or the example file relative to its
@@ -677,13 +676,13 @@ end;
 
 The defaults, in one place: the split seed **1**, the valid quota
 **5 %** (DESIGN 8.16's quota), the verifier timeout **10** seconds, the
-specification version **`v1`**; `Raw`, `OutDir`, `Model`, `RefTokens`
+specification version **`v1`**; `Raw`, `OutDir`
 empty, no evals, no leak directories.
 
 ### 3.3 `ParseDatasetArgs` (with the local `Push`)
 
 Interface comment, as in the facts: `''` or the usage error. Options:
-`--model F`, `--ref-tokens F`, `--eval F` (repeatable), `--leak-dir D`
+`--eval F` (repeatable), `--leak-dir D`
 (repeatable), `--seed N`, `--valid-percent P` (0..100), `--timeout S`
 (1..3600), `--spec-version V`; then `RAW OUTDIR`.
 
@@ -707,16 +706,14 @@ begin
   while I <= High(AArgs) do
   begin
     A := AArgs[I];
-    if (A = '--model') or (A = '--ref-tokens') or (A = '--eval') or (A = '--leak-dir') or
+    if (A = '--eval') or (A = '--leak-dir') or
        (A = '--seed') or (A = '--valid-percent') or (A = '--timeout') or (A = '--spec-version') then
     begin
       if I = High(AArgs) then
         Exit(A + ': value missing');
       V := AArgs[I + 1];
       Inc(I, 2);
-      if A = '--model' then C.Model := V
-      else if A = '--ref-tokens' then C.RefTokens := V
-      else if A = '--eval' then Push(C.Evals, V)
+      if A = '--eval' then Push(C.Evals, V)
       else if A = '--leak-dir' then Push(C.LeakDirs, V)
       else if A = '--spec-version' then C.SpecVersion := V
       else
@@ -750,8 +747,6 @@ begin
   end;
   if Length(Pos2) <> 2 then
     Exit(Format('expected RAW OUTDIR, got %d arguments', [Length(Pos2)]));
-  if (C.Model = '') <> (C.RefTokens = '') then
-    Exit('--model and --ref-tokens go together');
   C.Raw := Pos2[0];
   C.OutDir := IncludeTrailingPathDelimiter(Pos2[1]);
   Result := '';
@@ -762,14 +757,13 @@ Steps, in exactly this order:
 
 1. `C := DefaultDatasetConfig()` (3.2); `Pos2 := nil`; the argument
    loop.
-2. A **recognised option** — one of `--model`, `--ref-tokens`,
+2. A **recognised option** — one of
    `--eval`, `--leak-dir`, `--seed`, `--valid-percent`, `--timeout`,
    `--spec-version`, compared literally (case-sensitive): when it is
    the **last** argument (`I = High(AArgs)`, its value is missing) →
    `<option>: value missing` (4.2); else the next argument is the
    value and **two** arguments are consumed:
-   - `--model` → `C.Model`; `--ref-tokens` → `C.RefTokens`;
-     `--eval` → appended to `C.Evals` (repeatable, in order);
+   - `--eval` → appended to `C.Evals` (repeatable, in order);
      `--leak-dir` → appended to `C.LeakDirs` (repeatable, in order);
      `--spec-version` → `C.SpecVersion` (all taken as given).
    - The **numeric** options, first parsed into `N` with
@@ -789,11 +783,10 @@ Steps, in exactly this order:
    order.
 5. When the positionals are not exactly two →
    `expected RAW OUTDIR, got <n> arguments` (4.2).
-6. When exactly **one** of `C.Model` / `C.RefTokens` is empty
-   (`(C.Model = '') <> (C.RefTokens = '')`, the exclusive or) →
-   `--model and --ref-tokens go together` (4.2) — the tokenizer check
-   runs **without both** options it does not run (the facts, per the
-   card).
+6. (Removed in T28, 2026-12-14: the check that `--model` and
+   `--ref-tokens` go together. Both options are gone; they are now
+   unknown options and fall into step 3 with `unknown option <arg>`
+   and exit 2.)
 7. `C.Raw := Pos2[0]`; `C.OutDir := IncludeTrailingPathDelimiter(Pos2[1])`
    (the output directory is stored with **one** trailing path
    delimiter; `out` and `o/` both give `o/`); `Result := ''`.
@@ -1078,37 +1071,9 @@ begin
 end;
 ```
 
-`TokensOf` — the integer token array of a key of the reference's JSON
-line, as space-separated integers:
-
-```pascal
-function TokensOf(O: TJSONObject; const AKey: string): string;
-var
-  A: TJSONArray;
-  I: Integer;
-begin
-  Result := '';
-  A := O.Arrays[AKey];
-  for I := 0 to A.Count - 1 do
-    Result := Result + IntToStr(A.Integers[I]) + ' ';
-end;
-```
-
-`EncodeText` — the same shape from the live tokenizer, so the two
-sides are compared as strings:
-
-```pascal
-function EncodeText(T: TQwenTokenizer; const AText: string): string;
-var
-  A: TTokenArray;
-  I: Integer;
-begin
-  Result := '';
-  A := T.Encode(AText);
-  for I := 0 to High(A) do
-    Result := Result + IntToStr(A[I]) + ' ';
-end;
-```
+(`TokensOf` and `EncodeText`, which compared the reference token
+arrays with the live tokenizer, were removed in T28, 2026-12-14: the
+check moved to tch-fpc's `qlora_tokenize --check`.)
 
 `JsonStr` — a JSON string literal (the record's `id`, the reasons and
 the detail carry no control characters, but the escaping is done
@@ -1143,14 +1108,11 @@ var
   EvalP, EvalS, Examples: TLeakTexts;
   Acc: array of TAcc;
   Ids: TStringList;
-  Refs: TStringList;   { id -> JSON line of the reference tokens }
-  G: TGgufFile;
-  Tok: TQwenTokenizer;
   R: TRawRecord;
   Sh: TShingles;
   Key, Dup: string;
   I, J, K, N, NV, Total: Integer;
-  O, Ref: TJSONObject;
+  O: TJSONObject;
   Cell: TStringList;
 begin
   Msg := ParseDatasetArgs(AArgs, C);
@@ -1162,8 +1124,7 @@ begin
   end;
   Result := 1;
   Raw := nil; Train := nil; Valid := nil; Manifest := nil; Rejects := nil;
-  Card := nil; Cells := nil; Reasons := nil; Ids := nil; Refs := nil;
-  G := nil; Tok := nil;
+  Card := nil; Cells := nil; Reasons := nil; Ids := nil;
   EvalP := nil; EvalS := nil; Examples := nil; Acc := nil;
   try
     try
@@ -1174,30 +1135,6 @@ begin
         LoadEvals(C.Evals[I], EvalP, EvalS);
       for I := 0 to High(C.LeakDirs) do
         LoadExamples(C.LeakDirs[I], Examples);
-      Refs := TStringList.Create;
-      Refs.Sorted := True;
-      Refs.Duplicates := dupIgnore;
-      if C.Model <> '' then
-      begin
-        G := TGgufFile.Open(C.Model);
-        Tok := TQwenTokenizer.Create(G);
-        with ReadLines(C.RefTokens) do
-        try
-          for I := 0 to Count - 1 do
-            if Trim(Strings[I]) <> '' then
-            begin
-              O := GetJSON(Strings[I], False) as TJSONObject;
-              try
-                if Refs.IndexOfName(O.Strings['id']) < 0 then   { the first line of an id }
-                  Refs.Add(O.Strings['id'] + '=' + Strings[I]);
-              finally
-                O.Free;
-              end;
-            end;
-        finally
-          Free;
-        end;
-      end;
       Ids := TStringList.Create;
       Ids.Sorted := True;
       Rejects := TStringList.Create;
@@ -1255,23 +1192,6 @@ begin
               Reason := 'near-duplicate: ' + Acc[J].Id;
               Break;
             end;
-        if (Reason = '') and (Tok <> nil) then
-        begin
-          J := Refs.IndexOfName(R.Id);
-          if J < 0 then
-            Reason := 'tokenizer: no reference'
-          else
-          begin
-            Ref := GetJSON(Refs.ValueFromIndex[J], False) as TJSONObject;
-            try
-              if (TokensOf(Ref, 'prompt') <> EncodeText(Tok, R.Prompt)) or
-                 (TokensOf(Ref, 'answer') <> EncodeText(Tok, R.Answer)) then
-                Reason := 'tokenizer';
-            finally
-              Ref.Free;
-            end;
-          end;
-        end;
         if (Reason = '') and not VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
           IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome, Detail) then
           Reason := 'verify: ' + Outcome;
@@ -1356,7 +1276,7 @@ begin
       Card.Add(Format('Raw records: %d. Accepted: %d (train %d, valid %d). Rejected: %d. Yield: %.1f %%.',
         [Total, Length(Acc), Length(Acc) - NV, NV, Rejects.Count, 100.0 * Length(Acc) / Max(Total, 1)]));
       Card.Add(Format('Specification: %s. Seed: %d. Valid: %d %% per dialect × task type. Tokenizer check: %s.',
-        [C.SpecVersion, C.Seed, C.ValidPercent, BoolToStr(Tok <> nil, 'QwenTokenizer against ' + ExtractFileName(C.RefTokens), 'not run')]));
+        [C.SpecVersion, C.Seed, C.ValidPercent, 'by the training side']));
       Card.Add('');
       Card.Add('| Dialect | Task type | Class | Train | Valid |');
       Card.Add('|---|---|---|---|---|');
@@ -1394,9 +1314,6 @@ begin
         AErr.Add(E.Message);
     end;
   finally
-    Tok.Free;
-    G.Free;
-    Refs.Free;
     Ids.Free;
     Cells.Free;
     Reasons.Free;
@@ -1424,8 +1341,8 @@ unit header)` (4.2).
 
 `Result := 1` — every later `Exit` without an explicit code returns 1;
 only the success path sets 0. The output lists (`Train`, `Valid`,
-`Manifest`, `Rejects`, `Card`, `Cells`, `Reasons`, `Ids`, `Refs`,
-`Raw`) and the objects (`G`, `Tok`, the leak texts, `Acc`) are
+`Manifest`, `Rejects`, `Card`, `Cells`, `Reasons`, `Ids`,
+`Raw`) and the objects (the leak texts, `Acc`) are
 initialised to nil (freed in step 7 on every path).
 
 **Step 3 — the inputs (any raise: the message alone on `AErr`, exit 1)**
@@ -1438,20 +1355,10 @@ else `Raw := ReadLines(C.Raw)`.
 3c. Each `--leak-dir`, in the given order: `LoadExamples` (3.7; its
    `no leak directory <dir>` raise passes through, 4.3) — the example
    leak texts `Examples`.
-3d. When `C.Model <> ''` (the pairing of 3.3 made both options
-    present): `G := TGgufFile.Open(C.Model)` (T01; its errors pass
-    through, 4.3) and `Tok := TQwenTokenizer.Create(G)` (T05; its
-    errors pass through, 4.3). The reference file `C.RefTokens` is
-    then read (its missingness is the same `no file <path>` of
-    3.7/4.3): the blank lines are skipped, each line is a JSON object
-    `{"id","prompt","answer"}` (the bundled `llama-server`'s
-    `/tokenize` of prompt and answer, special tokens parsed, no BOS —
-    the facts), and **the first line of an id counts**: `Refs` is a
-    sorted name list with `dupIgnore` and a line is added as
-    `id + '=' + line` only when the id is not present yet (the later
-    lines of the same id are dropped). When neither option is given
-    `G` and `Tok` remain nil and the tokenizer check of step 4i is not
-    run (the facts, per the card).
+3d. (Removed in T28, 2026-12-14: opening the GGUF, creating the
+    tokenizer and reading the reference token file. The check moved
+    to tch-fpc's `qlora_tokenize --check`; the label 3d stays unused
+    so that the references to 3a-3c do not move.)
 
 **Step 4 — the records, in raw order (the checks of the facts, in this
 order; the first failing one is the reason)**
@@ -1493,16 +1400,9 @@ skipped and not counted; otherwise `Inc(Total)`, `Detail := ''`,
 8. **A near duplicate of an earlier accepted record** — the first
    accepted record with `Jaccard(Sh, Acc[J].Sh) >= K_NEAR` →
    `near-duplicate: <id>` (4.4, #19) (0.5 or more, DESIGN 8.16).
-9. **The tokenizer** — **only when `Tok <> nil`** (both
-   `--model` and `--ref-tokens` were given; without both the check is
-   not run, the facts): when `Refs` has no line for `R.Id` →
-   `tokenizer: no reference` (4.4, #20); else, against the reference
-   line **of that id** (the first one, 3d): when the
-   space-separated prompt token array differs from
-   `QwenTokenizer.Encode(R.Prompt)` of the GGUF's tokenizer, or the
-   answer array differs from `Encode(R.Answer)` (compared as strings)
-   → `tokenizer` (4.4, #21). A missing id or a **difference**
-   rejects (the facts).
+9. (Removed in T28, 2026-12-14: the tokenizer check, with the
+   reasons `tokenizer` and `tokenizer: no reference`. The number stays
+   unused so that the 4.4 numbering does not move.)
 10. **The verification** (the slowest, last) —
     `VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
     IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome,
@@ -1518,7 +1418,7 @@ skipped and not counted; otherwise `Inc(Total)`, `Detail := ''`,
   returned — the verifier's detail for a `verify:` reject, `''` for
   the earlier ones); the reason **up to its colon** is counted in
   `Reasons` (the key `schema`, `duplicate`, `near-duplicate`,
-  `leak-eval`, `dialect`, `tokenizer`, `verify`… plus
+  `leak-eval`, `dialect`, `verify`… plus
   `duplicate-id`, which has no colon and counts whole); the loop goes
   to the next line.
 - **Accepted** — when no `Reason` was set: the raw line is parsed once
@@ -1557,9 +1457,8 @@ order)**
   <r>. Yield: <x.x %>.` (the yield is `100·a / Max(Total, 1)` with one
   decimal, so a raw set with no record at all yields `0.0 %`); the
   line `Specification: <spec>. Seed: <seed>. Valid: <p> % per dialect
-  × task type. Tokenizer check: <…>.` (the check is
-  `QwenTokenizer against <the file name of --ref-tokens>` when it ran,
-  else `not run`); the table `| Dialect | Task type | Class | Train |
+  × task type. Tokenizer check: by the training side.` (fixed text:
+  the check moved to tch-fpc's `qlora_tokenize --check`, T28); the table `| Dialect | Task type | Class | Train |
   Valid |` with one row per cell (the dialect, the task type, the
   class — read from the cell's records — and the train and valid
   counts); the table `| Reject reason | Count |` with the reasons up
@@ -1574,11 +1473,10 @@ order)**
 **Step 7 — the error catch and the release**
 
 - Any raise of steps 3–6 (the `no raw file` / `no file` / `no leak
-  directory` of the unit and its helpers, the GGUF's and the
-  tokenizer's errors, a JSON parsing error of an eval or reference
-  line) is caught by `except on E: Exception do AErr.Add(E.Message)` —
+  directory` of the unit and its helpers, a JSON parsing
+  error of an eval line) is caught by `except on E: Exception do AErr.Add(E.Message)` —
   the **message alone**, one line — and `Result` stays 1 (4.3).
-- The `finally` frees, in this order: `Tok`, `G`, `Refs`, `Ids`,
+- The `finally` frees, in this order: `Ids`,
   `Cells`, `Reasons`, `Card`, `Rejects`, `Manifest`, `Valid`, `Train`,
   `Raw` — on every path that entered the `try` (freeing a nil
   reference is a no-op, so the usage exits of step 1 — before the
@@ -1621,7 +1519,7 @@ order
 | 4 | `--timeout` | the value is not an integer in 1..3600 | `--timeout: an integer in 1..3600, got "<v>"` |
 | 5 | any argument | longer than one character and starting with `-` (literal) | `unknown option <arg>` |
 | 6 | after the loop | the positionals are not exactly two | `expected RAW OUTDIR, got <n> arguments` |
-| 7 | after the loop | exactly one of `--model` / `--ref-tokens` given | `--model and --ref-tokens go together` |
+| 7 | (removed in T28) | `--model` / `--ref-tokens` are now unknown options, row 5: `unknown option --model`, `unknown option --ref-tokens` | — |
 
 Followed on `AErr` by `usage: qlora_dataset [options] RAW OUTDIR (see
 the unit header)`.
@@ -1632,9 +1530,9 @@ the message alone on `AErr`), in this order
 | # | Where | Condition | Message |
 |---|---|---|---|
 | 1 | step 3a | `RAW` does not exist | `no raw file <raw>` |
-| 2 | step 3b / 3d, `ReadLines` | an evaluation or a reference file does not exist | `no file <path>` |
+| 2 | step 3b, `ReadLines` | an evaluation file does not exist | `no file <path>` |
 | 3 | step 3c, `LoadExamples` | a `--leak-dir` directory does not exist | `no leak directory <dir>` |
-| 4 | step 3d, pass-through | the GGUF's or the tokenizer's own error (opening `--model`, creating the tokenizer) | their `Message`, as is |
+| 4 | (removed in T28) | the GGUF's / tokenizer's pass-through errors no longer occur | — |
 
 ### 4.4 The reject reasons (in `rejects.jsonl`, 3.8 step 4; in the
 order of the checks)
@@ -1649,13 +1547,13 @@ order of the checks)
 | 17 | a leak text against the example files | `leak-example: <file, relative to its directory>` |
 | 18 | the source key of an earlier accepted record | `duplicate: <id>` |
 | 19 | Jaccard ≥ 0.5 against an earlier accepted record | `near-duplicate: <id>` |
-| 20 | the tokenizer ran and the id has no reference line | `tokenizer: no reference` |
-| 21 | the tokenizer ran and prompt or answer differ | `tokenizer` |
+| 20 | (removed in T28) | — | `tokenizer: no reference` no longer exists |
+| 21 | (removed in T28) | — | `tokenizer` no longer exists |
 | 22 | the verification failed (slowest, last) | `verify: <outcome>` (e.g. `verify: wrong-output`, `verify: compile-error`, `verify: static-ok`) |
 
 The **card** counts the reasons up to their colon (4.4: `schema`,
 `dialect`, `leak-eval`, `leak-example`, `duplicate`,
-`near-duplicate`, `tokenizer`, `verify`; `duplicate-id` has no colon
+`near-duplicate`, `verify`; `duplicate-id` has no colon
 and is counted whole), in name order.
 
 ### 4.5 The success line (**exit 0**, on `AOut`)
@@ -1670,9 +1568,9 @@ where they are handled
 | Decision of the facts | Handled by |
 |---|---|
 | the record schema of 8.16 item 2, checked in order (a JSON object; the strings `id` non-empty, `dialect`, `task_type`, `topic`, `language`, `prompt` non-empty, `answer` non-empty, `expected_stdout`; the array `features`; the object `generator`; at least one fenced block in the answer); the program block is the first block that does not start with `unit ` (normalised); the others are units, written as `<unit name>.pas` next to `main.pas` | `ParseRecord` (2.3), `ExtractBlocks` (2.4), `MainBlock` (3.4), `UnitNameOf` (3.5), `VerifyRecord` (3.6) |
-| the order of the checks per record — the **first failing one** is the reason; schema, a program block, the id unique, the dialect detected in the program block equal to the record's, the leak against the eval tasks (the sources against each `reference`, the prompt against each `prompt`), the leak against the example files (`--leak-dir`, `*.pas`/`*.dpr` recursively), the exact duplicate (the source key), the near duplicate, the tokenizer, the verification (slowest, last); a duplicate keeps the earlier record | `RunDatasetCLI` step 4 (3.8), the 4.4 order |
+| the order of the checks per record — the **first failing one** is the reason; schema, a program block, the id unique, the dialect detected in the program block equal to the record's, the leak against the eval tasks (the sources against each `reference`, the prompt against each `prompt`), the leak against the example files (`--leak-dir`, `*.pas`/`*.dpr` recursively), the exact duplicate (the source key), the near duplicate, the verification (slowest, last); a duplicate keeps the earlier record | `RunDatasetCLI` step 4 (3.8), the 4.4 order |
 | **exact duplicates** by `SourceKey`: MD5 of the normalised blocks (no comments, lower case outside strings, white space runs as one space); MD5, not sha256 (FPC 3.2.2 has none, as T17); **near duplicates and leaks**: Jaccard of the FNV-1a 64 hashes of lexical-token 5-grams at **0.5 or more**; tokens: words, numbers, every other character but white space alone, lower case; sources normalised first | `SourceKey` (2.6), `NormalizeSource` (2.5), `LexTokens` (2.7), `Fnv1a` (2.8), `Shingles` (2.9), `Jaccard` (2.10), `K_NGRAM`/`K_NEAR` (2.1) |
-| the tokenizer check without HTTP in Pascal: `--ref-tokens FILE` (one line `{"id","prompt","answer"}` per record — the bundled `llama-server`'s `/tokenize` of the prompt and the answer, special tokens parsed, no BOS, made by `tests/ita/T19/make-ref.bb`) against `QwenTokenizer.Encode` of the GGUF given by `--model`; a missing id or a difference rejects; **the first line of an id counts**; without both options the check is not run | `RunDatasetCLI` steps 3d and 4.9 (3.8); the pairing in `ParseDatasetArgs` (3.3 step 6) |
+| (removed in T28, 2026-12-14) the tokenizer check (`--model`, `--ref-tokens`): moved to tch-fpc's `qlora_tokenize --check`; `qlora_dataset` no longer uses `GgufFile` or `QwenTokenizer`, and the card says `Tokenizer check: by the training side.` | — |
 | **accepted** = the verifier's outcome `accepted` with class `compiled-run` or `fpc-approx`, and the program block demands no compile error (no `expect-error:` marker; the verifier accepts such a pitfall file without running it); Oxygene stays `static-only` until its filter row (M3, a change of T06), so its records are rejected (`verify: static-ok`) | `VerifyRecord` (3.6 step 4) |
 | the split: per dialect × task type, the records ordered by `SplitKey` (MD5 of `<seed>:<id>`), the first `ValidCount` = `(n · percent + 50) div 100` go to valid (`--valid-percent`, default 5, 8.16's quota); the rest to train, both in raw order | `ValidCount` (2.11), `SplitKey` (2.12), `RunDatasetCLI` steps 5–6 (3.8) |
 | the outputs in `OUTDIR`: `train.jsonl`, `valid.jsonl` (the raw object plus `class`, as fpjson's `AsJSON`), `manifest.jsonl` (id, MD5 of the output line, the source key, class, split, the specification version, the generator object), `rejects.jsonl` (line, id, reason, the verifier's detail), `card.md` (totals, yield, the table dialect × task type × class with train and valid counts, reject reasons up to their colon with counts) | `RunDatasetCLI` step 6 (3.8) |
@@ -1682,3 +1580,4 @@ where they are handled
 | Date | Change | Reason |
 |---|---|---|
 | T19a (initial) | First edition: module composition, the two units function by function (verbatim interfaces and implementations of the facts), the run step by step, the checks and messages in their order, the facts' decisions and where they are handled. | new units and program (T19; documents only in T19a — no source code, no tests) |
+| T28 (2026-12-14) | The tokenizer check is removed from `DatasetCli`: no `GgufFile` / `QwenTokenizer`, no `--model` / `--ref-tokens` (now unknown options, exit 2), no `TokensOf` / `EncodeText`, no reasons `tokenizer` / `tokenizer: no reference`; the card line ends `Tokenizer check: by the training side.` | The check moved to tch-fpc's `qlora_tokenize --check`. |

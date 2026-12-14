@@ -157,9 +157,9 @@ tch-fpc.
 - One unit per file in `src/`, named as in DESIGN 8.12 (`DialectVerify`,
   `DatasetFilter`, ...). Programs are `src/qlora_*.pas`; `build.sh` builds
   them into `work/bin/`.
-- `GgufFile`, `GgufQuant` and `QwenTokenizer` are here only for the
-  optional tokenizer check of `qlora_dataset`. They leave with T28, when
-  that check moves to tch-fpc's training side.
+- No tokenizer here: since T28 (2026-12-14) the tokenizer check of a data
+  set is tch-fpc's `qlora_tokenize --check`, run before training.
+  `GgufFile`, `GgufQuant` and `QwenTokenizer` left this repository with it.
 - Unit tests use fpcunit: `tests/ut/<Unit>_test.pas` is a program with a
   `TTestCase` class whose published methods are `procedure Test...`, run by
   `consoletestrunner`. Case IDs are `UT-<UNIT>-NNN`.
@@ -169,7 +169,7 @@ tch-fpc.
   `.sdlc/ut-coverage.sh` refuses such a line.
 - Build line (what `.sdlc/ut-coverage.sh` uses):
   `fpc -Mobjfpc -Sh -gl -Fusrc -Futests/ut -FU<units> <file.pas>`.
-- Tests that need a model file read its path from an environment variable
-  (`QLORA_MODEL` for the rehearsal GGUF) and are skipped without it.
+- No test needs a model file since T28. Should one be needed again, it
+  reads the path from an environment variable and is skipped without it.
 - Never write generated data, model files or results into the repository:
   they go to `work/` (git-ignored).

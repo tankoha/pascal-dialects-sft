@@ -13,7 +13,7 @@
 ## Command
 
 ```sh
-QLORA_MODEL=<rehearsal GGUF> <project root>/tests/ita/T25-run.sh
+<project root>/tests/ita/T25-run.sh
 ```
 
 Needs M5's answers and report in `work/m5/eval/` (`after.jsonl`,

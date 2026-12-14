@@ -124,8 +124,8 @@ ITa / ITb / ST の完了は消化率 100% (`sdlc.bb gate ita` など) で判定�
   `:forbidden-commands`)。1 行で済む作業は bash、grep、awk、sed。
 - `src/` は 1 ファイル 1 ユニットで、名前は DESIGN 8.12 のとおり (`DialectVerify`、`DatasetFilter` など)。
   プログラムは `src/qlora_*.pas`。`build.sh` がそれらを `work/bin/` にビルドする。
-- `GgufFile`、`GgufQuant`、`QwenTokenizer` は、`qlora_dataset` の任意のトークナイザ照合のためだけに
-  ここにある。その照合を tch-fpc の学習側に移す T28 で消える。
+- ここにトークナイザは無い：T28 (2026-12-14) から、データセットのトークナイザ照合は tch-fpc の
+  `qlora_tokenize --check` で、学習の前に行う。`GgufFile`、`GgufQuant`、`QwenTokenizer` はそれと共にこのリポジトリを離れた。
 - UT は fpcunit で書く。`tests/ut/<ユニット>_test.pas` は、published なメソッド
   `procedure Test...` を持つ `TTestCase` のクラスを含むプログラムで、`consoletestrunner` で動かす。
   ケース ID は `UT-<ユニット>-NNN`。
@@ -134,6 +134,6 @@ ITa / ITb / ST の完了は消化率 100% (`sdlc.bb gate ita` など) で判定�
   `-Sa` を使わないので、その確認は決して失敗しない。`.sdlc/ut-coverage.sh` はそういう行を拒む。
 - ビルドの行 (`.sdlc/ut-coverage.sh` が使うもの)：
   `fpc -Mobjfpc -Sh -gl -Fusrc -Futests/ut -FU<units> <file.pas>`。
-- モデルのファイルが要るテストは、パスを環境変数 (リハーサル用の GGUF なら `QLORA_MODEL`)
-  から読み、無ければ飛ばす。
+- T28 から、モデルのファイルが要るテストは無い。また要るようになったら、パスを環境変数から読み、
+  無ければ飛ばす。
 - 生成したデータ、モデルのファイル、結果はリポジトリに書かない。`work/` (git 管理外) に置く。

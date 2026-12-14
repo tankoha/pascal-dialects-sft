@@ -1,6 +1,6 @@
 { DatasetCli — the data set builder qlora_dataset (T19), per DESIGN.md
   8.16 and tasks/T19-facts.md (authoritative): reads the generator's raw
-  JSONL, rejects by schema, id, dialect, leak, duplicate, tokenizer and
+  JSONL, rejects by schema, id, dialect, leak, duplicate and
   verification, splits the accepted records into train and valid per
   dialect × task type, and writes the records, the manifest, the rejects
   and the card.
@@ -13,7 +13,7 @@ unit DatasetCli;
 interface
 
 uses
-  Classes, SysUtils, Math, fpjson, jsonparser, md5, GgufFile, QwenTokenizer, DialectVerify,
+  Classes, SysUtils, Math, fpjson, jsonparser, md5, DialectVerify,
   DatasetFilter;
 
 const
@@ -22,7 +22,6 @@ const
 type
   TDatasetConfig = record
     Raw, OutDir: string;          { OutDir ends with the path delimiter }
-    Model, RefTokens: string;     { both or neither }
     Evals, LeakDirs: TStringArray;
     Seed: Int64;
     ValidPercent, Timeout: Integer;
@@ -39,7 +38,7 @@ type
 { Seed 1, ValidPercent 5, Timeout 10, SpecVersion 'v1', the rest empty. }
 function DefaultDatasetConfig: TDatasetConfig;
 
-{ '' or the usage error. Options: --model F, --ref-tokens F, --eval F
+{ '' or the usage error. Options: --eval F
   (repeatable), --leak-dir D (repeatable), --seed N, --valid-percent P
   (0..100), --timeout S (1..3600), --spec-version V; then RAW OUTDIR. }
 function ParseDatasetArgs(const AArgs: array of string; out C: TDatasetConfig): string;
@@ -95,16 +94,14 @@ begin
   while I <= High(AArgs) do
   begin
     A := AArgs[I];
-    if (A = '--model') or (A = '--ref-tokens') or (A = '--eval') or (A = '--leak-dir') or
+    if (A = '--eval') or (A = '--leak-dir') or
        (A = '--seed') or (A = '--valid-percent') or (A = '--timeout') or (A = '--spec-version') then
     begin
       if I = High(AArgs) then
         Exit(A + ': value missing');
       V := AArgs[I + 1];
       Inc(I, 2);
-      if A = '--model' then C.Model := V
-      else if A = '--ref-tokens' then C.RefTokens := V
-      else if A = '--eval' then Push(C.Evals, V)
+      if A = '--eval' then Push(C.Evals, V)
       else if A = '--leak-dir' then Push(C.LeakDirs, V)
       else if A = '--spec-version' then C.SpecVersion := V
       else
@@ -138,8 +135,6 @@ begin
   end;
   if Length(Pos2) <> 2 then
     Exit(Format('expected RAW OUTDIR, got %d arguments', [Length(Pos2)]));
-  if (C.Model = '') <> (C.RefTokens = '') then
-    Exit('--model and --ref-tokens go together');
   C.Raw := Pos2[0];
   C.OutDir := IncludeTrailingPathDelimiter(Pos2[1]);
   Result := '';
@@ -295,28 +290,6 @@ begin
   Result := '';
 end;
 
-function TokensOf(O: TJSONObject; const AKey: string): string;
-var
-  A: TJSONArray;
-  I: Integer;
-begin
-  Result := '';
-  A := O.Arrays[AKey];
-  for I := 0 to A.Count - 1 do
-    Result := Result + IntToStr(A.Integers[I]) + ' ';
-end;
-
-function EncodeText(T: TQwenTokenizer; const AText: string): string;
-var
-  A: TTokenArray;
-  I: Integer;
-begin
-  Result := '';
-  A := T.Encode(AText);
-  for I := 0 to High(A) do
-    Result := Result + IntToStr(A[I]) + ' ';
-end;
-
 function JsonStr(const S: string): string;
 begin
   Result := '"' + StringToJSONString(S) + '"';
@@ -337,14 +310,11 @@ var
   EvalP, EvalS, Examples: TLeakTexts;
   Acc: array of TAcc;
   Ids: TStringList;
-  Refs: TStringList;   { id -> JSON line of the reference tokens }
-  G: TGgufFile;
-  Tok: TQwenTokenizer;
   R: TRawRecord;
   Sh: TShingles;
   Key, Dup: string;
   I, J, K, N, NV, Total: Integer;
-  O, Ref: TJSONObject;
+  O: TJSONObject;
   Cell: TStringList;
 begin
   Msg := ParseDatasetArgs(AArgs, C);
@@ -356,8 +326,7 @@ begin
   end;
   Result := 1;
   Raw := nil; Train := nil; Valid := nil; Manifest := nil; Rejects := nil;
-  Card := nil; Cells := nil; Reasons := nil; Ids := nil; Refs := nil;
-  G := nil; Tok := nil;
+  Card := nil; Cells := nil; Reasons := nil; Ids := nil;
   EvalP := nil; EvalS := nil; Examples := nil; Acc := nil;
   try
     try
@@ -368,30 +337,6 @@ begin
         LoadEvals(C.Evals[I], EvalP, EvalS);
       for I := 0 to High(C.LeakDirs) do
         LoadExamples(C.LeakDirs[I], Examples);
-      Refs := TStringList.Create;
-      Refs.Sorted := True;
-      Refs.Duplicates := dupIgnore;
-      if C.Model <> '' then
-      begin
-        G := TGgufFile.Open(C.Model);
-        Tok := TQwenTokenizer.Create(G);
-        with ReadLines(C.RefTokens) do
-        try
-          for I := 0 to Count - 1 do
-            if Trim(Strings[I]) <> '' then
-            begin
-              O := GetJSON(Strings[I], False) as TJSONObject;
-              try
-                if Refs.IndexOfName(O.Strings['id']) < 0 then   { the first line of an id }
-                  Refs.Add(O.Strings['id'] + '=' + Strings[I]);
-              finally
-                O.Free;
-              end;
-            end;
-        finally
-          Free;
-        end;
-      end;
       Ids := TStringList.Create;
       Ids.Sorted := True;
       Rejects := TStringList.Create;
@@ -453,23 +398,6 @@ begin
               Reason := 'near-duplicate: ' + Acc[J].Id;
               Break;
             end;
-        if (Reason = '') and (Tok <> nil) then
-        begin
-          J := Refs.IndexOfName(R.Id);
-          if J < 0 then
-            Reason := 'tokenizer: no reference'
-          else
-          begin
-            Ref := GetJSON(Refs.ValueFromIndex[J], False) as TJSONObject;
-            try
-              if (TokensOf(Ref, 'prompt') <> EncodeText(Tok, R.Prompt)) or
-                 (TokensOf(Ref, 'answer') <> EncodeText(Tok, R.Answer)) then
-                Reason := 'tokenizer';
-            finally
-              Ref.Free;
-            end;
-          end;
-        end;
         if (Reason = '') and not VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
           IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome, Detail) then
           Reason := 'verify: ' + Outcome;
@@ -554,7 +482,7 @@ begin
       Card.Add(Format('Raw records: %d. Accepted: %d (train %d, valid %d). Rejected: %d. Yield: %.1f %%.',
         [Total, Length(Acc), Length(Acc) - NV, NV, Rejects.Count, 100.0 * Length(Acc) / Max(Total, 1)]));
       Card.Add(Format('Specification: %s. Seed: %d. Valid: %d %% per dialect × task type. Tokenizer check: %s.',
-        [C.SpecVersion, C.Seed, C.ValidPercent, BoolToStr(Tok <> nil, 'QwenTokenizer against ' + ExtractFileName(C.RefTokens), 'not run')]));
+        [C.SpecVersion, C.Seed, C.ValidPercent, 'by the training side']));
       Card.Add('');
       Card.Add('| Dialect | Task type | Class | Train | Valid |');
       Card.Add('|---|---|---|---|---|');
@@ -592,9 +520,6 @@ begin
         AErr.Add(E.Message);
     end;
   finally
-    Tok.Free;
-    G.Free;
-    Refs.Free;
     Ids.Free;
     Cells.Free;
     Reasons.Free;

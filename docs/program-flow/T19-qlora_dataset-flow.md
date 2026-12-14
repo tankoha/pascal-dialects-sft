@@ -211,7 +211,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A([enter]) --> B["Result := Default(TDatasetConfig)<br/>Seed := 1; ValidPercent := 5; Timeout := 10; SpecVersion := 'v1'<br/>(Raw, OutDir, Model, RefTokens, Evals, LeakDirs empty)"] --> Z([return Result])
+  A([enter]) --> B["Result := Default(TDatasetConfig)<br/>Seed := 1; ValidPercent := 5; Timeout := 10; SpecVersion := 'v1'<br/>(Raw, OutDir, Evals, LeakDirs empty)"] --> Z([return Result])
 ```
 
 ### `Push(A, S)` (local)
@@ -229,7 +229,7 @@ flowchart TD
   B --> C{"I <= High(AArgs)"}
   C -- no --> H0
   C -- yes --> D["A := AArgs[I]"]
-  D --> E{"A = --model or --ref-tokens or --eval or --leak-dir<br/>or --seed or --valid-percent or --timeout or --spec-version"}
+  D --> E{"A = --eval or --leak-dir<br/>or --seed or --valid-percent or --timeout or --spec-version"}
   E -- no --> G{"Length(A) > 1 and A[1] = '-' ?<br/>(literal, case-sensitive — --Seed is unknown;<br/>a one-character dash is a positional)"}
   G -- yes --> U1([return 'unknown option &lt;arg&gt;'; 4.2 #5])
   G -- no --> K["Push(Pos2, A); Inc(I)"] --> C
@@ -237,8 +237,6 @@ flowchart TD
   F -- yes --> U0([return '&lt;option&gt;: value missing'; 4.2 #1])
   F -- no --> V["V := AArgs[I+1]; Inc(I, 2)"]
   V --> W{"which option?"}
-  W -- "--model" --> M1["C.Model := V"] --> C
-  W -- "--ref-tokens" --> M2["C.RefTokens := V"] --> C
   W -- "--eval" --> M3["Push(C.Evals, V) (repeatable)"] --> C
   W -- "--leak-dir" --> M4["Push(C.LeakDirs, V) (repeatable)"] --> C
   W -- "--spec-version" --> M5["C.SpecVersion := V"] --> C
@@ -256,9 +254,7 @@ flowchart TD
   S6 -- no --> S7["C.Timeout := N"] --> C
   H0{"Length(Pos2) <> 2 ?"}
   H0 -- yes --> U5([return 'expected RAW OUTDIR, got &lt;n&gt; arguments'; 4.2 #6])
-  H0 -- no --> H1{"(C.Model = '') <> (C.RefTokens = '') ?<br/>(exactly one of the two given)"}
-  H1 -- yes --> U6([return '--model and --ref-tokens go together'; 4.2 #7])
-  H1 -- no --> H2["C.Raw := Pos2[0]<br/>C.OutDir := IncludeTrailingPathDelimiter(Pos2[1])"]
+  H0 -- no --> H2["C.Raw := Pos2[0]<br/>C.OutDir := IncludeTrailingPathDelimiter(Pos2[1])"]
   H2 --> Z([return ''])
 ```
 
@@ -376,20 +372,6 @@ flowchart TD
   D -- no --> E["I := I + 1"] --> C
 ```
 
-### `TokensOf(O, AKey)`
-
-```mermaid
-flowchart TD
-  A([enter]) --> B["Result := ''<br/>A := O.Arrays[AKey]<br/>append IntToStr(A.Integers[I]) + ' ' for each element<br/>(the token array as space-separated integers, trailing space)"] --> Z([return Result])
-```
-
-### `EncodeText(T, AText)`
-
-```mermaid
-flowchart TD
-  A([enter]) --> B["A := T.Encode(AText)<br/>Result := '' — append IntToStr(A[I]) + ' ' for each token<br/>(the same shape as TokensOf, so both sides compare as strings)"] --> Z([return Result])
-```
-
 ### `JsonStr(S)`
 
 ```mermaid
@@ -398,6 +380,12 @@ flowchart TD
 ```
 
 ### `RunDatasetCLI(AArgs, AEnv, AWorkRoot, AOut, AErr)`
+
+Since T28 (2026-12-14) there is no tokenizer check here: `TokensOf`,
+`EncodeText`, the reference-file reading and the options `--model` and
+`--ref-tokens` are gone; the check lives in tch-fpc's `qlora_tokenize
+--check`. The check numbers 4.4 #20 and #21 stay unused.
+
 
 ```mermaid
 flowchart TD
@@ -410,11 +398,7 @@ flowchart TD
   E -- yes --> F["Raw := ReadLines(C.Raw)"]
   F --> G["for each --eval file (in order): LoadEvals — EvalP, EvalS<br/>(a missing file raises 'no file ' + path, 4.3 #2 → handler 7)"]
   G --> H["for each --leak-dir (in order): LoadExamples — Examples<br/>(a missing directory raises 'no leak directory ' + dir, 4.3 #3 → handler 7)"]
-  H --> I{"C.Model <> '' ?<br/>(the pairing made both options present)"}
-  I -- no --> I1["(G and Tok stay nil — the tokenizer check is not run;<br/>the card says 'not run', the facts)"] --> L0
-  I -- yes --> J["G := TGgufFile.Open(C.Model) — T01<br/>Tok := TQwenTokenizer.Create(G) — T05<br/>(their errors pass through, 4.3 #4 → handler 7)"]
-  J --> K["read the reference file C.RefTokens (its missingness: the same 'no file', 4.3 #2 → handler 7):<br/>skip the blank lines; each line a JSON object {id, prompt, answer}<br/>the FIRST line of an id counts: Refs (sorted, dupIgnore)<br/>Refs.Add(id + '=' + line) only when the id is not present yet"]
-  K --> L0["Ids := sorted list; Rejects := list; Reasons := list; Total := 0"]
+  H --> L0["Ids := sorted list; Rejects := list; Reasons := list; Total := 0"]
   L0 --> M{"I <= Raw.Count - 1"}
   M -- no --> SPLIT
   M -- yes --> N{"Trim(Line) = '' ? (a blank line)"}
@@ -443,27 +427,20 @@ flowchart TD
   P13 -- no --> P14["scan Acc in order: the first record with Jaccard(Sh, Acc[J].Sh) >= K_NEAR"]
   P14 --> P15{"a hit?"}
   P15 -- yes --> PP["Reason := 'near-duplicate: ' + Acc[J].Id (4.4 #19)"] --> REJ
-  P15 -- no --> P16{"Reason = '' and Tok <> nil ?<br/>(the tokenizer ran — both options given)"}
-  P16 -- no --> P20
-  P16 -- yes --> P17{"Refs.IndexOfName(R.Id) &lt; 0 ? (no reference line)"}
-  P17 -- yes --> PQ["Reason := 'tokenizer: no reference' (4.4 #20)"] --> REJ
-  P17 -- no --> P18["Ref := the first reference line of the id<br/>{prompt and answer token arrays, in order, special tokens, no BOS}"]
-  P18 --> P19{"TokensOf(Ref, 'prompt') <> EncodeText(Tok, R.Prompt)<br/>or TokensOf(Ref, 'answer') <> EncodeText(Tok, R.Answer) ?"}
-  P19 -- yes --> PR["Reason := 'tokenizer' (4.4 #21)"] --> REJ
-  P19 -- no --> P20["if Reason = '', the VERIFICATION (the slowest, last):<br/>Dir := AWorkRoot + (I + 1) + PathDelim (a directory per record, its 1-based line)<br/>VerifyRecord(R, Dir, C.Timeout, AEnv, Cls, Outcome, Detail) — 3.6<br/>writes main.pas, the unit files, main.expected; runs the verifier<br/>on failure → Reason := 'verify: ' + Outcome (4.4 #22); Cls, Detail out"]
-  P20 --> REJ{"Reason <> '' ? (any of the 22 checks failed)"}
+  P15 -- no --> P20["if Reason = '', the VERIFICATION (the slowest, last):<br/>Dir := AWorkRoot + (I + 1) + PathDelim (a directory per record, its 1-based line)<br/>VerifyRecord(R, Dir, C.Timeout, AEnv, Cls, Outcome, Detail) — 3.6<br/>writes main.pas, the unit files, main.expected; runs the verifier<br/>on failure → Reason := 'verify: ' + Outcome (4.4 #22); Cls, Detail out"]
+  P20 --> REJ{"Reason <> '' ? (any of the checks failed)"}
   REJ -- yes --> RJ["Rejects.Add the JSON line {line: I + 1, id, reason, detail}<br/>(detail: the verifier's when it ran, '' for the earlier checks)<br/>count the reason up to its colon in Reasons<br/>(duplicate-id, which has no colon, counts whole)"] --> Q
   REJ -- no --> RA["O := the line as a JSON object; O.Add('class', Cls); O.Free<br/>append to Acc: Line := O.AsJSON (the raw object plus class)<br/>Id, Dialect, TaskType, Cls (the verifier's class),<br/>Key := SourceKey(R.Blocks), Sh (the sources' shingles), Valid := False"]
   RA --> Q
   Q --> M
   SPLIT["the split, per dialect × task type cell:<br/>Cells := the sorted, unique 'dialect tasktype'<br/>for each cell: its records sorted by SplitKey(C.Seed, Id) (the seed in the key)<br/>the first ValidCount(n, C.ValidPercent) = (n·p + 50) div 100 → Valid := True"]
   SPLIT --> OUT1["NV := 0<br/>for I := 0 to High(Acc) (RAW ORDER):<br/>Valid → Valid.Add(Acc[I].Line), Inc(NV); else Train.Add(Acc[I].Line)<br/>Manifest.Add the JSON line {id, record_md5 (MD5 of the output line),<br/>source_md5 (the source key), class, split (valid/train), spec (C.SpecVersion),<br/>generator (the object, as-is from the raw line)}"]
-  OUT1 --> OUT2["card.md:<br/># Data set card<br/>Raw records &lt;n&gt;. Accepted &lt;a&gt; (train &lt;t&gt;, valid &lt;v&gt;). Rejected &lt;r&gt;. Yield x.x %. (yield = 100·a/Max(Total,1), one decimal)<br/>Specification &lt;spec&gt;. Seed &lt;seed&gt;. Valid &lt;p&gt; % per dialect × task type.<br/>Tokenizer check: 'QwenTokenizer against &lt;the file name of --ref-tokens&gt;' or 'not run'.<br/>| Dialect | Task type | Class | Train | Valid | — one row per cell (class from the cell's records; the train and valid counts)<br/>| Reject reason | Count | — the reasons up to their colon, in NAME order (Reasons.Sort), with the counts"]
+  OUT1 --> OUT2["card.md:<br/># Data set card<br/>Raw records &lt;n&gt;. Accepted &lt;a&gt; (train &lt;t&gt;, valid &lt;v&gt;). Rejected &lt;r&gt;. Yield x.x %. (yield = 100·a/Max(Total,1), one decimal)<br/>Specification &lt;spec&gt;. Seed &lt;seed&gt;. Valid &lt;p&gt; % per dialect × task type.<br/>Tokenizer check: by the training side. (fixed text; the check moved to tch-fpc qlora_tokenize --check, T28, 2026-12-14)<br/>| Dialect | Task type | Class | Train | Valid | — one row per cell (class from the cell's records; the train and valid counts)<br/>| Reject reason | Count | — the reasons up to their colon, in NAME order (Reasons.Sort), with the counts"]
   OUT2 --> OUT3["ForceDirectories(C.OutDir)<br/>write, in this order: train.jsonl, valid.jsonl, manifest.jsonl, rejects.jsonl, card.md"]
   OUT3 --> OK["AOut.Add('&lt;a&gt; of &lt;n&gt; records accepted (train &lt;t&gt;, valid &lt;v&gt;) into &lt;outdir&gt;' — 4.5)<br/>Result := 0"]
   E1 --> EXC
   any raise of F..OUT3 --> EXC["except on E: Exception:<br/>AErr.Add(E.Message) — the message alone (4.3); Result stays 1 (4.3 #2/#3/#4)"]
-  OK --> FIN["finally, in order (every path that entered the try):<br/>Tok.Free; G.Free; Refs.Free; Ids.Free; Cells.Free; Reasons.Free;<br/>Card.Free; Rejects.Free; Manifest.Free; Valid.Free; Train.Free; Raw.Free"]
+  OK --> FIN["finally, in order (every path that entered the try):<br/>Ids.Free; Cells.Free; Reasons.Free;<br/>Card.Free; Rejects.Free; Manifest.Free; Valid.Free; Train.Free; Raw.Free"]
 ```
 
 ## Program `qlora_dataset`

@@ -14,7 +14,7 @@
 #   work/ita/T25/summary.tsv: case, OK|NG, value, limit, note
 # (OK when value <= limit), then the exit codes and the count of stderr
 # lines other than the GPU warnings. Takes about 20 minutes.
-# Usage: QLORA_MODEL=<absolute path of the rehearsal GGUF> tests/ita/T25-run.sh
+# Usage: tests/ita/T25-run.sh (QLORA_MODEL no longer needed since T28)
 # TCH_FPC: the tch-fpc checkout (default ../tch-fpc next to this repository);
 # the old units are built from its history, as before the split (DESIGN 8.21).
 # T25_RESULTS, T25_UNITS, T25_EXTRA_FU are for the harness owner's own check
@@ -23,7 +23,7 @@
 # runs).
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
-M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
+M=${QLORA_MODEL:-}   # unused since T28 (2026-12-14); passed on as before
 # The old units (BASE) are in tch-fpc's history, before the split (DESIGN 8.21).
 TCH=$(cd "${TCH_FPC:-$P/../tch-fpc}" && pwd)
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1

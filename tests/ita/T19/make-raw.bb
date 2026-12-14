@@ -85,7 +85,9 @@
    [(rec "x-output" "objfpc" "write" "Print the answer." [bad-out] "41\n") "verify"]
    [(rec "x-run" "objfpc" "write" "Stop with an exit code." [bad-run] "before\n") "verify"]
    [(rec "x-dialect" "objfpc" "write" "Factorial in the wrong mode." [(str/replace d1 "Factorial(5)" "Factorial(6)")] "720\n") "dialect"]
-   [(rec "x-tokenizer" "objfpc" "write" "Print the word tokens." [tok-src] "tokens\n") "tokenizer"]
+   ;; T28 (2026-12-14): the tokenizer check left qlora_dataset (tch-fpc qlora_tokenize --check);
+   ;; the record was planted only through the reference, so it is accepted now
+   [(rec "x-tokenizer" "objfpc" "write" "Print the word tokens." [tok-src] "tokens\n") "accepted"]
    [(rec "o1" "objfpc" "write" "The same id again." ["program Other;\n{$mode objfpc}{$H+}\nbegin\n  WriteLn('other id');\nend.\n"] "other id\n") "duplicate-id"]
    [(dissoc (rec "x-no-generator" "objfpc" "write" "No generator." [o3] "lacsap\n") :generator) "schema"]
    [(assoc (rec "x-bad-dialect" "objfpc" "write" "Unknown dialect." [o3] "lacsap\n") :dialect "turbo") "schema"]

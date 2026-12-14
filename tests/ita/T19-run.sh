@@ -4,23 +4,23 @@
 # fresh directory outside the project, on the synthetic raw set
 # tests/ita/T19/raw.jsonl (16 good records in four dialects, 17 with
 # planted faults; made by make-raw.bb), with the evaluation tasks
-# eval.jsonl, the example directory examples/, the tokenizer reference
-# ref-tokens.jsonl (the bundled llama-server's /tokenize, one record
-# altered; made by make-ref.bb) and the rehearsal model's tokenizer:
-#   qlora_dataset --model M --ref-tokens ... --eval ... --leak-dir ...
+# eval.jsonl and the example directory examples/:
+#   qlora_dataset --eval ... --leak-dir ...
 #                 --valid-percent 25 raw.jsonl out
 # then tests/ita/T19/check.bb (cases 001-006). Writes
 #   work/ita/T19/summary.tsv: case, OK|NG, value, limit, note
 # (OK when value <= limit), then the exit codes and the count of stderr
 # lines other than the GPU warnings. Takes under a minute.
-# Usage: QLORA_MODEL=<absolute path of the rehearsal GGUF> tests/ita/T19-run.sh
+# Usage: tests/ita/T19-run.sh
+# Since T28 (2026-12-14) no model: the tokenizer check moved to tch-fpc
+# (qlora_tokenize --check); x-tokenizer is accepted (expected.tsv).
+# QLORA_MODEL is ignored (T22, T24 and T25 still pass it).
 # T19_RESULTS, T19_UNITS, T19_EXTRA_FU are for the harness owner's own check
 # against a reference unit; agents leave them unset. With T19_EXTRA_FU the
 # program is built from a copy in T19_UNITS: FPC looks for units next to
 # the main source first, so a build in src/ would take src/'s units.
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
-M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 T=$P/tests/ita/T19
 ids="001 002 003 004 005 006"
@@ -42,10 +42,10 @@ fi
 codes=""
 for n in 1 2; do
   w=$(mktemp -d)
-  cp "$T/raw.jsonl" "$T/eval.jsonl" "$T/ref-tokens.jsonl" "$w/"
+  cp "$T/raw.jsonl" "$T/eval.jsonl" "$w/"
   cp -r "$T/examples" "$w/examples"
   rc=0
-  (cd "$w" && "$U/qlora_dataset" --model "$M" --ref-tokens ref-tokens.jsonl --eval eval.jsonl \
+  (cd "$w" && "$U/qlora_dataset" --eval eval.jsonl \
      --leak-dir examples --valid-percent 25 raw.jsonl out) >> "$R/runs-out.txt" 2>> "$R/errors.txt" || rc=$?
   codes="$codes run$n $rc"
   rm -rf "$R/out$n"

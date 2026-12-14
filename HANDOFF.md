@@ -25,7 +25,8 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | Generator driver | `gen/gen.bb`, families in `gen/family.bb` (tests `bash tests/gen/run.sh`) |
 | Data specification | `data-spec/` (becomes spec-v5); repair hints `data-spec/repair-hints.edn` |
 | Few-shot pool of the new family | `data/mistral/pools/fewshot-spec-v4.jsonl` |
-| Verifier | tch-fpc `samples/qwen-lora/work/bin/T25-eval/qlora_verify` (`--leak-check`) |
+| Verifier | `work/bin/qlora_verify` (`--leak-check`), built by `./build.sh` (until S5: tch-fpc `work/bin/T25-eval/`) |
+| Tokenizer check before training | tch-fpc `qlora_tokenize --check` (T28); not here |
 | Static checker | rawpaco, built from `7524a15` or later |
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
 | Qwen data sets v1–v1.2 (historical, mixed) | `data/qwen/` (since S3) |
@@ -177,15 +178,34 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      - Not wired yet: the data set step runs `check-family` first and stops
        on a hit (8.21). `qlora_dataset` is Pascal; the call belongs in the
        build script of step 7 below.
-   - **S5 next** (in tch-fpc, start here in a new session): tch-fpc removes
-     the moved files, `docs/` gets a pointer, its training scripts use this
-     repository's `qlora_verify`/`qlora_eval`; T28 (tokenizer check to the
-     training side) goes with it. Then T26 and T27 here. Hermes runs only
-     through `tasks/run-task.sh` (profile `pdsft`); push only when the user
-     asks.
-   - In tch-fpc, `samples/qwen-lora/eval/work/verify/` (1 040 files, about
-     512 MB, mostly verifier binaries) is committed (`5748465`). Not copied;
-     `eval/work/` is ignored here. Whether to remove it there: S5.
+   - **S5 and T28 done (2026-12-14)**. In tch-fpc (not pushed): `8d566db`
+     T28, `qlora_tokenize --check REF MODEL DATA...` (a data set against a
+     `/tokenize` reference; v1.2 against its 27B reference 5 055 / 5 055),
+     and `7b71f28` S5 (1 631 moved files removed after comparison with this
+     repository, `eval/work/` too by the user's decision; `samples/qwen-lora/pdsft.sh`
+     and README point here; its reused work scripts read this repository's
+     data sets, `eval/` and `work/bin/` binaries; UT gate there 693/693).
+     Here (T28's second half, user's OK 2026-12-14): `qlora_dataset` lost
+     `--model`/`--ref-tokens` (now unknown options) and the reasons
+     `tokenizer`, `tokenizer: no reference`; the card says `Tokenizer check:
+     by the training side.` `GgufFile`, `GgufQuant`, `QwenTokenizer`, their
+     UT, case tables, fixtures and the T01/T02/T05 documents removed (equal
+     to tch-fpc's). UT-DatasetCli-108 retired, 111 and 112 added (Sonnet
+     sub-agent); T19 ITa: no model any more, `x-tokenizer` now `accepted`
+     (17 of 33). Copied from tch-fpc: the T06 ITa cases and evidence, the
+     result rows of the moved units (`test-results/ut.md`, `ita.md`, new
+     here) and BUG-001/002/003/010/011 (`docs/defects.md`, new here).
+     UT gate 190/190, 100 % lines; ITa gate 43/43 run, 42 OK, 1 NG:
+     ITa-T24-001 (BUG-012: the pre-T25 comparison filter cannot run
+     Oxygene on this host; known since tch-fpc local session 19).
+     v1.2 rebuilt without the check (`work/v12-rebuild/`): `valid.jsonl`
+     identical; one record differs, `unleashed-00345` (raw line 1304) was
+     rejected `verify: wrong-output` (5 503 accepted, 33 rejected; with the
+     check 5 504 and 32), while verified alone it was accepted 3 of 3
+     times; cause to be isolated (切り分け待ち). The card differs only there
+     and in the tokenizer line; `data/qwen/` v1.2 is unchanged.
+     Hermes runs only through `tasks/run-task.sh` (profile `pdsft`); push
+     only when the user asks.
 1. **T26** in `gen/gen.bb`: retrieval few-shot (`GEN_FEWSHOT_POOL`,
    `GEN_FEWSHOT_K` default 2, selection by `features` Jaccard, then topic,
    ties by MD5(job id ‖ record id), never the same job; `generator.fewshot`)
@@ -231,3 +251,6 @@ S3: data sets v1–v1.2 copied into `data/qwen/` (byte-identical), the two
 S4 (T29): the family layer in `gen/gen.bb` (`gen/family.bb`, guard,
 `check-family`, `family`), few-shot file and repair hints moved, 21 tests
 pass. Nothing generated.
+S5 and T28: tch-fpc removed the moved files and got `qlora_tokenize
+--check`; here the builder lost the tokenizer check and the three units
+left. Nothing generated; no record touched.

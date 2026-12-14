@@ -10,14 +10,14 @@
 #   work/ita/T22/summary.tsv: case, OK|NG, value, limit, note
 # (OK when value <= limit), then the exit codes and the count of stderr
 # lines other than the GPU warnings. Takes about a minute.
-# Usage: QLORA_MODEL=<absolute path of the rehearsal GGUF> tests/ita/T22-run.sh
+# Usage: tests/ita/T22-run.sh (QLORA_MODEL no longer needed since T28)
 # T22_RESULTS, T22_UNITS, T22_EXTRA_FU are for the harness owner's own check
 # against a reference unit; agents leave them unset (T22_EXTRA_FU builds
 # qlora_verify from a copy in T22_UNITS and is passed on to the T19 run as
 # T19_EXTRA_FU).
 set -euo pipefail
 P=$(cd "$(dirname "$0")/../.." && pwd)
-M=${QLORA_MODEL:?set QLORA_MODEL to the rehearsal GGUF (absolute path)}
+M=${QLORA_MODEL:-}   # unused since T28 (2026-12-14); passed on as before
 export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
 ids="001 002 003 004 005 006"
 R=${T22_RESULTS:-$P/work/ita/T22}
