@@ -905,16 +905,19 @@ begin
   Result := csOk;
 end;
 
-{ 2.13c (T22) Deletes ADir and everything below it. }
+{ 2.13c (T22) Deletes ADir and everything below it. A symbolic link is
+  deleted as a link, never followed (2026-12-14: without faSymLink,
+  FindFirst reports a link to a directory as a directory, and the old body
+  emptied the link's target). }
 procedure RemoveTree(const ADir: string);
 var
   R: TSearchRec;
 begin
-  if FindFirst(ADir + '/*', faAnyFile or faDirectory, R) = 0 then
+  if FindFirst(ADir + '/*', faAnyFile or faDirectory or faSymLink, R) = 0 then
   begin
     repeat
       if (R.Name <> '.') and (R.Name <> '..') then
-        if (R.Attr and faDirectory) <> 0 then
+        if ((R.Attr and faDirectory) <> 0) and ((R.Attr and faSymLink) = 0) then
           RemoveTree(ADir + '/' + R.Name)
         else
           DeleteFile(ADir + '/' + R.Name);

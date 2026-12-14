@@ -85,7 +85,9 @@ after (if C.After <> '') := JudgeFile(C.After, 'after')   (the same steps)
 
 The work of each reply is in
 `<workroot>/<model>/<line no., 1-based>/`; the verifier's own work dir
-is `<...>/build` (the `DialectVerify` rule, T06).
+is `<...>/build` (the `DialectVerify` rule, T06). `RemoveTree` deletes
+that directory right after `JudgeReply`, and the work root in the
+`finally` of `RunEvalCLI`, also after an error (2026-12-14).
 
 ## 4. Write the report (3.10, 3.11)
 

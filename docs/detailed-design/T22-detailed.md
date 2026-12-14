@@ -202,16 +202,19 @@ source with a 1 ms time limit → `csTimeout`.
 Procedure declaration (already in the skeleton; the body is new, replacing the skeleton's):
 
 ```pascal
-{ 2.13c (T22) Deletes ADir and everything below it. }
+{ 2.13c (T22) Deletes ADir and everything below it. A symbolic link is
+  deleted as a link, never followed (2026-12-14: without faSymLink,
+  FindFirst reports a link to a directory as a directory, and the old body
+  emptied the link's target). }
 procedure RemoveTree(const ADir: string);
 var
   R: TSearchRec;
 begin
-  if FindFirst(ADir + '/*', faAnyFile or faDirectory, R) = 0 then
+  if FindFirst(ADir + '/*', faAnyFile or faDirectory or faSymLink, R) = 0 then
   begin
     repeat
       if (R.Name <> '.') and (R.Name <> '..') then
-        if (R.Attr and faDirectory) <> 0 then
+        if ((R.Attr and faDirectory) <> 0) and ((R.Attr and faSymLink) = 0) then
           RemoveTree(ADir + '/' + R.Name)
         else
           DeleteFile(ADir + '/' + R.Name);
@@ -225,8 +228,14 @@ end;
 - Recursive, bottom-up: subdirectories are deleted first (recursion), files with
   `DeleteFile`, and `ADir` itself last with `RemoveDir` — so the whole tree, however nested, is
   gone and nothing below `ADir`'s parent is touched.
-- Used for exactly one purpose: the Oxygene work directory, called from `VerifyFile` whatever
-  the outcome (§8) — no accumulation of temporary files, not on build failures or timeouts.
+- Used for the Oxygene work directory, called from `VerifyFile` whatever the outcome (§8) — no
+  accumulation of temporary files, not on build failures or timeouts. Since 2026-12-14 also by
+  `RunDatasetCLI` (T19) and `RunEvalCLI` (T20) for each record's / reply's directory and their
+  work root.
+- A symbolic link (`faSymLink` in the search attributes) is deleted with `DeleteFile`, never
+  recursed into: FPC 3.2.2's `FindFirst` without `faSymLink` reports a link to a directory as a
+  directory (measured 2026-12-14), and the old body then emptied the link's target, outside
+  `ADir`. `UT-DialectVerify-440`.
 - `UT-DialectVerify-304`: with files `t/a.txt`, `t/s/b.txt`, `t/s/u/c.txt` (three levels),
   `RemoveTree('.../t')` → `t` is gone and the parent directory is still there.
 

@@ -22,6 +22,7 @@ type
     procedure TestUT_EvalCli_105;
     procedure TestUT_EvalCli_106;
     procedure TestUT_EvalCli_107;
+    procedure TestUT_EvalCli_108;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -406,6 +407,40 @@ begin
   AssertEquals(2, RunCli(['--frob', Tasks, D + 'before.jsonl', D + 'out'], O, E));
   AssertEquals('', O);
   AssertEquals('unknown option --frob'#10 + K_EVAL_USAGE, E);
+end;
+
+{ UT-EvalCli-108: the work root is removed after the run, also after an error }
+procedure TEvalCliTest.TestUT_EvalCli_108;
+var
+  D, Tasks, O, E: string;
+  OL, EL: TStringList;
+begin
+  D := NewDir;
+  Tasks := D + 'tasks.jsonl';
+  SaveLines(Tasks, [TaskLine('a', 'objfpc', '10'#10)]);
+  SaveLines(D + 'before.jsonl', [ReplyLine('a', 1, True, PSum), ReplyLine('a', 2, True, '')]);
+  ForceDirectories(TmpDir + 'work');
+  SaveLines(TmpDir + 'work/stale.txt', ['x']);
+  AssertEquals(0, RunCli([Tasks, D + 'before.jsonl', D + 'out'], O, E));
+  AssertFalse('work root after a run', DirectoryExists(TmpDir + 'work'));
+  ForceDirectories(TmpDir + 'work');
+  SaveLines(TmpDir + 'work/stale.txt', ['x']);
+  AssertEquals(1, RunCli([Tasks, D + 'none.jsonl', D + 'out2'], O, E));
+  AssertEquals('no file ' + D + 'none.jsonl', E);
+  AssertFalse('work root after an error', DirectoryExists(TmpDir + 'work'));
+  ForceDirectories('work/ut/evc-108/w');
+  SaveLines('work/ut/evc-108/w/stale.txt', ['x']);
+  SaveLines(D + 'b1.jsonl', [ReplyLine('a', 1, True, PSum)]);
+  OL := TStringList.Create;
+  EL := TStringList.Create;
+  try
+    AssertEquals(0, RunEvalCLI([Tasks, D + 'b1.jsonl', D + 'out3'], Env, 'work/ut/evc-108/w', OL, EL));
+  finally
+    OL.Free;
+    EL.Free;
+  end;
+  AssertFalse('relative work root after a run', DirectoryExists('work/ut/evc-108/w'));
+  AssertTrue('parent of the relative work root', DirectoryExists('work/ut/evc-108'));
 end;
 
 var

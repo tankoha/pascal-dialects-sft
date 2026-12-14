@@ -303,6 +303,7 @@ begin
           raise Exception.CreateFmt('%s line %d: no task %s', [AFile, I + 1, TJSONObject(D).Get('task', '')]);
         J := JudgeReply(ATasks[K], TJSONObject(D), IncludeTrailingPathDelimiter(AWorkRoot) + AModel +
           PathDelim + IntToStr(I + 1) + PathDelim, ATimeout, AEnv, Outcome);
+        RemoveTree(IncludeTrailingPathDelimiter(AWorkRoot) + AModel + PathDelim + IntToStr(I + 1));  { 2026-12-14 }
         SetLength(Result, N + 1);
         Result[N] := J;
         Inc(N);
@@ -438,6 +439,9 @@ begin
   finally
     Report.Free;
     Results.Free;
+    { 2026-12-14: the work root goes too, also after an error (each
+      reply's directory went right after judging) }
+    RemoveTree(ExcludeTrailingPathDelimiter(AWorkRoot));
   end;
 end;
 

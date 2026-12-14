@@ -189,6 +189,7 @@ type
     procedure TestUT_DialectVerify_437;
     procedure TestUT_DialectVerify_438;
     procedure TestUT_DialectVerify_439;
+    procedure TestUT_DialectVerify_440;
   end;
 
 procedure TTestDialectVerify.WriteTestFile(const APath, AContent: string);
@@ -2649,6 +2650,17 @@ begin
   D := FirstOutDir('work/ut/dv-439/w');
   AssertEquals('"10.0.16"', T25Version(D + '/Bin/Ex.runtimeconfig.json',
     'runtimeOptions.framework.version'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_440;
+begin
+  WriteTestFile('work/ut/dv-440/target/keep.txt', 'k'#10);
+  WriteTestFile('work/ut/dv-440/t/f.txt', 'f'#10);
+  DeleteFile('work/ut/dv-440/t/link');
+  AssertEquals('symlink t/link', 0, fpSymlink(PChar('../target'), PChar('work/ut/dv-440/t/link')));
+  RemoveTree('work/ut/dv-440/t');
+  AssertTrue('t still there', not DirectoryExists('work/ut/dv-440/t'));
+  AssertTrue('link followed: target/keep.txt gone', FileExists('work/ut/dv-440/target/keep.txt'));
 end;
 
 var

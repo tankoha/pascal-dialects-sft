@@ -869,6 +869,7 @@ begin
           raise Exception.CreateFmt('%s line %d: no task %s', [AFile, I + 1, TJSONObject(D).Get('task', '')]);
         J := JudgeReply(ATasks[K], TJSONObject(D), IncludeTrailingPathDelimiter(AWorkRoot) + AModel +
           PathDelim + IntToStr(I + 1) + PathDelim, ATimeout, AEnv, Outcome);
+        RemoveTree(IncludeTrailingPathDelimiter(AWorkRoot) + AModel + PathDelim + IntToStr(I + 1));  { 2026-12-14 }
         SetLength(Result, N + 1);
         Result[N] := J;
         Inc(N);
@@ -891,7 +892,9 @@ reply is appended to `Result` and its TSV line added to `AResults`
 `seed`, `think` as `on`/`off`, `dialect`, the `outcome` (the
 verifier's, or `no-block`, `check-ok`, `check-failed` — 4.4),
 `compiled` and `passed` as `1`/`0`. The per-reply work directory is
-`AWorkRoot + AModel + PathDelim + <line no., 1-based> + PathDelim`.
+`AWorkRoot + AModel + PathDelim + <line no., 1-based> + PathDelim`;
+`RemoveTree` (`DialectVerify`) deletes it right after `JudgeReply`
+(2026-12-14, UT-EvalCli-108).
 The checks in 4.3 order, the first failure raises: the line is a JSON
 object → `<file> line <n>: not a JSON object`; its `task` name is in
 the task list → `<file> line <n>: no task <id>`. A reply of an unknown
@@ -1061,6 +1064,9 @@ begin
   finally
     Report.Free;
     Results.Free;
+    { 2026-12-14: the work root goes too, also after an error (each
+      reply's directory went right after judging) }
+    RemoveTree(ExcludeTrailingPathDelimiter(AWorkRoot));
   end;
 end;
 ```
@@ -1095,7 +1101,8 @@ Step by step (the `AOut`/`AErr` lines as in section 4):
     `n = Length(Bj) + Length(Aj)`; `Result := 0` (4.4).
 11. Any raised `Exception` on the way adds its `Message` to `AErr`
     alone (4.3) and the exit stays **1**; `Report` and `Results` are
-    freed in `finally` on every path.
+    freed in `finally` on every path, and the work root is deleted
+    there with `RemoveTree` (2026-12-14, UT-EvalCli-108).
 
 ## 4. Checks and messages (in this order)
 

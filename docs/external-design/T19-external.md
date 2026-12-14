@@ -100,6 +100,13 @@ A record is accepted when:
 
 Oxygene records: class stays `static-only` (rejected with `verify: static-ok`)
 
+Each record is verified in its own directory under the work root
+`<temp>/qlora-dataset-<pid>`. The directory is removed right after the
+record's verification, and the work root at the end of the run, also
+after an error (exit 1); nothing stays in the temporary directory
+(2026-12-14: a v1.2 run left about 3.6 GB there). A run killed by a
+signal can still leave its work root behind.
+
 ## Split
 
 Records are split into train and validation:

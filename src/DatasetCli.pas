@@ -401,6 +401,7 @@ begin
         if (Reason = '') and not VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
           IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome, Detail) then
           Reason := 'verify: ' + Outcome;
+        RemoveTree(IncludeTrailingPathDelimiter(AWorkRoot) + IntToStr(I + 1));  { 2026-12-14 }
         if Reason <> '' then
         begin
           Rejects.Add(Format('{"line":%d,"id":%s,"reason":%s,"detail":%s}',
@@ -529,6 +530,9 @@ begin
     Valid.Free;
     Train.Free;
     Raw.Free;
+    { 2026-12-14: the work root goes too, also after an error (each
+      record's directory went right after its verification) }
+    RemoveTree(ExcludeTrailingPathDelimiter(AWorkRoot));
   end;
 end;
 

@@ -427,7 +427,7 @@ flowchart TD
   P13 -- no --> P14["scan Acc in order: the first record with Jaccard(Sh, Acc[J].Sh) >= K_NEAR"]
   P14 --> P15{"a hit?"}
   P15 -- yes --> PP["Reason := 'near-duplicate: ' + Acc[J].Id (4.4 #19)"] --> REJ
-  P15 -- no --> P20["if Reason = '', the VERIFICATION (the slowest, last):<br/>Dir := AWorkRoot + (I + 1) + PathDelim (a directory per record, its 1-based line)<br/>VerifyRecord(R, Dir, C.Timeout, AEnv, Cls, Outcome, Detail) — 3.6<br/>writes main.pas, the unit files, main.expected; runs the verifier<br/>on failure → Reason := 'verify: ' + Outcome (4.4 #22); Cls, Detail out"]
+  P15 -- no --> P20["if Reason = '', the VERIFICATION (the slowest, last):<br/>Dir := AWorkRoot + (I + 1) + PathDelim (a directory per record, its 1-based line)<br/>VerifyRecord(R, Dir, C.Timeout, AEnv, Cls, Outcome, Detail) — 3.6<br/>writes main.pas, the unit files, main.expected; runs the verifier<br/>on failure → Reason := 'verify: ' + Outcome (4.4 #22); Cls, Detail out<br/>then RemoveTree(AWorkRoot + (I + 1)): the record's directory goes (2026-12-14)"]
   P20 --> REJ{"Reason <> '' ? (any of the checks failed)"}
   REJ -- yes --> RJ["Rejects.Add the JSON line {line: I + 1, id, reason, detail}<br/>(detail: the verifier's when it ran, '' for the earlier checks)<br/>count the reason up to its colon in Reasons<br/>(duplicate-id, which has no colon, counts whole)"] --> Q
   REJ -- no --> RA["O := the line as a JSON object; O.Add('class', Cls); O.Free<br/>append to Acc: Line := O.AsJSON (the raw object plus class)<br/>Id, Dialect, TaskType, Cls (the verifier's class),<br/>Key := SourceKey(R.Blocks), Sh (the sources' shingles), Valid := False"]
@@ -440,7 +440,7 @@ flowchart TD
   OUT3 --> OK["AOut.Add('&lt;a&gt; of &lt;n&gt; records accepted (train &lt;t&gt;, valid &lt;v&gt;) into &lt;outdir&gt;' — 4.5)<br/>Result := 0"]
   E1 --> EXC
   any raise of F..OUT3 --> EXC["except on E: Exception:<br/>AErr.Add(E.Message) — the message alone (4.3); Result stays 1 (4.3 #2/#3/#4)"]
-  OK --> FIN["finally, in order (every path that entered the try):<br/>Ids.Free; Cells.Free; Reasons.Free;<br/>Card.Free; Rejects.Free; Manifest.Free; Valid.Free; Train.Free; Raw.Free"]
+  OK --> FIN["finally, in order (every path that entered the try):<br/>Ids.Free; Cells.Free; Reasons.Free;<br/>Card.Free; Rejects.Free; Manifest.Free; Valid.Free; Train.Free; Raw.Free;<br/>RemoveTree(AWorkRoot): the work root goes, also after an error (2026-12-14)"]
 ```
 
 ## Program `qlora_dataset`

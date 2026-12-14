@@ -64,6 +64,11 @@ Each reply line:
 - Tables by thinking mode
 - Flips and adoption verdict when both models evaluated
 
+### Temporary Files
+- Work root `<temp>/qlora-eval-<pid>`, one directory per reply
+- Each reply's directory removed after judging; the work root at the end of
+  the run, also after an error (2026-12-14)
+
 ### Adoption Decision
 - The user reads `report.md`
 - Verdict `adopt: yes` / `adopt: no` / `adopt: undecided`

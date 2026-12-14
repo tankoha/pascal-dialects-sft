@@ -213,3 +213,6 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | UT-DatasetCli-110 | OK | | 2026-12-14 | T28: work/ut/DatasetCli_test.run.log, 11 run, 0 errors, 0 failures |
 | UT-DatasetCli-111 | OK | | 2026-12-14 | T28: work/ut/DatasetCli_test.run.log, 11 run, 0 errors, 0 failures |
 | UT-DatasetCli-112 | OK | | 2026-12-14 | T28: work/ut/DatasetCli_test.run.log, 11 run, 0 errors, 0 failures |
+| UT-DatasetCli-113 | OK | | 2026-12-14 | work dirs removed (per record and the root, also after exit 1): work/ut/DatasetCli_test.run.log, 12 run, 0 errors, 0 failures |
+| UT-EvalCli-108 | OK | | 2026-12-14 | work dirs removed (per reply and the root, also after exit 1): work/ut/EvalCli_test.run.log, 8 run, 0 errors, 0 failures |
+| UT-DialectVerify-440 | OK | | 2026-12-14 | RemoveTree does not follow a directory symlink (before the fix: failed, target emptied): work/ut/DialectVerify_test.run.log, 152 run, 0 errors, 0 failures |

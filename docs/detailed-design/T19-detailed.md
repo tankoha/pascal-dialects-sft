@@ -1195,6 +1195,7 @@ begin
         if (Reason = '') and not VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
           IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome, Detail) then
           Reason := 'verify: ' + Outcome;
+        RemoveTree(IncludeTrailingPathDelimiter(AWorkRoot) + IntToStr(I + 1));  { 2026-12-14 }
         if Reason <> '' then
         begin
           Rejects.Add(Format('{"line":%d,"id":%s,"reason":%s,"detail":%s}',
@@ -1323,6 +1324,9 @@ begin
     Valid.Free;
     Train.Free;
     Raw.Free;
+    { 2026-12-14: the work root goes too, also after an error (each
+      record's directory went right after its verification) }
+    RemoveTree(ExcludeTrailingPathDelimiter(AWorkRoot));
   end;
 end;
 ```
@@ -1410,7 +1414,10 @@ skipped and not counted; otherwise `Inc(Total)`, `Detail := ''`,
     the program's `<temp>/qlora-dataset-<pid>` — numbered by the
     record's 1-based line index); when it returns False →
     `verify: <outcome>` (4.4, #22), with `Cls` and the verifier's
-    `Detail` for the reject line.
+    `Detail` for the reject line. Right after it (whatever the
+    outcome, and also when no verification ran),
+    `RemoveTree(<work root>/<line>)` (`DialectVerify`) deletes the
+    record's directory (2026-12-14, UT-DatasetCli-113).
 - **Rejected** — when any `Reason` was set: one line goes to
   `Rejects`, the JSON
   `{"line":<I+1>,"id":<the record's id>,"reason":<the reason>,"detail":<the verifier's detail, '' when the verifier did not run>}`
@@ -1480,7 +1487,10 @@ order)**
   `Cells`, `Reasons`, `Card`, `Rejects`, `Manifest`, `Valid`, `Train`,
   `Raw` — on every path that entered the `try` (freeing a nil
   reference is a no-op, so the usage exits of step 1 — before the
-  `try` — and the early raises of step 3 are covered as well).
+  `try` — and the early raises of step 3 are covered as well). Last,
+  `RemoveTree(ExcludeTrailingPathDelimiter(AWorkRoot))` deletes the
+  work root, also after an error (2026-12-14, UT-DatasetCli-113); a
+  usage exit returns before the `try` and has created nothing.
 
 ## 4. Checks and messages (in this order)
 

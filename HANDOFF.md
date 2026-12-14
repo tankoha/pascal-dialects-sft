@@ -254,3 +254,9 @@ pass. Nothing generated.
 S5 and T28: tch-fpc removed the moved files and got `qlora_tokenize
 --check`; here the builder lost the tokenizer check and the three units
 left. Nothing generated; no record touched.
+Temp clean-up (2026-12-14, user's decision): `qlora_dataset` and
+`qlora_eval` remove each record's / reply's work directory right after it
+and the work root `<temp>/qlora-*-<pid>` at the end, also after exit 1
+(a v1.2 run had left 3.6 GB in `/tmp`); `RemoveTree` no longer follows a
+symbolic link to a directory (it emptied the target). UT gate 193/193,
+100 % lines; ITa T19, T20, T22 OK, no `/tmp/qlora-*` left.

@@ -52,6 +52,11 @@ the card says `Tokenizer check: by the training side.`
 ### Summary
 - `card.md`: Totals, yield, dialect × task type table, reject reasons
 
+### Temporary Files
+- Work root `<temp>/qlora-dataset-<pid>`, one directory per record
+- Each record's directory removed after its verification; the work root at
+  the end of the run, also after an error (2026-12-14)
+
 ## Downstream Consumers
 
 ### TrainData (T15)

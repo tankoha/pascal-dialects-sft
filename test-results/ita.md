@@ -97,3 +97,20 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | ITa-T25-005 | OK |  | 2026-12-14 | 9 FPC lines: value 0, limit 0 (after T28, harness owner's run) |
 | ITa-T25-006 | OK |  | 2026-12-14 | 10 files: value 0, limit 0 (after T28, harness owner's run) |
 | ITa-T25-007 | OK |  | 2026-12-14 | 5 OK of 5: value 0, limit 0 (after T28, harness owner's run) |
+| ITa-T19-001 | OK |  | 2026-12-14 | 33 raw records: outcome (accepted, or the reject reason up to its colon) against the planted one (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T19-002 | OK |  | 2026-12-14 | 5 valid of 17 accepted: the split recomputed per dialect x task type (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T19-003 | OK |  | 2026-12-14 | train and valid records: the raw object plus its class, in raw order (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T19-004 | OK |  | 2026-12-14 | manifest: one line per accepted record with the MD5 of its output line, its split and class (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T19-005 | OK |  | 2026-12-14 | card: totals and reject reasons against rejects.jsonl (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T19-006 | OK |  | 2026-12-14 | a second run from another directory: the five output files byte-identical (count of files that differ): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T20-001 | OK |  | 2026-12-14 | 112 replies: one result line each, in order (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T20-002 | OK |  | 2026-12-14 | outcome, compiled, passed against qlora_verify on the first block and the recomputed checks; 14 passed (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T20-003 | OK |  | 2026-12-14 | 14 table rows of the report recomputed from the judgements (count missing): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T20-004 | OK |  | 2026-12-14 | 12 adoption lines recomputed, sign test included (count missing): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T20-005 | OK |  | 2026-12-14 | a second run from another directory: results.tsv and report.md byte-identical (count of files that differ): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-001 | OK |  | 2026-12-14 | 11 Oxygene files: outcome as planted, class compiled-run (count of mismatches): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-002 | OK |  | 2026-12-14 | details free of the home directory and the work directory (count of lines): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-003 | OK |  | 2026-12-14 | Oxygene work directories left under ~/.cache/qlora-verify by the run (count): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-004 | OK |  | 2026-12-14 | seconds per Oxygene file (build and run): value 0.91, limit 5 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-005 | OK |  | 2026-12-14 | the T19 ITa with this src/: NG cases (6 OK expected): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T22-006 | OK |  | 2026-12-14 | T19's x-oxygene compiled, run and rejected: reason "verify: wrong-output" (1 if not verify: wrong-output): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |

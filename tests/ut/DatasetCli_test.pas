@@ -27,6 +27,7 @@ type
     procedure TestUT_DatasetCli_110;
     procedure TestUT_DatasetCli_111;
     procedure TestUT_DatasetCli_112;
+    procedure TestUT_DatasetCli_113;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -494,6 +495,39 @@ begin
   Card := FileText(Dir + 'o/card.md');
   AssertEquals(True, Pos('Valid: 5 % per dialect × task type. Tokenizer check: by the training side.' + #10, Card) > 0);
   AssertEquals(False, Pos('not run', Card) > 0);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_113;
+var
+  Dir, Out, Err: string;
+  O, E: TStringList;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [Rec('a', 'sum the first 4 numbers', [PSum], PSumOut),
+    Rec('w', 'greet, expecting the wrong text', [PHello], 'wrong' + #10)]);
+  ForceDirectories(TmpDir + 'work');
+  SaveLines(TmpDir + 'work/stale.txt', ['x']);
+  AssertEquals(0, RunCli([Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  AssertEquals('verify: wrong-output', Reasons(Dir + 'o/'));
+  AssertFalse('work root after a run', DirectoryExists(TmpDir + 'work'));
+  ForceDirectories(TmpDir + 'work');
+  SaveLines(TmpDir + 'work/stale.txt', ['x']);
+  AssertEquals(1, RunCli([Dir + 'none.jsonl', Dir + 'o2'], Out, Err));
+  AssertEquals('no raw file ' + Dir + 'none.jsonl', Err);
+  AssertFalse('work root after an error', DirectoryExists(TmpDir + 'work'));
+  ForceDirectories('work/ut/dsc-113/w');
+  SaveLines('work/ut/dsc-113/w/stale.txt', ['x']);
+  SaveLines(Dir + 'raw1.jsonl', [Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  O := TStringList.Create;
+  E := TStringList.Create;
+  try
+    AssertEquals(0, RunDatasetCLI([Dir + 'raw1.jsonl', Dir + 'o3'], Env, 'work/ut/dsc-113/w', O, E));
+  finally
+    O.Free;
+    E.Free;
+  end;
+  AssertFalse('relative work root after a run', DirectoryExists('work/ut/dsc-113/w'));
+  AssertTrue('parent of the relative work root', DirectoryExists('work/ut/dsc-113'));
 end;
 
 var

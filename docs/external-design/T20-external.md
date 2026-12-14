@@ -140,6 +140,12 @@ Written to `OUTDIR`:
    - Table of columns with compiled/passed counts
    - With AFTER: flips and adoption lines
 
+Each reply is judged in its own directory under the work root
+`<temp>/qlora-eval-<pid>`. The directory is removed right after judging,
+and the work root at the end of the run, also after an error (exit 1);
+nothing stays in the temporary directory (2026-12-14). A run killed by a
+signal can still leave its work root behind.
+
 ## Exit Codes
 
 | Code | Meaning |
