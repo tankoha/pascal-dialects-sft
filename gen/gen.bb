@@ -66,6 +66,10 @@
 ;; a repair request; needs a qlora_verify built with T24 or later
 ;; (GEN_LEAK_CHECK=0: off, for an older verifier). The record says
 ;; generator.leak_check.
+;; Repeated runs (T30, 2026-12-15): qlora_verify runs a concurrent program
+;; (for parallel, async, await, lock(, TThread, BeginThread) up to 100
+;; times (its default; gen.bb passes no --repeat); a differing run is
+;; `flaky-output` with detail k/N and gets its own repair request.
 ;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
 ;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
@@ -395,6 +399,15 @@
                   "the heap check found no report.")
                 " Free every object you create (Free in a try..finally block, or an owner that frees it), "
                 "and keep the output unchanged. Return the whole corrected reply.")
+    ;; T30 (2026-12-15): detail "k/N", run k of up to N differed; wording
+    ;; drafted by Devstral (devstral-small-2-64k), the numbers corrected
+    "flaky-output" (str "The program printed the expected output on its first run, but "
+                        (if-let [[_ k n] (re-matches #"(\d+)/(\d+)" (str (:detail v)))]
+                          (str "when it was run again (up to " n " runs), run " k)
+                          "a later run")
+                        " produced different output, exited with a non-zero code, or timed out. "
+                        "This suggests a race condition due to concurrent execution. Ensure all shared state is protected "
+                        "by locks, and that results are printed in a deterministic order. Return the whole corrected reply.")
     "no-sections" "The reply must have exactly the four sections ### prompt, ### answer, ### expected_stdout (with the output inside a ```text fence) and ### features. Return the whole reply again in that format."
     (str "The reply was not accepted (" (:outcome v) " " (:detail v) "). Follow the specification exactly and return the whole corrected reply.")))
 
