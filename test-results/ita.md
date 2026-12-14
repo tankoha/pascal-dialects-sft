@@ -114,3 +114,16 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | ITa-T22-004 | OK |  | 2026-12-14 | seconds per Oxygene file (build and run): value 0.91, limit 5 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
 | ITa-T22-005 | OK |  | 2026-12-14 | the T19 ITa with this src/: NG cases (6 OK expected): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
 | ITa-T22-006 | OK |  | 2026-12-14 | T19's x-oxygene compiled, run and rejected: reason "verify: wrong-output" (1 if not verify: wrong-output): value 0, limit 0 (work dirs removed, run from /tmp; no /tmp/qlora-* left) |
+| ITa-T30-001 | OK | - | 2026-12-15 | flaky (marker, other line on run 2), default: flaky-output 2/100 (flaky-output 2/100 expected): value 0, limit 0 |
+| ITa-T30-002 | OK | - | 2026-12-15 | flaky, --repeat 5: flaky-output 2/5 (flaky-output 2/5 expected): value 0, limit 0 |
+| ITa-T30-003 | OK | - | 2026-12-15 | stable (two TThread workers), default, --repeat 5 and 1: runs not accepted (count): value 0, limit 0 |
+| ITa-T30-004 | OK | - | 2026-12-15 | seq (no marker, other line on run 2): runs not accepted (count; accepted = it ran once): value 0, limit 0 |
+| ITa-T30-005 | OK | - | 2026-12-15 | --repeat 1: lines differing from the filter before T30 (13 lines, T30 and T24 files): value 0, limit 0 |
+| ITa-T30-006 | OK | - | 2026-12-15 | default on the T24 files: lines differing from the filter before T30 (10 lines): value 0, limit 0 |
+| ITa-T30-007 | OK | - | 2026-12-15 | --help with [--repeat N] (exit 0) and --repeat 0, 1001, x refused with the usage line, exit 2 (count of faults): value 0, limit 0 |
+| ITa-T30-008 | OK | - | 2026-12-15 | qlora_dataset, default: rejects = "id":"t30-flaky","reason":"verify: flaky-output","detail":"2/100" ; 2 of 3 records accepted (train 2, valid 0) into /home/joerg/claude-work/pascal-dialects-sft/work/ita/T30/ds-def/: value 0, limit 0 |
+| ITa-T30-009 | OK | - | 2026-12-15 | qlora_dataset --repeat 1: verify rejects (count; t30-seq is a near-duplicate of t30-flaky once that is accepted: "reason":"near-duplicate: t30-flaky" ); 2 of 3 records accepted (train 2, valid 0) into /home/joerg/claude-work/pascal-dialects-sft/work/ita/T30/ds-rep1/: value 0, limit 0 |
+| ITa-T30-010 | OK | - | 2026-12-15 | the 12 v1.2 records, default: flaky-output 5 of 12, other rejects 1; 6 of 12 records accepted (train 6, valid 0) into /home/joerg/claude-work/pascal-dialects-sft/work/ita/T30/ds12/ (reported, not an oracle): value 0, limit 0 |
+| ITa-T30-011 | OK | - | 2026-12-15 | the T19 ITa with this src/: NG cases: value 0, limit 0 |
+| ITa-T30-012 | OK | - | 2026-12-15 | the T20 ITa with this src/: NG cases: value 0, limit 0 |
+| ITa-T30 (driver) | OK | - | 2026-12-15 | summary.tsv tail: exit codes: def 1 rep5 1 rep1 0 old30 0 old24 1 rep1-24 1 def24 1 help 0 bad0 2 bad1001 2 badx 2 ds-def 0 ds-rep1 0 ds12 0 t19 0 t20 0 (the planted faults of the T30/T24 directories give 1, expected); 0 stderr lines (work/ita/T30/errors.txt). Case 010 rejects: 00261 flaky 7/100, 00345 wrong-output (first run), 00568 flaky 4/100, 00868 flaky 93/100, 00076 flaky 39/100, 00784 flaky 42/100 |

@@ -46,6 +46,7 @@ qlora_verify [--dialect D] [--timeout SECONDS] PATH...
 - `PATH` is a file or directory. In a directory, all `*.pas` and `*.dpr` files are verified recursively.
 - `--dialect D` forces the dialect for every file: `objfpc`, `fpc-delphi`, `unleashed`, `delphi`, or `oxygene`. Without it, the dialect is detected.
 - `--timeout SECONDS` overrides the time limit per program (default 10 s).
+- Later options: `--leak-check` (T24, `T24-external.md`), `--repeat N` (T30, `T30-external.md`: a concurrent program runs up to N times, default 100; a differing run gives `flaky-output`).
 - Exit codes: 0 if every file is `accepted`, `static-ok`, or `skipped`; 1 otherwise; 2 for usage errors.
 
 ### Compilers and Environment Variables

@@ -24,6 +24,7 @@ Options (in order of parsing, all optional):
 - `--valid-percent P`: validation percentage 0–100 (default: 5)
 - `--timeout S`: verification timeout per record in seconds, 1–3600 (default: 10)
 - `--spec-version V`: specification version string (default: `v1`)
+- `--repeat N`: most runs of a concurrent record, 1–1000 (default: 100); a differing run rejects it as `verify: flaky-output` (T30, `T30-external.md`)
 
 Defaults:
 - Seed: 1

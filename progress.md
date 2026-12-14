@@ -21,7 +21,7 @@ leak-checked, and statically checked by rawpaco. Five dialects, one at a time.
 | Split into `pascal-dialects-sft` (S1–S5, T28, T29) | **S1–S4 done** (2026-12-14: copied, builds; UT, ITa, M5 and v1.2 the same as tch-fpc; data sets v1–v1.2 in `data/qwen/`, byte-identical; `family.edn` for `qwen` and `mistral`; S4 = T29, the family guard in `gen.bb`, 21 tests pass); **S5 and T28 done** (2026-12-14: tch-fpc `8d566db`, `7b71f28`; here the tokenizer check and `GgufFile`, `GgufQuant`, `QwenTokenizer` left; UT gate 190/190, ITa 42 OK + 1 NG with BUG-012). Next T26, T27. All decided (user, 2026-12-13) | tch-fpc DESIGN 8.21 |
 | T26 retrieval few-shot, `pool` command | not started | |
 | T27 rawpaco in the driver | not started | |
-| T30 repeated runs of concurrent programs in the verifier (`--repeat N`, `flaky-output`) | not started; added 2026-12-15 after 12 v1.2 train records gave varying output | user, 2026-12-15; tch-fpc DESIGN 8.18, 8.21 |
+| T30 repeated runs of concurrent programs in the verifier (`--repeat N`, `flaky-output`) | **done** (2026-12-15, written by Claude directly; not committed): `DialectVerify` (`IsConcurrentSource`, `VerifyFile` with `ARepeat`, `--repeat`), `DatasetCli` (`--repeat`, `verify: flaky-output`); UT gate 207/207, line coverage 100 %; ITa-T30 12/12 OK (the 12 v1.2 records with the default: 5 `flaky-output`, 1 `wrong-output`); ITa gate 55/55, 54 OK + 1 NG (BUG-012). Added 2026-12-15 after 12 v1.2 records (11 train, 1 valid) gave varying output | user, 2026-12-15; tch-fpc DESIGN 8.18, 8.21 |
 | data-spec spec-v5 | not started | |
 | Stage 0: Unleashed seed pool (Mistral Large 3) | not started | target about 60–80 records |
 | Stage 1: Unleashed pilot (devstral, 20 jobs) | not started | baseline 9/20 (`pilot-devstral-hint`) |

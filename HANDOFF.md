@@ -214,7 +214,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      v1.2 (`work/par-scan/`, built as the verifier does, run 1000 times
      each, 4 at a time, stdout and stderr through a pipe as the verifier's
      `poUsePipes`/`poStderrToOutPut`): 12 gave output other than
-     `expected_stdout` at least once, all in train. Parallel: 00261 (69),
+     `expected_stdout` at least once, 11 in train and `unleashed-01203-fix` in valid (corrected 2026-12-15; written "all in train" before). Parallel: 00261 (69),
      00345 (62), 00568 (40), 01677 (10), 00868 (7), 00076, 00712 (5 each),
      00004, 00004-fix, 00784 (4 each); async: 01203-fix (5), 01203 (3).
      The outputs differ between runs (order, totals, counts, a state name);
@@ -241,6 +241,11 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    default 100); a differing output is `flaky-output`. Needed before any
    data set is built (step 7). Then data-spec → spec-v5 (README, spec.md
    section 8, and `verify: flaky-output`).
+   **Done 2026-12-15** (not committed): docs `T30-*`, ITa `tests/ita/T30-run.sh`
+   (12/12 OK; the 12 v1.2 records with the default: 00261, 00568, 00868,
+   00076, 00784 `flaky-output`, 00345 `wrong-output` on its first run, 6
+   accepted). Open: spec-v5; gen.bb has no repair message of its own for
+   `flaky-output` (it gets the general one; prompt text is the user's).
 4. **Stage 0**: plan Unleashed jobs for Mistral Large 3 that cover the pool
    target (each of the 8 Unleashed features in ≥ 5 records, each topic ≥ 2,
    write/extend/convert/unit present; about 60–80 records), leak check on;

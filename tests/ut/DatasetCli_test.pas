@@ -28,6 +28,10 @@ type
     procedure TestUT_DatasetCli_111;
     procedure TestUT_DatasetCli_112;
     procedure TestUT_DatasetCli_113;
+    procedure TestUT_DatasetCli_114;
+    procedure TestUT_DatasetCli_115;
+    procedure TestUT_DatasetCli_116;
+    procedure TestUT_DatasetCli_117;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -528,6 +532,126 @@ begin
   end;
   AssertFalse('relative work root after a run', DirectoryExists('work/ut/dsc-113/w'));
   AssertTrue('parent of the relative work root', DirectoryExists('work/ut/dsc-113'));
+end;
+
+{ ---- T30: repeated runs (rows UT-DatasetCli-114..117) ---- }
+
+const
+  { keeps a counter in its working directory, prints `bad` on its second run }
+  PCountBody = 'var F: Text; N: Integer;' + #10 + 'begin' + #10 + '  N := 0;' + #10 +
+    '  if FileExists(''count'') then' + #10 + '  begin' + #10 +
+    '    AssignFile(F, ''count''); Reset(F); ReadLn(F, N); CloseFile(F);' + #10 + '  end;' + #10 +
+    '  Inc(N);' + #10 + '  AssignFile(F, ''count''); Rewrite(F); WriteLn(F, N); CloseFile(F);' + #10 +
+    '  if N = 2 then WriteLn(''bad'') else WriteLn(''ok'');' + #10 + 'end.' + #10;
+  PCountF = 'program CountF;' + #10 + '{$mode objfpc}{$H+}' + #10 + '{ for parallel }' + #10 +
+    'uses SysUtils;' + #10 + PCountBody;
+  PCountS = 'program CountS;' + #10 + '{$mode objfpc}{$H+}' + #10 + 'uses SysUtils;' + #10 + PCountBody;
+  PCountU = 'program CountU;' + #10 + '{$mode objfpc}{$H+}' + #10 + 'uses SysUtils, MarkU;' + #10 + PCountBody;
+  UMark = 'unit MarkU;' + #10 + '{$mode objfpc}{$H+}' + #10 + '{ async }' + #10 + 'interface' + #10 +
+    'implementation' + #10 + 'end.' + #10;
+
+{ one record in its own raw file, RunDatasetCLI with AArgs before RAW OUTDIR;
+  the reasons and the details of rejects.jsonl as 'reason=detail' joined by '|' }
+function OneRec(const ARec: string; const AArgs: array of string): string;
+var
+  Dir, Out, Err: string;
+  A: array of string;
+  I: Integer;
+  L: TStringList;
+  O: TJSONObject;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [ARec]);
+  SetLength(A, Length(AArgs) + 2);
+  for I := 0 to High(AArgs) do
+    A[I] := AArgs[I];
+  A[High(A) - 1] := Dir + 'raw.jsonl';
+  A[High(A)] := Dir + 'o';
+  if RunCli(A, Out, Err) <> 0 then
+    Exit('exit<>0: ' + Err);
+  Result := '';
+  L := TStringList.Create;
+  try
+    L.LoadFromFile(Dir + 'o/rejects.jsonl');
+    for I := 0 to L.Count - 1 do
+    begin
+      O := GetJSON(L[I], False) as TJSONObject;
+      try
+        if I > 0 then
+          Result := Result + '|';
+        Result := Result + O.Strings['reason'] + '=' + O.Strings['detail'];
+      finally
+        O.Free;
+      end;
+    end;
+  finally
+    L.Free;
+  end;
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_114;
+var
+  C: TDatasetConfig;
+begin
+  C := DefaultDatasetConfig;
+  AssertEquals(100, K_DEFAULT_REPEAT);
+  AssertEquals(K_DEFAULT_REPEAT, C.Repeats);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_115;
+var
+  C: TDatasetConfig;
+begin
+  AssertEquals('', ParseDatasetArgs(['--repeat', '3', 'r', 'o'], C));
+  AssertEquals(3, C.Repeats);
+  AssertEquals('', ParseDatasetArgs(['--repeat', '1', 'r', 'o'], C));
+  AssertEquals(1, C.Repeats);
+  AssertEquals('', ParseDatasetArgs(['--repeat', '1000', 'r', 'o'], C));
+  AssertEquals(1000, C.Repeats);
+  AssertEquals('--repeat: an integer in 1..1000, got "0"', ParseDatasetArgs(['--repeat', '0', 'r', 'o'], C));
+  AssertEquals('--repeat: an integer in 1..1000, got "1001"', ParseDatasetArgs(['--repeat', '1001', 'r', 'o'], C));
+  AssertEquals('--repeat: an integer in 1..1000, got "x"', ParseDatasetArgs(['--repeat', 'x', 'r', 'o'], C));
+  AssertEquals('--repeat: an integer in 1..1000, got "-2"', ParseDatasetArgs(['--repeat', '-2', 'r', 'o'], C));
+  AssertEquals('--repeat: value missing', ParseDatasetArgs(['r', 'o', '--repeat'], C));
+  AssertEquals('unknown option --REPEAT', ParseDatasetArgs(['--REPEAT', '3', 'r', 'o'], C));
+  AssertEquals('', ParseDatasetArgs(['--repeat', '2', '--repeat', '5', 'r', 'o'], C));
+  AssertEquals(5, C.Repeats);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_116;
+var
+  F, S, U, Dir, Out, Err, Card: string;
+begin
+  F := Rec('f', 'count the runs, marked parallel', [PCountF], 'ok' + #10);
+  S := Rec('s', 'count the runs', [PCountS], 'ok' + #10);
+  U := Rec('u', 'count the runs with a marked unit', [UMark, PCountU], 'ok' + #10);
+  AssertEquals('verify: flaky-output=2/3', OneRec(F, ['--repeat', '3']));
+  AssertEquals('', OneRec(S, ['--repeat', '3']));
+  AssertEquals('verify: flaky-output=2/3', OneRec(U, ['--repeat', '3']));
+  AssertEquals('verify: flaky-output=2/100', OneRec(F, []));
+  AssertEquals('', OneRec(S, []));
+  AssertEquals('verify: flaky-output=2/100', OneRec(U, []));
+  AssertEquals('', OneRec(F, ['--repeat', '1']));
+  AssertEquals('', OneRec(S, ['--repeat', '1']));
+  AssertEquals('', OneRec(U, ['--repeat', '1']));
+  { the card counts the rejects under `verify` (f and u are not near each other: different
+    programs and one has a unit) }
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [F, U, Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  AssertEquals(0, RunCli(['--repeat', '3', Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  Card := FileText(Dir + 'o/card.md');
+  AssertEquals(Card, True, Pos('| verify | 2 |', Card) > 0);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_117;
+var
+  R: TRawRecord;
+  Cls, Outcome, Detail: string;
+begin
+  R := RawRec('f', [PCountF], 'ok' + #10);
+  AssertTrue(VerifyRecord(R, NewDir(), 10, Env, Cls, Outcome, Detail));
+  AssertEquals('accepted', Outcome);
+  AssertEquals('compiled-run', Cls);
 end;
 
 var

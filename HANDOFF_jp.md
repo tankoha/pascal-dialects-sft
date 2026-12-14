@@ -153,7 +153,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      （レコードには触れていない）。
      v1.2 の `unleashed.parallel`（185 件）と `unleashed.async`（198 件）の全件（`work/par-scan/`、検証器と同じビルド、
      各 1000 回、4 並列、標準出力と標準エラーは検証器の `poUsePipes`/`poStderrToOutPut` と同じくパイプ）：12 件が
-     少なくとも 1 回 `expected_stdout` と違う出力を出した。すべて train。parallel：00261（69 回）、00345（62）、
+     少なくとも 1 回 `expected_stdout` と違う出力を出した。11 件は train、`unleashed-01203-fix` は valid（2026-12-15 訂正。以前は「すべて train」と書いていた）。parallel：00261（69 回）、00345（62）、
      00568（40）、01677（10）、00868（7）、00076、00712（各 5）、00004、00004-fix、00784（各 4）。async：01203-fix（5）、
      01203（3）。出力は実行ごとに変わる（順序、合計、件数、状態名）。00261 は反復の間で大域変数 `EqPos` と `P` を
      共有している（`role=min` のような値）。コードを読んだのは 00345 と 00261 だけ。標準出力をファイルにすると、
@@ -171,6 +171,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    `await`、`lock(`、`TThread`、`BeginThread` のどれか）を最大 N 回実行する（`--repeat N`、既定 100）。出力が違えば
    `flaky-output`。データセットを組む前（手順 7）に要る。その後 data-spec を spec-v5 に（README、spec.md の 8 節、
    `verify: flaky-output`）。
+   **2026-12-15 完了**（未コミット）：文書 `T30-*`、ITa `tests/ita/T30-run.sh`（12/12 OK。v1.2 の 12 件を既定で：
+   00261、00568、00868、00076、00784 が `flaky-output`、00345 は 1 回目で `wrong-output`、6 件は受理）。残り：spec-v5。
+   gen.bb には `flaky-output` 専用の修正依頼文がない（一般の文になる。プロンプトの文は利用者の担当）。
 4. **段階 0**：プールの目標（Unleashed の 8 機能がそれぞれ 5 件以上、各話題 2 件以上、
    write/extend/convert/unit がそろう。約 60〜80 件）を網羅する Unleashed のジョブを Mistral Large 3 向けに組み、
    リーク検査付きで実行し、`pool` でプールのファイルを作る。プールに入れるのは rawpaco の指摘がないものだけ。

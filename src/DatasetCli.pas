@@ -5,7 +5,11 @@
   dialect × task type, and writes the records, the manifest, the rejects
   and the card.
   Interface by the harness owner (tasks/T19-facts.md); the bodies are
-  written in T19b2. }
+  written in T19b2.
+  T30 (docs/detailed-design/T30-detailed.md): --repeat N, a record with a
+  marker of a concurrent program in any block is verified with up to N
+  runs (DialectVerify.IsConcurrentSource); a differing run rejects it as
+  `verify: flaky-output`. }
 unit DatasetCli;
 
 {$mode objfpc}{$H+}
@@ -26,6 +30,7 @@ type
     Seed: Int64;
     ValidPercent, Timeout: Integer;
     SpecVersion: string;
+    Repeats: Integer;             { T30 }
   end;
 
   { A text the leak check compares with: its name and shingles. }
@@ -35,12 +40,14 @@ type
   end;
   TLeakTexts = array of TLeakText;
 
-{ Seed 1, ValidPercent 5, Timeout 10, SpecVersion 'v1', the rest empty. }
+{ Seed 1, ValidPercent 5, Timeout 10, SpecVersion 'v1', Repeats
+  K_DEFAULT_REPEAT (T30), the rest empty. }
 function DefaultDatasetConfig: TDatasetConfig;
 
 { '' or the usage error. Options: --eval F
   (repeatable), --leak-dir D (repeatable), --seed N, --valid-percent P
-  (0..100), --timeout S (1..3600), --spec-version V; then RAW OUTDIR. }
+  (0..100), --timeout S (1..3600), --spec-version V, --repeat N (1..1000,
+  T30); then RAW OUTDIR. }
 function ParseDatasetArgs(const AArgs: array of string; out C: TDatasetConfig): string;
 
 { The program block of ABlocks: the first whose normalised text does not
@@ -57,7 +64,12 @@ function UnitNameOf(const ABlock: string): string;
   the outcome is 'accepted', the class compiled-run or fpc-approx and the
   program block demands no compile error. AClass gets the class. }
 function VerifyRecord(const R: TRawRecord; const ADir: string; ATimeout: Integer;
-  const AEnv: TEnvRec; out AClass, AOutcome, ADetail: string): Boolean;
+  const AEnv: TEnvRec; out AClass, AOutcome, ADetail: string): Boolean; overload;
+
+{ T30: the same with up to ARepeat runs when a block of R has a marker of a
+  concurrent program (IsConcurrentSource); the form above runs once. }
+function VerifyRecord(const R: TRawRecord; const ADir: string; ATimeout, ARepeat: Integer;
+  const AEnv: TEnvRec; out AClass, AOutcome, ADetail: string): Boolean; overload;
 
 { AOut / AErr caller-owned; AWorkRoot: where the verifier works; the
   result is the exit code (0 done, 1 error, 2 usage). }
@@ -73,6 +85,7 @@ begin
   Result.ValidPercent := 5;
   Result.Timeout := 10;
   Result.SpecVersion := 'v1';
+  Result.Repeats := K_DEFAULT_REPEAT;
 end;
 
 procedure Push(var A: TStringArray; const S: string);
@@ -95,7 +108,8 @@ begin
   begin
     A := AArgs[I];
     if (A = '--eval') or (A = '--leak-dir') or
-       (A = '--seed') or (A = '--valid-percent') or (A = '--timeout') or (A = '--spec-version') then
+       (A = '--seed') or (A = '--valid-percent') or (A = '--timeout') or (A = '--spec-version') or
+       (A = '--repeat') then
     begin
       if I = High(AArgs) then
         Exit(A + ': value missing');
@@ -118,6 +132,12 @@ begin
           if (N < 0) or (N > 100) then
             Exit(Format('--valid-percent: an integer in 0..100, got "%s"', [V]));
           C.ValidPercent := N;
+        end
+        else if A = '--repeat' then
+        begin
+          if (N < 1) or (N > K_REPEAT_MAX) then
+            Exit(Format('--repeat: an integer in 1..%d, got "%s"', [K_REPEAT_MAX, V]));
+          C.Repeats := N;
         end
         else
         begin
@@ -183,8 +203,14 @@ end;
 
 function VerifyRecord(const R: TRawRecord; const ADir: string; ATimeout: Integer;
   const AEnv: TEnvRec; out AClass, AOutcome, ADetail: string): Boolean;
+begin
+  Result := VerifyRecord(R, ADir, ATimeout, 1, AEnv, AClass, AOutcome, ADetail);
+end;
+
+function VerifyRecord(const R: TRawRecord; const ADir: string; ATimeout, ARepeat: Integer;
+  const AEnv: TEnvRec; out AClass, AOutcome, ADetail: string): Boolean;
 var
-  M, I: Integer;
+  M, I, Rep: Integer;
   Line: TStringArray;
   OK: Boolean;
 begin
@@ -196,7 +222,12 @@ begin
     else
       SaveText(ADir + UnitNameOf(R.Blocks[I]) + '.pas', R.Blocks[I]);
   SaveText(ADir + 'main.expected', R.Expected);
-  Line := VerifyFile(ADir + 'main.pas', R.Dialect, ATimeout, AEnv, ADir + 'build', OK).Split([#9]);
+  Rep := 1;
+  for I := 0 to High(R.Blocks) do
+    if IsConcurrentSource(R.Blocks[I]) then
+      Rep := ARepeat;
+  Line := VerifyFile(ADir + 'main.pas', R.Dialect, ATimeout, AEnv, ADir + 'build', False,
+    Rep, OK).Split([#9]);
   AClass := Line[2];
   AOutcome := Line[3];
   ADetail := Line[4];
@@ -399,7 +430,7 @@ begin
               Break;
             end;
         if (Reason = '') and not VerifyRecord(R, IncludeTrailingPathDelimiter(AWorkRoot) +
-          IntToStr(I + 1) + PathDelim, C.Timeout, AEnv, Cls, Outcome, Detail) then
+          IntToStr(I + 1) + PathDelim, C.Timeout, C.Repeats, AEnv, Cls, Outcome, Detail) then
           Reason := 'verify: ' + Outcome;
         RemoveTree(IncludeTrailingPathDelimiter(AWorkRoot) + IntToStr(I + 1));  { 2026-12-14 }
         if Reason <> '' then

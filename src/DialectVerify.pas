@@ -19,7 +19,11 @@
     CompileStep and VerifyFile)
   - T25 (docs/detailed-design/T25-detailed.md): PinRuntimeConfig rewrites the
     framework version A.B.C to A.B.0 in the Oxygene Bin/Ex.runtimeconfig.json
-    before the run }
+    before the run
+  - T30 (docs/detailed-design/T30-detailed.md): a concurrent program
+    whose first run is accepted runs again up to N - 1 times (--repeat N);
+    a differing run gives the outcome flaky-output (IsConcurrentSource,
+    the eight-argument VerifyFile) }
 unit DialectVerify;
 
 {$mode objfpc}{$H+}
@@ -50,6 +54,10 @@ const
   OUT_STATIC_REJECT = 'static-reject';
   OUT_SKIPPED = 'skipped';
   OUT_LEAK = 'leak';
+  OUT_FLAKY = 'flaky-output';
+  { T30: runs of a concurrent program by default (qlora_verify, qlora_dataset) }
+  K_DEFAULT_REPEAT = 100;
+  K_REPEAT_MAX = 1000;
   K_DEFAULT_TIMEOUT_S = 10;
   K_DETAIL_MAX = 200;
   K_OUT_MAX = 10 * 1024;
@@ -76,7 +84,7 @@ const
     '  </ItemGroup>' + #10 +
     '  <Import Project="$(MSBuildExtensionsPath)\RemObjects Software\Elements\RemObjects.Elements.Echoes.targets" />' + #10 +
     '</Project>' + #10;
-  K_USAGE = 'usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] PATH...';
+  K_USAGE = 'usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] [--repeat N] PATH...';
 
 type
   TEnvRec = record
@@ -122,6 +130,10 @@ function VerifyFile(ASrcName, AForcedDialect: string; ATimeoutSec: Integer;
 function VerifyFile(ASrcName, AForcedDialect: string; ATimeoutSec: Integer;
   const AEnv: TEnvRec; AWorkRoot: string; ALeakCheck: Boolean;
   out AOK: Boolean): string; overload;
+function VerifyFile(ASrcName, AForcedDialect: string; ATimeoutSec: Integer;
+  const AEnv: TEnvRec; AWorkRoot: string; ALeakCheck: Boolean; ARepeat: Integer;
+  out AOK: Boolean): string; overload;
+function IsConcurrentSource(const AText: string): Boolean;
 function CollectPascalFiles(APath: string; out AFiles: TStringArray): Boolean;
 function VerifyMain(AArgs: array of string; AWorkRoot: string; const AEnv: TEnvRec;
   out ALines: TStringArray; out AExitCode: Integer): Boolean;
@@ -1055,15 +1067,60 @@ end;
 function VerifyFile(ASrcName, AForcedDialect: string; ATimeoutSec: Integer;
   const AEnv: TEnvRec; AWorkRoot: string; ALeakCheck: Boolean;
   out AOK: Boolean): string;
+begin
+  Result := VerifyFile(ASrcName, AForcedDialect, ATimeoutSec, AEnv, AWorkRoot,
+    ALeakCheck, 1, AOK);
+end;
+
+{ T30 2.2 True when the text has a marker of a concurrent program: `for
+  parallel` (any white space between the words), `async`, `await`, `lock(`
+  or `lock (`, `tthread`, `beginthread`; case is ignored. Comments and
+  strings count too: a false hit only costs runs. }
+function IsConcurrentSource(const AText: string): Boolean;
+var
+  T: string;
+  I: Integer;
+begin
+  T := LowerCase(AText);
+  for I := 1 to Length(T) do
+    if T[I] in [#9, #10, #13] then
+      T[I] := ' ';
+  while Pos('  ', T) > 0 do
+    T := StringReplace(T, '  ', ' ', [rfReplaceAll]);
+  Result := (Pos('for parallel', T) > 0) or (Pos('async', T) > 0) or
+    (Pos('await', T) > 0) or (Pos('lock(', T) > 0) or (Pos('lock (', T) > 0) or
+    (Pos('tthread', T) > 0) or (Pos('beginthread', T) > 0);
+end;
+
+{ T30 2.3: ARepeat is the most runs of a program whose first run is
+  accepted (the caller decides, IsConcurrentSource); 1 or less is one run,
+  as before T30. A later run that does not give the expected output with
+  exit code 0 in time gives OUT_FLAKY, detail `k/N` (k the first such run,
+  N = ARepeat); the runs stop there. }
+function VerifyFile(ASrcName, AForcedDialect: string; ATimeoutSec: Integer;
+  const AEnv: TEnvRec; AWorkRoot: string; ALeakCheck: Boolean; ARepeat: Integer;
+  out AOK: Boolean): string;
 var
   Dialect, Comp, CClass, Text, Pitfall, Log, ExePath, RunOut, ExpText: string;
   HeapEnv: string;
   LogPath: string;
-  Code: Integer;
+  Code, K: Integer;
   TimedOut, Ran: Boolean;
   State: TCompileState;
   W, Outcome, Detail: string;
   Leak: Boolean;
+
+  { one run of the built program in W (T30: the body of the run before T30) }
+  function RunOnce: Boolean;
+  begin
+    if Dialect = D_OXYGENE then
+      Result := RunLimited(Comp, ['run', '--command=/app/dotnet/dotnet', AEnv.Elements,
+        'Bin/Ex.dll'], W, ATimeoutSec * 1000, RunOut, Code, TimedOut)
+    else
+      Result := RunLimitedEnv(ExePath, [], W, HeapEnv, ATimeoutSec * 1000,
+        RunOut, Code, TimedOut);
+  end;
+
 begin
   { the source must exist (CLI checks the path); a missing file flows
     through as empty text and is classified, never raised }
@@ -1077,6 +1134,7 @@ begin
   { T24: .NET frees memory itself, the option is ignored for Oxygene }
   Leak := ALeakCheck and (Dialect <> D_OXYGENE);
   LogPath := '';
+  HeapEnv := '';
   { fresh out dir <workroot>/<n>, n unique per call (salt + per-process
     sequence), so a rerun never collides with a stale directory }
   GVerifySeq := GVerifySeq + 1;
@@ -1132,25 +1190,19 @@ begin
         exec path below stays valid. Fixing the inherited-cwd default meant
         test 106's fixture now logs to an absolute path (see its notes). }
       if Dialect = D_OXYGENE then
-      begin
         { T25: the flatpak has an older .NET patch than the host packs EBuild
           used; A.B.C becomes A.B.0 so the runtime rolls forward to it }
-        PinRuntimeConfig(W + '/Bin/Ex.runtimeconfig.json');
-        Ran := RunLimited(Comp, ['run', '--command=/app/dotnet/dotnet', AEnv.Elements,
-          'Bin/Ex.dll'], W, ATimeoutSec * 1000, RunOut, Code, TimedOut);
-      end
+        PinRuntimeConfig(W + '/Bin/Ex.runtimeconfig.json')
       else
       begin
         { T24: the report goes to a file in <out>, never to the output; an
           absolute path, because the program runs with <out> as its
           working directory }
-        HeapEnv := '';
         LogPath := ExpandFileName(W) + '/heaptrc.log';
         if Leak then
           HeapEnv := 'HEAPTRC=log=' + LogPath;
-        Ran := RunLimitedEnv(ExePath, [], W, HeapEnv, ATimeoutSec * 1000,
-          RunOut, Code, TimedOut);
       end;
+      Ran := RunOnce;
       if Ran and TimedOut then
       begin
         Outcome := OUT_TIMEOUT;
@@ -1170,6 +1222,17 @@ begin
           Outcome := OUT_ACCEPTED;
           if Leak then
             Outcome := LeakVerdict(LogPath, Detail);  { T24: comes last }
+          { T30: the further runs, with the same environment and directory }
+          K := 2;
+          while (Outcome = OUT_ACCEPTED) and (K <= ARepeat) do
+          begin
+            if not (RunOnce and not TimedOut and (Code = 0) and (RunOut = ExpText)) then
+            begin
+              Outcome := OUT_FLAKY;
+              Detail := IntToStr(K) + '/' + IntToStr(ARepeat);
+            end;
+            Inc(K);
+          end;
         end
         else if ReadTextFile(ExpectedPathFor(ASrcName), ExpText) then
           Outcome := OUT_WRONG_OUT
@@ -1269,9 +1332,9 @@ var
   I, N, J, Val: Integer;
   A: string;
   Dialect: string;
-  Timeout: Integer;
+  Timeout, Rep: Integer;
   Paths, Files, Lines: TStringArray;
-  F, Line: string;
+  F, Line, Src: string;
   AllGood, OK, Leak: Boolean;
 begin
   ALines := [];
@@ -1279,6 +1342,7 @@ begin
   Dialect := '';
   Timeout := K_DEFAULT_TIMEOUT_S;
   Leak := False;
+  Rep := K_DEFAULT_REPEAT;
   Paths := [];
   N := Length(AArgs);
   I := 0;
@@ -1327,6 +1391,17 @@ begin
       Inc(I);
       Continue;
     end;
+    { T30 }
+    if A = '--repeat' then
+    begin
+      if I + 1 >= N then
+        Exit(SetUsage(ALines, AExitCode));
+      if not TryStrToInt(AArgs[I + 1], Val) or (Val < 1) or (Val > K_REPEAT_MAX) then
+        Exit(SetUsage(ALines, AExitCode));
+      Rep := Val;
+      Inc(I, 2);
+      Continue;
+    end;
     if (Length(A) >= 2) and (A[1] = '-') and (A[2] = '-') then
       Exit(SetUsage(ALines, AExitCode));
     ArrAdd(Paths, A);
@@ -1344,7 +1419,12 @@ begin
     for J := 0 to Length(Files) - 1 do
     begin
       OK := False;
-      Line := VerifyFile(Files[J], Dialect, Timeout, AEnv, AWorkRoot, Leak, OK);
+      { T30: only a concurrent program is run more than once }
+      ReadTextFile(Files[J], Src);
+      if IsConcurrentSource(Src) then
+        Line := VerifyFile(Files[J], Dialect, Timeout, AEnv, AWorkRoot, Leak, Rep, OK)
+      else
+        Line := VerifyFile(Files[J], Dialect, Timeout, AEnv, AWorkRoot, Leak, OK);
       if not OK then
         AllGood := False;
       ArrAdd(Lines, Line);

@@ -12,7 +12,7 @@ uses
   SysUtils, Classes, Process, fpcunit, testregistry, consoletestrunner;
 
 const
-  K_USAGE_LINE = 'usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] PATH...';
+  K_USAGE_LINE = 'usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] [--repeat N] PATH...';
 
 type
   TTestQloraVerify = class(TTestCase)
@@ -24,9 +24,10 @@ type
     function Which(const AName: string): string;
   published
     procedure TestUT_qlora_verify_003;
-    procedure TestUT_qlora_verify_004;
-    procedure TestUT_qlora_verify_005;
     procedure TestUT_qlora_verify_006;
+    procedure TestUT_qlora_verify_007;
+    procedure TestUT_qlora_verify_008;
+    procedure TestUT_qlora_verify_009;
   end;
 
 procedure TTestQloraVerify.WriteFile(const APath, AContent: string);
@@ -155,13 +156,16 @@ end;
 { UT-qlora_verify-001 and 002 are retired (T24: the usage line gained
   [--leak-check]); 004 and 005 replace them. }
 
-{ UT-qlora_verify-004: --help → the new usage line once, exit 0. }
-procedure TTestQloraVerify.TestUT_qlora_verify_004;
+{ UT-qlora_verify-004 and 005 are retired in turn (T30: the usage line
+  gained [--repeat N]); 007 and 008 replace them. }
+
+{ UT-qlora_verify-007: --help → the new usage line once, exit 0. }
+procedure TTestQloraVerify.TestUT_qlora_verify_007;
 var
   Exe, Out: string;
   Args: TStringArray;
 begin
-  Exe := BuildProg('work/ut/qv-004');
+  Exe := BuildProg('work/ut/qv-007');
   AssertTrue(Exe <> '');
   SetLength(Args, 1);
   Args[0] := '--help';
@@ -169,14 +173,14 @@ begin
   AssertEquals(K_USAGE_LINE + #10, Out);
 end;
 
-{ UT-qlora_verify-005: no arguments → the new usage line, exit 2 (exercises
+{ UT-qlora_verify-008: no arguments → the new usage line, exit 2 (exercises
   the program's `if not VerifyMain` branch and the empty-args print loop). }
-procedure TTestQloraVerify.TestUT_qlora_verify_005;
+procedure TTestQloraVerify.TestUT_qlora_verify_008;
 var
   Exe, Out: string;
   Args: TStringArray;
 begin
-  Exe := BuildProg('work/ut/qv-005');
+  Exe := BuildProg('work/ut/qv-008');
   AssertTrue(Exe <> '');
   SetLength(Args, 0);
   AssertEquals(2, RunProg(Exe, Args, Out));
@@ -252,6 +256,50 @@ begin
   AssertEquals(F + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'accepted' + #9 + #10, Out);
   AssertEquals(0, Run(L));
   AssertEquals(L + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'accepted' + #9 + #10, Out);
+end;
+
+{ UT-qlora_verify-009 (T30): a real program that keeps a counter file in its
+  working directory and prints `bad` on its second run; with `{ for
+  parallel }` in a comment it is concurrent by its markers and runs up to N
+  times (default 100), without it once. }
+procedure TTestQloraVerify.TestUT_qlora_verify_009;
+const
+  BODY = 'program c;'#10 + 'uses SysUtils;'#10 + 'var F: Text; N: Integer;'#10 + 'begin'#10
+    + '  N := 0;'#10 + '  if FileExists(''count'') then'#10 + '  begin'#10
+    + '    AssignFile(F, ''count''); Reset(F); ReadLn(F, N); CloseFile(F);'#10 + '  end;'#10
+    + '  Inc(N);'#10 + '  AssignFile(F, ''count''); Rewrite(F); WriteLn(F, N); CloseFile(F);'#10
+    + '  if N = 2 then WriteLn(''bad'') else WriteLn(''ok'');'#10 + 'end.'#10;
+var
+  Exe, Out, Fpc, C, S: string;
+  Args: TStringArray;
+
+  function Run(const AArgs: string): Integer;
+  begin
+    SetLength(Args, 2);
+    Args[0] := '-c';
+    Args[1] := 'QLORA_FPC=' + Fpc + ' ' + Exe + ' ' + AArgs;
+    Result := RunProg('/bin/sh', Args, Out);
+  end;
+
+begin
+  Exe := BuildProg('work/ut/qv-009');
+  AssertTrue(Exe <> '');
+  Fpc := Which('fpc');
+  AssertTrue(Fpc <> '');
+  C := 'work/ut/qv-009/c.pas';
+  S := 'work/ut/qv-009/s.pas';
+  WriteFile(C, '{$mode objfpc}{$H+}'#10 + '{ for parallel }'#10 + BODY);
+  WriteFile('work/ut/qv-009/c.expected', 'ok'#10);
+  WriteFile(S, '{$mode objfpc}{$H+}'#10 + BODY);
+  WriteFile('work/ut/qv-009/s.expected', 'ok'#10);
+  AssertEquals(1, Run('--dialect objfpc --repeat 3 ' + C));
+  AssertEquals(C + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'flaky-output' + #9 + '2/3' + #10, Out);
+  AssertEquals(1, Run('--dialect objfpc ' + C));
+  AssertEquals(C + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'flaky-output' + #9 + '2/100' + #10, Out);
+  AssertEquals(0, Run('--dialect objfpc --repeat 1 ' + C));
+  AssertEquals(C + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'accepted' + #9 + #10, Out);
+  AssertEquals(0, Run('--dialect objfpc ' + S));
+  AssertEquals(S + #9 + 'objfpc' + #9 + 'compiled-run' + #9 + 'accepted' + #9 + #10, Out);
 end;
 
 var

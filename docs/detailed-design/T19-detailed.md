@@ -684,7 +684,7 @@ empty, no evals, no leak directories.
 Interface comment, as in the facts: `''` or the usage error. Options:
 `--eval F` (repeatable), `--leak-dir D`
 (repeatable), `--seed N`, `--valid-percent P` (0..100), `--timeout S`
-(1..3600), `--spec-version V`; then `RAW OUTDIR`.
+(1..3600), `--spec-version V`, `--repeat N` (1..1000, T30: `T30-detailed.md` §3); then `RAW OUTDIR`.
 
 ```pascal
 procedure Push(var A: TStringArray; const S: string);

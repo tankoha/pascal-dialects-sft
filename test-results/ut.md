@@ -216,3 +216,21 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | UT-DatasetCli-113 | OK | | 2026-12-14 | work dirs removed (per record and the root, also after exit 1): work/ut/DatasetCli_test.run.log, 12 run, 0 errors, 0 failures |
 | UT-EvalCli-108 | OK | | 2026-12-14 | work dirs removed (per reply and the root, also after exit 1): work/ut/EvalCli_test.run.log, 8 run, 0 errors, 0 failures |
 | UT-DialectVerify-440 | OK | | 2026-12-14 | RemoveTree does not follow a directory symlink (before the fix: failed, target emptied): work/ut/DialectVerify_test.run.log, 152 run, 0 errors, 0 failures |
+| UT-DialectVerify-441 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-442 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-443 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-444 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-445 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-446 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-447 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-448 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-449 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-450 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-DialectVerify-451 | OK | | 2026-12-15 | T30: work/ut/DialectVerify_test.run.log, 161 run, 0 errors, 0 failures |
+| UT-qlora_verify-007 | OK | | 2026-12-15 | T30: work/ut/qlora_verify_test.run.log, 5 run, 0 errors, 0 failures |
+| UT-qlora_verify-008 | OK | | 2026-12-15 | T30: work/ut/qlora_verify_test.run.log, 5 run, 0 errors, 0 failures |
+| UT-qlora_verify-009 | OK | | 2026-12-15 | T30: work/ut/qlora_verify_test.run.log, 5 run, 0 errors, 0 failures |
+| UT-DatasetCli-114 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
+| UT-DatasetCli-115 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
+| UT-DatasetCli-116 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
+| UT-DatasetCli-117 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |

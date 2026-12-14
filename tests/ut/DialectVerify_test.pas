@@ -30,6 +30,9 @@ type
       const E: TEnvRec; ALeak: Boolean; out OK: Boolean): string;
     function LeakFake(const ADir, AExeLines, AArgsLog: string): TEnvRec;
     function LeakFakeSrc(const ADir: string; out E: TEnvRec): string;
+    function RepVerify(const ADir, AExe, ASrc, ARoot: string; ATimeout: Integer;
+      ALeak: Boolean; ARepeat: Integer; out OK: Boolean): string;
+    function CountIn(const ARoot: string): string;
   published
     procedure TestUT_DialectVerify_001;
     procedure TestUT_DialectVerify_002;
@@ -151,7 +154,6 @@ type
     procedure TestUT_DialectVerify_309;
     { T24: leak check }
     procedure TestUT_DialectVerify_401;
-    procedure TestUT_DialectVerify_402;
     procedure TestUT_DialectVerify_403;
     procedure TestUT_DialectVerify_404;
     procedure TestUT_DialectVerify_405;
@@ -175,7 +177,6 @@ type
     procedure TestUT_DialectVerify_423;
     procedure TestUT_DialectVerify_424;
     procedure TestUT_DialectVerify_425;
-    procedure TestUT_DialectVerify_426;
     procedure TestUT_DialectVerify_427;
     procedure TestUT_DialectVerify_428;
     procedure TestUT_DialectVerify_429;
@@ -190,6 +191,17 @@ type
     procedure TestUT_DialectVerify_438;
     procedure TestUT_DialectVerify_439;
     procedure TestUT_DialectVerify_440;
+    procedure TestUT_DialectVerify_441;
+    procedure TestUT_DialectVerify_442;
+    procedure TestUT_DialectVerify_443;
+    procedure TestUT_DialectVerify_444;
+    procedure TestUT_DialectVerify_445;
+    procedure TestUT_DialectVerify_446;
+    procedure TestUT_DialectVerify_447;
+    procedure TestUT_DialectVerify_448;
+    procedure TestUT_DialectVerify_449;
+    procedure TestUT_DialectVerify_450;
+    procedure TestUT_DialectVerify_451;
   end;
 
 procedure TTestDialectVerify.WriteTestFile(const APath, AContent: string);
@@ -1880,16 +1892,6 @@ begin
   AssertEquals(-1, UnfreedBlocks(' unfreed memory blocks : 4' + #10));
 end;
 
-procedure TTestDialectVerify.TestUT_DialectVerify_402;
-begin
-  AssertEquals('leak', OUT_LEAK);
-  AssertFalse(IsGoodOutcome('leak'));
-  AssertFalse(IsGoodOutcome('LEAK'));
-  AssertTrue(IsGoodOutcome('accepted'));
-  AssertEquals('usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] PATH...',
-    K_USAGE);
-end;
-
 procedure TTestDialectVerify.TestUT_DialectVerify_403;
 var
   L, P, Out, Src: string;
@@ -2370,24 +2372,6 @@ begin
   AssertEquals(K_USAGE, L[0]);
 end;
 
-procedure TTestDialectVerify.TestUT_DialectVerify_426;
-var
-  NoArgs: array of string;
-  E: TEnvRec;
-  L: TStringArray;
-  EC: Integer;
-begin
-  E := ReadEnvRec('', '', '');
-  SetLength(NoArgs, 0);
-  AssertTrue(VerifyMain(['--help'], 'work/ut/dv-426/w', E, L, EC));
-  AssertEquals(0, EC);
-  AssertEquals('usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] PATH...', L[0]);
-  AssertFalse(VerifyMain(NoArgs, 'work/ut/dv-426/w', E, L, EC));
-  AssertEquals(2, EC);
-  AssertEquals(K_USAGE, L[0]);
-  AssertTrue(Pos('[--leak-check]', L[0]) > 0);
-end;
-
 procedure TTestDialectVerify.TestUT_DialectVerify_427;
 var
   E: TEnvRec;
@@ -2661,6 +2645,284 @@ begin
   RemoveTree('work/ut/dv-440/t');
   AssertTrue('t still there', not DirectoryExists('work/ut/dv-440/t'));
   AssertTrue('link followed: target/keep.txt gone', FileExists('work/ut/dv-440/target/keep.txt'));
+end;
+
+{ ---- T30: repeated runs of concurrent programs ---------------------------- }
+
+const
+  { the counter of the fake exe: `count` in its working directory }
+  T30_CNT = 'n=$(cat count 2>/dev/null || echo 0); n=$((n+1)); echo $n > count';
+  T30_BAD2 = T30_CNT + #10 + 'if [ $n -eq 2 ]; then echo bad; else echo ok; fi';
+  T30_OK = T30_CNT + #10 + 'echo ok';
+  T30_SRC = 'program s; { for parallel } begin end.';
+
+{ a fresh root ADir/w, the fake fpc whose exe runs AExe, ADir/s.pas (ASrc) with
+  .expected `ok`; VerifyFile with ARepeat (the eight-argument form) }
+function TTestDialectVerify.RepVerify(const ADir, AExe, ASrc, ARoot: string; ATimeout: Integer;
+  ALeak: Boolean; ARepeat: Integer; out OK: Boolean): string;
+var
+  E: TEnvRec;
+begin
+  RemoveTree(ADir);
+  E := LeakFake(ADir, AExe, '');
+  WriteTestFile(ADir + '/s.pas', ASrc);
+  WriteTestFile(ADir + '/s.expected', 'ok'#10);
+  Result := VerifyFile(ADir + '/s.pas', '', ATimeout, E, ARoot, ALeak, ARepeat, OK);
+end;
+
+{ the counter of the one run under ARoot ('' when there is none) }
+function TTestDialectVerify.CountIn(const ARoot: string): string;
+begin
+  Result := Trim(FileTextOf(FirstOutDir(ARoot) + '/count'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_441;
+const
+  YES: array[0..13] of string = ('for parallel', 'FOR PARALLEL', 'For  Parallel',
+    'for'#9'parallel', 'for'#10'parallel', 'async', 'ASYNC', 'Await', 'lock(', 'Lock (',
+    'TThread', 'tthread', 'BeginThread', '{ for parallel }');
+  NO: array[0..4] of string = ('program p; begin WriteLn(1) end.', 'forparallel',
+    'for paralel', 'lock', '');
+var
+  I: Integer;
+begin
+  for I := 0 to High(YES) do
+    AssertTrue(YES[I], IsConcurrentSource(YES[I]));
+  for I := 0 to High(NO) do
+    AssertFalse(NO[I], IsConcurrentSource(NO[I]));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_442;
+var
+  OK: Boolean;
+  O: string;
+begin
+  O := RepVerify('work/ut/dv-442', T30_BAD2, T30_SRC, 'work/ut/dv-442/w', 20, False, 3, OK);
+  AssertFalse(O, OK);
+  AssertEquals('flaky-output', Cell(O, 4));
+  AssertEquals('2/3', Cell(O, 5));
+  AssertEquals('2', CountIn('work/ut/dv-442/w'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_443;
+var
+  OK: Boolean;
+  O, R: string;
+begin
+  R := GetCurrentDir + '/work/ut/dv-443/w';
+  O := RepVerify('work/ut/dv-443', T30_OK, T30_SRC, R, 20, False, 5, OK);
+  AssertTrue(O, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('', Cell(O, 5));
+  AssertEquals('5', CountIn(R));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_444;
+var
+  OK: Boolean;
+  O: string;
+  E: TEnvRec;
+  I: Integer;
+const
+  REPS: array[0..2] of Integer = (1, 0, -3);
+begin
+  for I := 0 to High(REPS) do
+  begin
+    O := RepVerify('work/ut/dv-444', T30_BAD2, T30_SRC, 'work/ut/dv-444/w', 20, False,
+      REPS[I], OK);
+    AssertTrue(O, OK);
+    AssertEquals('accepted', Cell(O, 4));
+    AssertEquals('1', CountIn('work/ut/dv-444/w'));
+  end;
+  { the seven- and six-argument forms }
+  RepVerify('work/ut/dv-444', T30_BAD2, T30_SRC, 'work/ut/dv-444/w', 20, False, 1, OK);
+  RemoveTree('work/ut/dv-444/w');
+  E := ReadEnvRec('work/ut/dv-444/fpc', '', '');
+  O := VerifyFile('work/ut/dv-444/s.pas', '', 20, E, 'work/ut/dv-444/w', False, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('1', CountIn('work/ut/dv-444/w'));
+  RemoveTree('work/ut/dv-444/w');
+  O := VerifyFile('work/ut/dv-444/s.pas', '', 20, E, 'work/ut/dv-444/w', OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('1', CountIn('work/ut/dv-444/w'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_445;
+var
+  OK: Boolean;
+  O: string;
+begin
+  O := RepVerify('work/ut/dv-445', T30_CNT + #10 + 'echo ok' + #10 + 'if [ $n -eq 3 ]; then exit 3; fi',
+    T30_SRC, 'work/ut/dv-445/w', 20, False, 4, OK);
+  AssertFalse(O, OK);
+  AssertEquals('flaky-output', Cell(O, 4));
+  AssertEquals('3/4', Cell(O, 5));
+  O := RepVerify('work/ut/dv-445', T30_CNT + #10 + 'if [ $n -eq 2 ]; then sleep 3; fi' + #10 + 'echo ok',
+    T30_SRC, 'work/ut/dv-445/w', 1, False, 2, OK);
+  AssertFalse(O, OK);
+  AssertEquals('flaky-output', Cell(O, 4));
+  AssertEquals('2/2', Cell(O, 5));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_446;
+var
+  OK: Boolean;
+  O: string;
+  E: TEnvRec;
+begin
+  O := RepVerify('work/ut/dv-446', T30_CNT + #10 + 'if [ $n -eq 1 ]; then echo bad; else echo ok; fi',
+    T30_SRC, 'work/ut/dv-446/w', 20, False, 5, OK);
+  AssertEquals('wrong-output', Cell(O, 4));
+  AssertEquals('1', CountIn('work/ut/dv-446/w'));
+  RemoveTree('work/ut/dv-446/w');
+  DeleteFile('work/ut/dv-446/s.expected');
+  E := ReadEnvRec('work/ut/dv-446/fpc', '', '');
+  O := VerifyFile('work/ut/dv-446/s.pas', '', 20, E, 'work/ut/dv-446/w', False, 5, OK);
+  AssertEquals('no-expected', Cell(O, 4));
+  AssertEquals('1', CountIn('work/ut/dv-446/w'));
+  O := RepVerify('work/ut/dv-446', T30_CNT + #10 + 'if [ $n -eq 1 ]; then exit 4; fi' + #10 + 'echo ok',
+    T30_SRC, 'work/ut/dv-446/w', 20, False, 5, OK);
+  AssertEquals('run-error', Cell(O, 4));
+  AssertEquals('4', Cell(O, 5));
+  AssertEquals('1', CountIn('work/ut/dv-446/w'));
+  { a pitfall sample whose compile error matches: never run }
+  RemoveTree('work/ut/dv-446');
+  WriteFakeFpc('work/ut/dv-446/fpc', '', 'p.pas(1,1) Error: Identifier not found "Foo"', '', 0);
+  E := ReadEnvRec('work/ut/dv-446/fpc', '', '');
+  WriteTestFile('work/ut/dv-446/p.pas', 'program p; { for parallel } begin WriteLn(Foo) end.'
+    + #10 + '// expect-error: Identifier not found "Foo"' + #10);
+  O := VerifyFile('work/ut/dv-446/p.pas', 'objfpc', 20, E, 'work/ut/dv-446/w', False, 5, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('', CountIn('work/ut/dv-446/w'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_447;
+const
+  REP = 'l=${HEAPTRC#log=}; echo "%s unfreed memory blocks : %s" > "$l"';
+var
+  OK: Boolean;
+  O: string;
+begin
+  O := RepVerify('work/ut/dv-447', T30_OK + #10 + Format(REP, ['0', '0']), T30_SRC,
+    'work/ut/dv-447/w', 20, True, 3, OK);
+  AssertTrue(O, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('3', CountIn('work/ut/dv-447/w'));
+  O := RepVerify('work/ut/dv-447', T30_OK + #10 + Format(REP, ['2', '16']), T30_SRC,
+    'work/ut/dv-447/w', 20, True, 3, OK);
+  AssertEquals('leak', Cell(O, 4));
+  AssertEquals('2', Cell(O, 5));
+  AssertEquals('1', CountIn('work/ut/dv-447/w'));
+  O := RepVerify('work/ut/dv-447', T30_BAD2 + #10 + Format(REP, ['0', '0']), T30_SRC,
+    'work/ut/dv-447/w', 20, True, 3, OK);
+  AssertEquals('flaky-output', Cell(O, 4));
+  AssertEquals('2/3', Cell(O, 5));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_448;
+begin
+  AssertEquals('flaky-output', OUT_FLAKY);
+  AssertFalse(IsGoodOutcome('flaky-output'));
+  AssertFalse(IsGoodOutcome('FLAKY-OUTPUT'));
+  AssertFalse(IsGoodOutcome('leak'));
+  AssertTrue(IsGoodOutcome('accepted'));
+  AssertEquals('leak', OUT_LEAK);
+  AssertEquals(100, K_DEFAULT_REPEAT);
+  AssertEquals('usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] [--repeat N] PATH...',
+    K_USAGE);
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_449;
+var
+  NoArgs: array of string;
+  E: TEnvRec;
+  L: TStringArray;
+  EC: Integer;
+begin
+  E := ReadEnvRec('', '', '');
+  SetLength(NoArgs, 0);
+  AssertTrue(VerifyMain(['--help'], 'work/ut/dv-449/w', E, L, EC));
+  AssertEquals(0, EC);
+  AssertEquals('usage: qlora_verify [--dialect D] [--timeout SECONDS] [--leak-check] [--repeat N] PATH...', L[0]);
+  AssertFalse(VerifyMain(NoArgs, 'work/ut/dv-449/w', E, L, EC));
+  AssertEquals(2, EC);
+  AssertEquals(K_USAGE, L[0]);
+  AssertTrue(Pos('[--repeat N]', L[0]) > 0);
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_450;
+var
+  E: TEnvRec;
+  L: TStringArray;
+  EC: Integer;
+  C, S: string;
+
+  procedure Check(const AArgs: array of string; const ARoot, AOutcome, ADetail: string;
+    ACode: Integer);
+  begin
+    RemoveTree(ARoot);
+    AssertTrue(VerifyMain(AArgs, ARoot, E, L, EC));
+    AssertEquals(1, Length(L));
+    AssertEquals(L[0], AOutcome, Cell(L[0], 4));
+    AssertEquals(L[0], ADetail, Cell(L[0], 5));
+    AssertEquals(ACode, EC);
+  end;
+
+begin
+  RemoveTree('work/ut/dv-450');
+  E := LeakFake('work/ut/dv-450', T30_BAD2, '');
+  C := 'work/ut/dv-450/C.pas';
+  S := 'work/ut/dv-450/S.pas';
+  WriteTestFile(C, T30_SRC);
+  WriteTestFile('work/ut/dv-450/C.expected', 'ok'#10);
+  WriteTestFile(S, 'program s; begin end.');
+  WriteTestFile('work/ut/dv-450/S.expected', 'ok'#10);
+  Check([C], 'work/ut/dv-450/w1', 'flaky-output', '2/100', 1);
+  Check(['--repeat', '3', C], 'work/ut/dv-450/w2', 'flaky-output', '2/3', 1);
+  Check(['--repeat', '1', C], 'work/ut/dv-450/w3', 'accepted', '', 0);
+  Check([S], 'work/ut/dv-450/w4', 'accepted', '', 0);
+  AssertEquals('1', CountIn('work/ut/dv-450/w4'));
+  Check(['--repeat', '3', S], 'work/ut/dv-450/w5', 'accepted', '', 0);
+  AssertEquals('1', CountIn('work/ut/dv-450/w5'));
+  Check(['--repeat', '1', S], 'work/ut/dv-450/w6', 'accepted', '', 0);
+  AssertEquals('1', CountIn('work/ut/dv-450/w6'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_451;
+var
+  E: TEnvRec;
+  L: TStringArray;
+  EC: Integer;
+  P: string;
+
+  procedure Bad(const AArgs: array of string);
+  begin
+    AssertFalse(VerifyMain(AArgs, 'work/ut/dv-451/w', E, L, EC));
+    AssertEquals(2, EC);
+    AssertEquals(K_USAGE, L[0]);
+  end;
+
+begin
+  RemoveTree('work/ut/dv-451');
+  E := LeakFake('work/ut/dv-451', T30_OK, '');
+  P := 'work/ut/dv-451/P.pas';
+  WriteTestFile(P, T30_SRC);
+  WriteTestFile('work/ut/dv-451/P.expected', 'ok'#10);
+  Bad(['--repeat']);
+  Bad(['--repeat', '0', P]);
+  Bad(['--repeat', '-1', P]);
+  Bad(['--repeat', '1001', P]);
+  Bad(['--repeat', 'x', P]);
+  Bad(['--REPEAT', '3', P]);
+  Bad(['--repeat=3', P]);
+  Bad(['--', '--repeat']);
+  AssertTrue(VerifyMain(['--repeat', '1000', P], 'work/ut/dv-451/w1', E, L, EC));
+  AssertEquals(0, EC);
+  AssertEquals(L[0], 'accepted', Cell(L[0], 4));
+  AssertEquals('1000', CountIn('work/ut/dv-451/w1'));
+  AssertTrue(VerifyMain(['--repeat', '2', '--repeat', '4', P], 'work/ut/dv-451/w2', E, L, EC));
+  AssertEquals('accepted', Cell(L[0], 4));
+  AssertEquals('4', CountIn('work/ut/dv-451/w2'));
 end;
 
 var
