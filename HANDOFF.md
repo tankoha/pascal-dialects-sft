@@ -698,7 +698,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    attempts per run against 1) and costs at least as many calls per
    record. 20 jobs per run cannot separate 6–9, so no run shows either
    way as worse beyond the spread.
-   **Fix record check (user: "検査を足す", 2026-12-16; not committed)**:
+   **Fix record check (user: "検査を足す", 2026-12-16; commit 1572178)**:
    a `fix` record is written only when its broken source and the accepted
    answer are related: the copy gate's 5-gram Jaccard at `GEN_FIX_MIN` or
    above (default 0.1). On the 18 fix records of the five stage 1 runs the
@@ -720,6 +720,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    (`GEN_FIX_MIN` 0.1, decision 2026-12-16); fix records are cut to
    15 % after the run.
    The user stops `qwen-pascal-lora.service` first.
+   **Started (user: "段階 2 に進んで", 2026-12-16 03:39; Claude, local)**:
+   `data/mistral/runs/stage2` (not in git), `plan unleashed=3000` seed 2
+   (write 1950, extend 450, convert 300, unit 300), `work/stage2-run.sh`:
+   `run ... "" 2 900` (no MAX, two workers, TARGET 900), rawpaco,
+   static few-shot. After 3 jobs Ollama answered job 00004 with `HTTP 500
+   {"error":"prediction aborted, token repeat limit reached"}` (devstral
+   repeating itself) and gen.bb stopped the run (exit 4), as for every
+   Ollama failure (`work/stage2-run-1.out`). **Model abort (user: "直して
+   再開")**: that reply is now the job's outcome `model-abort` (detail:
+   the body), no repair, the run goes on; every other Ollama failure still
+   stops it. GEN-ABORT-001–003 (`tests/gen/abort_test.bb`; 001 and 002
+   failed before the fix); `tests/gen/run.sh` all pass. Restarted 03:46
+   (00004 redone: compile-error); at the first check 3 of 9 jobs accepted,
+   no rawpaco hit. Running; `bb gen/gen.bb stats data/mistral/runs/stage2`.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 

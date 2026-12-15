@@ -109,6 +109,10 @@
 ;; rawpaco's message) and the general repair request; 0: report only. The
 ;; record says `lint`: rawpaco's commit and SHA-256, rules, gate, reject,
 ;; hits. The binary is probed before the first call.
+;; Model abort (stage 2, 2026-12-16): Ollama's HTTP 500 "token repeat limit
+;; reached" (devstral repeating itself) is the job's outcome `model-abort`
+;; (detail: the body): no repair, the run goes on. Every other Ollama
+;; failure still stops the run (exit 4).
 ;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
 ;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
@@ -247,7 +251,12 @@
                            :body (json/generate-string body) :timeout 3600000 :throw false})
                (catch Exception e (throw (ex-info (str "ollama failed: " (.getName (class e)) " " (ex-message e)) {}))))]
     (when-not (= 200 (:status r))
-      (throw (ex-info (str "ollama failed: HTTP " (:status r) " " (:body r)) {})))
+      ;; Ollama cut a repeating reply off (stage 2, 2026-12-16): the
+      ;; job's outcome model-abort, not a failure of the run
+      (throw (ex-info (str "ollama failed: HTTP " (:status r) " " (:body r))
+                      {:model-abort (and (= 500 (:status r))
+                                         (str/includes? (str (:body r)) "token repeat limit reached"))
+                       :body (:body r)})))
     (let [o (json/parse-string (:body r) true)]
       {:text (str (get-in o [:message :content]))
        :usage {:inputTokens (:prompt_eval_count o 0) :outputTokens (:eval_count o 0)
@@ -641,10 +650,16 @@
 (defn run-job [tmp verify-bin system job logw raww]
   (loop [messages (conj (fewshot-messages job) {:role "user" :content [{:text (job-text job)}]})
          attempt 0 first-fail nil prev nil hints 0]
-    (let [r (converse tmp system messages)
-          rec (parse-record (:text r) job attempt)
+    (let [r (try (converse tmp system messages)
+                 (catch clojure.lang.ExceptionInfo e
+                   (if (:model-abort (ex-data e))
+                     {:abort (str (:body (ex-data e)))}
+                     (throw e))))
+          rec (when-not (:abort r) (parse-record (:text r) job attempt))
           rec (when rec (assoc-in rec [:generator :repair_hints] hints))
-          v (if rec (verify verify-bin (:dialect job) rec) {:outcome "no-sections" :detail ""})
+          v (cond (:abort r) {:outcome "model-abort" :detail (:abort r)}
+                  rec (verify verify-bin (:dialect job) rec)
+                  :else {:outcome "no-sections" :detail ""})
           ;; the copy gate: an accepted answer that is a near copy of an
           ;; example shown for this job (gen/copy.bb)
           v (if-let [h (and copy-check-on (= "accepted" (:outcome v))
@@ -658,7 +673,8 @@
                         :latency (:latency r) :outcome (:outcome v) :detail (:detail v)
                         :actual (:actual v) :hint hint?})
       (let [first-fail (or first-fail (when (= "compile-error" (:outcome v)) {:v v :rec rec}))]
-        (if (or ok (>= attempt max-repairs) (and (= "copy" (:outcome v)) (not copy-repair-on)))
+        (if (or ok (>= attempt max-repairs) (and (= "copy" (:outcome v)) (not copy-repair-on))
+                (= "model-abort" (:outcome v)))
           (let [broken (get-in first-fail [:v :program])
                 msg (get-in first-fail [:v :detail])
                 ;; the fix record check (GEN-FIX): only a related repair

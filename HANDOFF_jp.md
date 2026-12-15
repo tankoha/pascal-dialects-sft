@@ -465,7 +465,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    8.20 の判定の材料：いまの門で、固定の例は 8 件、プールの 4 回は 9（門の前で写し 3 件を除く）、7、6、8 件。プールは固定の
    例より良くならず、写しを生み（1 回あたり試行 3〜4 回、固定は 1 回）、受理 1 件あたりの呼び出しも同じかそれ以上。1 回 20
    ジョブでは 6〜9 の差は分けられず、どちらかが揺れを超えて悪いとは言えない。
-   **fix レコードの検査（利用者：「検査を足す」、2026-12-16。未コミット）**：`fix` レコードは、壊れた原本と受理された回答が
+   **fix レコードの検査（利用者：「検査を足す」、2026-12-16。コミット 1572178）**：`fix` レコードは、壊れた原本と受理された回答が
    関係しているときだけ書く。写しの門と同じ 5-gram Jaccard が `GEN_FIX_MIN`（既定 0.1）以上。段階 1 の 5 回の fix 18 件では、
    無関係な 2 件が 0.023（`stage1` 00010-fix）と 0.005（`stage1-copy` 00013-fix）、関係のある 16 件は 0.314〜0.973。受理
    レコードには `generator.fix_similarity` と `generator.fix_written`、`family` は `fix check: Jaccard >= 0.1` を出す。
@@ -477,6 +477,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    ジョブ、**約 60 時間**。unit 判定の修正後でいちばん遅かった率（5.5 分、`stage1-unit`）なら約 80 時間。fix レコードの検査は入って
    いる（`GEN_FIX_MIN` 0.1、2026-12-16 の決定）。fix レコードは実行後に 15 % に削る。
    先に利用者が `qwen-pascal-lora.service` を止める。
+   **開始（利用者「段階 2 に進んで」、2026-12-16 03:39、Claude、ローカル）**：`data/mistral/runs/stage2`（git 外）、
+   `plan unleashed=3000` シード 2（write 1950、extend 450、convert 300、unit 300）、`work/stage2-run.sh`：
+   `run ... "" 2 900`（MAX なし、2 並列、TARGET 900）、rawpaco、固定の例。3 ジョブ後、ジョブ 00004 で Ollama が
+   `HTTP 500 {"error":"prediction aborted, token repeat limit reached"}`（devstral の繰り返し）を返し、gen.bb は
+   Ollama の失敗すべてと同じく実行を止めた（終了コード 4、`work/stage2-run-1.out`）。**モデルの打ち切り（利用者「直して
+   再開」）**：この応答はそのジョブの結果 `model-abort`（detail は本文）とし、修復なしで実行を続ける。ほかの Ollama の
+   失敗は従来どおり止める。GEN-ABORT-001〜003（`tests/gen/abort_test.bb`、001 と 002 は修正前に失敗）、
+   `tests/gen/run.sh` はすべて通る。03:46 に再開（00004 はやり直して compile-error）、最初の確認で 9 ジョブ中 3 件受理、
+   rawpaco の検出なし。実行中、`bb gen/gen.bb stats data/mistral/runs/stage2`。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
