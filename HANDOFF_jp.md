@@ -67,6 +67,9 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
   `~/.hermes/profiles/pdsft` に置く（既定の複製。`delegation.model: devstral-small-2-64k`、Ollama の `localhost:11434`）。
   `tasks/run-task.sh` はそこで動き、サブが Qwen のとき、またはフックが許可されていないときは始めない。
   **そのプロファイルの 6 つのフックは利用者が一度承認する**（端末で `hermes -p pdsft chat`）。
+- 2026-12-15：段階 0（利用者）：**プールを書く前に features の解析を直す**（GEN-FS-020〜022）、次に
+  **`match` を先に埋める**：`data/mistral/family.edn` の Unleashed の 5 つ目の修復ヒント（`match X with` に対して）と
+  `plan-more` の FEATURES/TOPICS で行った（次の 4）。
 
 ## 利用者への質問
 
@@ -234,6 +237,48 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 4. **段階 0**：プールの目標（Unleashed の 8 機能がそれぞれ 5 件以上、各話題 2 件以上、
    write/extend/convert/unit がそろう。約 60〜80 件）を網羅する Unleashed のジョブを Mistral Large 3 向けに組み、
    リーク検査付きで実行し、`pool` でプールのファイルを作る。プールに入れるのは rawpaco の指摘がないものだけ。
+   **実行 2026-12-15（Claude、ローカル）。一度目標に届かず止め、その後に埋めた（下）**：`data/mistral/runs/stage0`（git の対象外）、
+   Mistral Large 3、固定の few-shot `fewshot-spec-v4.jsonl`、ヒント、リーク検査、rawpaco `7524a15`（reject 1）、
+   3 並列、シード 20261215/16/17。240 ジョブ（20＋100＋120）、受理 120（50 %。試行の 20 は 60 %）、fix レコード 65。
+   最終の判定：accepted 120、compile-error 66、wrong-output 36、timeout 7、no-sections 5、run-error 3、
+   flaky-output 2、leak 1。log の呼び出し 769（ジョブあたり 3.2、受理 1 件あたり 6.4）、ほかに最初の起動で
+   VERIFY を相対パスで渡して失った最大 3 回（検証器は別のディレクトリで動くので VERIFY は絶対パス）：約 $5.0。
+   rawpaco：どの試行でも門のルールの指摘 0（`lint` の判定なし）。受理レコードへの報告だけの指摘が 1 件、
+   00008 の SEC-001（`'Data from source ' + IntToStr(...)`）で**誤検知**（"from" を SQL と読んだ）。`pool` はこの
+   レコードを除く。flaky-output：試行 7 回、最終レコード 2 件。試しのプール（`stage0/pool-trial3.jsonl`、
+   119 件、プールのファイルではない）：write 80、extend 15、convert 16、unit 8。機能 async 10、autofree 19、
+   class 21、collections 22、exception 33、generic 12、if-expr 20、inline-var 23、interpolation 30、**match 1**、
+   method-pointer 9、parallel 10。話題は **games 1、text-report 1** 以外すべて 4 件以上。不足の理由：受理された
+   `match` のジョブ 22 件のうち `match` を残したのは 1 件（Large 3 はコンパイルエラーの後 `match` を外す。
+   `match` のジョブのコンパイルエラー 90 件中 36 件が `":" expected but ... found`）。games は 14 件中 1、
+   text-report は 8 件中 1 しか受理されない。同じ計画のままジョブを足しても予算内で `match` 5 件には届かない。
+   **見つけた不具合、修正済み（利用者：「先にパーサを直す」）**：`parse-record`（gen.bb）は `### features` 以降を
+   すべて取っていたので、受理レコード 3 件（00023、00116、00166）の features に散文（"Key improvements: ..." など）が
+   入り、プールの例の返答（fewshot.bb の `reply-text`）にも出るところだった。いまは `parse-features`（fewshot.bb）が
+   最初の空行までをカンマと改行で区切る。`pool` は小文字の ID でない機能を持つレコードを除く（`bad features`）ので、
+   この 3 件（直していない）はプールに入らない。ケース GEN-FS-020〜022（先に書いた。010 の除外の内訳に
+   `bad-features 0` が増えた）。本物の rawpaco で `bash tests/gen/run.sh`：T29 21/86、T26 22/125、T27 15/94、
+   すべて合格。作られた ID `unleashed.set-enum` は ID の形なので 1 件残る。
+   **不足を埋めた（利用者：「match を先に埋める」）**：Unleashed の 5 つ目の修復ヒントを `data/mistral/family.edn` の
+   `:hints` に置いた（data-spec/ ではない）。`":" expected but "WITH" found` のとき、`match X of ... _: ... end` の形を
+   式と文の例 1 つずつで示し、`match` を残すよう言う。どちらの形も `~/unleashed/fpc` で確かめた（`with` の形でこの
+   メッセージ、ヒントの 1 行の形はコンパイルでき出力も正しい）。`plan-more` に TYPES の後の `[FEATURES [TOPICS]]`
+   を足した（`-` は既定）：新しいジョブの最初の機能と話題を順に割り当てる。知らない ID と話題は拒む。既定の乱数の
+   引き方は同じ（段階 0 の 240 ジョブを作り直して一致）。ケース `tests/gen/cases/plan.cases.md` の GEN-PLAN-001〜005
+   （先に書いた）、`tests/gen/plan_test.bb` を `run.sh` に追加：T29 21/86、T26 22/125、T27 15/94、plan 5/42、すべて合格。
+   4 回目：`unleashed.match` を最初にした 30 ジョブ（シード 20261218）、受理 12、うち 8 件が `match` を残す。呼び出し
+   108、うち 20 回で新しいヒント。5 回目：games・text-report の 40 ジョブ（シード 20261219）、受理 12。
+   **合計：310 ジョブ、受理 144（46 %）、fix レコード 77。判定 accepted 144、compile-error 89、wrong-output 50、
+   timeout 13、no-sections 8、run-error 3、flaky-output 2、leak 1。log の呼び出し 1 025 ＋失った最大 3 ≈ $6.7。**
+   rawpaco：どの試行でも門の指摘 0、報告だけの指摘 1（00008 SEC-001、誤検知）。flaky-output：試行 7、最終 2。
+   **プールのファイル `data/mistral/pools/stage0-spec-v5.jsonl`（310 ジョブ全体から書き直した。未コミット）：140 件**。
+   除外は不合格 166、fix 77、lint 1、bad features 3。すべてに `lint` がある。種類 write 94、extend 17、convert 19、
+   unit 10。機能 async 11、autofree 23、class 21、collections 25、exception 37、generic 13、if-expr 24、inline-var 29、
+   interpolation 36、match 9、method-pointer 10、parallel 11（ほかに作られた `unleashed.set-enum` 1）。話題 algorithms 7、
+   containers 8、dates 7、errors 10、floating 9、functional 7、games 8、generics 16、geometry 4、matrices 8、numbers 7、
+   objects 5、parsing 8、records 11、simulation 6、state 4、strings 8、text-report 7。**目標を満たす**（機能はすべて
+   5 件以上、話題はすべて 2 件以上、4 種類）。`pool` は条件を満たすレコードを全部入れるので予定の 60〜80 件より多い。
+   `check-family data/mistral/pools`：指摘 0。
 5. **段階 1**：`work/gen/pilot-devstral-hint` の 20 ジョブをプール（k = 2：`GEN_FEWSHOT_POOL=<段階 0 のプール>`、
    先に `pick` で確かめる）付きで。あの実行の 9/20 と比べる。
    合格数、合格 1 件あたりの呼び出し回数、例の近似重複、rawpaco の指摘（すべて読む）を測る。rawpaco の誤検知は利用者に報告する（決定事項を参照）。

@@ -85,6 +85,10 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   `localhost:11434`). `tasks/run-task.sh` runs there and refuses a Qwen
   sub-agent or hooks that are not allowlisted. **The user approves the six
   hooks in that profile once** (on a terminal: `hermes -p pdsft chat`).
+- 2026-12-15: stage 0 (user): **fix the features parser before writing the
+  pool** (GEN-FS-020–022), then **fill `match` first**: done with a fifth
+  Unleashed repair hint in `data/mistral/family.edn` (on `match X with`) and
+  `plan-more` FEATURES/TOPICS (Next 4).
 
 ## Open questions for the user
 
@@ -340,6 +344,74 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    target (each of the 8 Unleashed features in ≥ 5 records, each topic ≥ 2,
    write/extend/convert/unit present; about 60–80 records), leak check on;
    run; `pool` → pool file. Only records with no rawpaco hit enter the pool.
+   **Run 2026-12-15 (Claude, local); first stopped short of the target, then filled (below)**:
+   `data/mistral/runs/stage0` (not in git), Mistral Large 3, static
+   few-shot `fewshot-spec-v4.jsonl`, hints, leak check, rawpaco `7524a15`
+   with reject 1, 3 workers, seeds 20261215/16/17. 240 jobs (20 + 100 +
+   120), 120 accepted (50 %; trial 20: 60 %), 65 fix records; final
+   outcomes: accepted 120, compile-error 66, wrong-output 36, timeout 7,
+   no-sections 5, run-error 3, flaky-output 2, leak 1. 769 logged calls
+   (3.2 per job, 6.4 per accepted) plus at most 3 lost on a first start
+   with a relative VERIFY path (the verifier runs in another directory;
+   VERIFY must be absolute): about $5.0. rawpaco: 0 gate hits on any
+   attempt (no `lint` outcome); 1 report-only hit on an accepted record,
+   00008 SEC-001 on `'Data from source ' + IntToStr(...)`, a **false hit**
+   (the word "from" read as SQL); `pool` skips the record. flaky-output:
+   7 attempts, 2 final records. Trial pool (`stage0/pool-trial3.jsonl`,
+   119 entries, not the pool file): write 80, extend 15, convert 16,
+   unit 8; features async 10, autofree 19, class 21, collections 22,
+   exception 33, generic 12, if-expr 20, inline-var 23, interpolation 30,
+   **match 1**, method-pointer 9, parallel 10; topics all ≥ 4 except
+   **games 1, text-report 1**. Why short: of 22 accepted `match` jobs
+   only 1 kept `match` (Large 3 drops it after compile errors; 36 of the
+   90 compile errors of `match` jobs are `":" expected but ... found`);
+   games 1/14 and text-report 1/8 accepted. More jobs of the same plan
+   would not reach 5 `match` within the budget. **Defect found and fixed
+   (user: "fix the parser first")**: `parse-record` (gen.bb) took
+   everything after `### features`, so 3 accepted records (00023, 00116,
+   00166) carry prose ("Key improvements: ...") as features, and the
+   pool's example reply (`reply-text`, fewshot.bb) would have shown it.
+   Now `parse-features` (fewshot.bb) keeps the section up to its first
+   blank line, split at commas and line ends; `pool` skips a record with a
+   feature that is not a lower-case id (`bad features`), so the 3 records,
+   not edited, stay out. Cases GEN-FS-020–022 (written first; 010's skipped
+   map gained `bad-features 0`); `bash tests/gen/run.sh` with the real
+   rawpaco: T29 21/86, T26 22/125, T27 15/94, all pass. One invented id,
+   `unleashed.set-enum` (id form, so it passes), stays in.
+   **Filling the gaps (user: "fill match first")**: a fifth Unleashed
+   repair hint in `data/mistral/family.edn` `:hints` (not in data-spec/):
+   on `":" expected but "WITH" found` it says `match X of ... _: ... end`,
+   with one expression and one statement example, and to keep the
+   `match`; both forms checked with `~/unleashed/fpc` (the `with` form
+   gives the message; the hint's one-line forms compile and print).
+   `plan-more` gained `[FEATURES [TOPICS]]` after TYPES (`-` = default):
+   the first feature of each new job, and the topic, in turn; unknown ids
+   and topics refused; the default draws unchanged (stage 0's 240 jobs
+   rebuilt identically). Cases `tests/gen/cases/plan.cases.md`
+   GEN-PLAN-001–005 (written first), `tests/gen/plan_test.bb` in
+   `run.sh`: T29 21/86, T26 22/125, T27 15/94, plan 5/42, all pass.
+   Batch 4: 30 jobs with `unleashed.match` first (seed 20261218): 12
+   accepted, 8 of them keep `match`; 108 calls, 20 with the new hint.
+   Batch 5: 40 jobs on games, text-report (seed 20261219): 12 accepted.
+   **Totals: 310 jobs, 144 accepted (46 %), 77 fix records; outcomes
+   accepted 144, compile-error 89, wrong-output 50, timeout 13,
+   no-sections 8, run-error 3, flaky-output 2, leak 1; 1 025 logged calls
+   + at most 3 lost ≈ $6.7.** rawpaco: still 0 gate hits on any attempt,
+   1 report-only hit (00008 SEC-001, false). flaky-output: 7 attempts, 2
+   final records.
+   **Pool file `data/mistral/pools/stage0-spec-v5.jsonl` (rewritten from
+   all 310 jobs; not committed): 140 entries**; skipped: not accepted 166,
+   fix 77, lint 1, bad features 3; all with `lint`. Task types write 94,
+   extend 17, convert 19, unit 10. Features async 11, autofree 23,
+   class 21, collections 25, exception 37, generic 13, if-expr 24,
+   inline-var 29, interpolation 36, match 9, method-pointer 10,
+   parallel 11 (and one invented `unleashed.set-enum`). Topics: algorithms
+   7, containers 8, dates 7, errors 10, floating 9, functional 7, games 8,
+   generics 16, geometry 4, matrices 8, numbers 7, objects 5, parsing 8,
+   records 11, simulation 6, state 4, strings 8, text-report 7. **The
+   target is met** (every feature ≥ 5, every topic ≥ 2, the four types);
+   more than the 60–80 planned, since `pool` takes every eligible record.
+   `check-family data/mistral/pools`: 0 hits.
 5. **Stage 1**: the 20 jobs of `work/gen/pilot-devstral-hint` with the pool
    (k = 2: `GEN_FEWSHOT_POOL=<stage-0 pool>`, check first with `pick`).
    Compare with that run's 9/20. Measure accepted, calls per
