@@ -70,6 +70,10 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 - 2026-12-15：段階 0（利用者）：**プールを書く前に features の解析を直す**（GEN-FS-020〜022）、次に
   **`match` を先に埋める**：`data/mistral/family.edn` の Unleashed の 5 つ目の修復ヒント（`match X with` に対して）と
   `plan-more` の FEATURES/TOPICS で行った（次の 4）。
+- 2026-12-16：段階 1（利用者）：**写しは修復せず落とす**（`GEN_COPY_REPAIR=1` で修復）。**段階 2 は固定の例を使う**：
+  家族のファイル `data/mistral/pools/fewshot-spec-v4.jsonl`（全ジョブに同じ Unleashed 3 例、`GEN_FEWSHOT_POOL` は設定しない）。
+  検索のプールは使わない。同じ門で固定は 8/20（`stage1-static`）、検索は 9、7、6、8 で受理に差はなく、固定がいちばん
+  速かった（31 分、1 呼び出し 54 秒）（次の 5、6）。
 
 ## 利用者への質問
 
@@ -429,8 +433,50 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    同じ写し（1.000）を返し、3 回の呼び出しが無駄になった）。`GEN_COPY_REPAIR=1` で `copy-repair-text` による修復に戻せる。
    レコードには `generator.copy_repair`、`family` は `copy check on (Jaccard >= 0.5), no repair`（または `, repaired`）を出す。
    GEN-COPY-010/011 を追加し、005/009 は `GEN_COPY_REPAIR=1` で流す。`tests/gen/run.sh` はすべて通る。
-6. **段階 2**：Unleashed の本番。v1 の枠（fix 以外 900 件、8.16 の課題の種類と話題の枠、fix は 15 % に削る）。
-   約 60〜70 時間の見積もり。先に利用者が `qwen-pascal-lora.service` を止める。
+   **固定の例で試行（利用者：「固定の例で試行」、2026-12-16。Claude、ローカル）**：`data/mistral/runs/stage1-static`（git の
+   対象外）。ジョブは `stage1` のもの。**`GEN_FEWSHOT_POOL` は設定しない**：全ジョブに家族の固定ファイル
+   `fewshot-spec-v4.jsonl` の Unleashed の 3 例（pilot3 00008、pilot2 00013、pilot3 00019。Mistral Large 3）を見せる。
+   `pilot-devstral-hint` と同じ例の条件。ほかは `48e4150` の `stage1-unit` と同じ（`family`：`few-shot pool -`、
+   `copy check on (Jaccard >= 0.5), no repair`）。01:40〜02:11、31 分。
+
+   | | stage1 | stage1-copy | stage1-copy2 | stage1-unit | stage1-static |
+   |---|---|---|---|---|---|
+   | 例 | プール k=2 | プール k=2 | プール k=2 | プール k=2 | **固定 3 例** |
+   | 写しの門 / 写しのとき | なし | 一般の修復 | 専用の修復 | 専用の修復 | **修復なし** |
+   | 受理（写しを除く） | 9（12 − 3） | 7 | 6 | 8 | **8** |
+   | 呼び出し、受理 1 件あたり | 56、6.2 | 71、10.1 | 71、11.8 | 69、8.6 | 67、**8.4** |
+   | 実時間、受理 1 件あたり | 34 分、3.8 | 62 分、8.9 | 41 分、6.8 | 44 分、5.4 | 31 分、**3.9** |
+   | `copy`（試行） | （門なしで 3） | 7 | 3 | 4 | **1** |
+   | 最終の受理と見せた例の最大 | 1.000 | 0.086 | 0.280 | 0.415 | **0.155** |
+   | rawpaco の指摘 | 0 | 0 | 0 | 0 | 0 |
+   | flaky-output 試行 / 最終 | 1 / 0 | 1 / 0 | 0 / 0 | 2 / 1 | 2 / 0 |
+   | 原本と無関係な fix レコード | 3 件中 1 | 2 件中 1 | 3 件中 0 | 5 件中 0 | **5 件中 0** |
+   | 初回がコンパイルエラー | 12 | 12 | 16 | 14 | 16 |
+
+   （stage1 の 6.2 は別物 9 件で割った値。写し 3 件を含めると 4.7。）最終の判定：accepted 8、compile-error 7、wrong-output 2、
+   run-error 1、timeout 1、copy 1。log：compile-error 39、wrong-output 9、accepted 8、run-error 4、flaky-output 2、timeout 2、
+   leak 2、copy 1。ヒント 4 回。**`copy`**：00013（geometry、`ja`）の 0 回目、固定の例 2（`work/gen/pilot2:unleashed-00013`、
+   前のパイロットの同じ id のジョブ）に対して 0.974。ジョブはそこで終わった。受理されたジョブ：01 02 04 08 09 12 15 18。
+   **02 と 12 は初めて受理**（プールの 4 回では一度も受理されていない）。flaky-output：00004（2 回目、3/100）と 00008（0 回目、
+   3/100）、どちらも後で受理。fix レコードは 0.552〜0.940。`match`：残ったものなし（00005 は run-error、00017 は compile-error。
+   00012 は `match` を外して受理）。unit ジョブ：00019 と 00020 は compile-error。`pilot-devstral-hint`（9/20、同じ固定の
+   3 例と data-spec のヒント 4 つ）との違い：あちらにはリーク検査、rawpaco、繰り返し実行（flaky-output）、写しの門、
+   `match` のヒントがなく、unit の判定も古いまま。
+   8.20 の判定の材料：いまの門で、固定の例は 8 件、プールの 4 回は 9（門の前で写し 3 件を除く）、7、6、8 件。プールは固定の
+   例より良くならず、写しを生み（1 回あたり試行 3〜4 回、固定は 1 回）、受理 1 件あたりの呼び出しも同じかそれ以上。1 回 20
+   ジョブでは 6〜9 の差は分けられず、どちらかが揺れを超えて悪いとは言えない。
+   **fix レコードの検査（利用者：「検査を足す」、2026-12-16。未コミット）**：`fix` レコードは、壊れた原本と受理された回答が
+   関係しているときだけ書く。写しの門と同じ 5-gram Jaccard が `GEN_FIX_MIN`（既定 0.1）以上。段階 1 の 5 回の fix 18 件では、
+   無関係な 2 件が 0.023（`stage1` 00010-fix）と 0.005（`stage1-copy` 00013-fix）、関係のある 16 件は 0.314〜0.973。受理
+   レコードには `generator.fix_similarity` と `generator.fix_written`、`family` は `fix check: Jaccard >= 0.1` を出す。
+   GEN-FIX-001〜007（`tests/gen/fix_test.bb`）、`tests/gen/run.sh` はすべて通る。確かめていないこと：受理レコード自体が
+   ジョブに沿っているか（stage1-copy の 00013 は geometry のジョブに GCD のプログラムで答えた）。
+6. **段階 2**：Unleashed の本番。v1 の枠（fix 以外 900 件、8.16 の課題の種類と話題の枠、fix は 15 % に削る）を、**固定の例**
+   （2026-12-16 の決定：`GEN_FEWSHOT_POOL` は設定せず、家族の `fewshot-spec-v4.jsonl`）、修復なしの写しの門、rawpaco、
+   leak check、2 並列で。`stage1-static`（8/20 = 40 %、受理 1 件あたり 8.4 回、実時間 3.9 分）からの見積もり：約 2 250
+   ジョブ、**約 60 時間**。unit 判定の修正後でいちばん遅かった率（5.5 分、`stage1-unit`）なら約 80 時間。fix レコードの検査は入って
+   いる（`GEN_FIX_MIN` 0.1、2026-12-16 の決定）。fix レコードは実行後に 15 % に削る。
+   先に利用者が `qwen-pascal-lora.service` を止める。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録

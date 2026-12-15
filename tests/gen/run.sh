@@ -5,7 +5,7 @@
 # network. With
 # GEN_TEST_RAWPACO=<rawpaco binary> GEN-LINT-013 also runs the real one.
 # Scratch: work/tmp.gen-family.*, work/tmp.gen-fewshot.*, work/tmp.gen-lint.*, work/tmp.gen-plan.*, work/tmp.gen-copy.*,
-# data/mistral/runs/t26-test-*, data/mistral/runs/copy-test-*, data/mistral/runs/blocks-test-* (git-ignored).
+# data/mistral/runs/t26-test-*, data/mistral/runs/copy-test-*, data/mistral/runs/blocks-test-*, data/mistral/runs/fix-test-* (git-ignored).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 bb tests/gen/family_test.bb
@@ -14,3 +14,4 @@ bb tests/gen/lint_test.bb
 bb tests/gen/plan_test.bb
 bb tests/gen/copy_test.bb
 bb tests/gen/blocks_test.bb
+bb tests/gen/fix_test.bb

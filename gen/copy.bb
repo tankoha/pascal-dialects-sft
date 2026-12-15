@@ -118,3 +118,25 @@
        " its own type and routine names and its own output, not the example's program with names changed."
        " If the job asks you to extend or convert a program, start from a program of your own, not from the example's."
        " Then give the expected_stdout of the new program. Return the whole reply."))
+
+;; The fix record check (2026-12-16, GEN-FIX): a fix record pairs the first
+;; broken source with the accepted answer; it is written only when the two
+;; are related, by the same measure (2 of 18 stage 1 fix records paired
+;; unrelated programs: 0.023 and 0.005; related ones 0.314 and up)
+(def fix-min-default 0.1)
+
+(defn fix-min [s]
+  ;; GEN_FIX_MIN: nil or "" gives the default; else a number from 0 to 1
+  (if (str/blank? s)
+    fix-min-default
+    (let [x (try (Double/parseDouble (str/trim s)) (catch Exception _ nil))]
+      (if (and x (<= 0.0 x 1.0))
+        x
+        (throw (ex-info (str "GEN_FIX_MIN must be a number from 0 to 1, not " (pr-str s)) {}))))))
+
+(defn fix-similarity [broken answer]
+  ;; the broken source (a bare program) as one pascal block against the answer
+  (similarity (str "```pascal\n" broken (when-not (str/ends-with? (str broken) "\n") "\n") "```\n") answer))
+
+(defn fix-related? [j m]
+  (>= j m))

@@ -3,7 +3,10 @@
 ;; as the system text, checks the returned record with
 ;; qlora_verify, and returns the verifier's message for at most three
 ;; repairs. A record that compiled only after a repair also gives a `fix`
-;; record (the broken source, the verifier's message, the repaired source).
+;; record (the broken source, the verifier's message, the repaired source)
+;; when the two are related: 5-gram Jaccard >= GEN_FIX_MIN (default 0.1,
+;; 2026-12-16); the accepted record says generator.fix_similarity and
+;; generator.fix_written.
 ;; For wrong-output the repair message carries the program's actual output.
 ;; Writes, under OUT (data/<family>/runs/<name>, not in git, or elsewhere
 ;; outside the repository with GEN_FAMILY):
@@ -168,6 +171,9 @@
 ;; a copy is final unless GEN_COPY_REPAIR=1 (2026-12-16: no repair turned a
 ;; copy into a record in three stage 1 runs)
 (def copy-repair-on (= "1" (System/getenv "GEN_COPY_REPAIR")))
+;; fix records: written only when the broken source and the accepted answer
+;; are related, Jaccard >= GEN_FIX_MIN (default 0.1; 2026-12-16, GEN-FIX)
+(def fix-min-val (fix-min (System/getenv "GEN_FIX_MIN")))
 ;; rawpaco (T27): GEN_RAWPACO (empty = unset), GEN_RAWPACO_REJECT 1 (default) or 0
 (def rawpaco-env (let [v (System/getenv "GEN_RAWPACO")] (when (seq v) v)))
 (def rawpaco-bin (when rawpaco-env (resolve-bin rawpaco-env)))
@@ -653,19 +659,27 @@
                         :actual (:actual v) :hint hint?})
       (let [first-fail (or first-fail (when (= "compile-error" (:outcome v)) {:v v :rec rec}))]
         (if (or ok (>= attempt max-repairs) (and (= "copy" (:outcome v)) (not copy-repair-on)))
-          (do (write-line raww (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
-                                              :verify (:outcome v) :job job)
-                                 (:lint v) (assoc :lint (:lint v))))
-              (when (and ok first-fail (contains? #{"write" "extend"} (:task_type job)))
-                (let [broken (get-in first-fail [:v :program])
-                      msg (get-in first-fail [:v :detail])]
-                  (write-line raww (cond-> (assoc rec :id (str (:id job) "-fix") :task_type "fix"
-                                          :prompt (str "This program does not compile:\n\n```pascal\n" broken "```\n\n"
-                                                       "The compiler says: " msg "\nFix it.")
-                                          :broken_source broken :compiler_message msg
-                                          :verify "accepted" :job job)
-                                     (:lint v) (assoc :lint (:lint v))))))
-              (:outcome v))
+          (let [broken (get-in first-fail [:v :program])
+                msg (get-in first-fail [:v :detail])
+                ;; the fix record check (GEN-FIX): only a related repair
+                fj (when (and ok first-fail (contains? #{"write" "extend"} (:task_type job)))
+                     (fix-similarity broken (:answer rec)))
+                fw (and fj (fix-related? fj fix-min-val))
+                rec (cond-> rec
+                      fj (update :generator assoc
+                                 :fix_similarity (/ (Math/round (* 1000.0 fj)) 1000.0)
+                                 :fix_written fw))]
+            (write-line raww (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
+                                            :verify (:outcome v) :job job)
+                               (:lint v) (assoc :lint (:lint v))))
+            (when fw
+              (write-line raww (cond-> (assoc rec :id (str (:id job) "-fix") :task_type "fix"
+                                        :prompt (str "This program does not compile:\n\n```pascal\n" broken "```\n\n"
+                                                     "The compiler says: " msg "\nFix it.")
+                                        :broken_source broken :compiler_message msg
+                                        :verify "accepted" :job job)
+                                 (:lint v) (assoc :lint (:lint v)))))
+            (:outcome v))
           (recur (conj messages {:role "assistant" :content [{:text (:text r)}]}
                        {:role "user" :content [{:text (repair-text (:dialect job) v prev)}]})
                  (inc attempt) first-fail v (if hint? (inc hints) hints)))))))
@@ -902,7 +916,8 @@
              (str "rawpaco " rawpaco-bin " " (:rawpaco @rawpaco-info) " reject " (case lint-reject true 1 false 0 (pr-str lint-reject-env)))
              (str "rawpaco " (if rawpaco-env (str rawpaco-env " (not found)") "-"))))
   (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v)))))
-  (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near "), " (if copy-repair-on "repaired" "no repair")) "copy check off")))
+  (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near "), " (if copy-repair-on "repaired" "no repair")) "copy check off"))
+  (println (str "fix check: Jaccard >= " fix-min-val)))
 
 (let [[_ a b c d e f] cli]
   (try

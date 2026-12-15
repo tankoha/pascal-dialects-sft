@@ -89,6 +89,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
   pool** (GEN-FS-020–022), then **fill `match` first**: done with a fifth
   Unleashed repair hint in `data/mistral/family.edn` (on `match X with`) and
   `plan-more` FEATURES/TOPICS (Next 4).
+- 2026-12-16: stage 1 (user): **copies are final** (no repair;
+  `GEN_COPY_REPAIR=1` repairs), and **stage 2 uses the static few-shot**:
+  the family's file `data/mistral/pools/fewshot-spec-v4.jsonl` (the same 3
+  Unleashed examples for every job, `GEN_FEWSHOT_POOL` not set), not the
+  retrieval pool. With the same gates static gave 8/20 (`stage1-static`)
+  against 9, 7, 6, 8 with retrieval: no difference in yield; static was
+  the fastest run (31 min, 54 s per call) (Next 5, 6).
 
 ## Open questions for the user
 
@@ -646,9 +653,73 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    `family` prints `copy check on (Jaccard >= 0.5), no repair` (or
    `, repaired`). GEN-COPY-010/011 added, 005/009 run with
    `GEN_COPY_REPAIR=1`; `tests/gen/run.sh` all pass.
+   **Static few-shot run (user: "固定の例で試行", 2026-12-16; Claude,
+   local)**: `data/mistral/runs/stage1-static` (not in git), the jobs of
+   `stage1`, **no `GEN_FEWSHOT_POOL`**: every job is shown the family's
+   static file `fewshot-spec-v4.jsonl`, its 3 Unleashed examples
+   (pilot3 00008, pilot2 00013, pilot3 00019; Mistral Large 3), the
+   example condition of `pilot-devstral-hint`. Otherwise as `stage1-unit`
+   at `48e4150` (`family`: `few-shot pool -`, `copy check on (Jaccard >=
+   0.5), no repair`). 01:40–02:11, 31 min.
+
+   | | stage1 | stage1-copy | stage1-copy2 | stage1-unit | stage1-static |
+   |---|---|---|---|---|---|
+   | examples | pool, k=2 | pool, k=2 | pool, k=2 | pool, k=2 | **static 3** |
+   | copy gate / on a copy | off | general repair | own repair | own repair | **no repair** |
+   | accepted, copies removed | 9 (12 − 3) | 7 | 6 | 8 | **8** |
+   | calls, per accepted | 56, 6.2 | 71, 10.1 | 71, 11.8 | 69, 8.6 | 67, **8.4** |
+   | wall time, per accepted | 34 min, 3.8 | 62 min, 8.9 | 41 min, 6.8 | 44 min, 5.4 | 31 min, **3.9** |
+   | `copy` (attempts) | (3 uncaught) | 7 | 3 | 4 | **1** |
+   | final accepted vs shown examples, max | 1.000 | 0.086 | 0.280 | 0.415 | **0.155** |
+   | rawpaco hits | 0 | 0 | 0 | 0 | 0 |
+   | flaky-output attempts / final | 1 / 0 | 1 / 0 | 0 / 0 | 2 / 1 | 2 / 0 |
+   | fix records unrelated to their source | 1 of 3 | 1 of 2 | 0 of 3 | 0 of 5 | **0 of 5** |
+   | first attempt a compile error | 12 | 12 | 16 | 14 | 16 |
+
+   (stage1's 6.2 calls per accepted counts the 9 distinct records; with
+   the 3 copies it was 4.7.) Final outcomes: accepted 8, compile-error 7,
+   wrong-output 2, run-error 1, timeout 1, copy 1; logged: compile-error
+   39, wrong-output 9, accepted 8, run-error 4, flaky-output 2, timeout 2,
+   leak 2, copy 1; 4 hints. **`copy`**: 00013 (geometry, `ja`), attempt 0,
+   0.974 against static example 2 (`work/gen/pilot2:unleashed-00013`, the
+   job of the same id in an earlier pilot); the job ended there. Accepted
+   jobs: 01 02 04 08 09 12 15 18; **02 and 12 for the first time** (never
+   accepted in the four pool runs). flaky-output: 00004 (attempt 2, 3/100)
+   and 00008 (attempt 0, 3/100), both accepted later. Fix records
+   0.552–0.940. `match`: none kept (00005 run-error, 00017
+   compile-error; 00012 accepted without it). Unit jobs: 00019 and 00020
+   compile-error. Against `pilot-devstral-hint` (9/20, same 3 examples and
+   the 4 data-spec hints): that run had no leak check, no rawpaco, no
+   repeated runs (flaky-output), no copy gate, no `match` hint and the old
+   unit detection.
+   Reading for 8.20's decision: with today's gates static few-shot gives 8,
+   the four pool runs 9 (with 3 copies before the gate), 7, 6, 8. The
+   pool does not come out better than static; it brings copies (3 to 4
+   attempts per run against 1) and costs at least as many calls per
+   record. 20 jobs per run cannot separate 6–9, so no run shows either
+   way as worse beyond the spread.
+   **Fix record check (user: "検査を足す", 2026-12-16; not committed)**:
+   a `fix` record is written only when its broken source and the accepted
+   answer are related: the copy gate's 5-gram Jaccard at `GEN_FIX_MIN` or
+   above (default 0.1). On the 18 fix records of the five stage 1 runs the
+   two unrelated ones scored 0.023 (`stage1` 00010-fix) and 0.005
+   (`stage1-copy` 00013-fix), the 16 related ones 0.314–0.973. The
+   accepted record says `generator.fix_similarity` and
+   `generator.fix_written`; `family` prints `fix check: Jaccard >= 0.1`.
+   GEN-FIX-001–007 (`tests/gen/fix_test.bb`); `tests/gen/run.sh` all pass.
+   Not checked: whether the accepted record itself is on its job (stage1-copy
+   00013 answered a geometry job with a GCD program).
 6. **Stage 2**: full Unleashed run, the v1 quota (900 non-fix, 8.16's type
-   and topic quotas, fix cut to 15 %). Estimate about 60–70 h; the user stops
-   `qwen-pascal-lora.service` first.
+   and topic quotas, fix cut to 15 %), with the **static few-shot**
+   (decision 2026-12-16: `GEN_FEWSHOT_POOL` not set, the family's
+   `fewshot-spec-v4.jsonl`), the copy gate without repair, rawpaco, leak
+   check, two workers. Estimate from `stage1-static` (8/20 = 40 %, 8.4
+   calls and 3.9 min wall time per accepted record): about 2 250 jobs and
+   **about 60 h**; at the slowest stage 1 rate seen since the unit fix
+   (5.5 min, `stage1-unit`) about 80 h. The fix record check is in
+   (`GEN_FIX_MIN` 0.1, decision 2026-12-16); fix records are cut to
+   15 % after the run.
+   The user stops `qwen-pascal-lora.service` first.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
