@@ -390,6 +390,45 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    含む）を先に読み飛ばすようにした（`qlora_dataset` と同じ）。GEN-BLK-001〜006（`tests/gen/blocks_test.bb`）、
    `tests/gen/run.sh` はすべて通る。`stage1-copy2` の 00020 の最後の回答を本物の検証器で再生すると、unit が見つかり、
    修復できるエラー（`Sleep` が見つからない）で止まる。未コミット。
+   **unit の修正入りで流し直し（利用者：「流し直す」、2026-12-16。Claude、ローカル）**：`data/mistral/runs/stage1-unit`
+   （git の対象外）。gen.bb は `bb50277`、ジョブと設定は `stage1-copy2` と同じ（`family`：`copy check on`）。
+   00:17〜01:01、44 分。
+
+   | | stage1 | stage1-copy | stage1-copy2 | stage1-unit |
+   |---|---|---|---|---|
+   | 写しの門 / 修復依頼 / unit の修正 | なし / – / なし | あり / 一般 / なし | あり / 専用 / なし | あり / 専用 / あり |
+   | 受理（fix 以外） | 12（写しを除くと 9） | 7 | 6 | **8** |
+   | fix レコード | 3 | 2 | 3 | 5 |
+   | 呼び出し、受理 1 件あたり | 56、4.7 | 71、10.1 | 71、11.8 | 69、**8.6** |
+   | 平均応答 | 72 秒 | 104 秒 | 67 秒 | 72 秒 |
+   | `copy` の試行（ジョブ） | – | 7（2） | 3（1） | 4（1） |
+   | 修復で写しでなくなった数 | – | 0 | 0 | **0** |
+   | 最終の受理と見せた例の最大 | 1.000 | 0.086 | 0.280 | 0.415 |
+   | rawpaco の指摘 | 0 | 0 | 0 | 0 |
+   | flaky-output 試行 / 最終 | 1 / 0 | 1 / 0 | 0 / 0 | 2 / 1 |
+   | 原本と無関係な fix レコード | 3 件中 1 | 2 件中 1 | 3 件中 0 | **5 件中 0** |
+   | log の `Illegal unit name` | 2 | 3 | 4 | **0** |
+
+   最終の判定：accepted 8、compile-error 4、leak 3、wrong-output 3、flaky-output 1、copy 1。log：compile-error 34、
+   wrong-output 17、accepted 8、leak 4、copy 4、flaky-output 2。ヒント 1 回。
+   **unit ジョブ**：`Illegal unit name` は消えた。2 件とも受理されなかった。00020：compile-error（`TrafficLightUnit.pas(25,5)`：
+   `Sleep` が見つからない。unit は自分のファイルになった）、その後 1〜3 回目は wrong-output（信号の変化を出力するが
+   expected_stdout と合わない）。00019：compile-error（`CSVParser.pas(50,11)`：メンバ `AddStrings` がない）、wrong-output 2 回、
+   最後は leak 3。
+   **`copy`**：00018 だけ。4 回とも stage0 00102 の写しで 1.000（毎回出力 880 トークン、同じ返答を 4 回。最初の回答から写し）。
+   専用の修復依頼でもまったく動かなかった。最終の受理と見せた例の最大は 0.415（00016 と stage0 00232。`stage1` の 00006 と
+   同じ値）、プール全体でも同じ。fix レコードは 0.476〜0.971 で、どれも原本と同じプログラム。flaky-output：00009 の 2、3 回目
+   （7/100、39/100）、最終レコードは `flaky-output`（並列の計算の合計を出力するジョブ）。`match`：00017 が `match` を残して受理、
+   00005 は compile-error、00012 は leak。
+   読み：回ごとの受理ジョブ：stage1 の写しを除いたもの 01 06 08 11 13 14 15 17 19、stage1-copy 05 08 09 11 13 17 19、
+   stage1-copy2 04 11 13 14 16 18、stage1-unit 03 04 06 07 13 15 16 17。4 回とも受理されたのは 13 だけ。20 ジョブ中 16 件は
+   一度は受理され、02、10、12、20 は一度も受理されない。8 はまだ 9 に届かないが、同じジョブで 9、7、6、8 件とばらつくので、
+   9/20 との差は揺れの範囲。写しの修復：門付きの 3 回で、写したジョブ 3 件のうち直ったものは 0。
+   **写しは修復せず落とす（利用者：「写しは修復せず落とす」、2026-12-16。未コミット）**：`copy` になったジョブは修復依頼を
+   送らずに終える（門を付けた 3 回の実行で、修復で写しがレコードになったことは一度もない。`stage1-unit` の 00018 は 4 回とも
+   同じ写し（1.000）を返し、3 回の呼び出しが無駄になった）。`GEN_COPY_REPAIR=1` で `copy-repair-text` による修復に戻せる。
+   レコードには `generator.copy_repair`、`family` は `copy check on (Jaccard >= 0.5), no repair`（または `, repaired`）を出す。
+   GEN-COPY-010/011 を追加し、005/009 は `GEN_COPY_REPAIR=1` で流す。`tests/gen/run.sh` はすべて通る。
 6. **段階 2**：Unleashed の本番。v1 の枠（fix 以外 900 件、8.16 の課題の種類と話題の枠、fix は 15 % に削る）。
    約 60〜70 時間の見積もり。先に利用者が `qwen-pascal-lora.service` を止める。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。

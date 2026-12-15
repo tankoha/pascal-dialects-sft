@@ -591,6 +591,61 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    `tests/gen/run.sh` all pass. Replaying 00020's last answer of
    `stage1-copy2` with the real verifier: the unit is found and the record
    now fails on a repairable error (`Sleep` not found). Not committed.
+   **Rerun with the unit fix (user: "流し直す", 2026-12-16; Claude,
+   local)**: `data/mistral/runs/stage1-unit` (not in git), gen.bb at
+   `bb50277`, jobs and settings as in `stage1-copy2` (`family`: `copy check
+   on`). 00:17–01:01, 44 min.
+
+   | | stage1 | stage1-copy | stage1-copy2 | stage1-unit |
+   |---|---|---|---|---|
+   | copy gate / repair request / unit fix | off / – / no | on / general / no | on / own / no | on / own / yes |
+   | accepted (non-fix) | 12 (9 without copies) | 7 | 6 | **8** |
+   | fix records | 3 | 2 | 3 | 5 |
+   | calls, per accepted | 56, 4.7 | 71, 10.1 | 71, 11.8 | 69, **8.6** |
+   | mean latency | 72 s | 104 s | 67 s | 72 s |
+   | `copy` attempts (jobs) | – | 7 (2) | 3 (1) | 4 (1) |
+   | repaired into a non-copy | – | 0 | 0 | **0** |
+   | final accepted vs shown examples, max | 1.000 | 0.086 | 0.280 | 0.415 |
+   | rawpaco hits | 0 | 0 | 0 | 0 |
+   | flaky-output attempts / final | 1 / 0 | 1 / 0 | 0 / 0 | 2 / 1 |
+   | fix records unrelated to their source | 1 of 3 | 1 of 2 | 0 of 3 | **0 of 5** |
+   | `Illegal unit name` in the log | 2 | 3 | 4 | **0** |
+
+   Final outcomes: accepted 8, compile-error 4, leak 3, wrong-output 3,
+   flaky-output 1, copy 1; logged: compile-error 34, wrong-output 17,
+   accepted 8, leak 4, copy 4, flaky-output 2; one hint.
+   **Unit jobs**: `Illegal unit name` is gone; neither was accepted.
+   00020: compile-error (`TrafficLightUnit.pas(25,5)`: `Sleep` not found;
+   the unit is now its own file), then wrong-output on attempts 1–3 (the
+   program prints the light changes; output differs from expected_stdout).
+   00019: compile-error (`CSVParser.pas(50,11)`: no member `AddStrings`),
+   wrong-output twice, leak 3 at the end.
+   **`copy`**: only 00018, a copy of stage0 00102 at 1.000 on all 4
+   attempts (880 output tokens each, the same reply four times, the first
+   one already a copy): the own repair request did not move it at all.
+   Final accepted against the shown examples: max 0.415 (00016 against
+   stage0 00232; the same value as 00006 in `stage1`); against the whole
+   pool the same. Fix records 0.476–0.971, all the same program as their
+   source. flaky-output: 00009 on attempts 2 and 3 (7/100, 39/100), the
+   final record is `flaky-output` (the job prints sums from parallel
+   work). `match`: 00017 accepted with `match`; 00005 compile-error,
+   00012 leak.
+   Reading: accepted jobs per run: stage1 without copies 01 06 08 11 13 14
+   15 17 19; stage1-copy 05 08 09 11 13 17 19; stage1-copy2 04 11 13 14 16
+   18; stage1-unit 03 04 06 07 13 15 16 17. Only 13 is accepted in all
+   four; 16 of the 20 jobs were accepted at least once; 02, 10, 12 and 20
+   never. 8 is still below 9; the four runs give 9, 7, 6, 8 distinct
+   records from the same jobs, so the difference to 9/20 is within the
+   spread. Copy repairs: 0 of 3 copied jobs over three gated runs.
+   **Copies are final (user: "写しは修復せず落とす", 2026-12-16; not
+   committed)**: a `copy` now ends the job without a repair request (in
+   the three runs with the gate no repair turned a copy into a record;
+   `stage1-unit` 00018 returned the same copy, 1.000, on all 4 attempts,
+   3 calls spent for nothing). `GEN_COPY_REPAIR=1` brings back the repair
+   with `copy-repair-text`. The record says `generator.copy_repair`;
+   `family` prints `copy check on (Jaccard >= 0.5), no repair` (or
+   `, repaired`). GEN-COPY-010/011 added, 005/009 run with
+   `GEN_COPY_REPAIR=1`; `tests/gen/run.sh` all pass.
 6. **Stage 2**: full Unleashed run, the v1 quota (900 non-fix, 8.16's type
    and topic quotas, fix cut to 15 %). Estimate about 60–70 h; the user stops
    `qwen-pascal-lora.service` first.

@@ -88,10 +88,12 @@
 ;; Copy gate (2026-12-15, after stage 1; gen/copy.bb): an accepted answer
 ;; whose 5-gram Jaccard with the answer of an example shown for the job is
 ;; 0.5 or more (qlora_dataset's near-duplicate measure) gives the outcome
-;; `copy` (detail: the similarity, which example) and its own repair
-;; request (copy-repair-text: which example, the similarity, write a new
-;; program; the general request repaired none of 7 copies); GEN_COPY_CHECK=0:
-;; off. The record says generator.copy_check.
+;; `copy` (detail: the similarity, which example). A copy is final: no
+;; repair (2026-12-16; in three stage 1 runs no repair turned a copy into a
+;; record); with GEN_COPY_REPAIR=1 it gets its own repair request
+;; (copy-repair-text: which example, the similarity, write a new program).
+;; GEN_COPY_CHECK=0: off. The record says generator.copy_check and
+;; generator.copy_repair.
 ;; Repeated runs (T30, 2026-12-15): qlora_verify runs a concurrent program
 ;; (for parallel, async, await, lock(, TThread, BeginThread) up to 100
 ;; times (its default; gen.bb passes no --repeat); a differing run is
@@ -163,6 +165,9 @@
 (def leak-check-on (not= "0" (System/getenv "GEN_LEAK_CHECK")))
 ;; the copy gate (gen/copy.bb): GEN_COPY_CHECK=0 turns it off
 (def copy-check-on (not= "0" (System/getenv "GEN_COPY_CHECK")))
+;; a copy is final unless GEN_COPY_REPAIR=1 (2026-12-16: no repair turned a
+;; copy into a record in three stage 1 runs)
+(def copy-repair-on (= "1" (System/getenv "GEN_COPY_REPAIR")))
 ;; rawpaco (T27): GEN_RAWPACO (empty = unset), GEN_RAWPACO_REJECT 1 (default) or 0
 (def rawpaco-env (let [v (System/getenv "GEN_RAWPACO")] (when (seq v) v)))
 (def rawpaco-bin (when rawpaco-env (resolve-bin rawpaco-env)))
@@ -299,7 +304,7 @@
        :generator {:model model :version @model-version :date (str (java.time.LocalDate/now))
                    :prompt_id (:id job) :temperature temperature :repair_attempts attempt
                    :fewshot (mapv :source (fewshot-entries job)) :leak_check leak-check-on
-                   :copy_check copy-check-on}})))
+                   :copy_check copy-check-on :copy_repair copy-repair-on}})))
 
 (defn blocks [answer]
   (vec (map second (re-seq #"(?s)```[a-zA-Z]*\n(.*?)```" (or answer "")))))
@@ -647,7 +652,7 @@
                         :latency (:latency r) :outcome (:outcome v) :detail (:detail v)
                         :actual (:actual v) :hint hint?})
       (let [first-fail (or first-fail (when (= "compile-error" (:outcome v)) {:v v :rec rec}))]
-        (if (or ok (>= attempt max-repairs))
+        (if (or ok (>= attempt max-repairs) (and (= "copy" (:outcome v)) (not copy-repair-on)))
           (do (write-line raww (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
                                               :verify (:outcome v) :job job)
                                  (:lint v) (assoc :lint (:lint v))))
@@ -897,7 +902,7 @@
              (str "rawpaco " rawpaco-bin " " (:rawpaco @rawpaco-info) " reject " (case lint-reject true 1 false 0 (pr-str lint-reject-env)))
              (str "rawpaco " (if rawpaco-env (str rawpaco-env " (not found)") "-"))))
   (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v)))))
-  (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near ")") "copy check off")))
+  (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near "), " (if copy-repair-on "repaired" "no repair")) "copy check off")))
 
 (let [[_ a b c d e f] cli]
   (try

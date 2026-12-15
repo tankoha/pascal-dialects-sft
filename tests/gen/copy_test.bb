@@ -99,7 +99,7 @@
   (with-fake-ollama [(reply (fx "a-renamed")) (reply (fx "b"))]
     (fn [url bodies]
       (let [o (run-out "o5")
-            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file} "run" o fake-verify)
+            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file "GEN_COPY_REPAIR" "1"} "run" o fake-verify)
             log (lines (str o "/log.jsonl"))
             raw (first (lines (str o "/raw.jsonl")))
             last-user (:content (last (:messages (second @bodies))))]
@@ -148,13 +148,39 @@
   (with-fake-ollama [(reply (fx "a-renamed")) (reply (fx "b"))]
     (fn [url bodies]
       (let [o (run-out "o9")
-            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file} "run" o fake-verify)
+            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file "GEN_COPY_REPAIR" "1"} "run" o fake-verify)
             last-user (get-in (last (:messages (second @bodies))) [:content])]
         (is (= 0 (:exit r)) (:err r))
         (is (= (copy-repair-text {:n 1 :example "example-001" :j 1.0} nil) last-user))
         (is (str/includes? last-user "example-001"))
         (is (str/includes? last-user "1.000"))
         (is (not (str/includes? last-user "was not accepted")))))))
+
+(deftest GEN-COPY-010
+  (with-fake-ollama [(reply (fx "a-renamed")) (reply (fx "b"))]
+    (fn [url bodies]
+      (let [o (run-out "o10")
+            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file} "run" o fake-verify)
+            log (lines (str o "/log.jsonl"))
+            raw (lines (str o "/raw.jsonl"))]
+        (is (= 0 (:exit r)) (:err r))
+        (is (= 1 (count @bodies)))
+        (is (= [["copy" 0]] (mapv (juxt :outcome :attempt) log)))
+        (is (= ["copy"] (mapv :verify raw)))
+        (is (false? (get-in (first raw) [:generator :copy_repair]))))))
+  (with-fake-ollama [(reply (fx "a-renamed")) (reply (fx "b"))]
+    (fn [url _]
+      (let [o (run-out "o10r")
+            r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file "GEN_COPY_REPAIR" "1"} "run" o fake-verify)]
+        (is (= 0 (:exit r)) (:err r))
+        (is (true? (get-in (first (lines (str o "/raw.jsonl"))) [:generator :copy_repair])))))))
+
+(deftest GEN-COPY-011
+  (let [off (gen {"GEN_FAMILY" "mistral"} "family")
+        on (gen {"GEN_FAMILY" "mistral" "GEN_COPY_REPAIR" "1"} "family")]
+    (is (= 0 (:exit off)) (:err off))
+    (is (str/includes? (:out off) "copy check on (Jaccard >= 0.5), no repair"))
+    (is (str/includes? (:out on) "copy check on (Jaccard >= 0.5), repaired"))))
 
 (let [{:keys [fail error]} (try (run-tests) (finally (fs/delete-tree R) (fs/delete-tree M)))]
   (System/exit (if (zero? (+ fail error)) 0 1)))
