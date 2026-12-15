@@ -1,0 +1,3 @@
+```pascal
+begin end.
+```

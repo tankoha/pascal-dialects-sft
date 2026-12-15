@@ -85,6 +85,13 @@
 ;; a repair request; needs a qlora_verify built with T24 or later
 ;; (GEN_LEAK_CHECK=0: off, for an older verifier). The record says
 ;; generator.leak_check.
+;; Copy gate (2026-12-15, after stage 1; gen/copy.bb): an accepted answer
+;; whose 5-gram Jaccard with the answer of an example shown for the job is
+;; 0.5 or more (qlora_dataset's near-duplicate measure) gives the outcome
+;; `copy` (detail: the similarity, which example) and its own repair
+;; request (copy-repair-text: which example, the similarity, write a new
+;; program; the general request repaired none of 7 copies); GEN_COPY_CHECK=0:
+;; off. The record says generator.copy_check.
 ;; Repeated runs (T30, 2026-12-15): qlora_verify runs a concurrent program
 ;; (for parallel, async, await, lock(, TThread, BeginThread) up to 100
 ;; times (its default; gen.bb passes no --repeat); a differing run is
@@ -109,6 +116,7 @@
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "family.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "fewshot.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "lint.bb")))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "copy.bb")))
 
 (def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
 (def cli *command-line-args*)
@@ -153,6 +161,8 @@
 (def temperature 0.7)
 (def max-repairs 3)
 (def leak-check-on (not= "0" (System/getenv "GEN_LEAK_CHECK")))
+;; the copy gate (gen/copy.bb): GEN_COPY_CHECK=0 turns it off
+(def copy-check-on (not= "0" (System/getenv "GEN_COPY_CHECK")))
 ;; rawpaco (T27): GEN_RAWPACO (empty = unset), GEN_RAWPACO_REJECT 1 (default) or 0
 (def rawpaco-env (let [v (System/getenv "GEN_RAWPACO")] (when (seq v) v)))
 (def rawpaco-bin (when rawpaco-env (resolve-bin rawpaco-env)))
@@ -288,7 +298,8 @@
        :expected_stdout (if (= exp "") "" (str exp "\n"))
        :generator {:model model :version @model-version :date (str (java.time.LocalDate/now))
                    :prompt_id (:id job) :temperature temperature :repair_attempts attempt
-                   :fewshot (mapv :source (fewshot-entries job)) :leak_check leak-check-on}})))
+                   :fewshot (mapv :source (fewshot-entries job)) :leak_check leak-check-on
+                   :copy_check copy-check-on}})))
 
 (defn blocks [answer]
   (vec (map second (re-seq #"(?s)```[a-zA-Z]*\n(.*?)```" (or answer "")))))
@@ -352,6 +363,13 @@
                                     [(str (apply str (repeat (+ 8 (dec (parse-long col))) " ")) "^")]))]
                       s)))))))
 
+;; the name of a unit block: after white space and comments ({...}, which
+;; includes directives such as {$mode unleashed}, (*...*), //) the block
+;; starts with `unit <Name>;`; nil for any other block. devstral writes the
+;; directive above the header, which FPC compiles (2026-12-16, GEN-BLK)
+(defn unit-name [block]
+  (second (re-find #"(?is)^(?:\s|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*)*unit\s+([A-Za-z_][A-Za-z0-9_.]*)\s*;" block)))
+
 (defn verify [verify-bin dialect rec]
   ;; writes the record's blocks (units named after themselves) into a fresh
   ;; directory under the home directory and runs qlora_verify on the program;
@@ -360,14 +378,14 @@
   (let [w (str (System/getProperty "user.home") "/.cache/qlora-gen/" (System/nanoTime)
                "-" (.getId (Thread/currentThread)))
         bs (blocks (:answer rec))
-        unit? #(re-find #"(?i)^\s*unit\s+[A-Za-z_][A-Za-z0-9_.]*\s*;" %)
+        unit? unit-name
         prog (first (remove unit? bs))]
     (.mkdirs (io/file w))
     (try
       (if (nil? prog)
         {:outcome "no-program" :detail ""}
         (do (doseq [u (filter unit? bs)]
-              (spit (str w "/" (second (re-find #"(?i)^\s*unit\s+([A-Za-z_][A-Za-z0-9_.]*)" u)) ".pas") u))
+              (spit (str w "/" (unit-name u) ".pas") u))
             (spit (str w "/main.pas") prog)
             (spit (str w "/main.expected") (or (:expected_stdout rec) ""))
             (let [go (fn []
@@ -456,6 +474,7 @@
                         " produced different output, exited with a non-zero code, or timed out. "
                         "This suggests a race condition due to concurrent execution. Ensure all shared state is protected "
                         "by locks, and that results are printed in a deterministic order. Return the whole corrected reply.")
+    "copy" (copy-repair-text (:hit v) (when (= "copy" (:outcome prev)) (:hit prev)))
     "no-sections" "The reply must have exactly the four sections ### prompt, ### answer, ### expected_stdout (with the output inside a ```text fence) and ### features. Return the whole reply again in that format."
     (str "The reply was not accepted (" (:outcome v) " " (:detail v) "). Follow the specification exactly and return the whole corrected reply.")))
 
@@ -615,6 +634,13 @@
           rec (parse-record (:text r) job attempt)
           rec (when rec (assoc-in rec [:generator :repair_hints] hints))
           v (if rec (verify verify-bin (:dialect job) rec) {:outcome "no-sections" :detail ""})
+          ;; the copy gate: an accepted answer that is a near copy of an
+          ;; example shown for this job (gen/copy.bb)
+          v (if-let [h (and copy-check-on (= "accepted" (:outcome v))
+                            (copy-hit (:answer rec) (fewshot-entries job)))]
+              (cond-> {:outcome "copy" :detail (copy-detail h) :hit h :program (:program v)}
+                (:lint v) (assoc :lint (:lint v)))
+              v)
           ok (= "accepted" (:outcome v))
           hint? (and (not ok) (< attempt max-repairs) (some? (repair-hint (:dialect job) v)))]
       (write-line logw {:job (:id job) :attempt attempt :usage (:usage r)
@@ -870,7 +896,8 @@
   (println (if rawpaco-bin
              (str "rawpaco " rawpaco-bin " " (:rawpaco @rawpaco-info) " reject " (case lint-reject true 1 false 0 (pr-str lint-reject-env)))
              (str "rawpaco " (if rawpaco-env (str rawpaco-env " (not found)") "-"))))
-  (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v))))))
+  (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v)))))
+  (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near ")") "copy check off")))
 
 (let [[_ a b c d e f] cli]
   (try

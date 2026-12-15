@@ -417,6 +417,180 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    Compare with that run's 9/20. Measure accepted, calls per
    accepted record, near-duplicates of the examples, rawpaco hits (read
    every one). A false rawpaco hit goes to the user (see Decisions).
+   **Run 2026-12-15 (Claude, local)**: `data/mistral/runs/stage1` (not in
+   git), `jobs.edn` copied unchanged from tch-fpc
+   `samples/qwen-lora/work/gen/pilot-devstral-hint` (its raw.jsonl and
+   log.jsonl no longer exist; only the 9/20 of tch-fpc HANDOFF remains);
+   `pick` checked first (`work/stage1-pick.txt`: every job gets 2 entries,
+   Jaccard 1.0 for most, same topic in 7 of 40). devstral-small-2-64k,
+   pool `stage0-spec-v5.jsonl` (k = 2), hints, leak check, rawpaco
+   `7524a15` with reject 1, 2 workers, absolute VERIFY;
+   `qwen-pascal-lora.service` stopped by the user first (it held 15.5 of
+   17 GB on each GPU). 10:11–10:45, 34 min.
+   **12/20 accepted (60 %)** + 3 fix records; final outcomes accepted 12,
+   compile-error 3, wrong-output 3, leak 1, timeout 1. 56 calls, **4.7 per
+   accepted record**, 72 s mean latency; logged outcomes compile-error 26,
+   accepted 12, wrong-output 11, leak 3, run-error 2, flaky-output 1,
+   timeout 1; hints fired twice. The 9/20 of `pilot-devstral-hint` was
+   before T24/T27/T30 (no leak, lint or flaky gate): with today's gates
+   off this run would have had up to 14 (00002 failed leak on all three
+   repairs; 00009's attempt 2 was flaky 2/100).
+   **rawpaco**: 0 hits of any rule on any accepted record (all 15 `lint.hits`
+   empty), no `lint` outcome in the log, so no false hit to read.
+   **flaky-output**: 1 attempt (00009, 2/100), 0 final records.
+   **`match`**: 0 of 3 jobs kept it (00017 accepted without it; 00005,
+   00012 wrong-output).
+   **Copies of the examples** (`work/stage1-dup/`, the computation of
+   qlora_dataset: 5-gram Jaccard of the normalised fenced blocks):
+   3 of the 12 accepted answers are ≥ 0.5 against an example they were
+   shown: 00010 **1.000** (stage0 00070: prompt and answer copied
+   verbatim, English for a `ja` job), 00018 0.988 (stage0 00222: a convert
+   whose source is the example's program), 00016 0.543 (stage0 00232, an
+   extend of the example's program). The rest ≤ 0.415 (00006); against
+   the whole pool no other pair ≥ 0.5. Since pool records go into the data
+   set, qlora_dataset would drop these 3: **9 distinct records, the same
+   as 9/20**, and 3/12 copies is "many" in 8.20's sense.
+   **Defect found (not fixed, reported)**: 00010 copied the example in its
+   first repair (the attempt 0 was a CSV parser with a compile error), so
+   `unleashed-00010-fix` pairs the broken CSV parser with the unrelated
+   generic stack (Jaccard 0.023; the other fix records 0.973 and 0.817,
+   stage 0's lowest 0.231). gen.bb makes a fix record from any accepted
+   repair and checks neither its relation to the broken source nor the
+   language of the job.
+   Decision for the user: the rule (not worse than 9/20) keeps retrieval
+   on the raw count, but not after the copies are removed (9 = 9). Options:
+   static few-shot from the pool (8.20's fallback), or retrieval with a
+   copy check in gen.bb (reject an answer ≥ 0.5 against a shown example
+   and a fix record whose answer is unrelated to its source), or both.
+   **Copy gate added (user: "A: 写しの門", 2026-12-15; not committed)**:
+   `gen/copy.bb` repeats qlora_dataset's measure byte for byte
+   (`ExtractBlocks`, `NormalizeSource`, `LexTokens`, FNV-1a 64 of 5-grams,
+   Jaccard; UTF-8 bytes); `run` compares an accepted answer with the answer
+   section of every example shown for the job, and 0.5 or more gives the
+   outcome `copy` (detail `answer is <J> similar to example <n>
+   (<source>)`) and the general repair request (a wording of its own is the
+   user's call, as for `lint`); `GEN_COPY_CHECK=0` turns it off; records
+   carry `generator.copy_check`; `family` prints the gate. Cases
+   `tests/gen/cases/copy.cases.md` GEN-COPY-001–007 (written first; 001's
+   values printed by `work/copy-oracle/oracle`, a program over
+   `DatasetFilter`, on fixtures `tests/gen/fixtures/copy/`); `run.sh`: T29
+   21/86, T26 22/125, T27 15/94, plan 5/42, copy 7/40, all pass. Real data:
+   the 24 accepted-answer/shown-example pairs of stage 1 give the same
+   values (3 decimals) as `work/stage1-dup`, and the gate hits exactly
+   00010 (1.000), 00018 (0.988), 00016 (0.543); stage 0's 144 accepted
+   answers against the 3 static examples: 0 hits (max 0.303). Not done:
+   the fix-record defect above (a fix record whose answer is unrelated to
+   its broken source) is not checked by the copy gate; stage 1 not rerun
+   with the gate.
+   **Rerun with the copy gate (user: "流し直す", 2026-12-15; Claude,
+   local)**: `data/mistral/runs/stage1-copy` (not in git), `jobs.edn` of
+   `stage1` unchanged, every other setting as in `stage1` (`family`:
+   `copy check on (Jaccard >= 0.5)`). 11:19–12:21, 62 min.
+   **7/20 accepted (35 %)** + 2 fix; final outcomes accepted 7,
+   compile-error 4, copy 2, leak 2, wrong-output 2, run-error 2,
+   no-sections 1. 71 calls, **10.1 per accepted** (stage1: 12/20, 4.7),
+   104 s mean latency; logged outcomes compile-error 28, wrong-output 12,
+   copy 7, accepted 7, leak 6, no-sections 5, run-error 5, flaky-output 1;
+   hints fired twice.
+   **`copy`**: 7 attempts on 2 jobs, **0 repaired into a non-copy**:
+   00006 copied stage0 00138 on all 4 attempts (0.582 each time; in
+   `stage1` the same job was accepted at 0.415), 00016 copied stage0 00232
+   on attempts 1–3 (0.598 each). The general repair request gives the
+   model only `The reply was not accepted (copy answer is 0.582 similar to
+   example 1 (data/mistral/runs/stage0:...))`, and devstral returned
+   nearly the same reply each time. A wording of its own (write a
+   different program than the examples) is the user's call.
+   **Final accepted against the shown examples**: max 0.086 (00008 against
+   stage0 00068); against the whole pool max 0.117. rawpaco: 0 hits (all 9
+   accepted `lint.hits` empty, no `lint` outcome). flaky-output: 1 attempt
+   (00009, 9/100), 0 final (00009 accepted on the next repair).
+   `match`: 00005 and 00017 accepted with `match` in features, 00012
+   run-error.
+   **Fix records unrelated to their broken source** (counted, not fixed):
+   1 of 2, `unleashed-00013-fix` (Jaccard 0.005; 00011-fix 0.658): the
+   geometry job's rectangle-overlap program failed twice (`Max` not
+   found) and the repair returned a GCD program, so the accepted 00013
+   itself is off its job (topic geometry, `ja` job, English GCD prompt).
+   Same pattern as 00010 in `stage1` (1 of 3 there). Not a copy of an
+   example (max 0.014), so the copy gate does not see it.
+   Others: 00003 no-sections on all 4 attempts (6 000 output tokens each,
+   310 s: the reply hit the length limit).
+   Reading: jobs flip between the two runs (now accepted: 00005, 00009;
+   now failed: 00001, 00006, 00010, 00014, 00015, 00016, 00018), so 20
+   jobs separate 9 and 7 only weakly; but the gate cost 7 calls and gave
+   no record back, and 1 of the 7 accepted is off-task. Not worse than
+   9/20 is not met (7 < 9).
+   **Copy repair request (user: "専用の文面を作る", 2026-12-15; not
+   committed, not run yet)**: a `copy` now gets its own repair request,
+   `copy-repair-text` in `gen/copy.bb`: it names the example (its number
+   and the id of its job line, e.g. `example-001`), the similarity and the
+   0.5 threshold, says the examples show only the format, asks for a
+   different program (own idea, structure, names, output), for an extend
+   or convert job a base program of its own, and a new expected_stdout;
+   after a copy of the same example it adds "Your previous reply was a
+   copy too". GEN-COPY-008/009 added; `tests/gen/run.sh` all pass
+   (copy 9 tests / 58 assertions). Whether it repairs devstral's copies
+   is not measured: that needs another stage 1 run.
+   **Rerun with the copy repair request (user: "流し直す", 2026-12-15;
+   Claude, local)**: `data/mistral/runs/stage1-copy2` (not in git), jobs and
+   settings as in `stage1-copy` (`family`: `copy check on`). 12:38–13:19,
+   41 min.
+
+   | | stage1 | stage1-copy | stage1-copy2 |
+   |---|---|---|---|
+   | copy gate / its repair request | off / – | on / general | on / own |
+   | accepted (non-fix) | 12 (9 without copies) | 7 | **6** |
+   | fix records | 3 | 2 | 3 |
+   | calls, per accepted | 56, 4.7 | 71, 10.1 | 71, **11.8** |
+   | mean latency | 72 s | 104 s | 67 s |
+   | `copy` attempts (jobs) | – | 7 (2) | 3 (1) |
+   | repaired into a non-copy | – | 0 | **0** |
+   | final accepted vs shown examples, max | 1.000 | 0.086 | 0.280 |
+   | rawpaco hits | 0 | 0 | 0 |
+   | flaky-output attempts / final | 1 / 0 | 1 / 0 | 0 / 0 |
+   | fix records unrelated to their source | 1 of 3 | 1 of 2 | **0 of 3** |
+
+   Final outcomes: accepted 6, compile-error 7, wrong-output 5, leak 1,
+   copy 1; logged: compile-error 46, wrong-output 12, accepted 6, copy 3,
+   timeout 3, leak 1; one hint. **`copy`**: only 00010, which wrote a CSV
+   parser that failed to compile (attempt 0), then on attempt 1 copied
+   stage0 00070 (1.000, as in `stage1`), and after the own repair request
+   came back at 0.597 and 0.597 (attempts 2, 3): the request moved the
+   answer but not under 0.5; the final record is `copy`. 00016 and 00018,
+   copies in `stage1`, were accepted on attempt 1 without a copy (0.151,
+   0.114 against their shown examples). Against the whole pool the max is
+   0.377 (00018 against stage0 00227). Fix records: 00011-fix 0.314,
+   00013-fix 0.945, 00014-fix 0.732, all the same program as their broken
+   source. 00006: timeout on attempts 0–2 (10 s), compile-error last.
+   `match`: none kept (00005, 00012 compile-error, 00017 wrong-output).
+   Reading: the accepted jobs differ from run to run (stage1 without
+   copies: 01 06 08 11 13 14 15 17 19; stage1-copy: 05 08 09 11 13 17 19;
+   stage1-copy2: 04 11 13 14 16 18); only 11 and 13 are accepted in all
+   three. 20 jobs are too few to separate 9, 7 and 6, but none of the gated
+   runs reaches 9, the copy repair request turned 0 of 3 copies into a
+   record, and calls per accepted record more than doubled (stage 2's
+   60–70 h estimate assumed 7.3).
+   **Failures of the three stage 1 runs (user: "失敗の中身を調べる",
+   2026-12-16; Claude)**: the generator settings are identical in all
+   three (model digest, temperature 0.7, the same two examples per job), so
+   12/7/6 is sampling spread (13 of 20 jobs change result between runs).
+   The first attempt is a compile error in 12, 12, 16 of 20 jobs; the
+   errors are spread: missing `uses` (`TList`, `TStringList`, `Max`,
+   `StrUtils`, `specialize`), `library` as an identifier (all three runs),
+   duplicate identifiers from case (`Result`/`RESULT`, `book`/`Book`),
+   `Random`/`Randomize` arguments, assorted syntax errors. Wrong output:
+   white space and column widths, wrongly predicted values, real number
+   format; 00009 prints random numbers. Scripts in `work/fail/`.
+   **Defect fixed (user: "直す")**: the unit job 00020 failed all 9
+   attempts of the three runs with `Illegal unit name: TrafficLightUnit
+   (expecting PROGRAM)`: devstral puts `{$mode unleashed}` above `unit X;`
+   (the spec says below; FPC compiles both), and `verify` took a block for
+   a unit only when `unit` came first, so the unit became `main.pas`. Now
+   `unit-name` skips white space and comments (directives included) first,
+   as `qlora_dataset` does. GEN-BLK-001–006 (`tests/gen/blocks_test.bb`),
+   `tests/gen/run.sh` all pass. Replaying 00020's last answer of
+   `stage1-copy2` with the real verifier: the unit is found and the record
+   now fails on a repairable error (`Sleep` not found). Not committed.
 6. **Stage 2**: full Unleashed run, the v1 quota (900 non-fix, 8.16's type
    and topic quotas, fix cut to 15 %). Estimate about 60–70 h; the user stops
    `qwen-pascal-lora.service` first.
