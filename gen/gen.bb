@@ -25,9 +25,12 @@
 ;;   bb gen/gen.bb plan COUNTS OUT [SEED]
 ;;                                     write OUT/jobs.edn: COUNTS is N (jobs
 ;;                                     per dialect) or objfpc=N,oxygene=M,...
-;;   bb gen/gen.bb plan-more COUNTS OUT SEED [TYPES]
+;;   bb gen/gen.bb plan-more COUNTS OUT SEED [TYPES [FEATURES [TOPICS]]]
 ;;                                     append jobs to OUT/jobs.edn (TYPES:
-;;                                     e.g. unit,convert; default the mix)
+;;                                     e.g. unit,convert; default the mix;
+;;                                     FEATURES: ids, the first feature of
+;;                                     each new job in turn; TOPICS: the
+;;                                     topics in turn; - = the default)
 ;;   bb gen/gen.bb run OUT VERIFY [MAX [WORKERS [TARGET]]]
 ;;                                     run the jobs not yet in raw.jsonl (at
 ;;                                     most MAX of them, WORKERS at a time;
@@ -50,7 +53,9 @@
 ;;   bb gen/gen.bb pool OUT FILE        write the retrieval pool FILE (new,
 ;;                                     under data/<family>/) from the accepted
 ;;                                     records of OUT (T26): not fix records,
-;;                                     leak check on, no rawpaco hit; exit 1
+;;                                     leak check on, no rawpaco hit, every
+;;                                     feature an id (else "bad features");
+;;                                     exit 1
 ;;                                     and nothing written when none is left
 ;;   bb gen/gen.bb pick OUT             with GEN_FEWSHOT_POOL: the examples
 ;;                                     each job of OUT/jobs.edn would get
@@ -278,7 +283,7 @@
         exp (some->> (:expected_stdout s) (re-find #"(?s)```[a-z]*\n(.*?)\n?```") second)]
     (when (and (:prompt s) (:answer s) exp)
       {:id (:id job) :dialect (:dialect job) :task_type (:task_type job) :topic (:topic job)
-       :features (vec (remove str/blank? (map str/trim (str/split (str (:features s)) #","))))
+       :features (parse-features (:features s))
        :language (:language job) :prompt (str/trim (:prompt s)) :answer (str (str/trim (:answer s)) "\n")
        :expected_stdout (if (= exp "") "" (str exp "\n"))
        :generator {:model model :version @model-version :date (str (java.time.LocalDate/now))
@@ -537,27 +542,41 @@
 
 (declare quotas wanted? tt-share accepted-cells)
 
-(defn plan-more [spec out seed types]
+(defn plan-more [spec out seed types feats tops]
   ;; append jobs to an existing OUT/jobs.edn (a running `run` does not see
   ;; them until it is started again): COUNTS as in plan, numbered on from
   ;; the dialect's last job; TYPES (e.g. "unit,convert") makes them only of
-  ;; those task types, in turn; topics, features and language as in plan
-  (let [ts (topics)
+  ;; those task types, in turn; FEATURES (ids of the dialect) gives each new
+  ;; job its first feature, in turn, the second as in plan; TOPICS the
+  ;; topics, in turn; otherwise topics, features and language as in plan.
+  ;; "-" or nil: the default (stage 0, 2026-12-15: the pool lacked match)
+  (let [arg (fn [s] (when (and s (not= "-" s)) (str/split s #",")))
+        ts (topics)
         r (java.util.Random. seed)
         old (edn/read-string (slurp (str out "/jobs.edn")))
         last-n (fn [d] (reduce max 0 (for [j old :when (= d (:dialect j))] (parse-long (re-find #"\d+$" (:id j))))))
-        tys (when types (str/split types #","))
+        tys (arg types)
         _ (doseq [t tys] (when-not (tt-share t) (throw (ex-info (str "unknown task type " t) {}))))
+        fts (arg feats)
+        tps (arg tops)
+        _ (doseq [t tps] (when-not (some #{t} ts) (throw (ex-info (str "unknown topic " t) {}))))
         cs (counts spec)
+        _ (doseq [d dialects :when (pos? (get cs d 0)) f fts]
+            (when-not (some #{f} (map second (features-of d)))
+              (throw (ex-info (str "unknown feature " f " of " d) {}))))
         new (vec (for [d dialects
                        :let [fs (mapv second (features-of d)) n0 (last-n d)]
                        i (range (get cs d 0))
-                       :let [k (+ n0 i)]]
+                       :let [k (+ n0 i)
+                             ;; the random draws as in plan, also when TOPICS is given
+                             topic (ts (mod (+ k (.nextInt r (count ts))) (count ts)))
+                             lang (if (< (.nextDouble r) 0.1) "ja" "en")]]
                    {:id (format "%s-%05d" (str/replace d "-" "") (inc k))
                     :dialect d :task_type (if tys (tys (mod i (count tys))) (task-type k))
-                    :topic (ts (mod (+ k (.nextInt r (count ts))) (count ts)))
-                    :features (vec (distinct [(fs (mod k (count fs))) (fs (mod (+ k 5) (count fs)))]))
-                    :language (if (< (.nextDouble r) 0.1) "ja" "en")}))
+                    :topic (if tps (tps (mod i (count tps))) topic)
+                    :features (vec (distinct [(if fts (fts (mod i (count fts))) (fs (mod k (count fs))))
+                                              (fs (mod (+ k 5) (count fs)))]))
+                    :language lang}))
         new (sort-by (juxt #(parse-long (re-find #"\d+$" (:id %))) #(.indexOf dialects (:dialect %))) new)]
     (spit (str out "/jobs.edn") (pr-str (into (vec old) new)))
     (println (count new) "jobs appended," (+ (count old) (count new)) "in" (str out "/jobs.edn"))))
@@ -853,11 +872,11 @@
              (str "rawpaco " (if rawpaco-env (str rawpaco-env " (not found)") "-"))))
   (println "repair hints" (str/join ", " (for [[d v] (sort repair-hints)] (str d " " (count v))))))
 
-(let [[_ a b c d e] cli]
+(let [[_ a b c d e f] cli]
   (try
     (case cmd
       "plan" (do (guard-make) (plan a b (parse-long (or c "1"))))
-      "plan-more" (do (guard-make) (plan-more a b (parse-long (or c "1")) d))
+      "plan-more" (do (guard-make) (plan-more a b (parse-long (or c "1")) d e f))
       "quota" (quota-report a (parse-long b))
       "run" (do (guard-generate) (run a b (some-> c parse-long) (parse-long (or d "1")) (some-> e parse-long)))
       "reverify" (reverify a b)

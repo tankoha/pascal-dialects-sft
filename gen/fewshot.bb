@@ -26,6 +26,18 @@
 
 (defn tie-key [job-id source] (md5-hex (str job-id "\t" source)))
 
+(defn parse-features [section]
+  ;; the ### features section of a reply (spec.md 2): the ids up to its
+  ;; first blank line, split at commas and line ends, trimmed, literally.
+  ;; Generators sometimes add notes after a blank line (stage 0, 2026-12-15)
+  (let [ls (drop-while str/blank? (str/split-lines (str section)))
+        para (take-while (complement str/blank?) ls)]
+    (vec (remove str/blank? (map str/trim (str/split (str/join "\n" para) #"[,\n]"))))))
+
+(defn feature-id? [s]
+  ;; a feature id as dialects.md writes them: <dialect>.<name>, lower case
+  (boolean (re-matches #"[a-z][a-z0-9-]*\.[a-z0-9-]+" (str s))))
+
 (def job-keys [:id :dialect :task_type :topic :features :language])
 
 (defn same-job? [e job]
@@ -66,7 +78,9 @@
 (defn pool-entries [fam root out recs]
   ;; the pool entries from the raw lines RECS of the run OUT: accepted, not
   ;; a fix record, made with the leak check on, no rawpaco hit (lint.hits
-  ;; empty or no lint yet); a record by a model the family does not allow
+  ;; empty or no lint yet), every feature an id (feature-id?; records made
+  ;; before parse-features may hold notes); a record by a model the family
+  ;; does not allow
   ;; throws. Returns {:entries [...] :skipped {reason count}}
   (let [so (source-out root out)
         sorted (for [r recs]
@@ -77,6 +91,7 @@
                                             " is not allowed in family " (:family fam)) {}))
                        (not (true? (get-in r [:generator :leak_check]))) [:no-leak-check r]
                        (seq (get-in r [:lint :hits])) [:lint r]
+                       (not-every? feature-id? (:features r)) [:bad-features r]
                        :else [:ok r]))
         sorted (doall sorted)
         oks (map second (filter #(= :ok (first %)) sorted))]
@@ -85,7 +100,7 @@
                               :job (example-job r (inc i)) :features (:features r)
                               :origin_job (:job r) :reply (reply-text r)}
                        (:lint r) (assoc :lint (:lint r)))))
-     :skipped (into {:not-accepted 0 :fix 0 :no-leak-check 0 :lint 0}
+     :skipped (into {:not-accepted 0 :fix 0 :no-leak-check 0 :lint 0 :bad-features 0}
                     (frequencies (remove #{:ok} (map first sorted))))}))
 
 (defn pool-report [entries skipped]
@@ -95,7 +110,8 @@
   (let [cnt (fn [xs] (str/join ", " (for [[k n] (sort (frequencies xs))] (str k " " n))))]
     (concat
      [(str "skipped: not accepted " (:not-accepted skipped) ", fix " (:fix skipped)
-           ", no leak check " (:no-leak-check skipped) ", lint " (:lint skipped))
+           ", no leak check " (:no-leak-check skipped) ", lint " (:lint skipped)
+           ", bad features " (:bad-features skipped))
       (str "without lint (rawpaco not run): " (count (remove :lint entries)))]
      (for [[d es] (sort-by key (group-by #(get-in % [:job :dialect]) entries))]
        (str d " " (count es) " entries; features " (cnt (mapcat :features es))

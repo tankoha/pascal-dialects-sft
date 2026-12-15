@@ -122,7 +122,7 @@
         {:keys [entries skipped]} (pool-entries fam R out (raw-lines ML))
         [e1 e2] entries]
     (is (= 2 (count entries)))
-    (is (= {:not-accepted 2 :fix 1 :no-leak-check 2 :lint 1} skipped))
+    (is (= {:not-accepted 2 :fix 1 :no-leak-check 2 :lint 1 :bad-features 0} skipped))
     (is (= ["data/m/runs/s1:unleashed-00001" "data/m/runs/s1:unleashed-00005"] (srcs entries)))
     (is (= ML (get-in e1 [:generator :model])))
     (is (= [A] (:features e1)))
@@ -224,20 +224,23 @@
   (str "### prompt\nDummy.\n### answer\n```pascal\nprogram P;\nbegin\nend.\n```\n"
        "### expected_stdout\n```text\n```\n### features\n" A "\n"))
 
-(defn with-fake-ollama [f]
-  ;; f gets the URL and an atom of the chat request bodies
+(defn with-fake-ollama
+  ;; f gets the URL and an atom of the chat request bodies; REPLY: the
+  ;; generator's reply (default dummy-reply)
+  ([f] (with-fake-ollama dummy-reply f))
+  ([reply f]
   (let [bodies (atom [])
         h (fn [req]
             (case (:uri req)
               "/api/tags" {:status 200 :body (json/generate-string {:models [{:name DV :digest "fake"}]})}
               "/api/chat" (do (swap! bodies conj (json/parse-string (slurp (:body req)) true))
-                              {:status 200 :body (json/generate-string {:message {:content dummy-reply}
+                              {:status 200 :body (json/generate-string {:message {:content reply}
                                                                        :prompt_eval_count 1 :eval_count 1
                                                                        :total_duration 1000000})})
               {:status 404}))
         s (hk/run-server h {:port 0 :legacy-return-value? false})]
     (try (f (str "http://127.0.0.1:" (hk/server-port s)) bodies)
-         (finally (hk/server-stop! s)))))
+         (finally (hk/server-stop! s))))))
 
 (def fake-verify
   (let [f (put R "bin/verify" "#!/bin/bash\nprintf 'main.pas\\tunleashed\\t0\\taccepted\\t\\n'\n")]
@@ -303,6 +306,45 @@
             (str "unleashed-00007\t" (:source pB) "\t0.500\tsame-topic")
             "objfpc-00001\t-"]
            (str/split-lines (:out r))))))
+
+(deftest GEN-FS-020
+  (doseq [[in want] [["a, b" ["a" "b"]]
+                     ["a,b\n" ["a" "b"]]
+                     ["a\nb" ["a" "b"]]
+                     ["\n\na, b\n\nKey improvements:\n1. x, y" ["a" "b"]]
+                     ["a\n\n---\n**Correction**: c, d" ["a"]]
+                     ["" []]
+                     ["Unleashed.Class, a" ["Unleashed.Class" "a"]]]]
+    (is (= want (parse-features in)) (pr-str in))))
+
+(def bad-feature-lines
+  [(rec "unleashed-00011" :feats [A (str "unleashed.if-expr\n\nKey improvements: " "1. x")])
+   (rec "unleashed-00012" :feats ["Unleashed.Class"])
+   (rec "unleashed-00013" :feats [C "eliminating any real need"])])
+
+(deftest GEN-FS-021
+  (let [{:keys [entries skipped]} (pool-entries (read-family R "m") R (str R "/data/m/runs/s21")
+                                                (concat (raw-lines ML) bad-feature-lines))]
+    (is (= ["data/m/runs/s21:unleashed-00001" "data/m/runs/s21:unleashed-00005"] (srcs entries)))
+    (is (= {:not-accepted 2 :fix 1 :no-leak-check 2 :lint 1 :bad-features 3} skipped)))
+  (let [o (str R "/run21") f (str M "/pool21.jsonl")
+        _ (put o "raw.jsonl" (apply jl (concat (raw-lines ML) bad-feature-lines)))
+        r (gen {:env {"GEN_FAMILY" "mistral"}} "pool" o f)]
+    (is (= 0 (:exit r)) (:err r))
+    (is (str/includes? (:out r) "skipped: not accepted 2, fix 1, no leak check 2, lint 1, bad features 3"))
+    (is (= 2 (count (str/split-lines (slurp f)))))))
+
+(deftest GEN-FS-022
+  (let [reply (str "### prompt\nDummy.\n### answer\n```pascal\nprogram P;\nbegin\nend.\n```\n"
+                   "### expected_stdout\n```text\n```\n### features\n" A ", " C
+                   "\n\nKey improvements:\n1. Added cthreads, lock\n")]
+    (with-fake-ollama reply
+      (fn [url _]
+        (let [o (run-out "o22")
+              r (gen {:env {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT" "0"}} "run" o fake-verify)
+              raw (json/parse-string (first (str/split-lines (slurp (str o "/raw.jsonl")))) true)]
+          (is (= 0 (:exit r)) (:err r))
+          (is (= [A C] (:features raw))))))))
 
 (let [{:keys [fail error]} (try (run-tests) (finally (fs/delete-tree R) (fs/delete-tree M)))]
   (System/exit (if (zero? (+ fail error)) 0 1)))
