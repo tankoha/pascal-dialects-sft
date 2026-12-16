@@ -779,6 +779,17 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    `work/stage2-chain.sh` waits for bb PID 213761 and restarts the run
    once when it ended with exit 0 (`work/stage2-run-2.out`). Pass it the
    bb PID: `pgrep -f "gen.bb run"` also matches the shell that launched it.
+   **Progress 2026-12-17 07:16**: the 300 topic jobs are done (64 accepted,
+   21 %); back on the first list since about 01:30 (246 jobs after 00439,
+   90 accepted, 37 %, about 4 min per accepted record). In all 985 jobs,
+   310 accepted (31 %), 161 fix records (none dropped by the fix check),
+   3 464 calls, no rawpaco hit, no model-abort. `quota`: write 214/532
+   (expected 715), extend 42/158 (199), convert 34/105 (253), unit 20/105
+   (149): every type expected to reach its quota. Accepted per topic from
+   games and dates 8 to records 42. About 40 h left at this rate (end about
+   2026-12-18 23:00). `stats` shows two jobs with 5 and 6 calls: 00440 and
+   00441, in progress when the run was stopped at 15:40; their calls from
+   before the stop stay in log.jsonl.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
