@@ -495,6 +495,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    `run` は jobs.edn を起動時にしか読まないが、止めていない（新しいジョブはどのみち最後）。`work/stage2-chain.sh` が終わりを
    待ち、終了コード 0 なら `work/stage2-run.sh` をもう一度起動する（出力は `work/stage2-run-2.out`、そうでなければ同じ
    ファイルに再起動しなかった旨を書く）。
+   **15:32 の途中経過**：435 ジョブ、受理 155 件（36 %）、fix レコード 83 件、受理 1 件あたり約 4.6 分。話題別の受理は
+   text-report 2（16 ジョブ中 2、12.5 %）、records 4（17 中 4）から floating 13 まで。
+   **弱い話題を先に（利用者「text-report と records のジョブを足す」「先頭に入れる機能」）**：末尾に足したジョブは約 3 400
+   件の後、課題の種類の枠がほぼ埋まってから回る。`plan-more` に `GEN_PLAN_FIRST=1` を足し、新しいジョブを古いジョブの前に
+   書く（未設定・空・0 は末尾、ほかの値は終了コード 2）。GEN-PLAN-006〜009（`tests/gen/plan_test.bb`、コードの前は失敗）、
+   `tests/gen/run.sh` はすべて通る。`GEN_PLAN_FIRST=1 plan-more unleashed=300 ... 4 - - text-report,text-report,records`
+   で text-report 200 件、records 100 件（`unleashed-03801`〜`04100`、種類は既定の配分、計 4 100 ジョブ、追加前の一覧は
+   `work/stage2-jobs-3800.edn`）。実行と再起動の見張りを止め（処理中の 2 ジョブは失われた。raw.jsonl は 522 行ですべて
+   正しい。それまでの出力は `work/stage2-run-1b.out`）、15:40 に再開。最初のジョブは 03801〜03804。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録

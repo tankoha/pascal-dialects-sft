@@ -33,7 +33,10 @@
 ;;                                     e.g. unit,convert; default the mix;
 ;;                                     FEATURES: ids, the first feature of
 ;;                                     each new job in turn; TOPICS: the
-;;                                     topics in turn; - = the default)
+;;                                     topics in turn; - = the default;
+;;                                     GEN_PLAN_FIRST=1: the new jobs
+;;                                     before the old ones, so a run
+;;                                     started next hands them out first)
 ;;   bb gen/gen.bb run OUT VERIFY [MAX [WORKERS [TARGET]]]
 ;;                                     run the jobs not yet in raw.jsonl (at
 ;;                                     most MAX of them, WORKERS at a time;
@@ -590,6 +593,10 @@
   ;; topics, in turn; otherwise topics, features and language as in plan.
   ;; "-" or nil: the default (stage 0, 2026-12-15: the pool lacked match)
   (let [arg (fn [s] (when (and s (not= "-" s)) (str/split s #",")))
+        first? (let [v (System/getenv "GEN_PLAN_FIRST")]
+                 (cond (contains? #{nil "" "0"} v) false
+                       (= "1" v) true
+                       :else (die (str "GEN_PLAN_FIRST must be 1, 0 or empty, not " v))))
         ts (topics)
         r (java.util.Random. seed)
         old (edn/read-string (slurp (str out "/jobs.edn")))
@@ -617,8 +624,8 @@
                                               (fs (mod (+ k 5) (count fs)))]))
                     :language lang}))
         new (sort-by (juxt #(parse-long (re-find #"\d+$" (:id %))) #(.indexOf dialects (:dialect %))) new)]
-    (spit (str out "/jobs.edn") (pr-str (into (vec old) new)))
-    (println (count new) "jobs appended," (+ (count old) (count new)) "in" (str out "/jobs.edn"))))
+    (spit (str out "/jobs.edn") (pr-str (if first? (into (vec new) old) (into (vec old) new))))
+    (println (count new) (if first? "jobs put first," "jobs appended,") (+ (count old) (count new)) "in" (str out "/jobs.edn"))))
 
 
 (defn quota-report [out target]

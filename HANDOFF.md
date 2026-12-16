@@ -748,6 +748,22 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    come last anyway): `work/stage2-chain.sh` waits for it and, when it
    ended with exit 0, starts `work/stage2-run.sh` once more (output
    `work/stage2-run-2.out`; otherwise that file says it did not restart).
+   **Progress 15:32**: 435 jobs, 155 accepted (36 %), 83 fix records,
+   about 4.6 min per accepted record. Accepted per topic from text-report 2
+   (2 of 16 jobs, 12.5 %) and records 4 (4 of 17) to floating 13.
+   **Weak topics first (user: "text-report と records のジョブを足す",
+   "先頭に入れる機能")**: appended jobs would run after about 3 400 others,
+   when the task-type quotas are nearly full. `plan-more` with
+   `GEN_PLAN_FIRST=1` writes the new jobs before the old ones (unset, empty,
+   0: appended; other values exit 2); GEN-PLAN-006–009
+   (`tests/gen/plan_test.bb`, failed before the code); `tests/gen/run.sh`
+   all pass. `GEN_PLAN_FIRST=1 plan-more unleashed=300 ... 4 - -
+   text-report,text-report,records`: 200 text-report and 100 records jobs
+   (`unleashed-03801`–`04100`, default type mix; 4 100 jobs in all; list
+   before: `work/stage2-jobs-3800.edn`). The run and the chained restart
+   were stopped (two jobs in progress lost; raw.jsonl 522 lines, all
+   valid; output before: `work/stage2-run-1b.out`) and the run started
+   again at 15:40; its first jobs were 03801–03804.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
