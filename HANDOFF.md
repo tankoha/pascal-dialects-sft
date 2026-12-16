@@ -734,6 +734,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    failed before the fix); `tests/gen/run.sh` all pass. Restarted 03:46
    (00004 redone: compile-error); at the first check 3 of 9 jobs accepted,
    no rawpaco hit. Running; `bb gen/gen.bb stats data/mistral/runs/stage2`.
+   **Progress 09:11**: 202 jobs, 73 accepted (36 %), 44 fix records (none
+   dropped by the fix check), 9.6 calls and about 4.5 min per accepted
+   record (about 67 h for 900), no rawpaco hit, no model-abort. Yields by
+   type: write 42 %, extend 33 %, convert and unit 20 %: `quota` expected
+   convert and unit to end about 60/105 with their 300 jobs.
+   **More convert and unit jobs (user: "convert と unit のジョブを足す")**:
+   `plan-more unleashed=800 ... 3 convert,unit` appended 400 convert and
+   400 unit jobs (`unleashed-03001`–`03800`; 3 800 jobs in all; the list
+   before is `work/stage2-jobs-3000.edn`); `quota` then expected every
+   type to reach its quota (convert and unit 150 at 21 %). The running
+   `run` reads jobs.edn only at its start and was not stopped (the new jobs
+   come last anyway): `work/stage2-chain.sh` waits for it and, when it
+   ended with exit 0, starts `work/stage2-run.sh` once more (output
+   `work/stage2-run-2.out`; otherwise that file says it did not restart).
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 

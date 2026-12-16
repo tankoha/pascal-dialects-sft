@@ -486,6 +486,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    失敗は従来どおり止める。GEN-ABORT-001〜003（`tests/gen/abort_test.bb`、001 と 002 は修正前に失敗）、
    `tests/gen/run.sh` はすべて通る。03:46 に再開（00004 はやり直して compile-error）、最初の確認で 9 ジョブ中 3 件受理、
    rawpaco の検出なし。実行中、`bb gen/gen.bb stats data/mistral/runs/stage2`。
+   **09:11 の途中経過**：202 ジョブ、受理 73 件（36 %）、fix レコード 44 件（fix の検査で落ちたものなし）、受理 1 件あたり
+   9.6 回・約 4.5 分（900 件で約 67 時間）、rawpaco の検出なし、model-abort なし。種類別の歩留まり：write 42 %、
+   extend 33 %、convert と unit 20 %。`quota` は convert と unit が 300 ジョブで約 60/105 に終わると見込んだ。
+   **convert と unit のジョブ追加（利用者「convert と unit のジョブを足す」）**：`plan-more unleashed=800 ... 3
+   convert,unit` で convert 400 件と unit 400 件を追加（`unleashed-03001`〜`03800`、計 3 800 ジョブ、追加前の一覧は
+   `work/stage2-jobs-3000.edn`）。追加後の `quota` はどの種類も枠に届く見込み（convert と unit は 21 % で 150）。実行中の
+   `run` は jobs.edn を起動時にしか読まないが、止めていない（新しいジョブはどのみち最後）。`work/stage2-chain.sh` が終わりを
+   待ち、終了コード 0 なら `work/stage2-run.sh` をもう一度起動する（出力は `work/stage2-run-2.out`、そうでなければ同じ
+   ファイルに再起動しなかった旨を書く）。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
