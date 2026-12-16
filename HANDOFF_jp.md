@@ -504,6 +504,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    で text-report 200 件、records 100 件（`unleashed-03801`〜`04100`、種類は既定の配分、計 4 100 ジョブ、追加前の一覧は
    `work/stage2-jobs-3800.edn`）。実行と再起動の見張りを止め（処理中の 2 ジョブは失われた。raw.jsonl は 522 行ですべて
    正しい。それまでの出力は `work/stage2-run-1b.out`）、15:40 に再開。最初のジョブは 03801〜03804。
+   **23:25 の途中経過**：692 ジョブ、受理 212 件（31 %）、fix レコード 114 件、受理 1 件あたり 11.6 回、rawpaco の検出なし、
+   model-abort なし。話題のジョブ（15:40 以降 253 ジョブ、受理 57 件、受理 1 件あたり約 8 分）：text-report 169 中 29（17 %）、
+   records 84 中 27（32 %）。話題別の受理は 6（errors、functional、games）から 31（records、text-report）。extend の
+   歩留まりは 35 % から 26 % に下がり、`quota` は extend 131/158、約 102 ジョブ不足と見込んだ。
+   **extend のジョブ追加（利用者「extend のジョブを足してください」）**：`plan-more unleashed=200 ... 5 extend` で extend
+   200 件を末尾に追加（`unleashed-04101`〜`04300`、計 4 300 ジョブ、追加前の一覧は `work/stage2-jobs-4100.edn`）。追加後の
+   `quota` は extend 184/158。先頭でなく末尾：extend だけなので枠が開いている間は回る。実行は止めず、`work/stage2-chain.sh`
+   が bb PID 213761 の終わりを待ち、終了コード 0 なら一度だけ再起動する（`work/stage2-run-2.out`）。渡すのは bb の PID：
+   `pgrep -f "gen.bb run"` は起動したシェルにも当たる。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録

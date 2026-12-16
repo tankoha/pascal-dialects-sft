@@ -764,6 +764,21 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    were stopped (two jobs in progress lost; raw.jsonl 522 lines, all
    valid; output before: `work/stage2-run-1b.out`) and the run started
    again at 15:40; its first jobs were 03801–03804.
+   **Progress 23:25**: 692 jobs, 212 accepted (31 %), 114 fix records, 11.6
+   calls per accepted record, no rawpaco hit, no model-abort. The topic jobs
+   (since 15:40: 253 jobs, 57 accepted, about 8 min per accepted record):
+   text-report 29 of 169 (17 %), records 27 of 84 (32 %); accepted per
+   topic now 6 (errors, functional, games) to 31 (records, text-report).
+   The extend yield fell from 35 % to 26 %: `quota` expected extend 131/158,
+   short about 102 jobs.
+   **More extend jobs (user: "extend のジョブを足してください")**: `plan-more
+   unleashed=200 ... 5 extend` appended 200 extend jobs (`unleashed-04101`–
+   `04300`; 4 300 jobs in all; list before: `work/stage2-jobs-4100.edn`);
+   `quota` then expected extend 184/158. Appended, not first: only extend,
+   handed out while its quota is open. The run was not stopped;
+   `work/stage2-chain.sh` waits for bb PID 213761 and restarts the run
+   once when it ended with exit 0 (`work/stage2-run-2.out`). Pass it the
+   bb PID: `pgrep -f "gen.bb run"` also matches the shell that launched it.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
