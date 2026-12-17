@@ -798,6 +798,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    parsing 17 to records 54 (cap 60). One job ended `no-program` (00697:
    replies without a Pascal block, an outcome gen.bb already had). About
    32 h left (end about 2026-12-19 08:00–09:00).
+   **Progress 2026-12-18 03:28**: 1 680 jobs, 545 accepted (32 %), 284 fix
+   records (none dropped), no rawpaco hit, no model-abort; since 00:37 29
+   accepted in about 2 h 50 min (about 5.9 min per accepted record).
+   `quota`: write 379/532 (expected 744), extend 69/158 (190), convert
+   59/105 (256), unit 38/105 (165). Accepted per topic from functional 18
+   to records 57 (3 below the cap of 60). 355 left, 30–35 h (end about
+   2026-12-19 09:00–14:00).
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
