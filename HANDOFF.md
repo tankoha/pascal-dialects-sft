@@ -813,6 +813,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    was accepted too), so no more records jobs are handed out; the fewest
    are dates 20, functional 22, games 23, parsing 23. 281 left, about 20 h
    (end about 2026-12-19 05:00).
+   **Progress 2026-12-18 13:17**: 2 063 jobs, 690 accepted (33 %), 346 fix
+   records, no rawpaco hit, no model-abort; since 08:43 71 accepted in about
+   4 h 34 min (about 3.9 min per accepted record). `quota`: write 469/532
+   (expected 730), extend 92/158 (199), convert 79/105 (264), unit 50/105
+   (171). Fewest per topic: games 24, dates 27, parsing 27, functional 28.
+   210 left, about 14 h (end about 2026-12-19 03:00); write is likely to
+   fill first, after which mostly extend and unit (lower yield) are left,
+   so the end may slip to the morning.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 

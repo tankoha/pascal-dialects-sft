@@ -533,6 +533,11 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    80/158（190）、convert 70/105（257）、unit 45/105（169）。records は話題の上限に達し（61 件。60 件に達したとき処理中
    だったジョブも受理された）、以後 records のジョブは渡されない。少ない話題は dates 20、functional 22、games 23、parsing
    23。残り 281 件、約 20 時間（終わりは 2026-12-19 5 時ごろ）。
+   **2026-12-18 13:17 の途中経過**：2 063 ジョブ、受理 690 件（33 %）、fix レコード 346 件、rawpaco の検出なし、model-abort
+   なし。08:43 から約 4 時間 34 分で 71 件受理（受理 1 件あたり約 3.9 分）。`quota`：write 469/532（見込み 730）、extend
+   92/158（199）、convert 79/105（264）、unit 50/105（171）。少ない話題は games 24、dates 27、parsing 27、functional 28。
+   残り 210 件、約 14 時間（終わりは 2026-12-19 3 時ごろ）。write が先に枠を埋めそうで、その後は受理率の低い extend と unit
+   が中心になるため、終わりは朝にずれ込むかもしれない。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
