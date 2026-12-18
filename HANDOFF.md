@@ -829,6 +829,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    functional 34; numbers 57, floating 56 and errors 55 near the cap. 104
    left, mostly extend and unit: about 370 jobs at about 1.7 min a job,
    about 10 h (end about 2026-12-19 07:00–08:00).
+   **Progress 2026-12-19 01:03**: 2 474 jobs, 831 accepted (34 %), 399 fix
+   records, no rawpaco hit, no model-abort; since 21:10 35 accepted in 126
+   jobs over about 3 h 53 min (about 6.7 min per accepted record, slower
+   now that only extend and unit are left). write 532/532 and convert
+   106/105 are full (one over: a job in flight when the quota filled);
+   extend 126/158, unit 67/105. records 61, floating 60 and numbers 60
+   have reached the topic cap; fewest are games 29, dates 34, objects 37,
+   functional 37. The running run read jobs.edn before the 200 extend
+   jobs were appended: it still has 73 extend jobs (about 22 accepted at
+   30 %, short of 32) and 449 unit jobs (enough). When nothing more can be
+   handed out it ends with exit 0, and the chain restarts it on the
+   appended extend jobs (04101-) for the last 10 or so (checked in
+   gen.bb `run` and work/stage2-chain.sh). About 265 jobs at about 1.85 min
+   a job (end about 2026-12-19 09:00–10:00).
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
