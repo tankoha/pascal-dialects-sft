@@ -551,6 +551,12 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    足りない）。unit は 449 ジョブ（足りる）。渡せるジョブがなくなると exit 0 で終わり、見張りが再起動して追加した extend
    （04101〜）で残り 10 件ほどを埋める（gen.bb の `run` と work/stage2-chain.sh で確認）。約 265 ジョブ、1 ジョブ約 1.85 分
    （終わりは 2026-12-19 9〜10 時ごろ）。
+   **2026-12-19 07:36 の途中経過**：15:40 開始の run は 2026-12-19 06:32 に exit 0 で終わり（「open: unleashed extend 141/158
+   (no job left that could fill it)」）、見張りが 06:32 に再起動した（bb PID 3930787、出力 work/stage2-run-2.out）。追加した
+   extend のジョブを処理中。2 660 ジョブ、受理 890 件（33 %）、fix レコード 413 件、rawpaco の検出なし、model-abort なし。
+   write 532/532、convert 106/105、unit 105/105 は枠が埋まった。extend 147/158（残りジョブ 108）。上限に達した話題は records
+   61、strings・errors・floating・numbers・containers 60。少ない話題は games 32、dates 39、matrices 40、functional 40。残り
+   10 件、約 37 ジョブ（終わりは 2026-12-19 8 時半〜9 時ごろ）。見張りは run と一緒に終わる。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
