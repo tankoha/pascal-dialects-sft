@@ -941,6 +941,62 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Pascal samples by devstral-small-2"), checked with `git ls-remote`.
      Config `unleashed`: train 1 055, validation 56. No default config yet;
      `all` once every dialect is in (DESIGN 8.20).
+8. **Oxygene** (user: "次は Oxygene に進む", 2026-12-20; Claude, local). The
+   user chose Oxygene next (question 1) and a devstral-only pilot ("devstral
+   だけ"), not the DESIGN 8.20 comparison with Large 3.
+   - Host check: `qlora_verify --dialect oxygene` accepts the few-shot example
+     `oxygene-00004`, about 13 s a record; gen.bb verifies Oxygene one at a
+     time (`oxy-lock`), so two workers do not speed up the verification.
+     The family's few-shot file has two Oxygene examples (Mistral Large 3);
+     the leak check and rawpaco do not apply to Oxygene.
+   - **Pilot 1** `data/mistral/runs/oxy-pilot` (`plan oxygene=20` seed 1,
+     `work/oxy-pilot-run.sh`, 03:55–04:27): 6/20 accepted (30 %) + 3 fix,
+     67 calls (11.2 per accepted), 53 s a call; finals compile-error 7,
+     wrong-output 6, copy 1; extend 0/3, unit 0/2.
+   - **Defect found (user: "失敗を調べる")**: no wrong-output repair got the
+     actual output (0 of 15): `actual-output` rebuilds the Oxygene program
+     and runs it without T25's runtime pin, so the run ends with exit 150
+     (the build names .NET 10.0.16, the flatpak has 10.0.15; BUG-012's
+     cause). Fixed (user: "両方して再試行"): `gen/oxygene.bb`
+     `pin-runtime-config` (every `"version": "A.B.C"` to `A.B.0`, as
+     `PinRuntimeConfig`), applied to `Bin/Ex.runtimeconfig.json` before the
+     run.
+   - **Three hints** in `data/mistral/family.edn` `:hints "oxygene"` (Claude,
+     as specification; each checked on Elements 14 in `work/tmp.oxyprobe.*`:
+     the wrong form gives the message, the hinted form is accepted):
+     `got binary integer number` (`%` starts a binary literal; use `mod`),
+     `-> expected but => found` (lambdas `x -> x * 2`), `Unknown identifier
+     "Sqrt"` and other math names (`Math.Sqrt(x)` ...). `family` prints
+     `repair hints oxygene 10, unleashed 5`; card note updated.
+   - Tests: `tests/gen/cases/oxygene.cases.md` GEN-OXY-001 to 006 (case
+     table first; 10 assertions failed before the code), `oxygene_test.bb`
+     (GEN-OXY-003 runs a fake Ollama with the real verifier and flatpak, the
+     actual `0\n` reaches the repair request; skipped without them);
+     `tests/gen/run.sh` all pass.
+   - **Pilot 2** `oxy-pilot2` (the same 20 jobs, 04:59–05:53): 7/20 (35 %)
+     + 4 fix, 68 calls; every wrong-output repair had the actual output
+     (3/3), no final wrong-output; the hints fired 12 times, but compile
+     errors ended 11 jobs (a fixed error gives way to the next one; four
+     jobs repeated one error 4 times; no-sections 4 times in one job).
+     Output tokens almost doubled (39 k to 70 k).
+   - Both pilots (40 results): unit 0/4, `oxygene.linq` 0/8, `oxygene.loop`
+     0/6, `collections` 1/6, `generic` 1/6, `lambda` 5/8; topics state and
+     simulation 0/4; only 3 jobs accepted twice; 7 changed between runs. One
+     job's own prompt asks for user input (`oxygene-00004`, Nim).
+   - Estimates: devstral alone about 2 800 jobs and **about 125 h**; Large 3
+     (stage 0: 46 %, 7.1 calls per accepted, $0.0065 and 4 s a call) about
+     $40–60 and 1–1.5 days, bounded by the serial Oxygene verification.
+   - **Decision (user, 2026-12-20): devstral first, the cells it leaves open
+     to Mistral Large 3.** Started 06:04: `data/mistral/runs/oxy-stage2`,
+     `plan oxygene=3000` seed 2 (write 1950, extend 450, convert 300, unit
+     300), `work/oxy-stage2-run.sh` (`run ... "" 2 900`, output
+     `work/oxy-stage2-run.out`), bb PID 1513649; `qwen-pascal-lora.service`
+     inactive. Hand-over, when write is full and mainly hard cells are
+     left: stop the run by PID, `GEN_PLAN_FIRST=1 plan-more` jobs for the
+     open cells, run again in the same OUT with
+     `GEN_MODEL=mistral.mistral-large-3-675b-instruct` (Bedrock; an expired
+     session stops the run with exit 4, a restart resumes). The records
+     carry their generator, so the card can count per model.
 
 ## Session log
 

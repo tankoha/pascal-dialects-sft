@@ -137,6 +137,7 @@
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "fewshot.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "lint.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "copy.bb")))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "oxygene.bb")))
 
 (def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
 (def cli *command-line-args*)
@@ -354,7 +355,8 @@
 
 (defn actual-output [w dialect prog]
   ;; the stdout of a program the verifier judged wrong-output: the FPC build
-  ;; stays in w/work/verify/<n>/main; Oxygene's is deleted, so rebuild it
+  ;; stays in w/work/verify/<n>/main; Oxygene's is deleted, so rebuild it,
+  ;; with the runtime version pinned as the verifier does (GEN-OXY-003)
   (let [run (fn [dir secs args]
               (let [r (apply p/sh {:dir dir :continue true} "timeout" (str secs) args)]
                 (when (zero? (:exit r)) (:out r))))
@@ -365,6 +367,8 @@
                 (spit (str d "/Ex.elements") oxy-project)
                 (when (run d 300 ["flatpak" "run" "--command=/app/dotnet/dotnet" "com.remobjects.earth"
                                   "/app/earth/EBuild.dll" "Ex.elements"])
+                  (let [rc (io/file d "Bin/Ex.runtimeconfig.json")]
+                    (when (.exists rc) (spit rc (pin-runtime-config (slurp rc)))))
                   (run d 20 ["flatpak" "run" "--command=/app/dotnet/dotnet" "com.remobjects.earth" "Bin/Ex.dll"])))
               (when-let [exe (first (filter #(and (= "main" (.getName %)) (.canExecute %))
                                             (file-seq (io/file w "work/verify"))))]

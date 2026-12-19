@@ -610,6 +610,42 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      `*.jsonl` を足したもの）。Hugging Face の `main` は `ede083b`（「Add config unleashed: 1,111 Unleashed Pascal samples by
      devstral-small-2」）で、`git ls-remote` で確認した。config `unleashed`：train 1 055、validation 56。既定の config はまだない
      （全方言がそろったら `all`、DESIGN 8.20）。
+8. **Oxygene**（ユーザー：「次は Oxygene に進む」、2026-12-20。Claude、ローカル）。次の方言に Oxygene を選び（質問 1）、
+   試行は devstral だけ（「devstral だけ」。DESIGN 8.20 の Large 3 との比較はしない）。
+   - ホストの確認：`qlora_verify --dialect oxygene` は few-shot の例 `oxygene-00004` を受理、1 件約 13 秒。gen.bb は Oxygene の
+     検証を 1 件ずつ行う（`oxy-lock`）ので、2 ワーカーでも検証は速くならない。family の few-shot ファイルの Oxygene の例は 2 件
+     （Mistral Large 3）。リーク検査と rawpaco は Oxygene には使えない。
+   - **試行 1** `data/mistral/runs/oxy-pilot`（`plan oxygene=20` シード 1、`work/oxy-pilot-run.sh`、03:55〜04:27）：受理 6/20
+     （30 %）と fix 3、呼び出し 67 回（受理 1 件あたり 11.2）、1 回 53 秒。最終結果は compile-error 7、wrong-output 6、copy 1。
+     extend 0/3、unit 0/2。
+   - **見つけた不具合（ユーザー：「失敗を調べる」）**：wrong-output の修復依頼に実際の出力が一度も入らなかった（15 回中 0 回）。
+     `actual-output` が Oxygene のプログラムをビルドし直して実行する際、T25 のランタイムの版の固定をしていないため、実行が
+     exit 150 で終わる（ビルドは .NET 10.0.16 を指定、flatpak は 10.0.15。BUG-012 と同じ原因）。修正（ユーザー：「両方して
+     再試行」）：`gen/oxygene.bb` の `pin-runtime-config`（`"version": "A.B.C"` をすべて `A.B.0` に。`PinRuntimeConfig` と
+     同じ）を、実行前の `Bin/Ex.runtimeconfig.json` に当てる。
+   - **ヒント 3 つ**を `data/mistral/family.edn` の `:hints "oxygene"` に追加（Claude が仕様として書いた。どれも Elements 14 で
+     確認：`work/tmp.oxyprobe.*` で、誤った形がそのメッセージを出し、ヒントの形が受理される）：`got binary integer number`
+     （`%` は 2 進数の書き始め、`mod` を使う）、`-> expected but => found`（ラムダは `x -> x * 2`）、`Unknown identifier "Sqrt"`
+     などの数学関数（`Math.Sqrt(x)` など）。`family` の表示は `repair hints oxygene 10, unleashed 5`。カードの注記も更新。
+   - テスト：`tests/gen/cases/oxygene.cases.md` の GEN-OXY-001〜006（ケース表が先、直す前は 10 の検査が失敗）、
+     `oxygene_test.bb`（GEN-OXY-003 は偽の Ollama と本物の検証器・flatpak で、実際の出力 `0\n` が修復依頼に入ることを確認。
+     ないときは飛ばす）。`tests/gen/run.sh` は全部通る。
+   - **試行 2** `oxy-pilot2`（同じ 20 ジョブ、04:59〜05:53）：受理 7/20（35 %）と fix 4、呼び出し 68 回。wrong-output の修復には
+     すべて実際の出力が入り（3/3）、最終 wrong-output はなし。ヒントは 12 回出たが、11 ジョブがコンパイルエラーで終わった
+     （直すと次のエラーが出る。4 ジョブは同じエラーを 4 回くり返し、1 ジョブは no-sections を 4 回）。出力トークンは 3.9 万から
+     7 万に増えた。
+   - 2 回の試行（40 件）：unit 0/4、`oxygene.linq` 0/8、`oxygene.loop` 0/6、`collections` 1/6、`generic` 1/6、`lambda` 5/8。
+     話題 state と simulation は 0/4。2 回とも受理は 3 ジョブだけ、7 ジョブは回によって結果が変わった。1 ジョブは課題文自体が
+     利用者の入力を求めていた（`oxygene-00004`、Nim）。
+   - 見積もり：devstral だけなら約 2 800 ジョブ、**約 125 時間**。Large 3（段階 0：46 %、受理 1 件あたり 7.1 回、1 回 $0.0065 と
+     4 秒）なら約 $40〜60、1〜1.5 日（Oxygene の検証が直列なのが上限）。
+   - **決定（ユーザー、2026-12-20）：devstral で作り始め、残った苦手な枠を Mistral Large 3 に出す。** 06:04 開始：
+     `data/mistral/runs/oxy-stage2`、`plan oxygene=3000` シード 2（write 1950、extend 450、convert 300、unit 300）、
+     `work/oxy-stage2-run.sh`（`run ... "" 2 900`、出力 `work/oxy-stage2-run.out`）、bb PID 1513649。
+     `qwen-pascal-lora.service` は停止中。引き継ぎは write の枠が埋まり主に苦手な枠が残ったとき：PID で実行を止め、空いた枠の
+     ジョブを `GEN_PLAN_FIRST=1 plan-more` で足し、同じ OUT で `GEN_MODEL=mistral.mistral-large-3-675b-instruct` を指定して
+     起動し直す（Bedrock。セッション切れは exit 4 で止まり、再起動で続きから）。レコードは生成モデルを持つので、カードで
+     モデルごとに数えられる。
 
 ## セッションの記録
 
