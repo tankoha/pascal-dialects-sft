@@ -32,4 +32,4 @@
               [["\":\" expected but \"WITH\" found" "`match` takes `of`, not `with`: `var S := match N of 1: 'one'; 2, 3: 'few'; _: 'many'; end;` (each branch `values: expression;`, a `_:` branch for every other value, closed by `end`); as a statement `match Op of Add: WriteLn('add'); _: WriteLn('other'); end;`. Keep the `match` the job asks for; do not replace it with `case` or `if`."]]}
  :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0); few-shot seed pool by Mistral Large 3. No output of a Qwen model."
               "The four Unleashed repair hints, and a fifth on `match` (stage 0), were written by the harness owner (Claude), as specification; no record, prompt or example was."]
- :data-sets  []}
+ :data-sets  ["dataset-v1"]}

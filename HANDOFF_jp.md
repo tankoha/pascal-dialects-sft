@@ -576,6 +576,35 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    `quota ... 1000` の「SHORT」は枠を開けるためだけの TARGET によるもの。生成は終わり、次は fix レコードを 15 % に減らし、
    Next 7 へ。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
+   **2026-12-20 完了（ユーザー：「fixを減らす」「Next 7 に進む」「修正して整える」。Claude、ローカル）**。スクリプトと途中の
+   ファイルは `work/mistral-dataset-v1/`（git の対象外）。
+   - `prep.bb`：段階 2 の受理レコードを行ごとそのまま写し、`exclude-flaky.tsv` の 7 件とその fix レコードを外す。fix は tch-fpc の
+     v1（`samples/qwen-lora/work/dataset-v1/prep.bb`）と同じく、MD5("v1fix:"id) の順で round(0.15/0.85 × fix 以外) 件残す：fix 以外
+     962 件、fix は 449 件中 170 件、計 1 132 行（`raw.jsonl`）。
+   - **features の不具合**（1 回目の構築で発見）：データセットの 51 件で、`features` の ID の後に `` ``` ``（49 件）、フェンス内の
+     行（`unleashed-03206`）、`### lint` のブロック（`unleashed-00305`）が入っていた。devstral が ID をフェンスで囲んだり続けて
+     書いたりし、`parse-features` がすべて取り込んでいた。`cut-features`（gen/fewshot.bb：最初の ID の前のフェンスは飛ばし、ID の
+     後の最初のフェンスか `#` の項目で終える）を `parse-features` から使うように直し、既存のレコード用にコマンド
+     `gen.bb clean-features IN OUT` を足した（変わらない行はバイト単位でそのまま、変わる行は一番外の `features` だけが違うことを
+     読み直して確認）。GEN-FS-023〜026（ケース表が先、直す前は失敗）。`tests/gen/run.sh` は全部通る（fewshot 26 件、150 の検査）。
+     run の raw.jsonl は変えていない。構築の入力は `raw-clean.jsonl`（1 132 行中 52 行を整えた）。
+   - **出力が変わるレコード**（2 回の構築で発見）：`unleashed-00347` と `-02258` は `Randomize` の後のサイコロの結果を表示する
+     （一方の構築で wrong-output、もう一方で受理）。`-03965` も同様（2 回とも偶然受理）。`-02704` は一方だけ flaky-output、
+     `-00664`、`-01780`、`-02535` は両方で flaky。この 7 件が `exclude-flaky.tsv`（v1 の同名ファイルと同じ扱い）。3 回目の構築で
+     検証により落ちたのは、毎回 wrong-output の 3 件（00377、02638、03061）だけ。timeout なし。
+   - `run.sh`：`qlora_dataset --spec-version spec-v5 --eval eval-pascal.jsonl`（`eval/tasks.jsonl` の先頭 200 行。v1 の
+     eval-pascal.jsonl とバイト単位で同じ）、スキルの 6 ディレクトリを `--leak-dir`、`--seed 1`。CPU 1 コアで約 47 分、GPU なし。
+     1 132 件中 1 111 件を受理（train 1 055、valid 56。98.1 %）：write 549/29、extend 149/8、fix 161/9、convert 98/5、unit 98/5。
+     落ちたのは近似重複 14、検証 3、方言 2（objfpc）、重複 1、評価との重なり 1。fix 以外の話題別は 44（games）〜60。
+     `unleashed-01106-fix` は元のレコードが近似重複で落ちたが残った。
+   - `make-docs.bb`（数字はすべてファイルから計算）：`out/` の train、valid、manifest を `data/mistral/dataset-v1/` に写し、
+     `card.md`（生成モデル、few-shot、ヒントと書いた人、検査、枠、除外、features の整理、話題別・機能別の件数を書いた見出し部分と、
+     構築ツールのカード）を書く。`work/hf/pascal-dialects-sft-mistral-v1/` を用意（config `unleashed` の README、v1 のリポジトリから
+     写した LICENSE と `.gitattributes`、`data/unleashed/`）。`data/mistral/family.edn` の `:data-sets ["dataset-v1"]`。
+     `check-family data/mistral/dataset-v1` は 0 件。
+   - 変えていないこと：`unleashed.dynarray` と `unleashed.record`（各 1 件）は形は正しいが dialects.md にない ID で、モデルの申告として
+     残した。108 件はジョブが求めた機能をすべては挙げていない（検査していない）。
+   - **利用者の作業**：Hugging Face に `datasets/Tankoha/pascal-dialects-sft-mistral-v1` を作り、README を読んで、フォルダを push する。
 
 ## セッションの記録
 

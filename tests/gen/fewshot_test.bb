@@ -346,5 +346,53 @@
           (is (= 0 (:exit r)) (:err r))
           (is (= [A C] (:features raw))))))))
 
+(deftest GEN-FS-023
+  (doseq [[in want] [["```\na, b\n```" ["a" "b"]]
+                     ["a, b\n```text\nunleashed-03206: accepted\n```" ["a" "b"]]
+                     ["a, b\n### lint\nrawpaco commit 982e7197" ["a" "b"]]
+                     ["```" []]
+                     ["a\n# note" ["a"]]]]
+    (is (= want (parse-features in)) (pr-str in))))
+
+(deftest GEN-FS-024
+  (doseq [[in want] [[["a" "b" "```"] ["a" "b"]]
+                     [["```" "a" "b" "```"] ["a" "b"]]
+                     [["a" "b" "```text" "unleashed-03206: accepted" "```"] ["a" "b"]]
+                     [["a" "b" "### lint" "rawpaco commit 982e7197" "hits []"] ["a" "b"]]
+                     [["a" "b"] ["a" "b"]]
+                     [[] []]]]
+    (is (= want (cut-features in)) (pr-str in))))
+
+(defn cf-rec [id feats]
+  {:features feats :task_type "write" :id id :answer "x\n" :job {:id id :features [A C]} :verify "accepted"})
+
+(deftest GEN-FS-025
+  (let [in-lines (str/split-lines (jl (cf-rec "unleashed-00001" [A C "```"])
+                                      (cf-rec "unleashed-00002" [A C])
+                                      (cf-rec "unleashed-00003" [A "### lint" "hits []"])))
+        in (put R "cf25/in.jsonl" (str (str/join "\n" in-lines) "\n"))
+        out (str R "/cf25/out.jsonl")
+        r (gen {:env {"GEN_FAMILY" "mistral"}} "clean-features" in out)
+        outs (str/split-lines (slurp out))
+        p #(json/parse-string % true)]
+    (is (= 0 (:exit r)) (:err r))
+    (is (str/includes? (:out r) "2 of 3 records cleaned"))
+    (is (= 3 (count outs)))
+    (is (= (nth in-lines 1) (nth outs 1)))
+    (is (= [A C] (:features (p (nth outs 0)))))
+    (is (= [A] (:features (p (nth outs 2)))))
+    (doseq [i [0 2]]
+      (is (= (dissoc (p (nth in-lines i)) :features) (dissoc (p (nth outs i)) :features)))
+      (is (= [A C] (get-in (p (nth outs i)) [:job :features]))))))
+
+(deftest GEN-FS-026
+  (let [r (gen {:env {"GEN_FAMILY" "mistral"}} "clean-features" (str R "/x.jsonl"))]
+    (is (= 2 (:exit r)))
+    (is (str/starts-with? (:err r) "usage:")))
+  (let [out (str R "/cf26/out.jsonl")
+        r (gen {:env {"GEN_FAMILY" "mistral"}} "clean-features" (str R "/missing.jsonl") out)]
+    (is (= 1 (:exit r)))
+    (is (not (fs/exists? out)))))
+
 (let [{:keys [fail error]} (try (run-tests) (finally (fs/delete-tree R) (fs/delete-tree M)))]
   (System/exit (if (zero? (+ fail error)) 0 1)))

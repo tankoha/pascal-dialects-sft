@@ -883,6 +883,56 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    Generation is done; next: fix records cut to 15 %, then Next 7.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
+   **Done 2026-12-20 (user: "fixを減らす", "Next 7 に進む", "修正して整える";
+   Claude, local)**. Scripts and intermediate files in
+   `work/mistral-dataset-v1/` (not in git):
+   - `prep.bb`: the accepted records of stage 2, line for line, without the 7
+     records of `exclude-flaky.tsv` and their fix records; fix records cut to
+     15 % as tch-fpc's v1 (`samples/qwen-lora/work/dataset-v1/prep.bb`: the
+     first round(0.15/0.85 x non-fix) by MD5("v1fix:"id)): 962 non-fix, 170
+     of 449 fix kept, 1 132 lines (`raw.jsonl`).
+   - **features defect** (found in the first build): 51 records of the data
+     set had `` ``` `` (49), a fenced line (`unleashed-03206`) or a `### lint`
+     block (`unleashed-00305`) after their ids in `features`; devstral fenced
+     the ids or went on after them, and `parse-features` kept every item.
+     Fixed by `cut-features` (gen/fewshot.bb: a fence before the first id is
+     skipped, the first fence or `#` item after an id ends the list), used by
+     `parse-features`, and the command `gen.bb clean-features IN OUT` for
+     records made before (an unchanged line is copied byte for byte, a changed
+     one differs only in the top-level `features`, checked by parsing it
+     again). GEN-FS-023 to 026 (case table first, failing before the code);
+     `tests/gen/run.sh` all pass (fewshot 26 tests, 150 assertions). The run's
+     raw.jsonl is unchanged; `raw-clean.jsonl` (52 of 1 132 lines changed) is
+     the builder's input.
+   - **Flaky records** (found by building twice): `unleashed-00347` and
+     `-02258` print dice results after `Randomize` (wrong-output in one build,
+     accepted in the other), `-03965` too (accepted in both by chance),
+     `-02704` flaky-output in one build only, `-00664`, `-01780`, `-02535`
+     flaky in both: the 7 of `exclude-flaky.tsv`, as v1's file of that name.
+     The third build's verify rejects are the 3 wrong-output records of every
+     build (00377, 02638, 03061); no timeout.
+   - `run.sh`: `qlora_dataset --spec-version spec-v5 --eval eval-pascal.jsonl`
+     (the first 200 lines of `eval/tasks.jsonl`, byte-identical to v1's
+     eval-pascal.jsonl) with the six skill directories as `--leak-dir`,
+     `--seed 1`; about 47 min on one core, no GPU. 1 111 of 1 132 accepted
+     (train 1 055, valid 56; 98.1 %): write 549/29, extend 149/8, fix 161/9,
+     convert 98/5, unit 98/5. Rejected: near-duplicate 14, verify 3, dialect
+     2 (objfpc), duplicate 1, leak-eval 1. Non-fix per topic 44 (games) to 60;
+     `unleashed-01106-fix` kept though its base was a near-duplicate.
+   - `make-docs.bb` (every number computed from the files): copies `out/`'s
+     train, valid and manifest into `data/mistral/dataset-v1/` with `card.md`
+     (a header on generator, few-shot, hints and who wrote them, checks,
+     quotas, exclusions, the features cleaning, per topic and per feature
+     counts, then the builder's card), and prepares
+     `work/hf/pascal-dialects-sft-mistral-v1/` (README with config
+     `unleashed`, LICENSE and `.gitattributes` from the v1 repository,
+     `data/unleashed/`). `data/mistral/family.edn` `:data-sets
+     ["dataset-v1"]`; `check-family data/mistral/dataset-v1`: 0 hits.
+   - Not changed: `unleashed.dynarray` and `unleashed.record` (one record
+     each) are well-formed ids not in dialects.md, kept as the model's claim;
+     108 records do not list every feature their job asked for (not checked).
+   - **The user's step**: create `datasets/Tankoha/pascal-dialects-sft-mistral-v1`
+     on Hugging Face, read the README, push the folder.
 
 ## Session log
 

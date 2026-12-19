@@ -26,13 +26,22 @@
 
 (defn tie-key [job-id source] (md5-hex (str job-id "\t" source)))
 
+(defn cut-features [items]
+  ;; a features list without what is not ids: a code fence before the first
+  ;; id is skipped, the first fence or heading (`#`) after an id ends it.
+  ;; devstral fenced the ids or went on with a fenced line or a `### lint`
+  ;; block (stage 2, 2026-12-20: 51 of 1 113 records)
+  (let [mark? #(or (str/starts-with? % "```") (str/starts-with? % "#"))]
+    (vec (take-while (complement mark?) (drop-while #(str/starts-with? % "```") items)))))
+
 (defn parse-features [section]
   ;; the ### features section of a reply (spec.md 2): the ids up to its
-  ;; first blank line, split at commas and line ends, trimmed, literally.
-  ;; Generators sometimes add notes after a blank line (stage 0, 2026-12-15)
+  ;; first blank line, split at commas and line ends, trimmed, literally,
+  ;; then cut-features. Generators sometimes add notes after a blank line
+  ;; (stage 0, 2026-12-15)
   (let [ls (drop-while str/blank? (str/split-lines (str section)))
         para (take-while (complement str/blank?) ls)]
-    (vec (remove str/blank? (map str/trim (str/split (str/join "\n" para) #"[,\n]"))))))
+    (cut-features (vec (remove str/blank? (map str/trim (str/split (str/join "\n" para) #"[,\n]")))))))
 
 (defn feature-id? [s]
   ;; a feature id as dialects.md writes them: <dialect>.<name>, lower case

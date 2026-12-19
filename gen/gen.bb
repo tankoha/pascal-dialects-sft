@@ -48,6 +48,14 @@
 ;;   bb gen/gen.bb reverify OUT VERIFY verify the rejected records again
 ;;                                     (no Bedrock): errors, actual output
 ;;   bb gen/gen.bb stats OUT            counts, yield, tokens
+;;   bb gen/gen.bb clean-features IN OUT
+;;                                     copy the JSONL records of IN to OUT
+;;                                     with cut-features (gen/fewshot.bb)
+;;                                     applied to each top-level features
+;;                                     list; an unchanged record is copied
+;;                                     byte for byte, a changed one differs
+;;                                     only in that list (records made
+;;                                     before the fix, user 2026-12-20)
 ;;   bb gen/gen.bb fewshot OUT:ID...    write the few-shot file from accepted
 ;;                                     records of earlier runs
 ;;   bb gen/gen.bb check-family DIR     records in DIR/*.jsonl, their
@@ -139,11 +147,11 @@
   (System/exit 2))
 
 (def usage
-  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family|pool|pick ...\n"
+  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family|pool|pick|clean-features ...\n"
        "(the comment at the head of gen/gen.bb explains each; every command needs a family:\n"
        " GEN_FAMILY=<family> or an OUT under data/<family>/runs/)"))
 
-(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family" "pool" "pick"})
+(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family" "pool" "pick" "clean-features"})
 (when-not (commands cmd) (die usage))
 
 (def out-arg
@@ -942,6 +950,31 @@
   (println (if copy-check-on (str "copy check on (Jaccard >= " copy-near "), " (if copy-repair-on "repaired" "no repair")) "copy check off"))
   (println (str "fix check: Jaccard >= " fix-min-val)))
 
+(defn clean-features-cmd [in out]
+  ;; the top-level "features":[...] of a line is the first one: gen.bb
+  ;; writes it before job; the result is checked by parsing it again
+  (when-not (fs/exists? in)
+    (binding [*out* *err*] (println "no such file:" in))
+    (System/exit 1))
+  (let [ls (remove str/blank? (str/split-lines (slurp in)))
+        res (for [l ls]
+              (let [m (json/parse-string l true)
+                    fs0 (:features m)
+                    fs1 (cut-features (vec fs0))]
+                (if (= fs0 fs1)
+                  [l false]
+                  (let [old (str "\"features\":" (json/generate-string fs0))
+                        i (str/index-of l old)
+                        _ (when-not i (throw (ex-info (str (:id m) ": features not found as written") {})))
+                        l2 (str (subs l 0 i) "\"features\":" (json/generate-string fs1) (subs l (+ i (count old))))
+                        m2 (json/parse-string l2 true)]
+                    (when-not (and (= fs1 (:features m2)) (= (dissoc m :features) (dissoc m2 :features)))
+                      (throw (ex-info (str (:id m) ": the cleaned line differs elsewhere") {})))
+                    [l2 true]))))
+        res (doall res)]
+    (spit out (str/join (map #(str (first %) "\n") res)))
+    (println (count (filter second res)) "of" (count res) "records cleaned into" out)))
+
 (let [[_ a b c d e f] cli]
   (try
     (case cmd
@@ -958,5 +991,6 @@
       "check-family" (if a (check-family-cmd a) (die "usage: bb gen/gen.bb check-family DIR"))
       "family" (family-cmd)
       "pool" (pool-cmd a b)
-      "pick" (pick-cmd a))
+      "pick" (pick-cmd a)
+      "clean-features" (if (and a b) (clean-features-cmd a b) (die "usage: bb gen/gen.bb clean-features IN OUT")))
     (catch clojure.lang.ExceptionInfo e (die (ex-message e)))))
