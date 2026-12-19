@@ -933,6 +933,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      108 records do not list every feature their job asked for (not checked).
    - **The user's step**: create `datasets/Tankoha/pascal-dialects-sft-mistral-v1`
      on Hugging Face, read the README, push the folder.
+   - **Published 2026-12-20 (the user)**: the user created the repository and
+     pushed from a clone, `work/hf/repo-mistral-v1` (the prepared folder
+     copied over the repository's initial commit; the three jsonl files as
+     LFS, `.gitattributes` = HF's plus `*.gguf` and `*.jsonl` as in v1).
+     Hugging Face `main` = `ede083b` ("Add config unleashed: 1,111 Unleashed
+     Pascal samples by devstral-small-2"), checked with `git ls-remote`.
+     Config `unleashed`: train 1 055, validation 56. No default config yet;
+     `all` once every dialect is in (DESIGN 8.20).
 
 ## Session log
 

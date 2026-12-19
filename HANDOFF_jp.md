@@ -605,6 +605,11 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    - 変えていないこと：`unleashed.dynarray` と `unleashed.record`（各 1 件）は形は正しいが dialects.md にない ID で、モデルの申告として
      残した。108 件はジョブが求めた機能をすべては挙げていない（検査していない）。
    - **利用者の作業**：Hugging Face に `datasets/Tankoha/pascal-dialects-sft-mistral-v1` を作り、README を読んで、フォルダを push する。
+   - **2026-12-20 公開（利用者）**：利用者がリポジトリを作り、クローン `work/hf/repo-mistral-v1` から push した（用意したフォルダを
+     リポジトリの最初のコミットの上に写した。jsonl の 3 ファイルは LFS、`.gitattributes` は HF のものに v1 と同じ `*.gguf` と
+     `*.jsonl` を足したもの）。Hugging Face の `main` は `ede083b`（「Add config unleashed: 1,111 Unleashed Pascal samples by
+     devstral-small-2」）で、`git ls-remote` で確認した。config `unleashed`：train 1 055、validation 56。既定の config はまだない
+     （全方言がそろったら `all`、DESIGN 8.20）。
 
 ## セッションの記録
 
