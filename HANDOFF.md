@@ -874,6 +874,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    topics get jobs and at most 65 are added (at most about 967 accepted).
    About 220 jobs, end expected about 22:00. Then: fix records cut to
    15 %, Next 7.
+   **Top-up ended 2026-12-19 20:50** (exit 0): 194 jobs, 67 accepted; all 9
+   topics reached 50 (dates and simulation 51: a job in flight). Stage 2 in
+   all: 2 912 jobs, 969 accepted (33 %), 453 fix records; per topic 50–61.
+   Per task type write 591, extend 159, convert 113, unit 106: 59 of the 67
+   were write, so write rose from 59 % to 61 %. The "SHORT" lines of
+   `quota ... 1000` come from the TARGET used only to open the quotas.
+   Generation is done; next: fix records cut to 15 %, then Next 7.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 
