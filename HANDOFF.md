@@ -853,6 +853,27 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
    numbers, containers 60; fewest games 32, dates 39, matrices 40,
    functional 40. 10 left, about 37 jobs (end about 2026-12-19
    08:30–09:00); the chain ends with the run.
+   **Stage 2 ended 2026-12-19 09:53** (exit 0, work/stage2-run-2.out): 2 718
+   jobs, 902 accepted (33 %), 420 fix records, 9 459 requests (96.2 M input,
+   5.9 M output tokens), no rawpaco hit, no model-abort. write 532/532,
+   extend 159/158, convert 106/105, unit 105/105 (one over: jobs in flight
+   when a quota filled). Failures: compile-error 1 228, wrong-output 260,
+   run-error 139, timeout 86, leak 55, copy 24, flaky-output 12,
+   no-sections 11, no-program 1. Per topic from games 32 to records 61.
+   **Top-up of the topics below 50 (user: "50件以下の話題のジョブを足す",
+   2026-12-19)**: games 32, dates 39, matrices 41, functional 42,
+   algorithms 44, objects 45, parsing 46, simulation 48, generics 48 (65
+   short of 50). Each already had 77–91 queued jobs; only games (yield
+   24 %) and dates got more: `plan-more unleashed=70 ... 6 <types> - games`
+   and `unleashed=20 ... 7 <types> - dates` (04301–04390; types in turn
+   10 write, 3 extend, 2 convert, 2 unit, as the 50:15:10:10 shares; before:
+   work/stage2-jobs-4300.edn). The run is work/stage2-topup.sh (output
+   work/stage2-run-3.out, started 15:07, bb PID 204779), gen.bb unchanged:
+   TARGET 1000 only opens the task-type quotas, `GEN_TOPIC_SLACK=0.899`
+   makes the topic cap ceil(0.899 x 1000 / 18) = 50, so only those 9
+   topics get jobs and at most 65 are added (at most about 967 accepted).
+   About 220 jobs, end expected about 22:00. Then: fix records cut to
+   15 %, Next 7.
 7. `qlora_dataset` into `data/mistral/dataset-v1/`, card, Hugging Face config
    `unleashed` (the user pushes).
 

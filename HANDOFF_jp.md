@@ -557,6 +557,19 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
    write 532/532、convert 106/105、unit 105/105 は枠が埋まった。extend 147/158（残りジョブ 108）。上限に達した話題は records
    61、strings・errors・floating・numbers・containers 60。少ない話題は games 32、dates 39、matrices 40、functional 40。残り
    10 件、約 37 ジョブ（終わりは 2026-12-19 8 時半〜9 時ごろ）。見張りは run と一緒に終わる。
+   **段階 2 は 2026-12-19 09:53 に終了**（exit 0、work/stage2-run-2.out）：2 718 ジョブ、受理 902 件（33 %）、fix レコード 420
+   件、呼び出し 9 459 回（入力 9 623 万、出力 589 万トークン）、rawpaco の検出なし、model-abort なし。write 532/532、extend
+   159/158、convert 106/105、unit 105/105（1 件超えは枠が埋まったとき処理中だったジョブ）。失敗は compile-error 1 228、
+   wrong-output 260、run-error 139、timeout 86、leak 55、copy 24、flaky-output 12、no-sections 11、no-program 1。話題別は
+   games 32 から records 61 まで。
+   **50 件以下の話題の補充（ユーザー：「50件以下の話題のジョブを足す」、2026-12-19）**：games 32、dates 39、matrices 41、
+   functional 42、algorithms 44、objects 45、parsing 46、simulation 48、generics 48（50 件まで 65 件不足）。どれも未実行の
+   ジョブが 77〜91 件あるので、受理率の低い games（24 %）と dates だけ足した：`plan-more unleashed=70 ... 6 <種類> - games`
+   と `unleashed=20 ... 7 <種類> - dates`（04301〜04390。種類は write 10、extend 3、convert 2、unit 2 の順で 50:15:10:10
+   の割合。追加前は work/stage2-jobs-4300.edn）。実行は work/stage2-topup.sh（出力 work/stage2-run-3.out、15:07 開始、bb PID
+   204779）。gen.bb は変えていない：TARGET 1000 は種類の枠を開けるだけで、`GEN_TOPIC_SLACK=0.899` で話題の上限を
+   ceil(0.899 × 1000 ÷ 18) = 50 にしたので、ジョブが渡るのはこの 9 話題だけ、増えるのは最大 65 件（受理は最大約 967 件）。
+   約 220 ジョブ、終わりは 22 時ごろの見込み。その後：fix レコードを 15 % に減らす、Next 7。
 7. `qlora_dataset` で `data/mistral/dataset-v1/` へ、カード、Hugging Face の config `unleashed`（push は利用者）。
 
 ## セッションの記録
