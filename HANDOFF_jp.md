@@ -671,6 +671,24 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      text-report 9 から containers 31 まで。**弱い話題**：matrices は 38 ジョブで 3（8 %、compile-error 28）、games は 30 ジョブで
      5（17 %）。jobs.edn の 170 と 161 ジョブでは最後に約 13 と 27 の見込み。Unleashed は最後に 50 未満の話題を補充した。
      Oxygene では matrices が Large 3 に回す第一候補。残り 634 件、約 47〜56 時間（終了は 2026-12-23 01:00〜10:00 ごろ）。
+   - **Oxygene と Unleashed の比較**（ユーザーの質問「devstral は Unleashed より Oxygene が得意？」、2026-12-21。Oxygene 707
+     ジョブの時点）：fix 以外のジョブの受理を、受理レコードの `generator.repair_attempts` で分けた。
+
+     | | Unleashed 段階 2（補充込み） | Oxygene 段階 2（途中） |
+     |---|---|---|
+     | 受理 | 969/2 912（33 %） | 291/707（41 %） |
+     | 修正なしで受理 | ジョブの 8 % | 8 % |
+     | 修正 1 回で受理 | 8 % | 13 % |
+     | 修正 2 回で受理 | 10 % | 10 % |
+     | 修正 3 回で受理 | 7 % | 9 % |
+     | 受理 1 件あたりのリクエスト | 10.5（10 135/969） | 8.3（01:45） |
+
+     1 回目に通る割合は同じで、差は修正、特に 1 回目の修正から来ている。種類別では Unleashed が write 42 %、convert と
+     unit が約 20 %、Oxygene はどの種類も 38〜45 %。考えられる原因（どれも未検証）：Elements のコンパイラのメッセージは
+     直し方まで書くことが多い（`-> expected but => found`）、修正のヒントが 10 個対 5 個、wrong-output の修正に実際の出力、
+     few-shot が Large 3 製。検査は同じではない（Oxygene はリーク検査と rawpaco なし。ただし Unleashed でそれに落ちたのは
+     leak 55、rawpaco 0）。Oxygene のビルダーでの落ち方はまだ不明。試行では逆だった（Unleashed 段階 1 static 40 %、
+     Oxygene 30〜35 %、各 20 ジョブ）。原因を切り分けるにはヒントなしの実行などが要る。
 
 ## セッションの記録
 

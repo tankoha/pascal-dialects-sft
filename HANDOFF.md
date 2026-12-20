@@ -1042,6 +1042,31 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      topics below 50 at the end; for Oxygene matrices is the first
      candidate for Large 3. 634 left, about 47–56 h (end about 2026-12-23
      01:00–10:00).
+   - **Oxygene against Unleashed (user's question "devstral は Unleashed
+     より Oxygene が得意？", 2026-12-21; at 707 Oxygene jobs)**: non-fix
+     jobs accepted, by `generator.repair_attempts` of the accepted record:
+
+     | | Unleashed stage 2 (with top-up) | Oxygene stage 2 (so far) |
+     |---|---|---|
+     | accepted | 969/2 912 (33 %) | 291/707 (41 %) |
+     | without repair | 8 % of jobs | 8 % |
+     | after 1 repair | 8 % | 13 % |
+     | after 2 repairs | 10 % | 10 % |
+     | after 3 repairs | 7 % | 9 % |
+     | requests per accepted | 10.5 (10 135/969) | 8.3 (01:45) |
+
+     The first attempt succeeds equally often; the difference comes from
+     the repairs, above all the first. By type Unleashed had write 42 %,
+     convert and unit about 20 %; Oxygene has 38–45 % for every type.
+     Possible causes, none tested: Elements' compiler messages often name
+     the fix (`-> expected but => found`); 10 repair hints against 5; the
+     actual output in wrong-output repairs; the few-shot examples by
+     Large 3. The checks differ (no leak check and rawpaco for Oxygene,
+     but Unleashed lost only 55 to leak and none to rawpaco), and the
+     builder's rejects for Oxygene are not known yet. The pilots pointed
+     the other way (Unleashed stage 1 static 40 %, Oxygene 30–35 %; 20
+     jobs each). Telling the causes apart needs a run without the hints,
+     for example.
 
 ## Session log
 
