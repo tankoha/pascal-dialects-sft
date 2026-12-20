@@ -689,6 +689,14 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      few-shot が Large 3 製。検査は同じではない（Oxygene はリーク検査と rawpaco なし。ただし Unleashed でそれに落ちたのは
      leak 55、rawpaco 0）。Oxygene のビルダーでの落ち方はまだ不明。試行では逆だった（Unleashed 段階 1 static 40 %、
      Oxygene 30〜35 %、各 20 ジョブ）。原因を切り分けるにはヒントなしの実行などが要る。
+   - **途中経過 2026-12-21 08:43**：882 ジョブ、受理 364（41 %）、fix レコード 213、リクエスト 2 964（受理 1 件あたり 8.1 回。
+     入力 29.1 M、出力 2.0 M トークン）。失敗：compile-error 402、wrong-output 84、run-error 16、copy 6、timeout 6、
+     no-sections 3、no-program 1。01:45 から 6 時間 57 分で 228 ジョブ、受理 98（43 %、受理 1 件あたり約 4.3 分で、夜の 5.3 分
+     から戻った）。`quota ... 900`：write 240/532（収率 42 %、見込み 815）、extend 52/158（39 %、177）、convert 32/105
+     （36 %、109、余裕は少ない）、unit 40/105（45 %、136）。ジョブの機能別（fix 以外）：event 33/147（22 %）、collections
+     45/147（30 %）、他は 40〜42 %、class 51 %、interpolation 59 %。話題別の受理は matrices 5、games 6、dates 11（12:04 は 3）、
+     text-report 12 から containers 37 まで。まだ弱いのは matrices（56 ジョブで 5、9 %）と games（44 ジョブで 6、14 %）で、
+     最後に約 15 と 22 の見込み。残り 536 件、約 38〜39 時間（終了は 2026-12-22 22:00〜24:00 ごろ）。
 
 ## セッションの記録
 
