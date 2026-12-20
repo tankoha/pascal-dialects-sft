@@ -1011,6 +1011,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      About 33 jobs and 13 accepted an hour (about 4.6 min per accepted
      record): 822 left, about 63 h (end about 2026-12-23 03:00), half the
      pilots' estimate; the end may slip when mostly weak cells are left.
+   - **Progress 2026-12-20 20:13**: 481 jobs, 203 accepted (42 %), 119 fix
+     records, 1 615 requests (8.0 per accepted record; 15.8 M input, 1.07 M
+     output tokens). Failures: compile-error 219, wrong-output 43, run-error
+     7, copy 4, timeout 3, no-sections 1, no-program 1. Since 12:04 283 jobs
+     and 125 accepted (44 %) in 8 h 9 min (about 3.9 min per accepted
+     record). `quota ... 900`: write 129/532 (yield 41 %, expected 804),
+     extend 33/158 (46 %, 206), convert 19/105 (40 %, 119), unit 22/105
+     (46 %, 138): every type expected to reach its quota; unit, 0/4 in the
+     pilots, yields as well as extend. Per job feature (non-fix): event
+     21/80 (26 %) lowest, collections 27/80, linq 32/80, loop 37/80,
+     interpolation 49/80 (61 %) highest; no cell is left behind so far.
+     Accepted per topic from matrices 3, games 4, text-report 5 to
+     containers 26. 697 left, about 46–48 h (end about 2026-12-22
+     18:00–20:00).
 
 ## Session log
 
