@@ -646,6 +646,14 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      ジョブを `GEN_PLAN_FIRST=1 plan-more` で足し、同じ OUT で `GEN_MODEL=mistral.mistral-large-3-675b-instruct` を指定して
      起動し直す（Bedrock。セッション切れは exit 4 で止まり、再起動で続きから）。レコードは生成モデルを持つので、カードで
      モデルごとに数えられる。
+   - **途中経過 2026-12-20 12:04**（開始から 6 時間）：198 ジョブ、受理 78（39 %、試行の 30〜35 % より高い）、fix レコード 43、
+     リクエスト 673（受理 1 件あたり 8.6 回。入力 6.6 M、出力 0.45 M トークン）。失敗：compile-error 98、wrong-output 16、
+     run-error 2、copy 2、no-sections 1、timeout 1。`quota ... 900`：write 49/532（収率 38 %、見込み 735）、extend 11/158
+     （37 %、165）、convert 8/105（40 %、120）、unit 10/105（56 %、167）で、どの種類も枠に届く見込み。ジョブの機能別
+     （受理/ジョブ、fix 以外）：低いのは event 5/33 と collections 7/33、loop 11/32、linq 13/33、高いのは interpolation 19/33。
+     試行で 0 だった unit・linq・loop も受理されている。話題別の受理は algorithms・games・matrices の 1 から containers・
+     generics の 8 まで。1 時間に約 33 ジョブ・約 13 件受理（受理 1 件あたり約 4.6 分）：残り 822 件で約 63 時間（終了は
+     2026-12-23 03:00 ごろ）、試行からの見積もりの半分。苦手な枠ばかり残ると終盤は遅れうる。
 
 ## セッションの記録
 

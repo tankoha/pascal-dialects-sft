@@ -997,6 +997,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `GEN_MODEL=mistral.mistral-large-3-675b-instruct` (Bedrock; an expired
      session stops the run with exit 4, a restart resumes). The records
      carry their generator, so the card can count per model.
+   - **Progress 2026-12-20 12:04** (6 h after the start): 198 jobs, 78
+     accepted (39 %, above the pilots' 30–35 %), 43 fix records, 673
+     requests (8.6 per accepted record; 6.6 M input, 0.45 M output
+     tokens). Failures: compile-error 98, wrong-output 16, run-error 2,
+     copy 2, no-sections 1, timeout 1. `quota ... 900`: write 49/532 (yield
+     38 %, expected 735), extend 11/158 (37 %, 165), convert 8/105 (40 %,
+     120), unit 10/105 (56 %, 167): every type expected to reach its quota.
+     Per job feature (accepted/jobs, non-fix): event 5/33 and collections
+     7/33 lowest, loop 11/32, linq 13/33, interpolation 19/33 highest;
+     unit, linq and loop (0 in the pilots) are now accepted. Accepted per
+     topic from algorithms, games, matrices 1 to containers and generics 8.
+     About 33 jobs and 13 accepted an hour (about 4.6 min per accepted
+     record): 822 left, about 63 h (end about 2026-12-23 03:00), half the
+     pilots' estimate; the end may slip when mostly weak cells are left.
 
 ## Session log
 
