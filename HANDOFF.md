@@ -1025,6 +1025,23 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Accepted per topic from matrices 3, games 4, text-report 5 to
      containers 26. 697 left, about 46–48 h (end about 2026-12-22
      18:00–20:00).
+   - **Progress 2026-12-21 01:45**: 654 jobs, 266 accepted (41 %), 157 fix
+     records, 2 207 requests (8.3 per accepted record; 21.7 M input, 1.48 M
+     output tokens). Failures: compile-error 298, wrong-output 66, run-error
+     11, copy 6, timeout 4, no-sections 2, no-program 1. Since 20:13 173
+     jobs and 63 accepted (36 %) in 5 h 33 min (about 5.3 min per accepted
+     record, slower; cause not looked into). `quota ... 900`: write 176/532
+     (yield 41 %, expected 800), extend 37/158 (38 %, 172), convert 24/105
+     (38 %, 113), unit 29/105 (45 %, 136): every type still expected to
+     reach its quota. Per job feature (non-fix): event 24/109 (22 %),
+     collections 32/109 (29 %), the rest 39–43 %, class 51 %,
+     interpolation 58 %. Accepted per topic from matrices 3, games 5,
+     text-report 9 to containers 31. **Weak topics**: matrices 3 of 38 jobs
+     (8 %; compile-error 28), games 5 of 30 (17 %); with 170 and 161 jobs
+     in jobs.edn they would end about 13 and 27. Unleashed topped up the
+     topics below 50 at the end; for Oxygene matrices is the first
+     candidate for Large 3. 634 left, about 47–56 h (end about 2026-12-23
+     01:00–10:00).
 
 ## Session log
 

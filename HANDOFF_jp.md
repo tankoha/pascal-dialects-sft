@@ -662,6 +662,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      （fix 以外）：最低は event 21/80（26 %）、collections 27/80、linq 32/80、loop 37/80、最高は interpolation 49/80（61 %）で、
      今のところ取り残された枠はない。話題別の受理は matrices 3、games 4、text-report 5 から containers 26 まで。残り 697 件、
      約 46〜48 時間（終了は 2026-12-22 18:00〜20:00 ごろ）。
+   - **途中経過 2026-12-21 01:45**：654 ジョブ、受理 266（41 %）、fix レコード 157、リクエスト 2 207（受理 1 件あたり 8.3 回。
+     入力 21.7 M、出力 1.48 M トークン）。失敗：compile-error 298、wrong-output 66、run-error 11、copy 6、timeout 4、
+     no-sections 2、no-program 1。20:13 から 5 時間 33 分で 173 ジョブ、受理 63（36 %、受理 1 件あたり約 5.3 分で遅くなった。
+     原因は未調査）。`quota ... 900`：write 176/532（収率 41 %、見込み 800）、extend 37/158（38 %、172）、convert 24/105
+     （38 %、113）、unit 29/105（45 %、136）で、どの種類もまだ枠に届く見込み。ジョブの機能別（fix 以外）：event 24/109
+     （22 %）、collections 32/109（29 %）、他は 39〜43 %、class 51 %、interpolation 58 %。話題別の受理は matrices 3、games 5、
+     text-report 9 から containers 31 まで。**弱い話題**：matrices は 38 ジョブで 3（8 %、compile-error 28）、games は 30 ジョブで
+     5（17 %）。jobs.edn の 170 と 161 ジョブでは最後に約 13 と 27 の見込み。Unleashed は最後に 50 未満の話題を補充した。
+     Oxygene では matrices が Large 3 に回す第一候補。残り 634 件、約 47〜56 時間（終了は 2026-12-23 01:00〜10:00 ごろ）。
 
 ## セッションの記録
 
