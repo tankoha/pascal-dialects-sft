@@ -1111,6 +1111,39 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `work/oxy-stage2-run-2.out`). The job in flight, 01332, was redone
      and accepted. Check with `systemctl --user status oxy-stage2`; stop
      with `systemctl --user stop oxy-stage2` (or the bb PID it shows).
+     The user restarted the desktop app; the unit ran on.
+   - **Progress 2026-12-22 03:57**: 1 499 jobs, 586 accepted (39 %), 329
+     fix records; since 23:13 170 jobs and 70 accepted (41 %, about 4.1 min
+     per accepted record): the yield per 150 jobs came back (1351–1499:
+     41 %). write 379/532, extend 85/158, convert 60/105, unit 62/105, all
+     expected to fill; containers 53 and objects 53 near the topic cap;
+     matrices 8 of 84 jobs (10 %), games 19 of 87 (22 %).
+   - **Ollama broke, 762 jobs used up (found 2026-12-22 05:37)**: from
+     04:22:05 (the second request of `oxygene-01515`) Ollama answered every
+     long request with HTTP 500 `{"error":"prediction aborted, token
+     repeat limit reached"}` after about 1.4 s (764 times in its journal
+     until 05:37). gen.bb records that reply as the job outcome
+     `model-abort` (decision of stage 2) and goes on, so jobs 01515–02276
+     (762) ended `model-abort` in a few seconds each; accepted rose only
+     from 586 to 591. A short request ("Say hello") was answered normally;
+     the cause is not known (the journal shows the slot reusing the cached
+     prompt prefix; a broken cache is a guess). raw.jsonl (2 608 lines)
+     and log.jsonl stayed valid. Claude stopped the unit at 05:37.
+     **Restart (user: "unloadして再開")**: devstral unloaded through the API
+     (`keep_alive` 0); a test request of 1 726 prompt tokens ended
+     normally; the unit started again at 05:41 in the same OUT (output
+     before: `work/oxy-stage2-run-2a.out`). A watchdog unit
+     `oxy-stage2-watchdog` (`work/oxy-stage2-watchdog.sh`, output
+     `work/oxy-stage2-watchdog.out`) stops `oxy-stage2` when 5 job results
+     in a row are `model-abort` and ends with it. By 05:49 4 jobs
+     (compile-error, from real replies), no 500 since 05:41.
+     **Open, for the user**: (1) the 762 jobs: 724 unrun jobs (write 469,
+     extend 111, convert 74, unit 74) are not enough at about 39 % (extend
+     needs about 190 for its 73); remove the `model-abort` lines from
+     raw.jsonl to run them again, or `plan-more`. (2) **gen.bb defect**
+     (reported, not fixed): a run never stops on `model-abort`, however
+     many in a row; a broken Ollama uses up every job (for example stop
+     with exit 4 after N in a row). (3) the cause of the Ollama failure.
 
 ## Session log
 

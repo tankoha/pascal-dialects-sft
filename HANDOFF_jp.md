@@ -713,7 +713,26 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      `work/oxy-stage2-run-1.out`）。23:18 に同じ OUT で `systemd-run --user --unit=oxy-stage2` として再起動（同じ
      `work/oxy-stage2-run.sh`、PATH は元の実行のもの `work/oxy-stage2-path.txt`、出力は `work/oxy-stage2-run-2.out` に追記）。
      処理中だった 01332 はやり直して受理。確認は `systemctl --user status oxy-stage2`、停止は `systemctl --user stop oxy-stage2`
-     （または表示される bb の PID）。
+     （または表示される bb の PID）。ユーザーがデスクトップアプリを再起動したが、unit は動き続けた。
+   - **途中経過 2026-12-22 03:57**：1 499 ジョブ、受理 586（39 %）、fix レコード 329。23:13 から 170 ジョブ、受理 70（41 %、受理
+     1 件あたり約 4.1 分）で、150 ジョブごとの収率は戻った（1351〜1499：41 %）。write 379/532、extend 85/158、convert 60/105、
+     unit 62/105 で全種類が枠に届く見込み。containers 53 と objects 53 は話題の上限に近い。matrices は 84 ジョブで 8（10 %）、
+     games は 87 ジョブで 19（22 %）。
+   - **Ollama の故障で 762 ジョブを消費（2026-12-22 05:37 に発見）**：04:22:05（`oxygene-01515` の 2 回目のリクエスト）から、
+     Ollama は長いリクエストすべてに約 1.4 秒で HTTP 500 `{"error":"prediction aborted, token repeat limit reached"}` を返した
+     （05:37 までに journal で 764 回）。gen.bb はこの応答をジョブの結果 `model-abort` として記録して先へ進む（段階 2 の決定）
+     ので、ジョブ 01515〜02276（762 件）が 1 件数秒で `model-abort` で終わり、受理は 586 から 591 にしか増えなかった。短い
+     リクエスト（「Say hello」）には普通に答えた。原因は不明（journal ではスロットがキャッシュしたプロンプトの先頭を再利用して
+     いた。キャッシュの破損は推測）。raw.jsonl（2 608 行）と log.jsonl は正常。Claude が 05:37 に unit を停止。
+     **再開（ユーザー：「unloadして再開」）**：API で devstral を unload（`keep_alive` 0）、プロンプト 1 726 トークンのテストは
+     正常終了。05:41 に同じ OUT で unit を再起動（それまでの出力：`work/oxy-stage2-run-2a.out`）。watchdog の unit
+     `oxy-stage2-watchdog`（`work/oxy-stage2-watchdog.sh`、出力 `work/oxy-stage2-watchdog.out`）が、ジョブの結果が 5 件続けて
+     `model-abort` なら `oxy-stage2` を止め、run と一緒に終わる。05:49 までに 4 ジョブ（compile-error、実際の応答から）、
+     05:41 以降 500 なし。
+     **未決（ユーザーの判断）**：(1) 762 ジョブ：未実行の 724 ジョブ（write 469、extend 111、convert 74、unit 74）では約 39 %
+     で足りない（extend は残り 73 に約 190 ジョブ要る）。raw.jsonl から `model-abort` の行を除いてやり直すか、`plan-more` か。
+     (2) **gen.bb の欠陥**（報告のみ、未修正）：`model-abort` が何回続いても run が止まらず、Ollama が壊れるとジョブを使い切る
+     （例：N 回続いたら exit 4 で停止）。(3) Ollama の故障の原因。
 
 ## セッションの記録
 
