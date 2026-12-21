@@ -733,6 +733,19 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      で足りない（extend は残り 73 に約 190 ジョブ要る）。raw.jsonl から `model-abort` の行を除いてやり直すか、`plan-more` か。
      (2) **gen.bb の欠陥**（報告のみ、未修正）：`model-abort` が何回続いても run が止まらず、Ollama が壊れるとジョブを使い切る
      （例：N 回続いたら exit 4 で停止）。(3) Ollama の故障の原因。
+   - **途中経過 2026-12-22 08:51**：受理 626、fix レコード 352。05:41 の再開から 107 ジョブ、受理 35（33 %、受理 1 件あたり
+     約 5.4 分）、Ollama の 500 なし、watchdog は一度も動かず。762 件の abort を除くと収率は 626/1 621（39 %）。write 410/532、
+     extend 90/158、convert 61/105、unit 65/105：未実行の 617 ジョブでは extend・convert・unit が合わせて約 67 件足りない見込み。
+     containers 59（上限 60）、matrices 8、games 19。
+   - **762 ジョブのやり直し（ユーザー：「方法 1」、2026-12-22 08:53）**：08:53 に unit を停止（処理中 2 ジョブ）。それまでの
+     raw.jsonl：`work/oxy-stage2-raw-before-abort-removal.jsonl`（2 736 行。log.jsonl も同様に `...-log-...`、それまでの出力は
+     `work/oxy-stage2-run-2b.out`）。`"verify":"model-abort"` の 762 行（ジョブ 01515〜02276。同じジョブ ID の行は他になく、fix
+     レコードもなし）を `work/oxy-stage2-raw-removed.jsonl` に移し、他の 1 974 行はバイト単位でそのまま（2 つを合わせて並べ
+     替えると元のファイルと一致することを確認）。log.jsonl は変えていないので、`stats` は abort のリクエストも数える。
+     その後の `stats`：1 622 ジョブ、受理 626（39 %）、model-abort なし。`quota ... 900`：write 410/532（見込み 756）、extend
+     90/158（168）、convert 61/105（113）、unit 65/105（120）で、再び全種類が枠に届く見込み。08:54 に unit と watchdog を再起動。
+     run は 01515 から配る（08:58 までに 01515 と 01516 が受理）。残り 274 件、約 20〜25 時間（終了は 2026-12-23 05:00〜10:00
+     ごろ）。
 
 ## セッションの記録
 

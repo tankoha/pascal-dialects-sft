@@ -1144,6 +1144,28 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      (reported, not fixed): a run never stops on `model-abort`, however
      many in a row; a broken Ollama uses up every job (for example stop
      with exit 4 after N in a row). (3) the cause of the Ollama failure.
+   - **Progress 2026-12-22 08:51**: 626 accepted, 352 fix records; since the
+     restart at 05:41 107 jobs and 35 accepted (33 %, about 5.4 min per
+     accepted record), no Ollama 500, the watchdog never fired. Without the
+     762 aborts the yield is 626/1 621 (39 %). write 410/532, extend
+     90/158, convert 61/105, unit 65/105: with the 617 unrun jobs extend,
+     convert and unit would end about 67 short. containers 59 (cap 60),
+     matrices 8, games 19.
+   - **The 762 jobs run again (user: "方法 1", 2026-12-22 08:53)**: the unit
+     was stopped at 08:53 (two jobs in flight); raw.jsonl before:
+     `work/oxy-stage2-raw-before-abort-removal.jsonl` (2 736 lines; log.jsonl
+     likewise `...-log-...`, output before `work/oxy-stage2-run-2b.out`).
+     The 762 lines with `"verify":"model-abort"` (jobs 01515–02276; no
+     other line had their job ids, no fix record) were moved to
+     `work/oxy-stage2-raw-removed.jsonl`; the other 1 974 lines kept byte
+     for byte (checked: both parts together sorted equal the file before).
+     log.jsonl was not changed, so `stats` still counts the abort requests.
+     `stats` then: 1 622 jobs, 626 accepted (39 %), no model-abort.
+     `quota ... 900`: write 410/532 (expected 756), extend 90/158 (168),
+     convert 61/105 (113), unit 65/105 (120): every type expected to fill
+     again. The unit and the watchdog started again at 08:54; the run
+     hands out 01515 on first (01515 and 01516 accepted by 08:58). 274 left,
+     about 20–25 h (end about 2026-12-23 05:00–10:00).
 
 ## Session log
 
