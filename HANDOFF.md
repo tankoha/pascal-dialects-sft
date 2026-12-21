@@ -1081,6 +1081,24 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      containers 37. Still weak: matrices 5 of 56 jobs (9 %), games 6 of 44
      (14 %), about 15 and 22 at the end. 536 left, about 38–39 h (end about
      2026-12-22 22:00–24:00).
+   - **Progress 2026-12-21 23:13**: 1 329 jobs, 516 accepted (39 %), 294 fix
+     records, 4 500 requests (8.7 per accepted record; 44.3 M input, 3.1 M
+     output tokens). Failures: compile-error 623, wrong-output 138,
+     run-error 26, copy 9, timeout 9, no-sections 6, no-program 2. Since
+     08:43 447 jobs and 152 accepted (34 %) in 14 h 30 min (about 5.7 min
+     per accepted record): the job rate is unchanged (about 31 an hour),
+     the yield fell. Non-fix yield per 150 jobs: 41, 42, 41, 37, 43, 39,
+     35, 34, 34 %; the fall from about job 900 on is not looked into (the
+     job order is a guess, not checked). `quota ... 900`: write 335/532
+     (yield 39 %, expected 753), extend 75/158 (38 %, 170, least margin),
+     convert 51/105 (39 %, 116), unit 55/105 (42 %, 125). Per job feature
+     (non-fix): event 47/221 (21 %), collections 66/221 (29 %), linq
+     82/222 (36 %), class 46 %, interpolation 53 %; every feature a little
+     lower than at 08:43. Accepted per topic from matrices 7, games 15,
+     dates, simulation, text-report 18 to containers 48. matrices 7 of 78
+     jobs (9 %, about 15 at the end), games 15 of 75 (20 %, recovering).
+     `qwen-pascal-lora.service` inactive. 384 left, about 31–37 h (end
+     about 2026-12-23 06:00–12:00).
 
 ## Session log
 
