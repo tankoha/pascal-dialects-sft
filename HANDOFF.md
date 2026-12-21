@@ -1099,6 +1099,18 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      jobs (9 %, about 15 at the end), games 15 of 75 (20 %, recovering).
      `qwen-pascal-lora.service` inactive. 384 left, about 31–37 h (end
      about 2026-12-23 06:00–12:00).
+   - **Moved to its own systemd unit (user: "別unitに移して", 2026-12-21
+     23:17; Claude, local)**: the run was in the Claude desktop app's
+     scope (`app-com.anthropic.Claude-91876.scope`, KillMode
+     control-group), so an app update could stop it. bb PID 1513649 was
+     stopped with TERM at 23:17 (raw.jsonl 1 627 lines and log.jsonl
+     valid; output before: `work/oxy-stage2-run-1.out`); 23:18 restarted
+     in the same OUT as `systemd-run --user --unit=oxy-stage2` (the same
+     `work/oxy-stage2-run.sh`, the run's PATH from
+     `work/oxy-stage2-path.txt`, output appended to
+     `work/oxy-stage2-run-2.out`). The job in flight, 01332, was redone
+     and accepted. Check with `systemctl --user status oxy-stage2`; stop
+     with `systemctl --user stop oxy-stage2` (or the bb PID it shows).
 
 ## Session log
 

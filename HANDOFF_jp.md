@@ -707,6 +707,13 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      interpolation 53 %。どの機能も 08:43 より少し低い。話題別の受理は matrices 7、games 15、dates・simulation・text-report 18
      から containers 48 まで。matrices は 78 ジョブで 7（9 %、最後に約 15）、games は 75 ジョブで 15（20 %、持ち直し）。
      `qwen-pascal-lora.service` は停止中。残り 384 件、約 31〜37 時間（終了は 2026-12-23 06:00〜12:00 ごろ）。
+   - **専用の systemd unit に移動（ユーザー：「別unitに移して」、2026-12-21 23:17。Claude、ローカル）**：実行は Claude
+     デスクトップアプリの scope（`app-com.anthropic.Claude-91876.scope`、KillMode control-group）の中にあり、アプリの更新で
+     止まりえた。bb PID 1513649 を 23:17 に TERM で停止（raw.jsonl 1 627 行と log.jsonl は正常。それまでの出力：
+     `work/oxy-stage2-run-1.out`）。23:18 に同じ OUT で `systemd-run --user --unit=oxy-stage2` として再起動（同じ
+     `work/oxy-stage2-run.sh`、PATH は元の実行のもの `work/oxy-stage2-path.txt`、出力は `work/oxy-stage2-run-2.out` に追記）。
+     処理中だった 01332 はやり直して受理。確認は `systemctl --user status oxy-stage2`、停止は `systemctl --user stop oxy-stage2`
+     （または表示される bb の PID）。
 
 ## セッションの記録
 
