@@ -1190,6 +1190,17 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      generics, objects; errors 58, floating and records 56 (convert may end a
      few short too). Few: matrices 12 (of 126 jobs), games 24 (of 113), dates
      31 (of 129).
+   - **Progress 2026-12-23 02:52**: 2 213 jobs, 856 accepted (39 %), 474 fix
+     records; since 23:17 100 jobs and 32 accepted (32 %, about 9 an hour;
+     slower, cause not looked into), no Ollama 500. write full (533/532).
+     Accepted, queued jobs that can still count, expected: extend 144/158
+     (29, 155), convert 95/105 (20, 103), unit 84/105 (22, 92): about 18
+     short in all, mostly unit. At most 71 jobs left, end about 05:00–05:30.
+     Topics at the cap: containers, errors, functional, generics, objects,
+     records. Few: matrices 12 (of 130 jobs), games 25 (of 121), dates 32 (of
+     137). Jobs added for the rest can only use the topics below the cap,
+     many of them weak with devstral. Open (user's decision, after the run
+     has ended): Mistral Large 3 on Bedrock (suggested) or more devstral jobs.
 
 ## Session log
 

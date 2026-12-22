@@ -760,6 +760,13 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      最大 193 ジョブ、終了は 2026-12-23 05:00 前後、合計は 900 件中 890 件前後の見込み。上限に到達した話題：containers、
      functional、generics、objects。errors 58、floating と records 各 56（convert も数件足りなくなりうる）。少ない話題：
      matrices 12（126 ジョブ）、games 24（113 ジョブ）、dates 31（129 ジョブ）。
+   - **途中経過 2026-12-23 02:52**：2 213 ジョブ、受理 856（39 %）、fix レコード 474。23:17 から 100 ジョブ、受理 32（32 %、
+     1 時間に約 9 件。遅くなった理由は未調査）、Ollama の 500 なし。write は完了（533/532）。受理、まだ使える残りジョブ、
+     見込み：extend 144/158（29、155）、convert 95/105（20、103）、unit 84/105（22、92）で、合わせて約 18 件不足、主に unit。
+     残りは最大 71 ジョブ、終了は 05:00〜05:30 ごろ。上限に到達した話題：containers、errors、functional、generics、objects、
+     records。少ない話題：matrices 12（130 ジョブ）、games 25（121 ジョブ）、dates 32（137 ジョブ）。残りの枠に足すジョブは上限
+     未満の話題しか使えず、その多くは devstral が苦手。未決（run の終了後にユーザーが判断）：Bedrock の Mistral Large 3（提案）
+     か、devstral のジョブを追加するか。
 
 ## セッションの記録
 
