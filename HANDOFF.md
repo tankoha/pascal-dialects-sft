@@ -1201,6 +1201,24 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      137). Jobs added for the rest can only use the topics below the cap,
      many of them weak with devstral. Open (user's decision, after the run
      has ended): Mistral Large 3 on Bedrock (suggested) or more devstral jobs.
+   - **The rest stays with devstral (user: "devstral で続ける", 2026-12-23)**:
+     not handed to Mistral Large 3. At 03:08, with the run going on, 128 jobs
+     were appended to jobs.edn (03001–03128; before:
+     `work/oxy-stage2-jobs-3000.edn`, its 3 000 jobs unchanged):
+     `plan-more oxygene=80 ... 3 unit - T`, `oxygene=24 ... 4 extend - T`,
+     `oxygene=24 ... 5 convert - T`, T = parsing, algorithms, games, numbers,
+     text-report, simulation, geometry, state. Left out: dates (unit 0/15)
+     and matrices (3/21), and the topics at or near the cap; matrices will
+     stay at about 12. More jobs than needed; a full type gets no more.
+     The running bb read jobs.edn at its start and does not see them: the
+     unit `oxy-stage2-followon` (`work/oxy-stage2-followon.sh`, output
+     `.out`) waits for `oxy-stage2` to end and, only after a normal end (last
+     output line `exit 0 ...`), starts it and the watchdog again. After a
+     stop by hand or by the watchdog, or a failure, it starts nothing: start
+     both by hand then. The follow-on start itself is not yet seen working.
+     03:48: 2 244 jobs, 870 accepted (39 %), 475 fix records; extend 149/158,
+     convert 100/105, unit 88/105; every type expected to fill, end about
+     06:30–09:00.
 
 ## Session log
 

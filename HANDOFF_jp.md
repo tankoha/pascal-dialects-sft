@@ -767,6 +767,16 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      records。少ない話題：matrices 12（130 ジョブ）、games 25（121 ジョブ）、dates 32（137 ジョブ）。残りの枠に足すジョブは上限
      未満の話題しか使えず、その多くは devstral が苦手。未決（run の終了後にユーザーが判断）：Bedrock の Mistral Large 3（提案）
      か、devstral のジョブを追加するか。
+   - **残りも devstral で続ける（ユーザー：「devstral で続ける」、2026-12-23）**：Mistral Large 3 には回さない。03:08 に、run を
+     動かしたまま jobs.edn に 128 ジョブを追加（03001〜03128。追加前：`work/oxy-stage2-jobs-3000.edn`、元の 3 000 ジョブは
+     そのまま）：`plan-more oxygene=80 ... 3 unit - T`、`oxygene=24 ... 4 extend - T`、`oxygene=24 ... 5 convert - T`、T は
+     parsing、algorithms、games、numbers、text-report、simulation、geometry、state。外したのは dates（unit 0/15）、matrices
+     （3/21）と、上限に届いたか近い話題。matrices は 12 件前後のまま終わる見込み。ジョブは多めで、埋まった種類には配られない。
+     動いている bb は起動時に jobs.edn を読んだので追加分を知らない。unit `oxy-stage2-followon`
+     （`work/oxy-stage2-followon.sh`、出力は `.out`）が `oxy-stage2` の終了を待ち、正常終了（出力の最終行が `exit 0 ...`）の
+     ときだけ run と watchdog を起動し直す。手動や watchdog による停止、失敗の後は何も起動しないので、両方を手で起動する。
+     この自動起動が実際に動くことはまだ確認していない。03:48：2 244 ジョブ、受理 870（39 %）、fix レコード 475、extend
+     149/158、convert 100/105、unit 88/105。全種類が枠に届く見込み、終了は 06:30〜09:00 ごろ。
 
 ## セッションの記録
 
