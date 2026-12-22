@@ -1219,6 +1219,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      03:48: 2 244 jobs, 870 accepted (39 %), 475 fix records; extend 149/158,
      convert 100/105, unit 88/105; every type expected to fill, end about
      06:30–09:00.
+   - **Progress 2026-12-23 05:58**: the first 3 000 jobs ended normally at
+     05:01:32 with 882 accepted (extend 154/158, convert 103/105, unit
+     92/105); `oxy-stage2-followon` started the run and the watchdog again
+     at 05:01:57, so the automatic start works. Now 2 309 jobs, 890 accepted
+     (39 %), 478 fix records, no Ollama 500. Of the added jobs 29 done (all
+     unit), 8 accepted (28 %; expected 31 %). write 533/532, extend 154/158,
+     convert 103/105, unit 100/105: 11 left, enough jobs for each, end about
+     07:00–08:00. Topics at the cap: containers, errors, floating,
+     functional, generics, objects, records; few: matrices 12, games 28,
+     dates 35 (this imbalance will stay).
 
 ## Session log
 
