@@ -1166,6 +1166,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      again. The unit and the watchdog started again at 08:54; the run
      hands out 01515 on first (01515 and 01516 accepted by 08:58). 274 left,
      about 20–25 h (end about 2026-12-23 05:00–10:00).
+   - **Progress 2026-12-22 20:39**: 2 026 jobs, 788 accepted (39 %), 448 fix
+     records; since the restart at 08:54 404 jobs and 162 accepted (40 %,
+     about 14 an hour), no Ollama 500, the watchdog never fired; the rerun
+     has reached about 01960. By type (accepted, queued jobs that can still
+     count, expected): write 521/532 (515, 725), extend 119/158 (114, 164),
+     convert 76/105 (80, 106), unit 72/105 (74, **98: about 7 short**, yield
+     down to 35 %, not looked into). Topics at the cap of 60: containers,
+     generics, objects; functional 58, errors 56 (a capped topic gets no more
+     jobs, so convert and unit may end lower). Few: matrices 12 (of 121 jobs),
+     games 23 (of 107), dates 30. Features: event 20 %, collections 30 %,
+     linq 34 %. Once write is full its jobs are passed over, so at most about
+     300 jobs are left: end about 2026-12-23 04:00–06:00. What is then still
+     open (mainly unit): `plan-more` with devstral or Mistral Large 3, the
+     user's decision.
 
 ## Session log
 
