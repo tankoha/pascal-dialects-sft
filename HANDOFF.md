@@ -1180,6 +1180,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      300 jobs are left: end about 2026-12-23 04:00–06:00. What is then still
      open (mainly unit): `plan-more` with devstral or Mistral Large 3, the
      user's decision.
+   - **Progress 2026-12-22 23:17**: 2 113 jobs, 824 accepted (39 %), 464 fix
+     records; since 20:39 87 jobs and 36 accepted (41 %, about 14 an hour),
+     no Ollama 500. **write is full** (533/532; one over because two jobs run
+     at a time). Accepted, queued jobs that can still count, expected: extend
+     130/158 (85, 163), convert 85/105 (54, 106), unit 76/105 (54, **95:
+     about 10 short**). At most 193 jobs left, end about 2026-12-23 05:00,
+     about 890 of 900 in all. Topics at the cap: containers, functional,
+     generics, objects; errors 58, floating and records 56 (convert may end a
+     few short too). Few: matrices 12 (of 126 jobs), games 24 (of 113), dates
+     31 (of 129).
 
 ## Session log
 
