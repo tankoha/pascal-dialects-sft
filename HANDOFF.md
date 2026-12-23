@@ -1316,8 +1316,8 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      In `data/mistral/dataset-v1-oxygene/` with `card.md`; `family.edn`:
      `:data-sets` and the card note on Large 3. `check-family`: 0 hits;
      `tests/gen/run.sh`: all pass, GEN-LINT-013 skipped. Not done: the
-     tokenizer check (tch-fpc, before training), a near-duplicate check
-     against the Unleashed config.
+     tokenizer check (tch-fpc, before training); the check against the
+     Unleashed config: below.
      Hugging Face folder `work/hf/pascal-dialects-sft-mistral-v1/`: config
      `oxygene` (`data/oxygene/`) and README for both dialects. **Published
      2026-12-24 by the user** (`main` = `4100ffe`): all 7 files downloaded
@@ -1333,6 +1333,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      failing first; `tests/gen/run.sh` all pass, GEN-LINT-013 skipped. Only
      tested with a fake Ollama. The watchdog script is no longer needed. gen.bb
      does not unload the model or restart by itself.
+   - **Oxygene against Unleashed: no duplicates (2026-12-24)**: all pairs
+     of `dataset-v1-oxygene` (1 109) and `dataset-v1` (1 111), train and
+     valid, by the builder's own measure (`DatasetFilter`, 5-gram Jaccard,
+     limit 0.5): answers 0 pairs (highest below 0.3), prompts 0 pairs
+     (highest 0.351, oxygene-00047 and unleashed-00413, a generic stack);
+     no equal source, prompt or id. 96 pairs have the same output, 3 of them
+     longer than 25 characters, all train. The two configs can be mixed in
+     training. Check of the tool: within Oxygene it finds only fix records
+     with non-fix ones. Not covered: the same idea in other words, the sets
+     in `data/qwen/`. Program and output: `work/cross-dup/` (not in git).
 
 ## Session log
 

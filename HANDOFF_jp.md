@@ -832,7 +832,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      （すべて matrices、うち fix 11）。英語 985、日本語 124。話題別（fix を除く）46〜58。
      `data/mistral/dataset-v1-oxygene/` に `card.md` と共に置いた。`family.edn` は `:data-sets` と Large 3 についてのカードの注記を
      変更。`check-family` は 0 件、`tests/gen/run.sh` はすべて合格（GEN-LINT-013 はスキップ）。未実施：トークナイザ照合（tch-fpc、
-     学習の前）、Unleashed の config との near-duplicate の照合。
+     学習の前）。Unleashed の config との照合は下記。
      Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `oxygene`（`data/oxygene/`）と 2 方言分の README。
      **2026-12-24 に利用者が公開**（`main` = `4100ffe`）：7 ファイルを取り直してフォルダと一致。Hugging Face は config を 2 つとも
      認識。
@@ -843,6 +843,12 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      2 つの run に abort は 1 件もない。GEN-ABORT-004〜012（修正前に失敗を確認）、`tests/gen/run.sh` はすべて合格、
      GEN-LINT-013 はスキップ。確認は偽の Ollama のみ。watchdog のスクリプトは不要になった。モデルの unload や再開は自動では
      しない。
+   - **Oxygene と Unleashed の照合：重複なし（2026-12-24）**：`dataset-v1-oxygene`（1 109）と `dataset-v1`（1 111）の train と
+     valid の全組み合わせを、ビルダーと同じ尺度（`DatasetFilter`、5-gram の Jaccard、基準 0.5）で比較：答えは 0 組（最高でも 0.3
+     未満）、問題文も 0 組（最高 0.351、oxygene-00047 と unleashed-00413、ジェネリックなスタック）。同一のソース・問題文・ID も
+     なし。出力が同じ組は 96、うち 25 文字を超えるものは 3 組で、すべて train。2 つの config は混ぜて学習できる。道具の確認：
+     Oxygene 同士では fix レコードと fix 以外の組だけを検出。対象外：言い回しの違う同じ発想、`data/qwen/` のデータセット。
+     プログラムと出力は `work/cross-dup/`（git の対象外）。
 
 ## セッションの記録
 
