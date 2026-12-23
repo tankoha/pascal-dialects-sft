@@ -1254,6 +1254,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      at 12. 10:51: 62 jobs, 19 accepted (31 %), 920 in all, 497 fix records;
      parsing has 50, games 30, dates 40, simulation 46, text-report 46; end
      about 15:30–18:00. Then: the data set as in 7 (fix records cut to 15 %).
+   - **Progress 2026-12-23 12:30** (top-up): 110 top-up jobs, 32 accepted
+     (29 %); 2 449 jobs and 933 accepted in all, 507 fix records, no Ollama
+     500 since the start. Parsing and text-report have 50, simulation 49,
+     dates 45, games 31. Games is the slow one: 2 of 26 top-up jobs
+     accepted (compile-error 12, wrong-output 10, run-error 1, timeout 1),
+     about 87 jobs left, so it probably ends below 50 (about 38 at this
+     yield, about 48 at 20 %). Expected: end about 16:00, 945–955 accepted
+     in all.
 
 ## Session log
 
