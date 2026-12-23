@@ -1229,6 +1229,31 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      07:00–08:00. Topics at the cap: containers, errors, floating,
      functional, generics, objects, records; few: matrices 12, games 28,
      dates 35 (this imbalance will stay).
+   - **Stage 2 ended 2026-12-23 07:02** (exit 0; about 73 h after the start):
+     2 339 jobs, 901 accepted (39 %; Unleashed 33 %), 482 fix records, 8 668
+     requests in log.jsonl (those of the 762 aborts included), 77.7 M input,
+     5.4 M output tokens. write 533/532, extend 158/158, convert 105/105,
+     unit 105/105. Failures: compile-error 1 122, wrong-output 234,
+     run-error 42, copy 19, timeout 11, no-sections 6, no-program 4. Of the
+     128 added jobs 59 were used, 19 accepted. All by devstral. Per topic:
+     matrices 12, games 29, dates 35, simulation 42, text-report 43, parsing
+     44, the other twelve 53–60. Features: event 20 %, collections 30 %,
+     linq 34 % lowest, interpolation 53 % highest.
+   - **Top-up of the topics below 50, without matrices (user: "matrices 以外
+     を足す", 2026-12-23)**: 57 short (games 21, dates 15, simulation 8,
+     text-report 7, parsing 6). As for Unleashed: `work/oxy-stage2-topup.sh`,
+     TARGET 1000 only to open the task-type quotas, `GEN_TOPIC_SLACK=0.899`
+     for a topic cap of 50. Before: the 35 unrun matrices jobs (yield 9 %)
+     taken out of jobs.edn, as the cap alone would have let them run
+     (`work/oxy-stage2-jobs-3128.edn` has them; raw.jsonl before:
+     `work/oxy-stage2-raw-before-topup.jsonl`); `plan-more oxygene=68 ... 6
+     <types> - games` and `oxygene=34 ... 7 <types> - dates` (03129–03230;
+     types 10 write, 3 extend, 2 convert, 2 unit in turn). Started 08:48 as
+     unit `oxy-stage2` with the watchdog, output appended to
+     `work/oxy-stage2-run-2.out`. At most about 958 accepted; matrices stays
+     at 12. 10:51: 62 jobs, 19 accepted (31 %), 920 in all, 497 fix records;
+     parsing has 50, games 30, dates 40, simulation 46, text-report 46; end
+     about 15:30–18:00. Then: the data set as in 7 (fix records cut to 15 %).
 
 ## Session log
 

@@ -783,6 +783,21 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      31 %）。write 533/532、extend 154/158、convert 103/105、unit 100/105 で残り 11 件、どの種類もジョブは足りる。終了は
      07:00〜08:00 ごろ。上限に到達した話題：containers、errors、floating、functional、generics、objects、records。少ない話題：
      matrices 12、games 28、dates 35（この偏りは残る見込み）。
+   - **段階 2 終了 2026-12-23 07:02**（exit 0、開始から約 73 時間）：2 339 ジョブ、受理 901（39 %。Unleashed は 33 %）、fix
+     レコード 482、log.jsonl のリクエスト 8 668 回（762 件の abort の分を含む）、トークンは入力 77.7 M、出力 5.4 M。write
+     533/532、extend 158/158、convert 105/105、unit 105/105。失敗：compile-error 1 122、wrong-output 234、run-error 42、copy 19、
+     timeout 11、no-sections 6、no-program 4。追加した 128 ジョブのうち 59 を使い、受理 19。すべて devstral。話題別：matrices
+     12、games 29、dates 35、simulation 42、text-report 43、parsing 44、他の 12 話題は 53〜60。機能別：低いのは event 20 %、
+     collections 30 %、linq 34 %、最高は interpolation 53 %。
+   - **50 件未満の話題の補充、matrices は除く（ユーザー：「matrices 以外を足す」、2026-12-23）**：不足 57 件（games 21、dates 15、
+     simulation 8、text-report 7、parsing 6）。Unleashed と同じ方法：`work/oxy-stage2-topup.sh`、TARGET 1000 は種類の枠を開く
+     ためだけ、`GEN_TOPIC_SLACK=0.899` で話題の上限を 50 に。事前に、未実行の matrices 35 ジョブ（収率 9 %）を jobs.edn から
+     外した。上限だけでは配られてしまうため（外す前：`work/oxy-stage2-jobs-3128.edn`、raw.jsonl：
+     `work/oxy-stage2-raw-before-topup.jsonl`）。`plan-more oxygene=68 ... 6 <types> - games` と `oxygene=34 ... 7 <types> -
+     dates`（03129〜03230。種類は write 10、extend 3、convert 2、unit 2 の順繰り）。08:48 に unit `oxy-stage2` と watchdog で
+     開始、出力は `work/oxy-stage2-run-2.out` に追記。受理は最大で約 958、matrices は 12 のまま。10:51：62 ジョブ、受理 19
+     （31 %）、合計 920、fix レコード 497。parsing は 50 に到達、games 30、dates 40、simulation 46、text-report 46。終了は
+     15:30〜18:00 ごろ。その後：7 と同じ手順でデータセットへ（fix レコードは 15 % に削減）。
 
 ## セッションの記録
 
