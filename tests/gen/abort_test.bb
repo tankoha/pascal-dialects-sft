@@ -39,11 +39,14 @@
 (def abort-body "{\"error\":\"prediction aborted, token repeat limit reached\"}")
 (def other-body "{\"error\":\"model runner has unexpectedly stopped\"}")
 
+(def calls (atom 0)) ; the /api/chat calls of the last run
+
 (defn with-fake-ollama
   ;; REPLIES: a string is a good reply (HTTP 200), a map {:status :body} is
   ;; sent as it is; the last one repeats
   [replies f]
-  (let [n (atom 0)
+  (let [n calls
+        _ (reset! n 0)
         h (fn [req]
             (case (:uri req)
               "/api/tags" {:status 200 :body (json/generate-string {:models [{:name DV :digest "fake"}]})}
@@ -79,14 +82,14 @@
     (mapv #(json/parse-string % true) (remove str/blank? (str/split-lines (slurp f))))
     []))
 
-(defn run-out [n jobs replies]
-  ;; one worker; returns {:r the process result :raw :log}
+(defn run-out [n jobs replies & {:keys [env workers]}]
+  ;; one worker unless WORKERS; returns {:r the process result :raw :log}
   (with-fake-ollama replies
     (fn [url]
       (let [o (str R "/" n)]
         (put o "jobs.edn" (pr-str jobs))
-        (let [r (gen {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file "GEN_COPY_CHECK" "0"}
-                     "run" o fake-verify)]
+        (let [r (gen (merge {"GEN_FAMILY" "mistral" "OLLAMA_URL" url "GEN_FEWSHOT_POOL" pool-file "GEN_COPY_CHECK" "0"} env)
+                     "run" o fake-verify "1000" (str (or workers 1)))]
           {:r r :raw (lines (str o "/raw.jsonl")) :log (lines (str o "/log.jsonl"))})))))
 
 (deftest GEN-ABORT-001
@@ -111,6 +114,65 @@
     (is (str/includes? (:err r) "stopped:"))
     (is (str/includes? (:err r) "ollama failed: HTTP 500"))
     (is (= [] raw))))
+
+(defn jobs-n [n] (mapv #(assoc J :id (format "unleashed-%05d" (inc %))) (range n)))
+(def ab {:status 500 :body abort-body})
+
+(deftest GEN-ABORT-004-005
+  (let [{:keys [r raw log]} (run-out "a4" (jobs-n 8) [ab])]
+    (is (= 4 (:exit r)) (:err r))
+    (doseq [s ["stopped:" "5 jobs in a row" "model-abort"]] (is (str/includes? (:err r) s)))
+    (is (= [] raw))
+    (is (= 5 (count log) @calls)))
+  (let [{:keys [r raw]} (run-out "a4" (jobs-n 8) [(reply (fx "a"))])]
+    (is (= 0 (:exit r)) (:err r))
+    (is (= (for [j (jobs-n 8)] [(:id j) "accepted"])
+           (mapv (juxt #(get-in % [:job :id]) :verify) raw)))))
+
+(deftest GEN-ABORT-006
+  (let [{:keys [r raw]} (run-out "a6" (jobs-n 9) [ab ab ab ab (reply (fx "a")) ab])]
+    (is (= 0 (:exit r)) (:err r))
+    (is (= (map :id (jobs-n 9)) (map #(get-in % [:job :id]) raw)))
+    (is (= (concat (repeat 4 "model-abort") ["accepted"] (repeat 4 "model-abort")) (map :verify raw)))))
+
+(deftest GEN-ABORT-007
+  (let [{:keys [r raw]} (run-out "a7" (jobs-n 4) [ab] :env {"GEN_ABORT_MAX" "2"})]
+    (is (= 4 (:exit r)))
+    (is (str/includes? (:err r) "2 jobs in a row"))
+    (is (= [] raw))
+    (is (= 2 @calls))))
+
+(deftest GEN-ABORT-008
+  (let [{:keys [r raw]} (run-out "a8" (jobs-n 7) [ab] :env {"GEN_ABORT_MAX" "0"})]
+    (is (= 0 (:exit r)) (:err r))
+    (is (= (repeat 7 "model-abort") (map :verify raw)))))
+
+(deftest GEN-ABORT-009
+  (doseq [v ["x" "-1" "1.5"]]
+    (let [{:keys [r raw]} (run-out (str "a9" v) (jobs-n 1) [ab] :env {"GEN_ABORT_MAX" v})]
+      (is (= 2 (:exit r)) v)
+      (is (str/includes? (:err r) "GEN_ABORT_MAX") v)
+      (is (= [] raw))
+      (is (= 0 @calls)))))
+
+(deftest GEN-ABORT-010
+  (let [{:keys [r raw]} (run-out "a10" (jobs-n 4) [ab ab {:status 500 :body other-body}])]
+    (is (= 4 (:exit r)))
+    (is (str/includes? (:err r) "ollama failed: HTTP 500"))
+    (is (= [["unleashed-00001" "model-abort"] ["unleashed-00002" "model-abort"]]
+           (mapv (juxt #(get-in % [:job :id]) :verify) raw)))))
+
+(deftest GEN-ABORT-011
+  (let [{:keys [r raw]} (run-out "a11" (jobs-n 12) [ab] :workers 3)]
+    (is (= 4 (:exit r)))
+    (is (str/includes? (:err r) "5 jobs in a row"))
+    (is (= [] raw))
+    (is (<= 5 @calls 7) (str @calls))))
+
+(deftest GEN-ABORT-012
+  (let [{:keys [r]} (run-out "a12" (jobs-n 8) [ab] :env {"GEN_ABORT_MAX" ""})]
+    (is (= 4 (:exit r)))
+    (is (= 5 @calls))))
 
 (let [{:keys [fail error]} (try (run-tests) (finally (fs/delete-tree R) (fs/delete-tree M)))]
   (System/exit (if (zero? (+ fail error)) 0 1)))

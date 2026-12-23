@@ -124,6 +124,9 @@
 ;; reached" (devstral repeating itself) is the job's outcome `model-abort`
 ;; (detail: the body): no repair, the run goes on. Every other Ollama
 ;; failure still stops the run (exit 4).
+;; GEN_ABORT_MAX (default 5; 0: no limit) jobs in a row ending model-abort
+;; mean a broken Ollama (2026-12-22: 762 jobs used up): the run stops with
+;; exit 4, and those jobs are not in raw.jsonl, so a rerun does them again.
 ;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
 ;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
@@ -190,6 +193,12 @@
 ;; fix records: written only when the broken source and the accepted answer
 ;; are related, Jaccard >= GEN_FIX_MIN (default 0.1; 2026-12-16, GEN-FIX)
 (def fix-min-val (fix-min (System/getenv "GEN_FIX_MIN")))
+;; so many jobs in a row ending model-abort stop the run (2026-12-24,
+;; GEN-ABORT-004..012); 0: never; nil: not a whole number (guard-abort)
+(def abort-max-env (System/getenv "GEN_ABORT_MAX"))
+(def abort-max (if (seq abort-max-env)
+                 (when (re-matches #"\d{1,9}" abort-max-env) (parse-long abort-max-env))
+                 5))
 ;; rawpaco (T27): GEN_RAWPACO (empty = unset), GEN_RAWPACO_REJECT 1 (default) or 0
 (def rawpaco-env (let [v (System/getenv "GEN_RAWPACO")] (when (seq v) v)))
 (def rawpaco-bin (when rawpaco-env (resolve-bin rawpaco-env)))
@@ -666,7 +675,9 @@
         (println "  topics" (str/join ", " (map (fn [[t c]] (str t " " c)) (take 3 tc))) "..."
                  (str/join ", " (map (fn [[t c]] (str t " " c)) (take-last 2 tc))))))))
 
-(defn run-job [tmp verify-bin system job logw raww]
+(defn run-job [tmp verify-bin system job logw emit]
+  ;; one job with its repairs; EMIT takes each line for raw.jsonl; returns
+  ;; the outcome
   (loop [messages (conj (fewshot-messages job) {:role "user" :content [{:text (job-text job)}]})
          attempt 0 first-fail nil prev nil hints 0]
     (let [r (try (converse tmp system messages)
@@ -704,16 +715,16 @@
                       fj (update :generator assoc
                                  :fix_similarity (/ (Math/round (* 1000.0 fj)) 1000.0)
                                  :fix_written fw))]
-            (write-line raww (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
-                                            :verify (:outcome v) :job job)
-                               (:lint v) (assoc :lint (:lint v))))
+            (emit (cond-> (assoc (or rec {:id (:id job) :raw (:text r)})
+                                 :verify (:outcome v) :job job)
+                    (:lint v) (assoc :lint (:lint v))))
             (when fw
-              (write-line raww (cond-> (assoc rec :id (str (:id job) "-fix") :task_type "fix"
-                                        :prompt (str "This program does not compile:\n\n```pascal\n" broken "```\n\n"
-                                                     "The compiler says: " msg "\nFix it.")
-                                        :broken_source broken :compiler_message msg
-                                        :verify "accepted" :job job)
-                                 (:lint v) (assoc :lint (:lint v)))))
+              (emit (cond-> (assoc rec :id (str (:id job) "-fix") :task_type "fix"
+                             :prompt (str "This program does not compile:\n\n```pascal\n" broken "```\n\n"
+                                          "The compiler says: " msg "\nFix it.")
+                             :broken_source broken :compiler_message msg
+                             :verify "accepted" :job job)
+                      (:lint v) (assoc :lint (:lint v)))))
             (:outcome v))
           (recur (conj messages {:role "assistant" :content [{:text (:text r)}]}
                        {:role "user" :content [{:text (repair-text (:dialect job) v prev)}]})
@@ -769,6 +780,25 @@
     {:dialect d :task_type t :have have :quota n
      :queued (count (filter #(and (= d (:dialect %)) (= t (:task_type %)) (wanted? q cells %)) queue))}))
 
+(defn abort-gate [write stop!]
+  ;; {:emit :flush} between run-job and raw.jsonl: model-abort lines are held
+  ;; back until a job ends otherwise or the run ends (flush); abort-max of
+  ;; them in a row are dropped and STOP! is called with the reason, and so is
+  ;; every later one (jobs in progress when the run stops)
+  (let [held (atom []) broken (atom false)
+        flush #(locking held (run! write @held) (reset! held []))]
+    {:flush flush
+     :emit (fn [line]
+             (locking held
+               (cond (not= "model-abort" (:verify line)) (do (flush) (write line))
+                     @broken nil
+                     :else (when (= abort-max (count (swap! held conj line)))
+                             (reset! held [])
+                             (reset! broken true)
+                             (stop! (str abort-max " jobs in a row ended model-abort (GEN_ABORT_MAX); the model seems "
+                                         "broken: unload it or restart Ollama, then run again (these jobs are not in "
+                                         "raw.jsonl and are done again)"))))))}))
+
 (defn run [out verify-bin mx workers target]
   ;; WORKERS jobs at a time, each worker with its own tmp directory; at most
   ;; MAX jobs in this call; with TARGET a job is handed out only while its
@@ -776,7 +806,8 @@
   ;; all calls (jobs in progress may add up to WORKERS more); jobs passed
   ;; over stay unrun. At the end the quotas still open are printed (more
   ;; jobs: plan-more). The first failure (Converse: expired session) stops
-  ;; the hand-out of new jobs, the jobs in progress finish, then exit 4.
+  ;; the hand-out of new jobs, the jobs in progress finish, then exit 4; so
+  ;; do GEN_ABORT_MAX model aborts in a row (abort-gate).
   ;; Order of jobs in the files may differ from jobs.edn
   (let [jobs (edn/read-string (slurp (str out "/jobs.edn")))
         done (done-jobs out)
@@ -796,21 +827,23 @@
         system (spec-text)]
     (with-open [logw (io/writer (str out "/log.jsonl") :append true)
                 raww (io/writer (str out "/raw.jsonl") :append true)]
-      (let [fs (doall
+      (let [{:keys [emit flush]} (abort-gate #(write-line raww %) (fn [m] (swap! stop #(or % m))))
+            fs (doall
                 (for [k (range workers)]
                   (future
                     (let [tmp (str out "/tmp/w" k)]
                       (loop []
                         (when-let [job (and (nil? @stop) (take-job))]
-                          (try (let [o (run-job tmp verify-bin system job logw raww)]
+                          (try (let [o (run-job tmp verify-bin system job logw emit)]
                                  (when (= "accepted" o)
                                    (swap! acc #(-> % (update [:tt (:dialect job) (:task_type job)] (fnil inc 0))
                                                    (update [:topic (:dialect job) (:topic job)] (fnil inc 0)))))
                                  (locking write-lock (println (:id job) o)))
                                (catch Exception e
-                                 (reset! stop (str (:id job) ": " (ex-message e)))))
+                                 (swap! stop #(or % (str (:id job) ": " (ex-message e))))))
                           (recur)))))))]
-        (run! deref fs)))
+        (run! deref fs)
+        (flush)))
     (when (and q (nil? @stop) (< @issued (or mx Long/MAX_VALUE)))
       (doseq [s (shortfall q @acc @queue)]
         (println (format "open: %s %s %d/%d (no job left that could fill it)" (:dialect s) (:task_type s) (:have s) (:quota s)))))
@@ -881,6 +914,10 @@
     (when-let [m (probe rawpaco-bin)]
       (die (str "rawpaco " rawpaco-bin " refused the driver's arguments (an older rawpaco?): " m)))))
 
+(defn guard-abort []
+  (when (nil? abort-max)
+    (die (str "GEN_ABORT_MAX must be a whole number (0: no limit), got " (pr-str abort-max-env)))))
+
 (defn guard-generate []
   (guard-make)
   (when-not model
@@ -889,6 +926,7 @@
     (die (str "generator model " model " is not allowed in family " (:family fam)
               " (allow: " (str/join ", " (:allow fam)) ")")))
   (when fewshot-on (guard-examples))
+  (guard-abort)
   (guard-lint))
 
 (defn pool-cmd [out file]

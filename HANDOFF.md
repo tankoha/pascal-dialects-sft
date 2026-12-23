@@ -1141,7 +1141,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      extend 111, convert 74, unit 74) are not enough at about 39 % (extend
      needs about 190 for its 73); remove the `model-abort` lines from
      raw.jsonl to run them again, or `plan-more`. (2) **gen.bb defect**
-     (reported, not fixed): a run never stops on `model-abort`, however
+     (fixed 2026-12-24, below): a run never stops on `model-abort`, however
      many in a row; a broken Ollama uses up every job (for example stop
      with exit 4 after N in a row). (3) the cause of the Ollama failure.
    - **Progress 2026-12-22 08:51**: 626 accepted, 352 fix records; since the
@@ -1322,6 +1322,17 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `oxygene` (`data/oxygene/`) and README for both dialects. **Published
      2026-12-24 by the user** (`main` = `4100ffe`): all 7 files downloaded
      again are identical to the folder; Hugging Face lists both configs.
+   - **gen.bb stops on repeated model aborts (2026-12-24, user: "直して")**:
+     closes the defect of 2026-12-22 above. `GEN_ABORT_MAX` jobs in a row
+     (default 5, over all workers; 0: no limit) ending `model-abort` stop
+     the run with exit 4 and a message; those jobs are not written to
+     raw.jsonl, so a rerun does them again (their attempts stay in
+     log.jsonl). A shorter row is recorded as before, but its lines are
+     written only when another job ends otherwise or the run ends. 5: outside
+     the outage neither stage 2 run had any abort. GEN-ABORT-004–012, seen
+     failing first; `tests/gen/run.sh` all pass, GEN-LINT-013 skipped. Only
+     tested with a fake Ollama. The watchdog script is no longer needed. gen.bb
+     does not unload the model or restart by itself.
 
 ## Session log
 
