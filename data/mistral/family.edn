@@ -7,7 +7,7 @@
 ;; :allow holds regular expressions on a record's generator.model, written
 ;; as strings (EDN has no regex literal; gen.bb compiles them with
 ;; re-pattern). Expected generator.model values:
-;;   "mistral.mistral-large-3-675b-instruct"  (Bedrock, the pool)
+;;   "mistral.mistral-large-3-675b-instruct"  (Bedrock, the pool; Oxygene matrices)
 ;;   "devstral-small-2-64k:latest"            (local Ollama, the records)
 ;;
 ;; Planned layout (8.21): pools/, jobs/, runs/ (not in git), dataset-v1/.
@@ -38,6 +38,6 @@
               [["got binary integer number" "In Oxygene `%` starts a binary number literal; the remainder operator is `mod`: `if n mod 2 = 0 then ...`."]
                ["-> expected but => found" "Oxygene lambdas use `->`, not `=>`: `x -> x * 2`, `(a, b) -> a + b`."]
                ["Unknown identifier \"(Sqrt|Abs|Round|Truncate|Trunc|Pow|Power|Floor|Ceiling|Ceil|Sin|Cos|Tan|Exp|Ln|Log|Max|Min)\"" "The math functions are static methods of `Math` (namespace `System`): write `Math.Sqrt(x)`, `Math.Abs(x)`, `Math.Round(x)`, `Math.Truncate(x)`, `Math.Pow(x, y)`, `Math.Floor(x)`."]]}
- :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0); few-shot seed pool by Mistral Large 3. No output of a Qwen model."
+ :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0), and by Mistral Large 3 for the Oxygene topic matrices; few-shot seed pool by Mistral Large 3. No output of a Qwen model."
               "The four Unleashed repair hints, and a fifth on `match` (stage 0), the seven shared Oxygene hints and three more for devstral (2026-12-20) were written by the harness owner (Claude), as specification; no record, prompt or example was."]
- :data-sets  ["dataset-v1"]}
+ :data-sets  ["dataset-v1" "dataset-v1-oxygene"]}

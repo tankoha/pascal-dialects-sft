@@ -31,7 +31,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
 | Qwen data sets v1–v1.2 (historical, mixed) | `data/qwen/` (since S3) |
 | Family of the new data set | `data/mistral/family.edn` |
-| Built data set | `data/mistral/dataset-v1/` |
+| Built data set | `data/mistral/dataset-v1/` (Unleashed), `data/mistral/dataset-v1-oxygene/` |
 | This directory | handoff and progress of this work only |
 
 ## Rules (from tch-fpc DESIGN 8.7 and 8.20)
@@ -1300,6 +1300,27 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      extend 165, convert 112, unit 108; all 18 topics 50–60. For the card:
      38 of the 50 matrices records are Large 3's. Next, not started: the
      data set as in 7.
+   - **Data set built, 2026-12-23 20:13** (as in 7; files in
+     `work/mistral-dataset-v1-oxygene/`, not in git): 6 accepted records
+     left out with their fix records because their output changes
+     (`exclude-flaky.tsv`: 00204, 00520, 01836, 02628, 03180 unseeded
+     random numbers, 02558 today's date); 990 non-fix and 175 of 544 fix
+     records (15 %), input 1 165. `clean-features` on them: 0 changed. A
+     first re-verification in 8 parallel shards (`shards.sh`) gave one
+     run-error, 02237; alone it passed 4 of 4 and it passed the build, so it
+     stays (cause not shown). `qlora_dataset`, seed 1, 35 min, exit 0:
+     **1 109 records (train 1 053, valid 56)**, 56 rejected, all
+     near-duplicate. Train/valid: write 530/28, fix 165/9, extend 153/8,
+     convert 105/6, unit 100/5. devstral 1 060, Large 3 49 (all matrices, 11
+     of them fix); English 985, Japanese 124; topics without fix 46–58.
+     In `data/mistral/dataset-v1-oxygene/` with `card.md`; `family.edn`:
+     `:data-sets` and the card note on Large 3. `check-family`: 0 hits;
+     `tests/gen/run.sh`: all pass, GEN-LINT-013 skipped. Not done: the
+     tokenizer check (tch-fpc, before training), a near-duplicate check
+     against the Unleashed config.
+     Hugging Face folder `work/hf/pascal-dialects-sft-mistral-v1/`: config
+     `oxygene` (`data/oxygene/`) and README for both dialects; the push is
+     the user's, not done yet.
 
 ## Session log
 

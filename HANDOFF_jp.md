@@ -29,7 +29,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
 | Qwen のデータセット v1〜v1.2（過去のもの、混在） | `data/qwen/`（S3 から） |
 | 新しいデータセットの系統 | `data/mistral/family.edn` |
-| 組んだデータセット | `data/mistral/dataset-v1/` |
+| 組んだデータセット | `data/mistral/dataset-v1/`（Unleashed）、`data/mistral/dataset-v1-oxygene/` |
 | このディレクトリ | この作業の引き継ぎと進み具合だけ |
 
 ## 規則（tch-fpc DESIGN 8.7 と 8.20 から）
@@ -823,6 +823,18 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      **Oxygene 最終：2 685 ジョブ、受理 996（37 %）**、devstral 958、Large 3 38。fix レコード 547（devstral 524、Large 3 23）。
      write 611、extend 165、convert 112、unit 108。18 話題すべて 50〜60。カード用：matrices 50 件のうち 38 件が Large 3。
      次（未着手）：7 と同じ手順でデータセットへ。
+   - **データセット作成、2026-12-23 20:13**（7 と同じ手順。ファイルは `work/mistral-dataset-v1-oxygene/`、git の対象外）：
+     出力が変わる受理レコード 6 件を fix レコードごと除外（`exclude-flaky.tsv`：00204、00520、01836、02628、03180 はシードなしの
+     乱数、02558 は今日の日付）。fix 以外 990 件と、fix 544 件のうち 175 件（15 %）で、入力 1 165 件。`clean-features` の変更は
+     0 件。先に 8 並列で再検証（`shards.sh`）し、02237 が 1 回だけ run-error。単独では 4 回とも合格、ビルドでも合格したので残した
+     （原因は未確認）。`qlora_dataset`、seed 1、35 分、exit 0：**1 109 件（train 1 053、valid 56）**、除外 56 件はすべて
+     near-duplicate。train/valid：write 530/28、fix 165/9、extend 153/8、convert 105/6、unit 100/5。devstral 1 060、Large 3 49
+     （すべて matrices、うち fix 11）。英語 985、日本語 124。話題別（fix を除く）46〜58。
+     `data/mistral/dataset-v1-oxygene/` に `card.md` と共に置いた。`family.edn` は `:data-sets` と Large 3 についてのカードの注記を
+     変更。`check-family` は 0 件、`tests/gen/run.sh` はすべて合格（GEN-LINT-013 はスキップ）。未実施：トークナイザ照合（tch-fpc、
+     学習の前）、Unleashed の config との near-duplicate の照合。
+     Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `oxygene`（`data/oxygene/`）と 2 方言分の README。
+     push は利用者が行う（まだ）。
 
 ## セッションの記録
 
