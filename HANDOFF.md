@@ -1272,6 +1272,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Units `oxy-stage2` and `oxy-stage2-watchdog` have ended, the GPU is
      free. Next, not started: the data set as in 7 (fix records cut to
      15 %).
+   - **Games filled up to 50, ended 2026-12-23 18:22** (user's decision;
+     exit 0, 28 min, no Ollama 500): `plan-more oxygene=34 ... 8 <types> -
+     games` (03231–03264, types as above; before:
+     `work/oxy-stage2-jobs-3230.edn`,
+     `work/oxy-stage2-raw-before-games.jsonl`), same script and units. 10
+     jobs run, 2 accepted, 8 compile-error; the other 24 not needed.
+     **Oxygene final: 2 565 jobs, 958 accepted (37 %)**, 524 fix records;
+     write 584, extend 161, convert 107, unit 106; matrices 12, the other
+     17 topics 50–60. Both units have ended. Next, not started: the data
+     set as in 7.
 
 ## Session log
 

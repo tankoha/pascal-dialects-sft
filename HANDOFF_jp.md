@@ -808,6 +808,11 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      12 話題は 53〜60。失敗：compile-error 1 244、wrong-output 266、run-error 48、copy 19、timeout 12、no-sections 6、
      no-program 4。unit `oxy-stage2` と `oxy-stage2-watchdog` は終了、GPU は空き。次（未着手）：7 と同じ手順でデータセットへ
      （fix レコードは 15 % に削減）。
+   - **games を 50 件まで補充、2026-12-23 18:22 に終了**（ユーザーの決定。exit 0、28 分、Ollama の 500 なし）：
+     `plan-more oxygene=34 ... 8 <types> - games`（03231〜03264、種類は上と同じ。追加前：`work/oxy-stage2-jobs-3230.edn`、
+     `work/oxy-stage2-raw-before-games.jsonl`）、スクリプトと unit は同じ。10 ジョブを実行、受理 2、compile-error 8、残り 24 は
+     不要だった。**Oxygene 最終：2 565 ジョブ、受理 958（37 %）**、fix レコード 524。write 584、extend 161、convert 107、unit
+     106。matrices 12、他の 17 話題は 50〜60。unit は 2 つとも終了。次（未着手）：7 と同じ手順でデータセットへ。
 
 ## セッションの記録
 
