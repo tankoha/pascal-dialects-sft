@@ -834,7 +834,8 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      変更。`check-family` は 0 件、`tests/gen/run.sh` はすべて合格（GEN-LINT-013 はスキップ）。未実施：トークナイザ照合（tch-fpc、
      学習の前）、Unleashed の config との near-duplicate の照合。
      Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `oxygene`（`data/oxygene/`）と 2 方言分の README。
-     push は利用者が行う（まだ）。
+     **2026-12-24 に利用者が公開**（`main` = `4100ffe`）：7 ファイルを取り直してフォルダと一致。Hugging Face は config を 2 つとも
+     認識。
 
 ## セッションの記録
 

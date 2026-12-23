@@ -1319,8 +1319,9 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      tokenizer check (tch-fpc, before training), a near-duplicate check
      against the Unleashed config.
      Hugging Face folder `work/hf/pascal-dialects-sft-mistral-v1/`: config
-     `oxygene` (`data/oxygene/`) and README for both dialects; the push is
-     the user's, not done yet.
+     `oxygene` (`data/oxygene/`) and README for both dialects. **Published
+     2026-12-24 by the user** (`main` = `4100ffe`): all 7 files downloaded
+     again are identical to the folder; Hugging Face lists both configs.
 
 ## Session log
 
