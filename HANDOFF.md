@@ -1262,6 +1262,16 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      about 87 jobs left, so it probably ends below 50 (about 38 at this
      yield, about 48 at 20 %). Expected: end about 16:00, 945–955 accepted
      in all.
+   - **Top-up ended 2026-12-23 17:00** (exit 0, 8 h 12 min, no Ollama 500):
+     216 jobs, 55 accepted (25 %). **Oxygene in all: 2 555 jobs, 956
+     accepted (37 %)**, 523 fix records; write 582, extend 161, convert 107,
+     unit 106. Per topic: matrices 12, games 48 (19 of 113 top-up jobs,
+     17 %; no games job left), dates, simulation, text-report and parsing
+     50, the other twelve 53–60. Failures: compile-error 1 244, wrong-output
+     266, run-error 48, copy 19, timeout 12, no-sections 6, no-program 4.
+     Units `oxy-stage2` and `oxy-stage2-watchdog` have ended, the GPU is
+     free. Next, not started: the data set as in 7 (fix records cut to
+     15 %).
 
 ## Session log
 

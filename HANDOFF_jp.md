@@ -802,6 +802,12 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      開始以降 Ollama の 500 なし。parsing と text-report は 50 に到達、simulation 49、dates 45、games 31。遅いのは games：補充
      26 ジョブで受理 2（compile-error 12、wrong-output 10、run-error 1、timeout 1）、残り約 87 ジョブで、50 に届かない可能性が
      高い（この収率なら約 38、20 % なら約 48）。見込み：終了は 16:00 ごろ、受理は合計 945〜955。
+   - **補充終了 2026-12-23 17:00**（exit 0、8 時間 12 分、Ollama の 500 なし）：216 ジョブ、受理 55（25 %）。**Oxygene 全体：
+     2 555 ジョブ、受理 956（37 %）**、fix レコード 523。write 582、extend 161、convert 107、unit 106。話題別：matrices 12、
+     games 48（補充 113 ジョブで 19、17 %。games のジョブは残っていない）、dates・simulation・text-report・parsing は 50、他の
+     12 話題は 53〜60。失敗：compile-error 1 244、wrong-output 266、run-error 48、copy 19、timeout 12、no-sections 6、
+     no-program 4。unit `oxy-stage2` と `oxy-stage2-watchdog` は終了、GPU は空き。次（未着手）：7 と同じ手順でデータセットへ
+     （fix レコードは 15 % に削減）。
 
 ## セッションの記録
 
