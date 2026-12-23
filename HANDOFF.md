@@ -1282,6 +1282,24 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      write 584, extend 161, convert 107, unit 106; matrices 12, the other
      17 topics 50–60. Both units have ended. Next, not started: the data
      set as in 7.
+   - **Matrices filled up to 50 with Mistral Large 3, ended 2026-12-23
+     19:24** (user's decision, for matrices only; replaces "Large 3 not
+     used" above; exit 0, 21 min): `plan-more oxygene=120 ... 9 <types> -
+     matrices` (03265–03384), `work/oxy-stage2-large3.sh`
+     (`GEN_MODEL=mistral.mistral-large-3-675b-instruct`, 3 workers, TARGET
+     1100 with `GEN_TOPIC_SLACK=0.818` = topic cap 50), unit
+     `oxy-stage2-large3`, output `work/oxy-stage2-large3.out`; before:
+     `work/oxy-stage2-jobs-3264.edn`,
+     `work/oxy-stage2-raw-before-large3.jsonl`. All 120 jobs run, 38
+     accepted (32 %; devstral on matrices 12 of 135, 9 %): write 27, extend
+     4, convert 5, unit 2; 23 fix records. Failures: compile-error 63,
+     wrong-output 15, run-error 2, timeout 1, no-sections 1. 435 calls,
+     about $2.8 at $0.0065 a call (estimate, bill not checked).
+     **Oxygene final: 2 685 jobs, 996 accepted (37 %)**, devstral 958 and
+     Large 3 38; 547 fix records (devstral 524, Large 3 23); write 611,
+     extend 165, convert 112, unit 108; all 18 topics 50–60. For the card:
+     38 of the 50 matrices records are Large 3's. Next, not started: the
+     data set as in 7.
 
 ## Session log
 

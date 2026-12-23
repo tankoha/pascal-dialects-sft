@@ -813,6 +813,16 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      `work/oxy-stage2-raw-before-games.jsonl`）、スクリプトと unit は同じ。10 ジョブを実行、受理 2、compile-error 8、残り 24 は
      不要だった。**Oxygene 最終：2 565 ジョブ、受理 958（37 %）**、fix レコード 524。write 584、extend 161、convert 107、unit
      106。matrices 12、他の 17 話題は 50〜60。unit は 2 つとも終了。次（未着手）：7 と同じ手順でデータセットへ。
+   - **matrices を Mistral Large 3 で 50 件まで補充、2026-12-23 19:24 に終了**（ユーザーの決定、matrices のみ。上の「Large 3 は
+     使わない」を置き換える。exit 0、21 分）：`plan-more oxygene=120 ... 9 <types> - matrices`（03265〜03384）、
+     `work/oxy-stage2-large3.sh`（`GEN_MODEL=mistral.mistral-large-3-675b-instruct`、3 並列、TARGET 1100 と
+     `GEN_TOPIC_SLACK=0.818` で話題の上限 50）、unit `oxy-stage2-large3`、出力 `work/oxy-stage2-large3.out`。追加前：
+     `work/oxy-stage2-jobs-3264.edn`、`work/oxy-stage2-raw-before-large3.jsonl`。120 ジョブすべて実行、受理 38（32 %。devstral の
+     matrices は 135 中 12、9 %）：write 27、extend 4、convert 5、unit 2。fix レコード 23。失敗：compile-error 63、wrong-output
+     15、run-error 2、timeout 1、no-sections 1。呼び出し 435 回、1 回 $0.0065 として約 $2.8（概算、請求額は未確認）。
+     **Oxygene 最終：2 685 ジョブ、受理 996（37 %）**、devstral 958、Large 3 38。fix レコード 547（devstral 524、Large 3 23）。
+     write 611、extend 165、convert 112、unit 108。18 話題すべて 50〜60。カード用：matrices 50 件のうち 38 件が Large 3。
+     次（未着手）：7 と同じ手順でデータセットへ。
 
 ## セッションの記録
 
