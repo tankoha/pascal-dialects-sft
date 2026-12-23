@@ -849,6 +849,21 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      なし。出力が同じ組は 96、うち 25 文字を超えるものは 3 組で、すべて train。2 つの config は混ぜて学習できる。道具の確認：
      Oxygene 同士では fix レコードと fix 以外の組だけを検出。対象外：言い回しの違う同じ発想、`data/qwen/` のデータセット。
      プログラムと出力は `work/cross-dup/`（git の対象外）。
+   - **objfpc：devstral での試行（2026-12-24、ユーザー「試行を始める」「入れて試行 2」）**：`objfpc-pilot` は 2026-12-10 の試行
+     （当時 9/20）と同じ 20 ジョブを、objfpc 用ヒントなしで再実行：受理 7/20、受理 1 件あたり 9.7 回の呼び出しと約 4.8 分。
+     compile-error 8、wrong-output 3、run-error 1、copy 1（few-shot の見本と同じジョブ）。続いて **objfpc 用の修正ヒント 15 個を
+     `data/mistral/family.edn` に追加**：両方の試行のエラーから作り、間違った形と直した形をどれも FPC 3.2.2 で確認
+     （GEN-OBJ-001〜003。GEN-OXY-006 の期待値に objfpc 15 を追加）。`objfpc-pilot2` は同じ 20 ジョブと新しい 20 ジョブ：22/40。
+     同じジョブは 13/20（ヒントの元なので良く見えすぎる）、**新しいジョブは 9/20** で、事前に決めた本番に進む目安に到達。受理 1 件
+     あたり全体で約 3.1 分、新しいジョブで約 4 分。ヒントを受け取った 25 ジョブのうち 12 が受理。`overloaded identifier "TBox"
+     isn't a function`（compile-error 12 件中 3 件の最後のエラー）に合うヒントはまだない。試行のレコードはデータセットに入れない。
+   - **objfpc の段階 2 を 2026-12-24 04:05 に開始（ユーザー「本番に進む」）**：run は `data/mistral/runs/obj-stage2`、2 580 ジョブ：
+     `plan objfpc=2400 ... 5` の後に `plan-more objfpc=180 ... 6 unit,convert,extend`（Oxygene で足りなくなった種類）。write
+     1 560、extend 420、convert 300、unit 300。TARGET 900、devstral、2 worker、rawpaco の検査あり（`work/obj-stage2-run.sh`）。
+     systemd ユーザー unit `obj-stage2`、出力は `work/obj-stage2-run.out`。watchdog はなし（gen.bb が model-abort 5 件の連続で
+     自分で止まる）。停止は `systemctl --user stop obj-stage2`、同じスクリプトで続きから再開。種類・話題・機能が few-shot の見本と
+     同じジョブが 12 件（写しは copy の検査で落ちる）。07:00：114 ジョブ、受理 54（47 %）、fix レコード 23。終了見込みは
+     2026-12-26 の未明から夕方。その後：50 件未満の話題の補充、データセット作り、objfpc のヒントについての `:card-notes`。
 
 ## セッションの記録
 

@@ -105,7 +105,7 @@
   (let [r (p/sh {:dir repo :env (assoc (into {} (System/getenv)) "GEN_FAMILY" "mistral") :continue true}
                 "bb" (str repo "/gen/gen.bb") "family")]
     (is (= 0 (:exit r)) (:err r))
-    (is (str/includes? (:out r) "repair hints oxygene 10, unleashed 5") (:out r))))
+    (is (str/includes? (:out r) "repair hints objfpc 15, oxygene 10, unleashed 5") (:out r))))
 
 (let [{:keys [fail error]} (try (run-tests) (finally (fs/delete-tree R)))]
   (System/exit (if (zero? (+ fail error)) 0 1)))

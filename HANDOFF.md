@@ -1343,6 +1343,34 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      training. Check of the tool: within Oxygene it finds only fix records
      with non-fix ones. Not covered: the same idea in other words, the sets
      in `data/qwen/`. Program and output: `work/cross-dup/` (not in git).
+   - **objfpc: pilots with devstral (2026-12-24, user: "試行を始める",
+     "入れて試行 2")**: `objfpc-pilot`, the 20 jobs of the pilot of
+     2026-12-10 (then 9/20) again, no objfpc hints: 7/20 accepted, 9.7
+     calls and about 4.8 min per accepted record; compile-error 8,
+     wrong-output 3, run-error 1, copy 1 (same job as a few-shot example).
+     Then **15 objfpc repair hints in `data/mistral/family.edn`**, taken
+     from the errors of both pilots, each wrong and corrected form checked
+     with FPC 3.2.2 (GEN-OBJ-001–003; GEN-OXY-006 now expects 15 for
+     objfpc). `objfpc-pilot2`, the same 20 jobs and 20 new ones: 22/40, same
+     jobs 13/20 (the hints come from them, so this looks too good), **new
+     jobs 9/20**, the limit set beforehand for going on; about 3.1 min per
+     accepted record over all, about 4 over the new ones; 12 of the 25 jobs
+     that got a hint were accepted. No hint yet for `overloaded identifier
+     "TBox" isn't a function` (last error of 3 of the 12 compile-error
+     jobs). Pilot records are not part of the data set.
+   - **objfpc stage 2 started 2026-12-24 04:05 (user: "本番に進む")**: run
+     `data/mistral/runs/obj-stage2`, 2 580 jobs: `plan objfpc=2400 ... 5`,
+     then `plan-more objfpc=180 ... 6 unit,convert,extend` (the types that
+     ran short for Oxygene): write 1 560, extend 420, convert 300, unit 300.
+     TARGET 900, devstral, two workers, rawpaco gate on
+     (`work/obj-stage2-run.sh`), systemd user unit `obj-stage2`, output
+     `work/obj-stage2-run.out`; no watchdog, gen.bb stops by itself after 5
+     model aborts. Stop: `systemctl --user stop obj-stage2`; the same script
+     continues it. 12 jobs equal a few-shot example's job in type, topic and
+     features (the copy gate rejects a copy). 07:00: 114 jobs, 54 accepted
+     (47 %), 23 fix records; end expected 2026-12-26, early morning to
+     evening. Then: topics below 50, data set, `:card-notes` for the objfpc
+     hints.
 
 ## Session log
 
