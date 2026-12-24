@@ -1371,6 +1371,17 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      (47 %), 23 fix records; end expected 2026-12-26, early morning to
      evening. Then: topics below 50, data set, `:card-notes` for the objfpc
      hints.
+   - **Progress 2026-12-24 19:07 (objfpc stage 2)**: 583 jobs, 277 accepted
+     (48 %), 114 fix records, no Ollama 500; about 39 jobs and 19 accepted
+     an hour, 3.2 min per accepted record, steady since the start. write
+     180/532 (47 %), extend 41/158 (47 %), convert 33/105 (57 %), unit
+     23/105 (40 %, expected 119, the smallest margin): all four expected to
+     fill. Rejected: compile-error 204, wrong-output 62, run-error 14,
+     timeout 10, leak 8, copy 6, no-program 1, no-sections 1. Topics from
+     containers 8 (8/26) to records 24; matrices 19/40, not weak here as for
+     Oxygene. Features: generic lowest (26 %), inheritance highest (64 %).
+     End expected 2026-12-26, about 05:00 at this pace, up to the evening if
+     the last jobs are slower.
 
 ## Session log
 
