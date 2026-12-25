@@ -1396,6 +1396,18 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      10:00 to 20:00. To keep it from happening again (needs sudo, the user's
      to run; not in place at 11:19): `$nrconf{override_rc}{qr(^ollama)} = 0;`
      in `/etc/needrestart/conf.d/50_ollama.conf`; remove it after the runs.
+   - **Progress 2026-12-25 18:37 (objfpc stage 2)**: 1 187 jobs, 580
+     accepted (49 %), 230 fix records, no Ollama 500 since the restart at
+     11:19. Since then 286 jobs, 141 accepted: about 39 jobs and 19
+     accepted an hour, as before. write 368/532 (48 %), extend 91/158
+     (51 %), convert 72/105 (61 %), unit 49/105 (42 %, expected 125): all
+     expected to fill. Not accepted: compile-error 413, wrong-output 114,
+     run-error 33, timeout 18, leak 16, copy 9, no-program 2, no-sections
+     2. Topics from games and generics 21, parsing 22, text-report 23,
+     containers 24 to records 50; at this rate about ten topics end below
+     50 at 900 accepted, so a top-up is likely. End expected 2026-12-26,
+     about 11:00 at this pace, 10:00 to 20:00 with a slower end. The
+     `needrestart` setting for Ollama was not in place at 18:44.
 
 ## Session log
 
