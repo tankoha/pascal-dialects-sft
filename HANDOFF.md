@@ -1425,6 +1425,30 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `ollama.service` is set to "no restart". A reboot of the PC would
      still stop the run. **After the last run the user removes it**:
      `sudo rm /etc/needrestart/conf.d/50_ollama.conf`.
+   - **Progress 2026-12-26 04:55 (objfpc stage 2)**: 1 601 jobs, 775
+     accepted (48 %), 303 fix records, no Ollama 500. Since 00:02: 193
+     jobs, 85 accepted (44 %), about 40 jobs and 17 accepted an hour.
+     write 496/532 (48 %), extend 123/158 (51 %), convert 93/105 (58 %),
+     unit 63/105 (39 %, expected 112: little margin). Not accepted:
+     compile-error 559, wrong-output 154, run-error 44, timeout 26, leak
+     24, copy 15, no-program 2, no-sections 2. Topics from games 24,
+     generics 26, parsing 29, text-report 32 to records and floating 60
+     (the cap). End expected about noon, late afternoon at the latest.
+   - **Top-up of the topics below 50 starts by itself (user, 2026-12-26)**:
+     the unit `obj-stage2-topup` (`work/obj-stage2-topup.sh`, output
+     `work/obj-stage2-topup.out`) waits until `obj-stage2` is inactive and
+     the last line of its output is `exit 0 ...`; after a stop or a failure
+     it keeps waiting. Then it runs the same `gen.bb run` with TARGET 1100
+     (only opens the task-type quotas) and `GEN_TOPIC_SLACK=0.818` = topic
+     cap 50. For it 510 jobs were appended to `jobs.edn` (`plan-more`,
+     types write,write,extend,convert,unit, seeds 21 to 30; now 3 090
+     jobs; copy before: `work/obj-stage2-jobs-before-topup.edn`): games
+     120, generics 90, parsing 70, text-report 50, and 30 each for
+     algorithms, functional, containers, matrices, state, dates. The
+     waiting was tested with a stand-in unit, the planning on a copy.
+     Expected need about 105 records, 6 to 7 hours after the run. To free
+     the GPU then: `systemctl --user stop obj-stage2-topup`; to go on,
+     start the script again as a unit of that name.
 
 ## Session log
 

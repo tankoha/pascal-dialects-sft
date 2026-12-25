@@ -895,6 +895,20 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      とおり。確認したこと：文法は OK、本体の設定が `conf.d/*.conf` を読む、「再起動しない」になるのは `ollama.service` だけ。PC
      自体が再起動すれば run は止まる。**最後の run が終わったらユーザーが消す**：
      `sudo rm /etc/needrestart/conf.d/50_ollama.conf`。
+   - **途中経過 2026-12-26 04:55（objfpc の段階 2）**：1 601 ジョブ、受理 775（48 %）、fix レコード 303、Ollama の 500 は 0 回。
+     00:02 からは 193 ジョブ・受理 85（44 %）で、1 時間あたり約 40 ジョブ・受理約 17 件。write 496/532（48 %）、extend 123/158
+     （51 %）、convert 93/105（58 %）、unit 63/105（39 %、見込み 112 で余裕はわずか）。不受理：compile-error 559、
+     wrong-output 154、run-error 44、timeout 26、leak 24、copy 15、no-program 2、no-sections 2。話題別は games 24、generics 26、
+     parsing 29、text-report 32 から records と floating 60（上限）。終了見込みは正午前後、遅ければ夕方。
+   - **50 件未満の話題の補充は自動で始まる（ユーザーの指示、2026-12-26）**：unit `obj-stage2-topup`
+     （`work/obj-stage2-topup.sh`、出力 `work/obj-stage2-topup.out`）が、`obj-stage2` が止まり、かつその出力の最終行が
+     `exit 0 ...` になるまで待つ。停止や失敗のあとは待ち続ける。その後、同じ `gen.bb run` を TARGET 1100（種類の割当を開ける
+     ためだけ）と `GEN_TOPIC_SLACK=0.818`（話題の上限 50）で実行する。そのために `jobs.edn` へ 510 ジョブを追加した
+     （`plan-more`、種類は write,write,extend,convert,unit、seed 21〜30、合計 3 090 ジョブ、追加前の写しは
+     `work/obj-stage2-jobs-before-topup.edn`）：games 120、generics 90、parsing 70、text-report 50、algorithms・functional・
+     containers・matrices・state・dates が各 30。待機は代役の unit で、計画は写しの上で試験済み。必要なのは約 105 件、run の
+     終了後 6〜7 時間の見込み。補充中に GPU を空けるには `systemctl --user stop obj-stage2-topup`、続けるにはこのスクリプトを
+     同じ名前の unit として再び起動する。
 
 ## セッションの記録
 
