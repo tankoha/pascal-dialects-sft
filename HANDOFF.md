@@ -1408,6 +1408,23 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      50 at 900 accepted, so a top-up is likely. End expected 2026-12-26,
      about 11:00 at this pace, 10:00 to 20:00 with a slower end. The
      `needrestart` setting for Ollama was not in place at 18:44.
+   - **Progress 2026-12-26 00:02 (objfpc stage 2)**: 1 408 jobs, 690
+     accepted (49 %), 274 fix records, no Ollama 500 since 11:19 on
+     2026-12-25. Since 18:37: 221 jobs, 110 accepted, about 41 jobs and 20
+     accepted an hour. write 440/532 (48 %), extend 111/158 (53 %),
+     convert 83/105 (59 %), unit 56/105 (40 %, expected 120): all expected
+     to fill. Not accepted: compile-error 484, wrong-output 132, run-error
+     40, leak 23, timeout 24, copy 11, no-program 2, no-sections 2. Topics
+     from games 22, generics 25, parsing 27 to records 56 (cap 60); about
+     ten topics are expected below 50 at 900 accepted. End expected
+     2026-12-26, about 10:30 at this pace, 10:00 to 20:00 with a slower
+     end.
+   - **`needrestart` setting in place (2026-12-25 21:46, by the user)**:
+     `/etc/needrestart/conf.d/50_ollama.conf` as given above. Checked:
+     syntax OK, the main configuration reads `conf.d/*.conf`, and only
+     `ollama.service` is set to "no restart". A reboot of the PC would
+     still stop the run. **After the last run the user removes it**:
+     `sudo rm /etc/needrestart/conf.d/50_ollama.conf`.
 
 ## Session log
 

@@ -885,6 +885,16 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      games と generics 21、parsing 22、text-report 23、containers 24 から records 50。この割合では受理 900 件の時点で 10 前後の
      話題が 50 件に届かず、補充が必要になりそう。終了見込みは 2026-12-26、このペースなら 11:00 ごろ、終盤が遅くなる分を見て
      10:00〜20:00。Ollama 用の `needrestart` の設定は 18:44 の時点で未設定。
+   - **途中経過 2026-12-26 00:02（objfpc の段階 2）**：1 408 ジョブ、受理 690（49 %）、fix レコード 274、2026-12-25 11:19 以降の
+     Ollama の 500 は 0 回。18:37 からは 221 ジョブ・受理 110 で、1 時間あたり約 41 ジョブ・受理約 20 件。write 440/532（48 %）、
+     extend 111/158（53 %）、convert 83/105（59 %）、unit 56/105（40 %、見込み 120）：すべて埋まる見込み。不受理：
+     compile-error 484、wrong-output 132、run-error 40、leak 23、timeout 24、copy 11、no-program 2、no-sections 2。話題別は
+     games 22、generics 25、parsing 27 から records 56（上限 60）。受理 900 件の時点で 10 前後の話題が 50 件に届かない見込み。
+     終了見込みは 2026-12-26、このペースなら 10:30 ごろ、終盤が遅くなる分を見て 10:00〜20:00。
+   - **`needrestart` の設定済み（2026-12-25 21:46、ユーザーが実行）**：`/etc/needrestart/conf.d/50_ollama.conf`、内容は上記の
+     とおり。確認したこと：文法は OK、本体の設定が `conf.d/*.conf` を読む、「再起動しない」になるのは `ollama.service` だけ。PC
+     自体が再起動すれば run は止まる。**最後の run が終わったらユーザーが消す**：
+     `sudo rm /etc/needrestart/conf.d/50_ollama.conf`。
 
 ## セッションの記録
 
