@@ -870,6 +870,14 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      compile-error 204、wrong-output 62、run-error 14、timeout 10、leak 8、copy 6、no-program 1、no-sections 1。話題別は
      containers 8（8/26）から records 24。matrices は 19/40 で、Oxygene のような苦手ではない。機能別は generic が最低（26 %）、
      inheritance が最高（64 %）。終了見込みは 2026-12-26、このペースなら 05:00 ごろ、終盤が遅ければ夕方まで。
+   - **objfpc の段階 2：2 回の停止（2026-12-24／25）**：(1) 22:14〜01:24 はユーザーの希望で停止（GPU を使うため）。704 ジョブ、
+     受理 332 の時点。(2) **2026-12-25 06:40:38 に run が exit 4 で終了**（「ollama failed: ... header parser received no
+     bytes」）：06:40:28 に `unattended-upgrade` が libc6 を更新し、それを使うサービスが再起動され、Ollama も含まれていた
+     （おそらく、導入済みの `needrestart` による）。journal に GPU やメモリのエラーはなく、2026-12-22 の故障とは別。その時点で
+     901 ジョブ、受理 439（49 %）、fix レコード 170：write 273/532、extend 71/158、convert 56/105、unit 39/105 で、すべて埋まる
+     見込み。11:19 に同じスクリプトで再開（ユーザー「再開する」）。処理中だったジョブはやり直され、失ったレコードはない。終了
+     見込みは 2026-12-26 の 10:00〜20:00 ごろ。再発防止（sudo が必要でユーザーが実行、11:19 の時点では未設定）：
+     `/etc/needrestart/conf.d/50_ollama.conf` に `$nrconf{override_rc}{qr(^ollama)} = 0;`。生成が終わったら消す。
 
 ## セッションの記録
 

@@ -1382,6 +1382,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Oxygene. Features: generic lowest (26 %), inheritance highest (64 %).
      End expected 2026-12-26, about 05:00 at this pace, up to the evening if
      the last jobs are slower.
+   - **objfpc stage 2: two stops (2026-12-24 / 25)**: (1) 22:14–01:24
+     stopped at the user's request (GPU needed), at 704 jobs, 332 accepted.
+     (2) **2026-12-25 06:40:38 the run ended with exit 4** ("ollama failed:
+     ... header parser received no bytes"): `unattended-upgrade` had updated
+     libc6 at 06:40:28, and the services using it were restarted, Ollama
+     among them (most likely by `needrestart`, which is installed). No GPU
+     or memory error in the journal; not the failure of 2026-12-22. At that
+     point 901 jobs, 439 accepted (49 %), 170 fix records: write 273/532,
+     extend 71/158, convert 56/105, unit 39/105, all expected to fill.
+     Restarted 11:19 (user: "再開する") with the same script; the jobs in
+     flight are done again, no record lost. End expected 2026-12-26, about
+     10:00 to 20:00. To keep it from happening again (needs sudo, the user's
+     to run; not in place at 11:19): `$nrconf{override_rc}{qr(^ollama)} = 0;`
+     in `/etc/needrestart/conf.d/50_ollama.conf`; remove it after the runs.
 
 ## Session log
 
