@@ -31,7 +31,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
 | Qwen data sets v1–v1.2 (historical, mixed) | `data/qwen/` (since S3) |
 | Family of the new data set | `data/mistral/family.edn` |
-| Built data set | `data/mistral/dataset-v1/` (Unleashed), `data/mistral/dataset-v1-oxygene/` |
+| Built data set | `data/mistral/dataset-v1/` (Unleashed), `data/mistral/dataset-v1-oxygene/`, `data/mistral/dataset-v1-objfpc/` |
 | This directory | handoff and progress of this work only |
 
 ## Rules (from tch-fpc DESIGN 8.7 and 8.20)
@@ -1463,6 +1463,41 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      functional, matrices, text-report. Open: generics 37 (90 unrun jobs),
      games 44 (97), parsing 48 (70); 21 records missing. End expected
      about 21:00 to 23:00 the same day.
+   - **objfpc generation ended 2026-12-26 21:02** (top-up, exit 0, 7 h 36
+     min, no Ollama 500): 243 top-up jobs, 86 accepted. In all 2 136 jobs,
+     **980 accepted** (46 %), 370 fix records; write 592, extend 165,
+     convert 121, unit 102 (3 below its quota, left so); every topic at 50
+     or more (games 51, generics 50, parsing 50). About 57 h of running
+     time in 65 h. The `needrestart` file for Ollama can go now if no other
+     generation follows (still there at 21:35).
+   - **objfpc data set built, 2026-12-26 21:34 (user: "データセットを作る")**
+     (as for Oxygene; files in `work/mistral-dataset-v1-objfpc/`, not in
+     git): 3 records left out with their fix records because their output
+     changes (`exclude-flaky.tsv`: 02064, 02090, 02439, all `Randomize` in
+     games; found by reading the sources, and the only ones that failed in
+     four more verifications of all 1 350 accepted records). 977 non-fix
+     and 172 of 368 fix records (15 %), input 1 149; `clean-features`: 0
+     changed. `qlora_dataset`, seed 1, 2 min, exit 0: **1 110 records
+     (train 1 054, valid 56)**, 39 rejected, all near-duplicate.
+     Train/valid: write 534/28, fix 161/9, extend 151/8, convert 114/6,
+     unit 94/5; all by devstral; English 983, Japanese 127; topics without
+     fix 45–61. In `data/mistral/dataset-v1-objfpc/` with `card.md`;
+     `family.edn`: `:data-sets` and the card note on the 15 hints.
+     `check-family`: 0 hits; `tests/gen/run.sh`: all pass, GEN-LINT-013
+     skipped.
+     **Against the other configs** (`work/cross-dup`, limit 0.5): Oxygene
+     no pair. **Unleashed 4 answer pairs**: objfpc-00777/unleashed-01858
+     (0.640, bank account), objfpc-01717/unleashed-00598 (0.563),
+     objfpc-01460/unleashed-00839 (0.554), objfpc-02240/unleashed-00839
+     (0.503, all three stacks); no prompt pair. They stay in the data set,
+     but unleashed-00839 is in Unleashed's valid split: **leave
+     objfpc-01460 and objfpc-02240 out of train when the two configs are
+     mixed** (also for a later config `all`). The sets in `data/qwen/` were
+     not compared.
+     Hugging Face folder `work/hf/pascal-dialects-sft-mistral-v1/`: config
+     `objfpc` (`data/objfpc/`) and README for three dialects; the push is
+     the user's (not done yet). Not done: the tokenizer check (tch-fpc,
+     before training).
 
 ## Session log
 

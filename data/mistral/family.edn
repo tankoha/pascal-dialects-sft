@@ -58,5 +58,5 @@
                ["Duplicate identifier \"[A-Za-z_0-9]+\"" "A method's parameter or local variable must not have the name of a field, property or method of its class: prefix parameters with `A`, `constructor Create(const AName: string);`, and fields with `F`."]
                ["Illegal expression" "If the marked line has `var` inside a `begin ... end` block (`var X := 3;`, `for var I := ...`), declare the variable in the `var` section before `begin`."]]}
  :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0), and by Mistral Large 3 for the Oxygene topic matrices; few-shot seed pool by Mistral Large 3. No output of a Qwen model."
-              "The four Unleashed repair hints, and a fifth on `match` (stage 0), the seven shared Oxygene hints and three more for devstral (2026-12-20) were written by the harness owner (Claude), as specification; no record, prompt or example was."]
- :data-sets  ["dataset-v1" "dataset-v1-oxygene"]}
+              "The four Unleashed repair hints, and a fifth on `match` (stage 0), the seven shared Oxygene hints, three more for devstral (2026-12-20) and the fifteen objfpc hints (2026-12-24) were written by the harness owner (Claude), as specification; no record, prompt or example was."]
+ :data-sets  ["dataset-v1" "dataset-v1-oxygene" "dataset-v1-objfpc"]}

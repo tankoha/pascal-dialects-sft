@@ -29,7 +29,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
 | Qwen のデータセット v1〜v1.2（過去のもの、混在） | `data/qwen/`（S3 から） |
 | 新しいデータセットの系統 | `data/mistral/family.edn` |
-| 組んだデータセット | `data/mistral/dataset-v1/`（Unleashed）、`data/mistral/dataset-v1-oxygene/` |
+| 組んだデータセット | `data/mistral/dataset-v1/`（Unleashed）、`data/mistral/dataset-v1-oxygene/`、`data/mistral/dataset-v1-objfpc/` |
 | このディレクトリ | この作業の引き継ぎと進み具合だけ |
 
 ## 規則（tch-fpc DESIGN 8.7 と 8.20 から）
@@ -918,6 +918,25 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      360。write 585、extend 160、convert 113、unit 100。50 件に達した話題：algorithms、containers、dates、functional、matrices、
      text-report。残り：generics 37（未実行 90 ジョブ）、games 44（97）、parsing 48（70）で、あと 21 件。終了見込みは同日の
      21:00〜23:00 ごろ。
+   - **objfpc の生成は 2026-12-26 21:02 に終了**（補充、exit 0、7 時間 36 分、Ollama の 500 は 0 回）：補充は 243 ジョブ、受理 86。
+     全体では 2 136 ジョブ、**受理 980**（46 %）、fix レコード 370。write 592、extend 165、convert 121、unit 102（割当に 3 件
+     届かないが、そのままとした）。全話題が 50 件以上（games 51、generics 50、parsing 50）。65 時間のうち稼働は約 57 時間。
+     次の生成がなければ、Ollama 用の `needrestart` のファイルは消してよい（21:35 の時点では残っている）。
+   - **objfpc のデータセット作成、2026-12-26 21:34（ユーザー「データセットを作る」）**（Oxygene と同じ手順。ファイルは
+     `work/mistral-dataset-v1-objfpc/`、git の対象外）：出力が変わる 3 件を fix レコードと共に除外（`exclude-flaky.tsv`：02064、
+     02090、02439、いずれもゲームの `Randomize`。ソースを読んで見つけ、受理した全 1 350 件をさらに 4 回検証しても失敗したのは
+     これらだけ）。fix 以外 977 件と fix 368 件中 172 件（15 %）、入力 1 149 件。`clean-features` による変更は 0 件。
+     `qlora_dataset`、seed 1、2 分、exit 0：**1 110 件（train 1 054、valid 56）**、除外 39 件はすべて near-duplicate。
+     train/valid：write 534/28、fix 161/9、extend 151/8、convert 114/6、unit 94/5。すべて devstral。英語 983、日本語 127。
+     fix を除く話題別は 45〜61。`data/mistral/dataset-v1-objfpc/` に `card.md` と共に置いた。`family.edn` は `:data-sets` と、
+     15 個のヒントについてのカードの注記を更新。`check-family`：0 件。`tests/gen/run.sh`：すべて合格、GEN-LINT-013 はスキップ。
+     **ほかの config との照合**（`work/cross-dup`、基準 0.5）：Oxygene とは 0 組。**Unleashed とは答えが 4 組**：
+     objfpc-00777／unleashed-01858（0.640、銀行口座）、objfpc-01717／unleashed-00598（0.563）、objfpc-01460／unleashed-00839
+     （0.554）、objfpc-02240／unleashed-00839（0.503、以上 3 組はスタック）。問題文は 0 組。データには残すが、unleashed-00839 は
+     Unleashed の valid にある：**2 つの config を混ぜるときは objfpc-01460 と objfpc-02240 を train から外す**（将来の config
+     `all` でも同じ）。`data/qwen/` のデータとは比べていない。
+     Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `objfpc`（`data/objfpc/`）と 3 方言分の README。
+     push は利用者が行う（まだ）。未実施：トークナイザ照合（tch-fpc、学習の前）。
 
 ## セッションの記録
 
