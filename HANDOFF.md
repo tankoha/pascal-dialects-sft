@@ -1449,6 +1449,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Expected need about 105 records, 6 to 7 hours after the run. To free
      the GPU then: `systemctl --user stop obj-stage2-topup`; to go on,
      start the script again as a unit of that name.
+   - **objfpc stage 2 main run ended 2026-12-26 13:26** (exit 0): 1 893
+     jobs, 894 accepted (47 %); write 532/532, extend 158/158, convert
+     105/105, unit 99/105 (no unit job left for it). No Ollama 500 since
+     2026-12-25 11:19; the automatic update of 2026-12-26 06:32 did not
+     touch Ollama. **The top-up then started by itself at 13:26**
+     (`obj-stage2-topup`), as planned.
+   - **Progress 2026-12-26 18:50 (top-up)**: 178 top-up jobs, 64 accepted
+     (36 %), about 33 jobs an hour; not accepted: compile-error 70,
+     wrong-output 22, timeout 11, run-error 5, copy 3, leak 3. In all
+     2 071 jobs, 958 accepted, 360 fix records; write 585, extend 160,
+     convert 113, unit 100. Filled to 50: algorithms, containers, dates,
+     functional, matrices, text-report. Open: generics 37 (90 unrun jobs),
+     games 44 (97), parsing 48 (70); 21 records missing. End expected
+     about 21:00 to 23:00 the same day.
 
 ## Session log
 

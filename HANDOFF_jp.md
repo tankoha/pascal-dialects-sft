@@ -909,6 +909,15 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      containers・matrices・state・dates が各 30。待機は代役の unit で、計画は写しの上で試験済み。必要なのは約 105 件、run の
      終了後 6〜7 時間の見込み。補充中に GPU を空けるには `systemctl --user stop obj-stage2-topup`、続けるにはこのスクリプトを
      同じ名前の unit として再び起動する。
+   - **objfpc の段階 2 の本番は 2026-12-26 13:26 に終了**（exit 0）：1 893 ジョブ、受理 894（47 %）。write 532/532、extend
+     158/158、convert 105/105、unit 99/105（unit のジョブが尽きたため）。2026-12-25 11:19 以降の Ollama の 500 は 0 回で、
+     2026-12-26 06:32 の自動更新は Ollama に影響しなかった。**続けて補充が 13:26 に自動で始まった**（`obj-stage2-topup`、
+     計画どおり）。
+   - **途中経過 2026-12-26 18:50（補充）**：補充は 178 ジョブ、受理 64（36 %）、1 時間あたり約 33 ジョブ。不受理：
+     compile-error 70、wrong-output 22、timeout 11、run-error 5、copy 3、leak 3。全体では 2 071 ジョブ、受理 958、fix レコード
+     360。write 585、extend 160、convert 113、unit 100。50 件に達した話題：algorithms、containers、dates、functional、matrices、
+     text-report。残り：generics 37（未実行 90 ジョブ）、games 44（97）、parsing 48（70）で、あと 21 件。終了見込みは同日の
+     21:00〜23:00 ごろ。
 
 ## セッションの記録
 
