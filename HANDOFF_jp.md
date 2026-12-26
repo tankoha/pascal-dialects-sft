@@ -936,7 +936,8 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      Unleashed の valid にある：**2 つの config を混ぜるときは objfpc-01460 と objfpc-02240 を train から外す**（将来の config
      `all` でも同じ）。`data/qwen/` のデータとは比べていない。
      Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `objfpc`（`data/objfpc/`）と 3 方言分の README。
-     push は利用者が行う（まだ）。未実施：トークナイザ照合（tch-fpc、学習の前）。
+     **2026-12-26 に利用者が公開**（`main` = `14ec990`）：ダウンロードし直した 10 ファイルはすべてフォルダと一致し、
+     Hugging Face は 3 つの config を正しい件数で認識。未実施：トークナイザ照合（tch-fpc、学習の前）。
 
 ## セッションの記録
 

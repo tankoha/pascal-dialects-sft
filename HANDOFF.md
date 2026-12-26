@@ -1495,8 +1495,10 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      mixed** (also for a later config `all`). The sets in `data/qwen/` were
      not compared.
      Hugging Face folder `work/hf/pascal-dialects-sft-mistral-v1/`: config
-     `objfpc` (`data/objfpc/`) and README for three dialects; the push is
-     the user's (not done yet). Not done: the tokenizer check (tch-fpc,
+     `objfpc` (`data/objfpc/`) and README for three dialects. **Published
+     2026-12-26 by the user** (`main` = `14ec990`): all 10 files downloaded
+     again are identical to the folder; Hugging Face lists the three configs
+     with the right row counts. Not done: the tokenizer check (tch-fpc,
      before training).
 
 ## Session log
