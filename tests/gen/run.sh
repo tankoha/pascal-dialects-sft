@@ -20,3 +20,4 @@ bb tests/gen/fix_test.bb
 bb tests/gen/abort_test.bb
 bb tests/gen/oxygene_test.bb
 bb tests/gen/objfpc_test.bb
+bb tests/gen/fpcdelphi_test.bb

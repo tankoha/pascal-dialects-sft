@@ -938,6 +938,20 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      Hugging Face 用フォルダ `work/hf/pascal-dialects-sft-mistral-v1/`：config `objfpc`（`data/objfpc/`）と 3 方言分の README。
      **2026-12-26 に利用者が公開**（`main` = `14ec990`）：ダウンロードし直した 10 ファイルはすべてフォルダと一致し、
      Hugging Face は 3 つの config を正しい件数で認識。未実施：トークナイザ照合（tch-fpc、学習の前）。
+   - **fpc-delphi を 2026-12-27 に開始（利用者：「fpc-delphiの試行を始める」）**。devstral、2 ワーカー、rawpaco の検査あり、plan の seed 1227。
+     試行 1 `data/mistral/runs/fpcdelphi-pilot`（20 ジョブ、ヒントなし）：10/20 受理、受理 1 件あたり 6.0 回の呼び出し（objfpc の試行 1 は 7/20）。
+     試行 2 `fpcdelphi-pilot2`（40 ジョブ、ヒント 25 個、利用者：「入れて試行 2」）：17/40。試行 1 と同じ 20 件は 11、新しい 20 件は 6 だけ
+     （目安は 9）。ヒントは試行 1 のエラーから作ったため、新しいジョブのコンパイルエラー 44 回のうち一致は 17 回。ヒントの次の回も
+     30 回中 21 回がコンパイルエラー（ヒントなしは 25 回中 17 回）で、ヒントの効果はまだ示されていない。
+     ヒントを 50 個に拡大（利用者：「入れて試行 3」）。材料は試行 2 と `obj-stage2` のエラー。新しいものはどれも FPC 3.2.2 で確認
+     （間違った形でそのメッセージが出て、正しい形は動く）。試行 2 のコンパイルエラー 67 回中 55 回（材料の一部）、`obj-stage2` の
+     4 394 回中 2 236 回に一致（25 個では 1 888 回）。テストは GEN-FPD-001〜004 と GEN-OXY-006。
+     試行 3 `fpcdelphi-pilot3`：新しい 40 ジョブ（00041〜00080）、07:10 開始、出力は `work/fpcdelphi-pilot3.out`。
+     **本番は自動で始まる**（利用者が就寝前に指示）：unit `fpcdelphi-stage2`（`work/fpcdelphi-stage2-run.sh`、出力は
+     `work/fpcdelphi-stage2-run.out`）が試行 3 を待ち、正常に終わって 18 件以上受理のときだけ進む。それ以外は何も始めず、利用者が決める。
+     run は `data/mistral/runs/fpcdelphi-stage2`、2 580 ジョブ（`plan fpc-delphi=2400 ... 5`、`plan-more fpc-delphi=180 ... 6
+     unit,convert,extend`）、TARGET 900。補充は用意していない。止まった run は同じスクリプトで続けられる。
+     `/etc/needrestart/conf.d/50_ollama.conf` は今はない：本番が動いていたら、2026-12-28 06:23 の自動更新より前に利用者が入れ直す。
 
 ## セッションの記録
 

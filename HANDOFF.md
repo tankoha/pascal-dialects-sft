@@ -1500,6 +1500,33 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      again are identical to the folder; Hugging Face lists the three configs
      with the right row counts. Not done: the tokenizer check (tch-fpc,
      before training).
+   - **fpc-delphi started 2026-12-27 (user: "fpc-delphiの試行を始める")**,
+     devstral, two workers, rawpaco gate, plan seed 1227.
+     Pilot 1 `data/mistral/runs/fpcdelphi-pilot` (20 jobs, no hints): 10/20
+     accepted, 6.0 requests per accepted record (objfpc pilot 1: 7/20).
+     Pilot 2 `fpcdelphi-pilot2` (40 jobs, 25 hints, user: "入れて試行 2"):
+     17/40; the 20 jobs of pilot 1 again 11, the 20 new ones only 6 (the
+     yardstick was 9). The hints, made from pilot 1's errors, matched 17 of
+     the 44 compile errors of the new jobs; after a hint 21 of 30 retries
+     were still compile errors (without one 17 of 25), so no effect of the
+     hints is shown yet.
+     Hints widened to 50 (user: "入れて試行 3") from the errors of pilot 2
+     and of `obj-stage2`; each new one checked with FPC 3.2.2 (wrong form
+     gives the message, right form runs). They match 55 of 67 compile errors
+     of pilot 2 (part of their source) and 2 236 of 4 394 of `obj-stage2`
+     (25 hints: 1 888). Tests GEN-FPD-001 to 004, GEN-OXY-006.
+     Pilot 3 `fpcdelphi-pilot3`: 40 new jobs (00041 to 00080), started 07:10,
+     output `work/fpcdelphi-pilot3.out`. **The main run starts by itself**
+     (user, before sleeping): unit `fpcdelphi-stage2`
+     (`work/fpcdelphi-stage2-run.sh`, output
+     `work/fpcdelphi-stage2-run.out`) waits for pilot 3 and goes on only
+     after a normal end with 18 or more accepted; otherwise nothing starts
+     and the user decides. Run `data/mistral/runs/fpcdelphi-stage2`, 2 580
+     jobs (`plan fpc-delphi=2400 ... 5`, `plan-more fpc-delphi=180 ... 6
+     unit,convert,extend`), TARGET 900; no top-up is set up. The same script
+     continues a stopped run. `/etc/needrestart/conf.d/50_ollama.conf` is
+     gone again: the user should put it back before the automatic update of
+     2026-12-28 06:23 if the main run is on.
 
 ## Session log
 
