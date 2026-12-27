@@ -1547,6 +1547,26 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      now expected 2026-12-29, morning to evening. The user put
      `/etc/needrestart/conf.d/50_ollama.conf` back at 21:51 (checked: valid,
      matches `ollama.service`); remove it when all generation is done.
+     **Progress 2026-12-28 03:34**: 304 accepted of 569 jobs (53 %), no
+     Ollama 500; write 213/532, extend 37/158, convert 33/105, unit 21/105;
+     about 21 accepted an hour, end of the main run expected 2026-12-29,
+     morning to evening. Weak topics: matrices 9 of 38 jobs, games 10 of
+     33, text-report 11 of 34.
+   - **fpc-delphi top-up of the topics below 50 starts by itself (user,
+     2026-12-28: "補充も予約する")**: unit `fpcdelphi-stage2-topup`
+     (`work/fpcdelphi-stage2-topup.sh`, output
+     `work/fpcdelphi-stage2-topup.out`), made as `obj-stage2-topup`: it
+     waits for `exit 0` of the main run, then TARGET 1100 with topic cap 50.
+     520 jobs appended to `jobs.edn` (`plan-more`, seeds 21 to 28, types
+     write,write,extend,convert,unit,write,extend; now 3 100; copy before:
+     `work/fpcdelphi-stage2-jobs-before-topup.edn`): matrices 150, games
+     120, text-report 80, parsing and dates 40 each, records, state and
+     generics 30 each. Only 284 of the 520 differ in type, topic and
+     features. The waiting was tested with a stand-in unit (running,
+     stopped, failed, ended), the planning on a copy. Expected need about 80
+     records, about 7 hours. To free the GPU then:
+     `systemctl --user stop fpcdelphi-stage2-topup`; to go on, start the
+     script again as a unit of that name.
 
 ## Session log
 

@@ -964,6 +964,16 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      再開。21:51 時点で 352 ジョブ中 187 件受理（53 %）、Ollama の 500 は 0 回。終わりは 2026-12-29 の朝から夕方ごろの見込みに変更。
      `/etc/needrestart/conf.d/50_ollama.conf` は 21:51 に利用者が入れ直した（文法と `ollama.service` への一致を確認済み）。
      生成がすべて終わったら消す。
+     **2026-12-28 03:34 の経過**：569 ジョブ中 304 件受理（53 %）、Ollama の 500 は 0 回。write 213/532、extend 37/158、convert 33/105、
+     unit 21/105。1 時間に約 21 件で、本番の終わりは 2026-12-29 の朝から夕方ごろの見込み。弱い話題は matrices 9/38、games 10/33、
+     text-report 11/34。
+   - **fpc-delphi の 50 件未満の話題の補充は自動で始まる（利用者、2026-12-28：「補充も予約する」）**：unit `fpcdelphi-stage2-topup`
+     （`work/fpcdelphi-stage2-topup.sh`、出力は `work/fpcdelphi-stage2-topup.out`）。`obj-stage2-topup` と同じ作りで、本番の `exit 0` を
+     待ってから TARGET 1100、話題の上限 50 で動く。`jobs.edn` に 520 ジョブを追加（`plan-more`、seed 21〜28、種類は
+     write,write,extend,convert,unit,write,extend。合計 3 100、追加前の写しは `work/fpcdelphi-stage2-jobs-before-topup.edn`）：
+     matrices 150、games 120、text-report 80、parsing と dates 各 40、records・state・generics 各 30。種類・話題・機能の組み合わせは
+     520 件で 284 通り。待ち方は代わりの unit で（実行中、停止、失敗、終了）、計画は写しの上で試した。必要なのは約 80 件、約 7 時間の
+     見込み。そのとき GPU を空けるには `systemctl --user stop fpcdelphi-stage2-topup`、続けるには同じ名前の unit でスクリプトを再び始める。
 
 ## セッションの記録
 
