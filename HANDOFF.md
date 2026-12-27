@@ -1527,6 +1527,20 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      continues a stopped run. `/etc/needrestart/conf.d/50_ollama.conf` is
      gone again: the user should put it back before the automatic update of
      2026-12-28 06:23 if the main run is on.
+     **Pilot 3 ended 08:02 (exit 0): 31/40 accepted**, 15 fix records, 3.5
+     requests per accepted record; a hint matched 34 of 52 compile errors,
+     and 14 of the 34 retries after a hint were compile errors again. First
+     answers accepted without a repair rose too (4 to 8 of 40), so part of
+     the gain comes from the jobs, not from the hints.
+     **The main run started by itself 2026-12-27 08:02:19.** 16:28: 326
+     jobs, **171 accepted** (52 %; 52, 51 and 50 in the first three
+     hundreds), 82 fix records, no Ollama 500. Write 117/532, extend 22/158,
+     convert 20/105, unit 12/105 (yield 38 %). A hint matched 332 of 580
+     compile errors. About 20 accepted an hour: end expected 2026-12-29,
+     early morning to noon. At these yields matrices, text-report and games
+     would not reach 50 with the planned jobs (under 20 jobs each so far);
+     `work/fpcdelphi-topup-need.bb` shows the state per topic.
+     `50_ollama.conf` was still missing at 16:29.
 
 ## Session log
 
