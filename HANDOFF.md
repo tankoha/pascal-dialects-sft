@@ -1541,6 +1541,12 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      would not reach 50 with the planned jobs (under 20 jobs each so far);
      `work/fpcdelphi-topup-need.bb` shows the state per topic.
      `50_ollama.conf` was still missing at 16:29.
+     Stopped 16:58 by the user's wish (GPU for a game; 183 accepted of 347
+     jobs, model unloaded), started again 21:43 with the same script as the
+     same unit. 21:51: 187 accepted of 352 jobs (53 %), no Ollama 500; end
+     now expected 2026-12-29, morning to evening. The user put
+     `/etc/needrestart/conf.d/50_ollama.conf` back at 21:51 (checked: valid,
+     matches `ollama.service`); remove it when all generation is done.
 
 ## Session log
 
