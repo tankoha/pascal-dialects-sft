@@ -1618,6 +1618,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      yields the jobs not yet run (157, 179, 230) are enough for 50 each.
      Expected end: main run 2026-12-29 about 03:00-06:00, top-up noon to
      evening.
+     **Progress 2026-12-29 05:23**: 895 of 900 accepted, 1 594 jobs (56 %),
+     no Ollama 500. write, extend and convert are full, unit 100/105 (45 %);
+     about 19 accepted per hour since 20:24. The main run ends about 06:00;
+     the top-up then starts by itself. Seven topics are below 50, 83 records
+     short: games 25, text-report 28, matrices 33, dates 43, generics 43,
+     parsing 46, algorithms 49; about 240 jobs, 7-9 hours, end expected
+     2026-12-29 afternoon to evening.
 
 ## Session log
 
