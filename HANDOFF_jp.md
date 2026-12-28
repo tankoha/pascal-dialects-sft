@@ -991,12 +991,12 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
        `implementation` の置き場所の間違い（74）、`result` を名前に使う（26）、C# の書き方（`null`、`this`、`{x:F2}`）。
      - Unleashed と Oxygene：`and`／`or` でつないだ比較のかっこ忘れ。
      **利用者の決定**：(1) 行末の空白は、生成が（補充も含めて）終わってから検討する。fpc-delphi のデータセットはそのあとに作る。
-     (2) プログラムはキーボードから読まない：**「値はコードに書く」**。まだ入れていない：補充は始まるときに `data-spec/` を読むので、
-     1 つのデータセットに 2 つの仕様を混ぜないよう、生成の仕様に入れるのは補充のあと。
-     (2) の補足：標準入力の禁止は最初から `data-spec/spec.md` にある（"No reading from standard input"）が、代わりにどうするかは書いて
-     いない。新しいのは「入力の値はコードに書く」という前向きな言い方だけ。`ReadLn(...)` を使った答え：Unleashed 139（timeout 70、
-     compile-error 62、受理 3）、objfpc 65（受理 2）、Oxygene 9（0）、fpc-delphi 6（1）。timeout のあとのやり直しで伝える方法もある
-     （`gen/` の変更なので要了承）。
+     (2) **`ReadLn(N)` を教えるデータを作る**（「ReadLn(N)を上手にかけるようになるデータを生成したいです」）。前にここに書いた決定
+     （値はコードに書く）は、同じ日に利用者が取り消した。設計は利用者が承認（「この案で進める」）：`docs/drafts/readln-input_jp.md`。
+     新しい話題 `input`、レコードの項目 `stdin`、検証が `main.stdin` を流し込む。方言ごとに受理 50 件、入力の検査つきは 20 %。
+     まだ何も実装していない：**補充が終わるまで `data-spec/`、`gen/`、`work/bin/qlora_verify` を変えない**（補充は始まりから使う）。
+     今の `data-spec/spec.md` は標準入力を禁止している。それでも `ReadLn(...)` を使った答え：Unleashed 139（timeout 70、
+     compile-error 62、受理 3）、objfpc 65（受理 2）、Oxygene 9（0）、fpc-delphi 6（1）。
 
 ## セッションの記録
 

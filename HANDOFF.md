@@ -1598,18 +1598,18 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
        parentheses.
      **Decided by the user**: (1) the trailing blanks are taken up after the
      generation has ended (top-up included); the fpc-delphi data set is
-     built after that. (2) Programs do not read the keyboard: **input values
-     are written in the code** ("値はコードに書く"). Not done yet: the
-     instruction goes into the generation spec only after the top-up,
-     because the top-up reads `data-spec/` when it starts and one data set
-     should not mix two specs.
-     Note to (2): `data-spec/spec.md` has forbidden standard input since the
-     start ("No reading from standard input"), but does not say what to do
-     instead. New is only the positive form: write the input values in the
-     code. Answers with `ReadLn(...)`: Unleashed 139 (70 timeout, 62
-     compile-error, 3 accepted), objfpc 65 (2 accepted), Oxygene 9 (0),
-     fpc-delphi 6 (1). After a timeout the retry could say it too (a change
-     of `gen/`, to be agreed).
+     built after that. (2) **Data that teach `ReadLn(N)`** are to be
+     made ("ReadLn(N)を上手にかけるようになるデータを生成したいです"). This
+     replaces the decision written here before (input values in the code),
+     which the user withdrew the same day. Design, approved by the user
+     ("この案で進める"): `docs/drafts/readln-input_jp.md`: a new topic
+     `input`, a record field `stdin`, `main.stdin` fed by the verifier; 50
+     accepted per dialect, 20 % with checked input. Nothing is implemented:
+     **do not change `data-spec/`, `gen/` or `work/bin/qlora_verify` before
+     the top-up has ended** (it uses them from its start on). Until now
+     `data-spec/spec.md` forbids standard input; answers with `ReadLn(...)`
+     all the same: Unleashed 139 (70 timeout, 62 compile-error, 3
+     accepted), objfpc 65 (2 accepted), Oxygene 9 (0), fpc-delphi 6 (1).
 
 ## Session log
 
