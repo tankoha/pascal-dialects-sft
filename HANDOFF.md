@@ -1575,6 +1575,34 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      2026-12-29 about 04:00 to 08:00, of the top-up noon to evening. Weak
      topics: text-report 13 of 53 jobs (needs about 151 more, 171 unrun),
      games 16 of 49, matrices 18 of 58.
+   - **Rejected jobs analysed 2026-12-28 (read-only, at the user's request)**;
+     raw.jsonl keeps the last answer of a rejected job, log.jsonl the
+     message and output of every attempt. Scripts `work/reject-analysis*.bb`.
+     Rejected / jobs: Unleashed 1 943/2 912, Oxygene 1 689/2 685, objfpc
+     1 156/2 136 (not analysed further), fpc-delphi 468/1 068 (running).
+     - **Only trailing blanks differ** (the program writes a blank after the
+       last item, the expected output has none): Unleashed 36, Oxygene 28,
+       objfpc 51, fpc-delphi 32, in all 147 jobs ended as wrong-output.
+     - fpc-delphi: `for var` and other inline variables, record values
+       `(Name: ...; ...)` in statements, `Create` of records without one,
+       comparers (`TComparer`, `IComparer`); 12 dates jobs without any
+       output, in the 3 looked at an own `DaysBetween` calls itself.
+     - Unleashed: record values in statements (`Name` not found 34), wrong
+       forms of `async` and `lock`; answers with `ReadLn(...)`: 3 accepted
+       of 139.
+     - Oxygene: `new array of array of T[n]` is read as three dimensions
+       (about 70, most in matrices and games), commas between parameters
+       (79), a misplaced `implementation` (74), `result` as a name (26),
+       C# forms (`null`, `this`, `{x:F2}`).
+     - Unleashed and Oxygene: comparisons joined by `and`/`or` without
+       parentheses.
+     **Decided by the user**: (1) the trailing blanks are taken up after the
+     generation has ended (top-up included); the fpc-delphi data set is
+     built after that. (2) Programs do not read the keyboard: **input values
+     are written in the code** ("値はコードに書く"). Not done yet: the
+     instruction goes into the generation spec only after the top-up,
+     because the top-up reads `data-spec/` when it starts and one data set
+     should not mix two specs.
 
 ## Session log
 

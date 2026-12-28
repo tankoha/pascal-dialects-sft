@@ -978,6 +978,21 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      Ollama の 500 は 0 回。06:23 の自動更新で Ollama は再起動されなかった。write 377/532、extend 70/158、convert 55/105、
      unit 45/105（収率 47 %）。1 時間に約 25 件で、本番の終わりは 2026-12-29 の 4〜8 時ごろ、補充は昼から夕方ごろの見込み。
      弱い話題は text-report 13/53（あと約 151 ジョブ必要、未実行 171）、games 16/49、matrices 18/58。
+   - **不受理のジョブを 2026-12-28 に分析（読むだけ、利用者の依頼）**。raw.jsonl には不受理のジョブの最後の答え、log.jsonl には各回の
+     メッセージと出力が残る。スクリプトは `work/reject-analysis*.bb`。不受理／ジョブ：Unleashed 1 943/2 912、Oxygene 1 689/2 685、
+     objfpc 1 156/2 136（詳しくは未分析）、fpc-delphi 468/1 068（実行中）。
+     - **行末の空白だけの違い**（プログラムは最後の項目のあとにも空白を書くが、予想の出力にはない）：Unleashed 36、Oxygene 28、
+       objfpc 51、fpc-delphi 32、計 147 ジョブが wrong-output で終わっていた。
+     - fpc-delphi：`for var` などその場での変数宣言、実行文での record の値 `(Name: ...; ...)`、`Create` のない record の `Create`、
+       比較関数（`TComparer`、`IComparer`）。dates の 12 ジョブは出力なしで、見た 3 件は自作の `DaysBetween` が自分自身を呼んでいた。
+     - Unleashed：実行文での record の値（`Name` が見つからない 34 件）、`async` と `lock` の間違った形。`ReadLn(...)` を使った答えは
+       139 件中 3 件だけ受理。
+     - Oxygene：`new array of array of T[n]` が 3 次元と読まれる（約 70 件、多くは matrices と games）、引数をカンマで区切る（79）、
+       `implementation` の置き場所の間違い（74）、`result` を名前に使う（26）、C# の書き方（`null`、`this`、`{x:F2}`）。
+     - Unleashed と Oxygene：`and`／`or` でつないだ比較のかっこ忘れ。
+     **利用者の決定**：(1) 行末の空白は、生成が（補充も含めて）終わってから検討する。fpc-delphi のデータセットはそのあとに作る。
+     (2) プログラムはキーボードから読まない：**「値はコードに書く」**。まだ入れていない：補充は始まるときに `data-spec/` を読むので、
+     1 つのデータセットに 2 つの仕様を混ぜないよう、生成の仕様に入れるのは補充のあと。
 
 ## セッションの記録
 
