@@ -1610,6 +1610,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      `data-spec/spec.md` forbids standard input; answers with `ReadLn(...)`
      all the same: Unleashed 139 (70 timeout, 62 compile-error, 3
      accepted), objfpc 65 (2 accepted), Oxygene 9 (0), fpc-delphi 6 (1).
+     **Progress 2026-12-28 20:24**: 725 of 900 accepted, 1 272 jobs (57 %),
+     about 25 accepted per hour, no Ollama 500 since the restart of
+     2026-12-27 21:43. write 498/532, extend 98/158, convert 70/105, unit
+     59/105. Topics at 50 or more: floating 54, objects 54, numbers 53.
+     Weakest: text-report 20/67 jobs, games 22/68, matrices 22/68; at these
+     yields the jobs not yet run (157, 179, 230) are enough for 50 each.
+     Expected end: main run 2026-12-29 about 03:00-06:00, top-up noon to
+     evening.
 
 ## Session log
 
