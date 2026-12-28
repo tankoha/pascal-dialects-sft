@@ -1603,6 +1603,13 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      instruction goes into the generation spec only after the top-up,
      because the top-up reads `data-spec/` when it starts and one data set
      should not mix two specs.
+     Note to (2): `data-spec/spec.md` has forbidden standard input since the
+     start ("No reading from standard input"), but does not say what to do
+     instead. New is only the positive form: write the input values in the
+     code. Answers with `ReadLn(...)`: Unleashed 139 (70 timeout, 62
+     compile-error, 3 accepted), objfpc 65 (2 accepted), Oxygene 9 (0),
+     fpc-delphi 6 (1). After a timeout the retry could say it too (a change
+     of `gen/`, to be agreed).
 
 ## Session log
 
