@@ -1567,6 +1567,14 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      records, about 7 hours. To free the GPU then:
      `systemctl --user stop fpcdelphi-stage2-topup`; to go on, start the
      script again as a unit of that name.
+   - **Progress 2026-12-28 13:25 (fpc-delphi main run)**: 547 accepted of
+     974 jobs (56 %; the last full hundreds 58, 61, 60, 65), 247 fix
+     records, no Ollama 500; the automatic update of 06:23 did not restart
+     Ollama. Write 377/532, extend 70/158, convert 55/105, unit 45/105
+     (yield 47 %). About 25 accepted an hour: end of the main run expected
+     2026-12-29 about 04:00 to 08:00, of the top-up noon to evening. Weak
+     topics: text-report 13 of 53 jobs (needs about 151 more, 171 unrun),
+     games 16 of 49, matrices 18 of 58.
 
 ## Session log
 
