@@ -1671,8 +1671,34 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      Hugging Face folder and README (config `fpc-delphi`): **published
      2026-12-29 by the user** (`main` = `bd8f5d2`); all 15 files downloaded
      again are identical to the folder. Next: the `ReadLn` data
-     (nothing runs, so `data-spec/`, `gen/` and the verifier may change).
+     (below).
      Open: the tokenizer check (tch-fpc, before training).
+   - **T31, the `ReadLn(N)` data (2026-12-29/30, user: "ReadLn を始める")**:
+     design `docs/external-design/T31-external.md`. The verifier gives the
+     program the text of `<name>.stdin` beside the source (no file: as
+     before); records may have a field `stdin`; `gen/input.bb` and
+     **spec-v6** add the topic `input`: devstral also writes `### stdin`,
+     each job gets a way to read and a theme; outcome `no-input`. UT
+     220/220, lines 100 %, ITa T31 6/6 OK.
+     **Pilots (fpc-delphi)**: 1 (2026-12-29 17:03, 10001–10020) 16/20, but
+     12 of 20 counted even numbers or summed squares, no `IOResult`, and
+     10006 read an extra 0 (`while not Eof do Read(N)`). Themes, checks for
+     these and two kinds of checked input added ("直して再試行"). 2 (17:26,
+     10021–10040) 10/20 with mixed themes, `IOResult` 0 of 2. Two rules
+     added: `ReadLn(N)` drops the rest of its line; `IOResult` is 0 again
+     after one call.
+     **Main run ("足して本番へ")**: since 2026-12-30 01:10, user unit
+     `input-main` (`work/input-main-run.sh`, output `work/input-main.out`;
+     started again it goes on where it stopped), runs
+     `data/mistral/runs/{fpcdelphi,objfpc,unleashed,oxygene}-input`, in this
+     order: fpc-delphi 26 more (24 of the pilots' 26 are kept), the others 20
+     jobs first and up to 50 only with 10 or more accepted. 01:49:
+     fpc-delphi 22 accepted of 33 jobs. Expected end: morning to noon.
+     **Then**: read every accepted program and leave out the wrong ones
+     (the checks pass a wrong program whose `expected_stdout` was made to
+     fit). Known: leave out fpcdelphi-10006 and 10022 (prints a total of 0
+     cents for 50, 25, 75). Then new versions of the data sets. After all
+     generation the user removes `/etc/needrestart/conf.d/50_ollama.conf`.
 
 ## Session log
 

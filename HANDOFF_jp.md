@@ -1029,8 +1029,23 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      DESIGN 8.16 にもこの規則はまだない。
      **ほかの config との比較**（上限 0.5）：Oxygene は 0 組、Unleashed は 7 組（すべて train）、objfpc は 15 組。objfpc と混ぜるときは
      fpcdelphi-00603、fpcdelphi-00603-fix、objfpc-01206 を train から外す。Hugging Face 用のフォルダと README は準備済み
-     （config `fpc-delphi`）。**2026-12-29 に利用者が公開**（`main` = `bd8f5d2`）。15 ファイルを取り直し、フォルダと一致。次は `ReadLn` のデータ（何も動いていないので
-     `data-spec/`、`gen/`、検証プログラムを変えてよい）。未実施：トークナイザ照合（tch-fpc、学習の前）。
+     （config `fpc-delphi`）。**2026-12-29 に利用者が公開**（`main` = `bd8f5d2`）。15 ファイルを取り直し、フォルダと一致。次は `ReadLn` のデータ（下記）。
+     未実施：トークナイザ照合（tch-fpc、学習の前）。
+   - **T31、`ReadLn(N)` のデータ（2026-12-29/30、利用者：「ReadLn を始める」）**：設計は `docs/external-design/T31-external.md`。
+     検証プログラムは、ソースの隣の `<名前>.stdin` の中身をプログラムに渡す（ファイルがなければ今までどおり）。レコードは `stdin` の欄を
+     持てる。`gen/input.bb` と **spec-v6** で話題 `input` を追加：devstral は `### stdin` も書き、ジョブごとに読み方と題材を指定する。
+     新しい結果 `no-input`。UT 220/220、行 100 %、ITa T31 は 6/6 OK。
+     **試行（fpc-delphi）**：1 回目（2026-12-29 17:03、10001〜10020）は 16/20。ただし 20 件中 12 件が偶数の数え上げか二乗の和で、
+     `IOResult` は 0 件、10006 は余分な 0 を読んでいた（`while not Eof do Read(N)`）。題材の指定、これらの検査、誤入力の 2 種類を追加
+     （「直して再試行」）。2 回目（17:26、10021〜10040）は 10/20 で、題材はばらけたが `IOResult` は 2 件中 0。注意を 2 つ追加：
+     `ReadLn(N)` は行の残りを捨てる。`IOResult` は 1 回呼ぶと 0 に戻る。
+     **本番（「足して本番へ」）**：2026-12-30 01:10 から、ユーザー unit `input-main`（`work/input-main-run.sh`、出力は
+     `work/input-main.out`。もう一度起動すると続きから進む）。`data/mistral/runs/{fpcdelphi,objfpc,unleashed,oxygene}-input` をこの順に：
+     fpc-delphi はあと 26 件（試行の 26 件中 24 件を使う）。ほかは先に 20 件流し、10 件以上受理のときだけ 50 件まで。
+     01:49 時点で fpc-delphi は 33 ジョブ中 22 件受理。終わりは朝から昼ごろの見込み。
+     **そのあと**：受理されたプログラムを全部読み、間違ったものを外す（`expected_stdout` を間違った出力に合わせたものは検査を通る）。
+     分かっているもの：fpcdelphi-10006 と 10022（50、25、75 の合計を 0 セントと出す）は外す。次にデータセットの新しい版。
+     生成がすべて終わったら、利用者が `/etc/needrestart/conf.d/50_ollama.conf` を消す。
 
 ## セッションの記録
 
