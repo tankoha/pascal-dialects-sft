@@ -133,6 +133,12 @@
 ;; GEN_ABORT_MAX (default 5; 0: no limit) jobs in a row ending model-abort
 ;; mean a broken Ollama (2026-12-22: 762 jobs used up): the run stops with
 ;; exit 4, and those jobs are not in raw.jsonl, so a rerun does them again.
+;; Standard input (T31, gen/input.bb): only the topic `input` reads it. Its
+;; job line says which way to read (input-kinds) and asks for a section
+;; ### stdin; the record gets the field stdin, the verifier feeds it to the
+;; program. Outcome `no-input` (own repair request): no such section, more
+;; than 20 lines or 4096 characters, a program that does not read, reads
+;; numbers with Eof and Read, or does not check wrong input as the job asks.
 ;; The generator: GEN_MODEL, else the family's :gen-model; a Bedrock model
 ;; id (Converse through the AWS CLI), or with
 ;; GEN_MODEL=ollama:<name> a local Ollama model (http://127.0.0.1:11434,
@@ -147,6 +153,7 @@
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "lint.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "copy.bb")))
 (load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "oxygene.bb")))
+(load-file (str (fs/path (fs/parent (fs/absolutize *file*)) "input.bb")))
 
 (def root (str (fs/parent (fs/parent (fs/absolutize *file*)))))
 (def cli *command-line-args*)
@@ -324,12 +331,13 @@
          :usage (:usage o) :latency (get-in o [:metrics :latencyMs])}))))
 
 (defn sections [text]
-  ;; the four "### name" sections of a reply (spec.md 2), name -> text
+  ;; the "### name" sections of a reply (spec.md 2), name -> text: four, with
+  ;; stdin five (topic input)
   (loop [ls (str/split-lines text) cur nil acc {}]
     (if (empty? ls)
       (into {} (for [[k v] acc] [k (str/join "\n" v)]))
       (let [l (first ls)]
-        (if-let [[_ k] (re-find #"^### (prompt|answer|expected_stdout|features)\s*$" l)]
+        (if-let [[_ k] (re-find #"^### (prompt|answer|stdin|expected_stdout|features)\s*$" l)]
           (recur (rest ls) (keyword k) (assoc acc (keyword k) []))
           (recur (rest ls) cur (if cur (update acc cur conj l) acc)))))))
 
@@ -337,16 +345,18 @@
   ;; the record of DESIGN 8.16 / spec.md 2 from the reply and the job; nil
   ;; when a section is missing or expected_stdout has no ```text fence
   (let [s (sections text)
-        exp (some->> (:expected_stdout s) (re-find #"(?s)```[a-z]*\n(.*?)\n?```") second)]
+        exp (fenced (:expected_stdout s))
+        in (when (= input-topic (:topic job)) (fenced (:stdin s)))]
     (when (and (:prompt s) (:answer s) exp)
-      {:id (:id job) :dialect (:dialect job) :task_type (:task_type job) :topic (:topic job)
+      (cond-> {:id (:id job) :dialect (:dialect job) :task_type (:task_type job) :topic (:topic job)
        :features (parse-features (:features s))
        :language (:language job) :prompt (str/trim (:prompt s)) :answer (str (str/trim (:answer s)) "\n")
-       :expected_stdout (if (= exp "") "" (str exp "\n"))
+       :expected_stdout exp
        :generator {:model model :version @model-version :date (str (java.time.LocalDate/now))
                    :prompt_id (:id job) :temperature temperature :repair_attempts attempt
                    :fewshot (mapv :source (fewshot-entries job)) :leak_check leak-check-on
-                   :copy_check copy-check-on :copy_repair copy-repair-on}})))
+                   :copy_check copy-check-on :copy_repair copy-repair-on}}
+        in (assoc :stdin in)))))
 
 (defn blocks [answer]
   (vec (map second (re-seq #"(?s)```[a-zA-Z]*\n(.*?)```" (or answer "")))))
@@ -368,12 +378,13 @@
 
 (def actual-max 3000)
 
-(defn actual-output [w dialect prog]
+(defn actual-output [w dialect prog stdin]
   ;; the stdout of a program the verifier judged wrong-output: the FPC build
   ;; stays in w/work/verify/<n>/main; Oxygene's is deleted, so rebuild it,
-  ;; with the runtime version pinned as the verifier does (GEN-OXY-003)
+  ;; with the runtime version pinned as the verifier does (GEN-OXY-003);
+  ;; STDIN (or nil) is its input
   (let [run (fn [dir secs args]
-              (let [r (apply p/sh {:dir dir :continue true} "timeout" (str secs) args)]
+              (let [r (apply p/sh (cond-> {:dir dir :continue true} stdin (assoc :in stdin)) "timeout" (str secs) args)]
                 (when (zero? (:exit r)) (:out r))))
         out (if (= dialect "oxygene")
               (let [d (str w "/oxy")]
@@ -432,12 +443,16 @@
         prog (first (remove unit? bs))]
     (.mkdirs (io/file w))
     (try
-      (if (nil? prog)
-        {:outcome "no-program" :detail ""}
+      (if-let [bad (if (nil? prog)
+                     {:outcome "no-program" :detail ""}
+                     (when-let [d (stdin-problem rec (:stdin rec) bs)]
+                       {:outcome "no-input" :detail d}))]
+        bad
         (do (doseq [u (filter unit? bs)]
               (spit (str w "/" (unit-name u) ".pas") u))
             (spit (str w "/main.pas") prog)
             (spit (str w "/main.expected") (or (:expected_stdout rec) ""))
+            (when (:stdin rec) (spit (str w "/main.stdin") (:stdin rec)))
             (let [go (fn []
                        (let [line (str/trim (:out (apply p/sh {:dir w} verify-bin "--dialect" dialect
                                                   (concat (when leak-check-on ["--leak-check"]) ["main.pas"]))))
@@ -445,9 +460,10 @@
                                  (throw (ex-info (str "the verifier refused the arguments (an older qlora_verify without --leak-check? "
                                                      "build T24 or set GEN_LEAK_CHECK=0): " line) {})))
                              c (str/split line #"\t" -1)
-                             v {:outcome (nth c 3 "") :detail (nth c 4 "") :program prog}]
+                             v {:outcome (nth c 3 "") :detail (nth c 4 "") :program prog
+                                :stdin (:stdin rec) :reads (reads-input? bs)}]
                          (case (:outcome v)
-                           "wrong-output" (assoc v :actual (actual-output w dialect prog)
+                           "wrong-output" (assoc v :actual (actual-output w dialect prog (:stdin rec))
                                                  :expected (:expected_stdout rec))
                            "compile-error" (assoc v :context (error-context (:detail v) bs prog))
                            v)))
@@ -467,7 +483,8 @@
       (finally (p/sh "rm" "-rf" w)))))
 
 (defn job-text [job]
-  (str "Job: " (json/generate-string (select-keys job [:id :dialect :task_type :topic :features :language]))))
+  (str "Job: " (json/generate-string (select-keys job [:id :dialect :task_type :topic :features :language]))
+       (input-job-text job)))
 
 (defn error-key [detail]
   ;; the compiler message without file and position, to see a repeated error
@@ -534,14 +551,23 @@
     "wrong-output" (if (blank-only? (:actual v) (:expected v))
                      (blanks-text (:actual v) (:expected v))
                      (str "The program ran, but its output differs from expected_stdout."
+                        (input-shown (:stdin v))
                         (if (:actual v)
                           (str " The program printed exactly this:\n\n```text\n" (:actual v)
                                (when-not (str/ends-with? (:actual v) "\n") "\n[no final line break]\n")
                                "```\n\nDecide which is wrong, the program or expected_stdout, and fix it.")
                           "")
                         " Make the program and expected_stdout agree exactly (every line break included). Return the whole corrected reply."))
-    "run-error" (str "The program stopped with exit code " (:detail v) ". It must end normally with code 0. Return the whole corrected reply.")
-    "timeout" "The program did not finish within the time limit. Return the whole corrected reply."
+    "run-error" (str "The program stopped with exit code " (:detail v) "." (input-shown (:stdin v))
+                     " It must end normally with code 0."
+                     (when (:stdin v) " Read exactly what the input holds; a value that may be wrong must be checked before it is used.")
+                     " Return the whole corrected reply.")
+    "timeout" (str "The program did not finish within the time limit."
+                   (cond (:stdin v) (str (input-shown (:stdin v)) " After the last line the input ends: does a loop wait for a value that never comes?")
+                         (:reads v) (str " It reads standard input, which is not available for this topic: put the data into the source"
+                                         " and do not call ReadLn or Read."))
+                   " Return the whole corrected reply.")
+    "no-input" (no-input-text (:detail v))
     "leak" (str "The program printed the expected output, but it does not free all the memory it allocates: "
                 (if (re-matches #"\d+" (str (:detail v)))
                   (str (:detail v) " heap blocks are still allocated when it ends.")
@@ -558,7 +584,9 @@
                         "This suggests a race condition due to concurrent execution. Ensure all shared state is protected "
                         "by locks, and that results are printed in a deterministic order. Return the whole corrected reply.")
     "copy" (copy-repair-text (:hit v) (when (= "copy" (:outcome prev)) (:hit prev)))
-    "no-sections" "The reply must have exactly the four sections ### prompt, ### answer, ### expected_stdout (with the output inside a ```text fence) and ### features. Return the whole reply again in that format."
+    "no-sections" (if (:input v)
+                    "The reply must have exactly the five sections ### prompt, ### answer, ### stdin and ### expected_stdout (each with its text inside a ```text fence) and ### features. Return the whole reply again in that format."
+                    "The reply must have exactly the four sections ### prompt, ### answer, ### expected_stdout (with the output inside a ```text fence) and ### features. Return the whole reply again in that format.")
     (str "The reply was not accepted (" (:outcome v) " " (:detail v) "). Follow the specification exactly and return the whole corrected reply.")))
 
 (def write-lock (Object.))
@@ -731,7 +759,7 @@
           rec (when rec (assoc-in rec [:generator :repair_hints] hints))
           v (cond (:abort r) {:outcome "model-abort" :detail (:abort r)}
                   rec (verify verify-bin (:dialect job) rec)
-                  :else {:outcome "no-sections" :detail ""})
+                  :else {:outcome "no-sections" :detail "" :input (= input-topic (:topic job))})
           ;; the copy gate: an accepted answer that is a near copy of an
           ;; example shown for this job (gen/copy.bb)
           v (if-let [h (and copy-check-on (= "accepted" (:outcome v))
@@ -906,7 +934,7 @@
                       :let [a (get lst (get-in r [:job :id]))]
                       :when (and (= "wrong-output" (:verify r)) (blank-only? a (:expected_stdout r)))]
                   [(:job r) {:reply (reply-text r) :attempts (inc (get-in r [:generator :repair_attempts]))
-                             :v {:outcome "wrong-output" :actual a :expected (:expected_stdout r)}}]))]
+                             :v {:outcome "wrong-output" :actual a :expected (:expected_stdout r) :stdin (:stdin r)}}]))]
     (when (empty? rs) (die (str "no job of " out " differs only in blanks; nothing written")))
     (fs/create-dirs new)
     (spit (str new "/redo.edn") (pr-str (into {} (map (fn [[j x]] [(:id j) x])) rs)))

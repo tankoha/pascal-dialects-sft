@@ -1,6 +1,6 @@
 # Data specification (pascal-dialects-sft)
 
-Version: **spec-v5** (2026-12-15). Written by Claude (Opus) for the
+Version: **spec-v6** (2026-12-29). Written by Claude (Opus) for the
 harness; read by the generator (tch-fpc DESIGN 8.16, 8.20).
 
 | Version | Change |
@@ -10,6 +10,7 @@ harness; read by the generator (tch-fpc DESIGN 8.16, 8.20).
 | spec-v3 | after the second pilot (44 %): `override` in Delphi records added to the common mistakes; the driver now shows the source lines around a compile error and says when an error repeats; third pilot: 62 % (Mistral), 42 % (local Qwen3.8 27B, same jobs) |
 | spec-v4 | after the Qwen pilot: few-shot examples per dialect (`fewshot.jsonl`, accepted replies of the generator from pilots 2 and 3), put before each job as earlier exchanges |
 | spec-v5 | for the `mistral` family (tch-fpc DESIGN 8.20, 8.21): few-shot by retrieval from a pool (T26: `GEN_FEWSHOT_POOL`, k examples per job chosen by features, the `pool` command); rawpaco after the verifier, outcome `lint` and record field `lint` (T27); concurrent programs run up to 100 times, outcome `flaky-output` (T30). spec.md: section 8 and the `lint` field of section 2; the generator's instructions (sections 1–7, dialects.md, topics.md) are unchanged |
+| spec-v6 | topic `input` (T31, docs/external-design/T31-external.md): programs that read standard input, reply section and record field `stdin`, outcome `no-input`; the other topics as in spec-v5 |
 
 The specification is instructions and lists. It contains **no example
 programs written by Claude**: nothing in the `pascal-dialects` or
@@ -63,5 +64,6 @@ What changes the version: any edit of these files. The manifest records
 the version given to `qlora_dataset` (`--spec-version`): `spec-v4` for data
 sets v1–v1.2 of the `qwen` family (the pilots of spec-v1 to spec-v3 are not
 part of a data set; the jobs of the few-shot examples' source records are
-left out of the pilot comparisons), `spec-v5` from the first data set of the
-`mistral` family.
+left out of the pilot comparisons), `spec-v5` for the first
+data sets of the `mistral` family (their records were made without the topic
+`input`).

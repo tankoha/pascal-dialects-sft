@@ -86,7 +86,7 @@
 
 (defn reply-answer [reply]
   ;; the ### answer section of a reply (spec.md 2), "" when there is none
-  (or (second (re-find #"(?s)(?:^|\n)### answer[ \t]*\n(.*?)(?=(?<=\n)### (?:prompt|expected_stdout|features)[ \t]*(?:\n|\z)|\z)"
+  (or (second (re-find #"(?s)(?:^|\n)### answer[ \t]*\n(.*?)(?=(?<=\n)### (?:prompt|stdin|expected_stdout|features)[ \t]*(?:\n|\z)|\z)"
                        (str reply)))
       ""))
 

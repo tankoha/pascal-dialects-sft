@@ -67,8 +67,9 @@
   (mapv first (take k (ranked pool job))))
 
 (defn reply-text [rec]
-  ;; a record back in the reply format of spec.md section 2
+  ;; a record back in the reply format of spec.md section 2 (stdin: T31)
   (str "### prompt\n" (:prompt rec) "\n### answer\n" (:answer rec)
+       (when-let [i (:stdin rec)] (str "\n### stdin\n```text\n" i "```"))
        "\n### expected_stdout\n```text\n" (:expected_stdout rec) "```\n### features\n"
        (str/join ", " (:features rec)) "\n"))
 

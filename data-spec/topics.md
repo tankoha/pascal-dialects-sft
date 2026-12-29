@@ -1,4 +1,4 @@
-# Topics and length (spec-v5)
+# Topics and length (spec-v6)
 
 ## Topics
 
@@ -26,6 +26,7 @@ task: vary the concrete task within it.
 | `matrices` | small matrices: addition, multiplication, transpose, determinant |
 | `state` | state machines, simple interpreters, undo stacks |
 | `text-report` | building a formatted table or report from data in the source |
+| `input` | programs that read numbers or text from standard input with `ReadLn` and compute something from them; the only topic that reads input (spec.md, section 1) |
 
 ## Length
 

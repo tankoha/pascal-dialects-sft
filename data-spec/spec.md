@@ -1,4 +1,4 @@
-# Generator specification (spec-v5)
+# Generator specification (spec-v6)
 
 You write training samples for a model that learns to program in five
 Pascal dialects. Each sample is a task (the prompt a user might write) and
@@ -13,7 +13,8 @@ run and print exactly the expected output are kept.
   file** (a namespace file; for `unit` tasks the class and its test
   program are in the same file).
 - **Deterministic output**: the program prints the same text on every
-  run. No reading from standard input, no command-line arguments, no
+  run. No reading from standard input (only the topic `input` does,
+  below), no command-line arguments, no
   network, no files outside the working directory (prefer none), no
   GUI, no clock or date of today, no random numbers without a fixed seed
   that is printed nowhere, no environment variables, no threads whose
@@ -36,11 +37,43 @@ run and print exactly the expected output are kept.
   dates with an explicit pattern (`FormatDateTime('yyyy-mm-dd', D)`,
   Oxygene `ToString('yyyy-MM-dd')`), never `DateToStr` or a default
   format.
+- **Topic `input`** only: the program reads its data from standard input,
+  and the reply has the section `### stdin` with the text the program is
+  given (1 to 20 lines, plain ASCII). The rules:
+  - The program must read the input (`ReadLn`, `Read`; Oxygene
+    `readLn()`); it does not repeat the data in the source.
+  - The input ends after the last line of `### stdin`. Read no value that is
+    not there; a loop over all input ends with `Eof` (lines of text) or
+    `SeekEof` (numbers; `Eof` would run once more for an empty line at the
+    end). Never read numbers with `Read(N)` in a loop `while not Eof`: after
+    the last number the line break is still there, and the loop reads a 0
+    that is not in the input.
+  - **`ReadLn(N)` drops the rest of its line**: from the line `1 3 5` it
+    reads the 1 only. Several values on one line are read with
+    `ReadLn(A, B)` or with `Read(N)` in a loop. In Oxygene `readLn()`
+    returns a string, and `nil` at the end.
+  - **The input does not appear in the output.** After `Write('N: ');
+    ReadLn(N); WriteLn(N * 2);` with the input `21` the output is the one
+    line `N: 42`, because nobody types a line break on the screen. Prefer
+    programs without prompts, or work this out in `expected_stdout`.
+  - An unchecked `ReadLn(N)` stops the program when the text is not a
+    number, so valid input only; a program that checks its input
+    (`{$I-}`, `ReadLn(N)`, `{$I+}` and `IOResult`, or `ReadLn(S)` and
+    `TryStrToInt`; Oxygene `Int32.TryParse`) gets at least one wrong value.
+    Write a wrong value as a word such as `abc`, not `x1`, `$5` or `0x5`,
+    which Free Pascal reads as hexadecimal numbers.
+  - **`IOResult` is 0 again after one call**: call it once, right after the
+    checked `ReadLn(N)`, and keep the value (`Code := IOResult;`). `N` is
+    the numeric variable itself; do not read the line into a string first.
+  - The job names a theme and a way to read; use both.
+  - The prompt describes the format of the input (what each line holds, how
+    it ends) and what the program does with wrong input, if that can occur.
 
 ## 2. Reply format and record
 
 Reply with exactly these four sections and nothing else (each heading on a
-line of its own, in this order):
+line of its own, in this order); for the topic `input` there is a fifth one,
+`### stdin`, between `### answer` and `### expected_stdout`:
 
 ````
 ### prompt
@@ -58,6 +91,15 @@ program's block second (Oxygene: one block)>
 at least the ones the job asks for>
 ````
 
+The section `### stdin` (topic `input` only):
+
+````
+### stdin
+```text
+<the standard input of the program, every line as typed>
+```
+````
+
 The harness builds the record from the job and your sections:
 
 | Field | Content |
@@ -65,6 +107,7 @@ The harness builds the record from the job and your sections:
 | `id`, `dialect`, `task_type`, `topic`, `language` | from the job |
 | `prompt`, `answer`, `features` | your sections |
 | `expected_stdout` | the text inside the ```` ```text ```` fence, each line ending with `\n` |
+| `stdin` | topic `input` only: the text inside the fence of `### stdin`, each line ending with `\n` |
 | `generator` | filled by the harness: `model`, `version`, `date`, `prompt_id` (the job id), `temperature`, `repair_attempts`, `fewshot` (the sources of the examples shown), `leak_check`, `repair_hints` |
 | `lint` | filled by the harness when rawpaco checked the record (section 8): rawpaco's commit and SHA-256, the rules, the gate rules, whether the gate rejects, the hits (empty for a clean record) |
 
@@ -123,7 +166,7 @@ dialect × task type goes to validation.
 ## 7. Repairs
 
 When the harness returns a compiler or run message, answer with the
-whole corrected reply in the same four sections. At most
+whole corrected reply in the same sections. At most
 three repairs; then the job is dropped. When the output differed, the
 harness shows what the program really printed: decide whether the
 program or `expected_stdout` is wrong before changing either.
@@ -152,6 +195,15 @@ program or `expected_stdout` is wrong before changing either.
   repair request (section 7): `compile-error`, `wrong-output`,
   `run-error`, `timeout`, `leak`, `flaky-output`, `lint`, and
   `no-sections` for a reply without the four sections.
+- **Standard input** (topic `input`): the program gets the text of `stdin`
+  and then the end of the input, the same in every run. `no-input` is the
+  outcome for a reply without `### stdin`, with more than 20 lines or 4096
+  characters in it, with a program that does not read, that reads numbers
+  with `Read` until `Eof`, or that does not check wrong input as the job
+  asks. The job says which way to read and gives a theme; over the jobs
+  40 % read values with `ReadLn`, 20 % a count and then the values, 10 %
+  numbers to the end, 10 % lines to the end, 10 % check wrong input with
+  `IOResult` and 10 % with `TryStrToInt`.
 - **Leak check**: the program runs with a heap trace; blocks still
   allocated at the end give `leak` (`generator.leak_check` says whether
   the check was on).
