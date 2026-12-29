@@ -1029,7 +1029,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      DESIGN 8.16 にもこの規則はまだない。
      **ほかの config との比較**（上限 0.5）：Oxygene は 0 組、Unleashed は 7 組（すべて train）、objfpc は 15 組。objfpc と混ぜるときは
      fpcdelphi-00603、fpcdelphi-00603-fix、objfpc-01206 を train から外す。Hugging Face 用のフォルダと README は準備済み
-     （config `fpc-delphi`）。**まだ公開していない**、push は利用者が行う。次は `ReadLn` のデータ（何も動いていないので
+     （config `fpc-delphi`）。**2026-12-29 に利用者が公開**（`main` = `bd8f5d2`）。15 ファイルを取り直し、フォルダと一致。次は `ReadLn` のデータ（何も動いていないので
      `data-spec/`、`gen/`、検証プログラムを変えてよい）。未実施：トークナイザ照合（tch-fpc、学習の前）。
 
 ## セッションの記録

@@ -1668,8 +1668,9 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      **Against the other configs** (limit 0.5): Oxygene no pair, Unleashed 7
      (all in train), objfpc 15; when mixing with objfpc leave
      fpcdelphi-00603, fpcdelphi-00603-fix and objfpc-01206 out of train.
-     Hugging Face folder and README ready (config `fpc-delphi`); **not
-     published yet**, the push is the user's. Next: the `ReadLn` data
+     Hugging Face folder and README (config `fpc-delphi`): **published
+     2026-12-29 by the user** (`main` = `bd8f5d2`); all 15 files downloaded
+     again are identical to the folder. Next: the `ReadLn` data
      (nothing runs, so `data-spec/`, `gen/` and the verifier may change).
      Open: the tokenizer check (tch-fpc, before training).
 
