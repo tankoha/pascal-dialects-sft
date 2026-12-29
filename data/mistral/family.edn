@@ -113,5 +113,5 @@
                ["Argument cannot be assigned to" "An element of a list is a copy: change a variable and store it back, `E := List[0]; E.N := 5; List[0] := E;`."]
                ["Can't take the address of constant expressions" "`Inc` does not work on an element of a dictionary or list: write `D[Key] := D[Key] + 1;`."]]}
  :card-notes ["Records by devstral-small-2 (Mistral AI, Apache-2.0), and by Mistral Large 3 for the Oxygene topic matrices; few-shot seed pool by Mistral Large 3. No output of a Qwen model."
-              "The four Unleashed repair hints, and a fifth on `match` (stage 0), the seven shared Oxygene hints, three more for devstral (2026-12-20) and the fifteen objfpc hints (2026-12-24) were written by the harness owner (Claude), as specification; no record, prompt or example was."]
- :data-sets  ["dataset-v1" "dataset-v1-oxygene" "dataset-v1-objfpc"]}
+              "The four Unleashed repair hints, and a fifth on `match` (stage 0), the seven shared Oxygene hints, three more for devstral (2026-12-20), the fifteen objfpc hints (2026-12-24) and the fifty fpc-delphi hints (2026-12-27) were written by the harness owner (Claude), as specification; no record, prompt or example was."]
+ :data-sets  ["dataset-v1" "dataset-v1-oxygene" "dataset-v1-objfpc" "dataset-v1-fpc-delphi"]}

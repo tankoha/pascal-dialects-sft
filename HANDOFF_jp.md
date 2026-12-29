@@ -29,7 +29,7 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
 | 生成した実行 | tch-fpc の `samples/qwen-lora/work/gen/`（git の対象外） |
 | Qwen のデータセット v1〜v1.2（過去のもの、混在） | `data/qwen/`（S3 から） |
 | 新しいデータセットの系統 | `data/mistral/family.edn` |
-| 組んだデータセット | `data/mistral/dataset-v1/`（Unleashed）、`data/mistral/dataset-v1-oxygene/`、`data/mistral/dataset-v1-objfpc/` |
+| 組んだデータセット | `data/mistral/dataset-v1/`（Unleashed）、`data/mistral/dataset-v1-oxygene/`、`data/mistral/dataset-v1-objfpc/`、`data/mistral/dataset-v1-fpc-delphi/` |
 | このディレクトリ | この作業の引き継ぎと進み具合だけ |
 
 ## 規則（tch-fpc DESIGN 8.7 と 8.20 から）
@@ -1005,6 +1005,32 @@ Qwen のデータセット v1〜v1.2 はそのまま残す。
      届き、unit は 100/105（45 %）。20:24 からは 1 時間に約 19 件。本番は 6 時前後に終わり、補充が自動で始まる。50 件未満は 7 話題、
      不足は計 83 件：games 25、text-report 28、matrices 33、dates 43、generics 43、parsing 46、algorithms 49。約 240 ジョブ、
      7〜9 時間で、終わりは 2026-12-29 の昼過ぎから夕方の見込み。
+     **本番と補充は 2026-12-29 に終了**：本番 05:35（exit 0、受理 900）、補充 05:35〜12:37（exit 0）。1 795 ジョブ、**受理 982
+     （55 %）**、fix レコード 414：write 597、extend 165、convert 114、unit 106。18 話題すべて 50 件以上。Ollama の 500 は全体で
+     1 回。06:32 の自動更新で Ollama は再起動しなかった。
+     **空白だけの違いで落ちたもの**（行末の空白と最後の空行を除くと出力と `expected_stdout` が同じ）：実際の出力を正解にすると
+     166 件中 146 件が通る（fpc-delphi 43/51、objfpc 43/51、Unleashed 32/36、Oxygene 28/28、うち matrices 13）。利用者：
+     「やり直させる」。`gen.bb`：`wrong-output` の修正依頼の文が、空白（または復帰文字）だけの違いだと伝え、その行を引用する（文は
+     Claude が書いた）。新しい命令 `redo-blanks OUT NEW` は、該当ジョブの最後の答えの続きを新しい実行フォルダで行う。OUT は読むだけ
+     （GEN-BLANK-001〜009）。`data/mistral/runs/fpcdelphi-blanks` 13:55〜14:58：**51 件中 38 件受理（75 %）**。残りは空白のまま 7、
+     別の違い 4、leak 2。text-report は 9 件中 2 件だけ。受理は合計 1 020。objfpc（51）、Unleashed（36）、Oxygene（28）は未実施で、
+     利用者が決める。公開済みなので、入れるには新しい版が必要。
+     **データセットを作成（利用者：「fpc-delphi のデータセット」）**、ファイルは `work/mistral-dataset-v1-fpcdelphi/`（git の対象外）：
+     出力が変わる 2 件を除外（01070、02033、`Randomize`。受理 1 434 件すべてを 4 回検証し直した）。fix 以外 1 018 と fix 413 中 180、
+     入力 1 198。`clean-features` の変更 0。`qlora_dataset`、seed 1：**1 171 件（train 1 114、valid 57）**、不受理 27
+     （near-duplicate 23、dialect 2、verify 2：00116 と 00383 は NUL 文字を出力する）。write 568/30、fix 170/7、extend 167/9、
+     convert 110/6、unit 99/5。英語 1 021、日本語 150。fix を除く話題別は 50〜63。`check-family` 0 件。気づいたが残したもの：
+     fpcdelphi-02263 はサイコロの平均と言いながら常に 0 を出す（検査では見つからない）。
+     **先に分割を修正（利用者：「直してから公開」）**：fix レコードは元のレコードと同じ答えを持つのに、train と valid に別々に
+     振り分けていた。今回は valid 59 件中 16 件の答えが train にもあった（Unleashed 56 件中 13、Oxygene 15、objfpc 21、Qwen v1 は
+     272 件中 71、v1.2 は 255 件中 71）。`src/DatasetCli.pas`（`BaseOf`）：fix レコードは元のレコード（同じソース、なければ
+     Jaccard 0.5 以上で最も近いもの）と同じ側に入る。今は 0 件。UT-DatasetCli-118 と 119、UT 209/209、行 100 %、ITa T19 と T30 は OK。
+     公開済みのセットの重なりは次の版まで残る。Mistral 版の README には書いたが、Qwen 版の README にはまだない。tch-fpc の
+     DESIGN 8.16 にもこの規則はまだない。
+     **ほかの config との比較**（上限 0.5）：Oxygene は 0 組、Unleashed は 7 組（すべて train）、objfpc は 15 組。objfpc と混ぜるときは
+     fpcdelphi-00603、fpcdelphi-00603-fix、objfpc-01206 を train から外す。Hugging Face 用のフォルダと README は準備済み
+     （config `fpc-delphi`）。**まだ公開していない**、push は利用者が行う。次は `ReadLn` のデータ（何も動いていないので
+     `data-spec/`、`gen/`、検証プログラムを変えてよい）。未実施：トークナイザ照合（tch-fpc、学習の前）。
 
 ## セッションの記録
 

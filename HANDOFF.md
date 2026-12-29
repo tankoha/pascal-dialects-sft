@@ -31,7 +31,7 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
 | Generated runs | tch-fpc `samples/qwen-lora/work/gen/` (not in git) |
 | Qwen data sets v1–v1.2 (historical, mixed) | `data/qwen/` (since S3) |
 | Family of the new data set | `data/mistral/family.edn` |
-| Built data set | `data/mistral/dataset-v1/` (Unleashed), `data/mistral/dataset-v1-oxygene/`, `data/mistral/dataset-v1-objfpc/` |
+| Built data set | `data/mistral/dataset-v1/` (Unleashed), `data/mistral/dataset-v1-oxygene/`, `data/mistral/dataset-v1-objfpc/`, `data/mistral/dataset-v1-fpc-delphi/` |
 | This directory | handoff and progress of this work only |
 
 ## Rules (from tch-fpc DESIGN 8.7 and 8.20)
@@ -1625,6 +1625,53 @@ Hugging Face. The Qwen data sets v1–v1.2 stay as they are.
      short: games 25, text-report 28, matrices 33, dates 43, generics 43,
      parsing 46, algorithms 49; about 240 jobs, 7-9 hours, end expected
      2026-12-29 afternoon to evening.
+     **Main run and top-up ended 2026-12-29**: main run 05:35 (exit 0, 900
+     accepted), top-up 05:35–12:37 (exit 0). 1 795 jobs, **982 accepted
+     (55 %)**, 414 fix records: write 597, extend 165, convert 114, unit
+     106; all 18 topics at 50 or more. One Ollama 500 in all; the update at
+     06:32 did not restart Ollama.
+     **Rejects that differ only in blanks** (output and `expected_stdout`
+     equal without blanks at line ends and empty lines at the end): with the
+     program's own output as the expected one 146 of 166 would pass
+     (fpc-delphi 43/51, objfpc 43/51, Unleashed 32/36, Oxygene 28/28, 13 of
+     them matrices). User: "やり直させる" (let devstral repair them).
+     `gen.bb`: the repair text for `wrong-output` now says that only blanks
+     (or carriage returns) differ and quotes the line (wording by Claude);
+     new command `redo-blanks OUT NEW` goes on from the last answer of such
+     jobs in a new run directory, OUT is only read (GEN-BLANK-001–009).
+     Run `data/mistral/runs/fpcdelphi-blanks` 13:55–14:58: **38 of 51
+     accepted (75 %)**, left: 7 still blanks, 4 another output, 2 leak;
+     text-report only 2 of 9. 1 020 accepted in all. Not done for objfpc
+     (51), Unleashed (36) and Oxygene (28): user's call; their data sets are
+     published, so the records would need a new version.
+     **Data set built (user: "fpc-delphi のデータセット")**, files in
+     `work/mistral-dataset-v1-fpcdelphi/` (not in git): 2 records with
+     changing output left out (01070, 02033, `Randomize`; four more
+     verifications of all 1 434 accepted records). 1 018 non-fix and 180 of
+     413 fix records, input 1 198; `clean-features` 0 changed;
+     `qlora_dataset`, seed 1: **1 171 records (train 1 114, valid 57)**, 27
+     rejected (near-duplicate 23, dialect 2, verify 2: 00116 and 00383 print
+     NUL characters). write 568/30, fix 170/7, extend 167/9, convert 110/6,
+     unit 99/5; English 1 021, Japanese 150; topics without fix 50–63.
+     `check-family` 0 hits. Seen, kept: fpcdelphi-02263 claims an average of
+     dice and always prints 0 (the checks cannot find that).
+     **Split fixed first (user: "直してから公開")**: a fix record has its
+     base record's answer, but the split put the two into train and valid
+     independently: 16 of 59 valid records here had their answer in train
+     (Unleashed 13 of 56, Oxygene 15, objfpc 21; Qwen v1 71 of 272, v1.2 71 of 255).
+     `src/DatasetCli.pas` (`BaseOf`): a fix record goes with its base record
+     (same source, else nearest with Jaccard >= 0.5); now 0. UT-DatasetCli-118
+     and 119, UT 209/209, lines 100 %, ITa T19 and T30 OK. The published
+     sets keep the overlap until their next version; the README of the
+     Mistral set says so, the Qwen set's README does not yet. tch-fpc's
+     DESIGN 8.16 does not have the new rule.
+     **Against the other configs** (limit 0.5): Oxygene no pair, Unleashed 7
+     (all in train), objfpc 15; when mixing with objfpc leave
+     fpcdelphi-00603, fpcdelphi-00603-fix and objfpc-01206 out of train.
+     Hugging Face folder and README ready (config `fpc-delphi`); **not
+     published yet**, the push is the user's. Next: the `ReadLn` data
+     (nothing runs, so `data-spec/`, `gen/` and the verifier may change).
+     Open: the tokenizer check (tch-fpc, before training).
 
 ## Session log
 
