@@ -9,7 +9,9 @@
   T30 (docs/detailed-design/T30-detailed.md): --repeat N, a record with a
   marker of a concurrent program in any block is verified with up to N
   runs (DialectVerify.IsConcurrentSource); a differing run rejects it as
-  `verify: flaky-output`. }
+  `verify: flaky-output`.
+  2026-12-29: a fix record goes to the split of its base record (BaseOf), so
+  that no answer stands in both train and valid. }
 unit DatasetCli;
 
 {$mode objfpc}{$H+}
@@ -344,9 +346,34 @@ var
   R: TRawRecord;
   Sh: TShingles;
   Key, Dup: string;
-  I, J, K, N, NV, Total: Integer;
+  I, J, K, N, NV, Total, Pass: Integer;
   O: TJSONObject;
   Cell: TStringList;
+
+  { The base record of the fix record Acc[AI]: the accepted non-fix record
+    with the same source, else the nearest one with Jaccard >= K_NEAR; -1
+    when there is none. }
+  function BaseOf(AI: Integer): Integer;
+  var
+    B: Integer;
+    X, Best: Double;
+  begin
+    Result := -1;
+    Best := 0;
+    for B := 0 to High(Acc) do
+      if Acc[B].TaskType <> 'fix' then
+      begin
+        if Acc[B].Key = Acc[AI].Key then
+          Exit(B);
+        X := Jaccard(Acc[AI].Sh, Acc[B].Sh);
+        if (X >= K_NEAR) and (X > Best) then
+        begin
+          Best := X;
+          Result := B;
+        end;
+      end;
+  end;
+
 begin
   Msg := ParseDatasetArgs(AArgs, C);
   if Msg <> '' then
@@ -464,26 +491,44 @@ begin
         Acc[K].Sh := Sh;
         Acc[K].Valid := False;
       end;
-      { the split: per dialect × task type, the first ValidCount by SplitKey }
+      { the split: per dialect × task type, the first ValidCount by SplitKey.
+        The fix records come last (Pass 1): one with a base record goes where
+        that went, whatever the number; only the others fill the places left }
       Cells := TStringList.Create;
       Cells.Sorted := True;
       Cells.Duplicates := dupIgnore;
       for I := 0 to High(Acc) do
         Cells.Add(Acc[I].Dialect + ' ' + Acc[I].TaskType);
-      for K := 0 to Cells.Count - 1 do
-      begin
-        Cell := TStringList.Create;
-        try
-          Cell.Sorted := True;
-          for I := 0 to High(Acc) do
-            if Acc[I].Dialect + ' ' + Acc[I].TaskType = Cells[K] then
-              Cell.AddObject(SplitKey(C.Seed, Acc[I].Id), TObject(PtrInt(I)));
-          for J := 0 to ValidCount(Cell.Count, C.ValidPercent) - 1 do
-            Acc[PtrInt(Cell.Objects[J])].Valid := True;
-        finally
-          Cell.Free;
+      for Pass := 0 to 1 do
+        for K := 0 to Cells.Count - 1 do
+        begin
+          Cell := TStringList.Create;
+          try
+            Cell.Sorted := True;
+            N := 0;
+            NV := 0;
+            for I := 0 to High(Acc) do
+              if ((Acc[I].TaskType = 'fix') = (Pass = 1)) and
+                 (Acc[I].Dialect + ' ' + Acc[I].TaskType = Cells[K]) then
+              begin
+                Inc(N);
+                J := -1;
+                if Pass = 1 then
+                  J := BaseOf(I);
+                if J < 0 then
+                  Cell.AddObject(SplitKey(C.Seed, Acc[I].Id), TObject(PtrInt(I)))
+                else if Acc[J].Valid then
+                begin
+                  Acc[I].Valid := True;
+                  Inc(NV);
+                end;
+              end;
+            for J := 0 to Min(ValidCount(N, C.ValidPercent) - NV, Cell.Count) - 1 do
+              Acc[PtrInt(Cell.Objects[J])].Valid := True;
+          finally
+            Cell.Free;
+          end;
         end;
-      end;
       Train := TStringList.Create;
       Valid := TStringList.Create;
       Manifest := TStringList.Create;
@@ -515,6 +560,7 @@ begin
         [Total, Length(Acc), Length(Acc) - NV, NV, Rejects.Count, 100.0 * Length(Acc) / Max(Total, 1)]));
       Card.Add(Format('Specification: %s. Seed: %d. Valid: %d %% per dialect × task type. Tokenizer check: %s.',
         [C.SpecVersion, C.Seed, C.ValidPercent, 'by the training side']));
+      Card.Add('A fix record goes with its base record.');
       Card.Add('');
       Card.Add('| Dialect | Task type | Class | Train | Valid |');
       Card.Add('|---|---|---|---|---|');

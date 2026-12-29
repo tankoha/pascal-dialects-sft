@@ -32,6 +32,8 @@ type
     procedure TestUT_DatasetCli_115;
     procedure TestUT_DatasetCli_116;
     procedure TestUT_DatasetCli_117;
+    procedure TestUT_DatasetCli_118;
+    procedure TestUT_DatasetCli_119;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -652,6 +654,98 @@ begin
   AssertTrue(VerifyRecord(R, NewDir(), 10, Env, Cls, Outcome, Detail));
   AssertEquals('accepted', Outcome);
   AssertEquals('compiled-run', Cls);
+end;
+
+{ The ids of a JSONL file in file order, separated by blanks. }
+function IdsOf(const APath: string): string;
+var
+  L: TStringList;
+  O: TJSONObject;
+  I: Integer;
+begin
+  Result := '';
+  L := TStringList.Create;
+  try
+    L.LoadFromFile(APath);
+    for I := 0 to L.Count - 1 do
+    begin
+      O := GetJSON(L[I]) as TJSONObject;
+      try
+        if I > 0 then
+          Result := Result + ' ';
+        Result := Result + O.Get('id', '');
+      finally
+        O.Free;
+      end;
+    end;
+  finally
+    L.Free;
+  end;
+end;
+
+{ Rec as a fix record. }
+function FixOf(const AId, APrompt: string; const ASrcs: array of string; const AExpected: string): string;
+begin
+  Result := StringReplace(Rec(AId, APrompt, ASrcs, AExpected),
+    '"task_type" : "write"', '"task_type" : "fix"', []);
+end;
+
+const
+  PMul = 'program Mul;' + #10 + '{$mode objfpc}{$H+}' + #10 + 'begin' + #10 +
+    '  WriteLn(6 * 7);' + #10 + 'end.' + #10;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_118;
+const
+  PHello2 = 'program Hello2;' + #10 +
+    '  {$mode objfpc}{$H+}' + #10 +
+    'begin' + #10 +
+    '  WriteLn(''hello from a test program'');' + #10 +
+    'end.' + #10;
+var
+  Dir, Out, Err: string;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [
+    FixOf('a-fix', 'fix this sum program', [PSum], PSumOut),
+    Rec('a', 'sum the first 4 numbers', [PSum], PSumOut),
+    Rec('b', 'greet the user', [PHello], PHelloOut),
+    Rec('c', 'count down from 3 to 1', [PLoop], PLoopOut),
+    FixOf('b-fix', 'fix this greeting', [PHello2], PHelloOut),
+    FixOf('o-fix', 'fix this product', [PMul], '42' + #10),
+    FixOf('p-fix', 'fix this unit', [UTwice, PTwice], '42' + #10)]);
+  AssertEquals(0, RunCli(['--valid-percent', '50', '--seed', '1',
+    Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  AssertEquals('', Err);
+  AssertEquals('a-fix a c o-fix', IdsOf(Dir + 'o/valid.jsonl'));
+  AssertEquals('b b-fix p-fix', IdsOf(Dir + 'o/train.jsonl'));
+  AssertTrue(Pos('A fix record goes with its base record.', FileText(Dir + 'o/card.md')) > 0);
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_119;
+var
+  Dir, Out, Err: string;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw1.jsonl', [
+    Rec('a', 'sum the first 4 numbers', [PSum], PSumOut),
+    Rec('b', 'greet the user', [PHello], PHelloOut),
+    Rec('c', 'count down from 3 to 1', [PLoop], PLoopOut),
+    FixOf('a-fix', 'fix this sum program', [PSum], PSumOut),
+    FixOf('c-fix', 'fix this loop', [PLoop], PLoopOut)]);
+  AssertEquals(0, RunCli(['--valid-percent', '50', '--seed', '1',
+    Dir + 'raw1.jsonl', Dir + 'o1'], Out, Err));
+  AssertEquals('a c a-fix c-fix', IdsOf(Dir + 'o1/valid.jsonl'));
+  AssertEquals('b', IdsOf(Dir + 'o1/train.jsonl'));
+  SaveLines(Dir + 'raw2.jsonl', [
+    Rec('a', 'sum the first 4 numbers', [PSum], PSumOut),
+    Rec('b', 'greet the user', [PHello], PHelloOut),
+    Rec('c', 'count down from 3 to 1', [PLoop], PLoopOut),
+    FixOf('b-fix', 'fix this greeting', [PHello], PHelloOut),
+    FixOf('o-fix', 'fix this product', [PMul], '42' + #10)]);
+  AssertEquals(0, RunCli(['--valid-percent', '50', '--seed', '1',
+    Dir + 'raw2.jsonl', Dir + 'o2'], Out, Err));
+  AssertEquals('a c o-fix', IdsOf(Dir + 'o2/valid.jsonl'));
+  AssertEquals('b b-fix', IdsOf(Dir + 'o2/train.jsonl'));
 end;
 
 var

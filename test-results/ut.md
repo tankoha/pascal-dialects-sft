@@ -234,3 +234,21 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | UT-DatasetCli-115 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
 | UT-DatasetCli-116 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
 | UT-DatasetCli-117 | OK | | 2026-12-15 | T30: work/ut/DatasetCli_test.run.log, 16 run, 0 errors, 0 failures |
+| UT-DatasetCli-101 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-102 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-103 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-104 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-105 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-106 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-107 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-109 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-110 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-111 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-112 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-113 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-114 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-115 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-116 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-117 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-118 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DatasetCli-119 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |

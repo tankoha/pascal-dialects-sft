@@ -1111,9 +1111,34 @@ var
   R: TRawRecord;
   Sh: TShingles;
   Key, Dup: string;
-  I, J, K, N, NV, Total: Integer;
+  I, J, K, N, NV, Total, Pass: Integer;
   O: TJSONObject;
   Cell: TStringList;
+
+  { The base record of the fix record Acc[AI]: the accepted non-fix record
+    with the same source, else the nearest one with Jaccard >= K_NEAR; -1
+    when there is none. }
+  function BaseOf(AI: Integer): Integer;
+  var
+    B: Integer;
+    X, Best: Double;
+  begin
+    Result := -1;
+    Best := 0;
+    for B := 0 to High(Acc) do
+      if Acc[B].TaskType <> 'fix' then
+      begin
+        if Acc[B].Key = Acc[AI].Key then
+          Exit(B);
+        X := Jaccard(Acc[AI].Sh, Acc[B].Sh);
+        if (X >= K_NEAR) and (X > Best) then
+        begin
+          Best := X;
+          Result := B;
+        end;
+      end;
+  end;
+
 begin
   Msg := ParseDatasetArgs(AArgs, C);
   if Msg <> '' then
@@ -1227,26 +1252,44 @@ begin
         Acc[K].Sh := Sh;
         Acc[K].Valid := False;
       end;
-      { the split: per dialect × task type, the first ValidCount by SplitKey }
+      { the split: per dialect × task type, the first ValidCount by SplitKey.
+        The fix records come last (Pass 1): one with a base record goes where
+        that went, whatever the number; only the others fill the places left }
       Cells := TStringList.Create;
       Cells.Sorted := True;
       Cells.Duplicates := dupIgnore;
       for I := 0 to High(Acc) do
         Cells.Add(Acc[I].Dialect + ' ' + Acc[I].TaskType);
-      for K := 0 to Cells.Count - 1 do
-      begin
-        Cell := TStringList.Create;
-        try
-          Cell.Sorted := True;
-          for I := 0 to High(Acc) do
-            if Acc[I].Dialect + ' ' + Acc[I].TaskType = Cells[K] then
-              Cell.AddObject(SplitKey(C.Seed, Acc[I].Id), TObject(PtrInt(I)));
-          for J := 0 to ValidCount(Cell.Count, C.ValidPercent) - 1 do
-            Acc[PtrInt(Cell.Objects[J])].Valid := True;
-        finally
-          Cell.Free;
+      for Pass := 0 to 1 do
+        for K := 0 to Cells.Count - 1 do
+        begin
+          Cell := TStringList.Create;
+          try
+            Cell.Sorted := True;
+            N := 0;
+            NV := 0;
+            for I := 0 to High(Acc) do
+              if ((Acc[I].TaskType = 'fix') = (Pass = 1)) and
+                 (Acc[I].Dialect + ' ' + Acc[I].TaskType = Cells[K]) then
+              begin
+                Inc(N);
+                J := -1;
+                if Pass = 1 then
+                  J := BaseOf(I);
+                if J < 0 then
+                  Cell.AddObject(SplitKey(C.Seed, Acc[I].Id), TObject(PtrInt(I)))
+                else if Acc[J].Valid then
+                begin
+                  Acc[I].Valid := True;
+                  Inc(NV);
+                end;
+              end;
+            for J := 0 to Min(ValidCount(N, C.ValidPercent) - NV, Cell.Count) - 1 do
+              Acc[PtrInt(Cell.Objects[J])].Valid := True;
+          finally
+            Cell.Free;
+          end;
         end;
-      end;
       Train := TStringList.Create;
       Valid := TStringList.Create;
       Manifest := TStringList.Create;
@@ -1278,6 +1321,7 @@ begin
         [Total, Length(Acc), Length(Acc) - NV, NV, Rejects.Count, 100.0 * Length(Acc) / Max(Total, 1)]));
       Card.Add(Format('Specification: %s. Seed: %d. Valid: %d %% per dialect × task type. Tokenizer check: %s.',
         [C.SpecVersion, C.Seed, C.ValidPercent, 'by the training side']));
+      Card.Add('A fix record goes with its base record.');
       Card.Add('');
       Card.Add('| Dialect | Task type | Class | Train | Valid |');
       Card.Add('|---|---|---|---|---|');
@@ -1440,6 +1484,13 @@ skipped and not counted; otherwise `Inc(Total)`, `Detail := ''`,
 
 - `Cells` is the sorted, unique list of the cells
   `'dialect' + ' ' + 'tasktype'` of the accepted records.
+- Two passes (2026-12-29): first the cells of the other task types, then the
+  `fix` cells. In a `fix` cell `BaseOf(I)` (nested in `RunDatasetCLI`) gives
+  the base record: the accepted non-fix record with the same `Key`, else the
+  one with the highest `Jaccard` ≥ `K_NEAR`, else −1. A record with a base
+  gets the base's `Valid` and is not put into `Cell`; `NV` counts those that
+  went to valid, and only `ValidCount(n, p) − NV` places (none when negative)
+  are left for the records without a base.
 - For each cell, its accepted records are collected in a `Cell` list
   **sorted by `SplitKey(C.Seed, Acc[I].Id)`** (2.12, the seed in the
   key) with the record's index attached; the first
@@ -1582,7 +1633,7 @@ where they are handled
 | **exact duplicates** by `SourceKey`: MD5 of the normalised blocks (no comments, lower case outside strings, white space runs as one space); MD5, not sha256 (FPC 3.2.2 has none, as T17); **near duplicates and leaks**: Jaccard of the FNV-1a 64 hashes of lexical-token 5-grams at **0.5 or more**; tokens: words, numbers, every other character but white space alone, lower case; sources normalised first | `SourceKey` (2.6), `NormalizeSource` (2.5), `LexTokens` (2.7), `Fnv1a` (2.8), `Shingles` (2.9), `Jaccard` (2.10), `K_NGRAM`/`K_NEAR` (2.1) |
 | (removed in T28, 2026-12-14) the tokenizer check (`--model`, `--ref-tokens`): moved to tch-fpc's `qlora_tokenize --check`; `qlora_dataset` no longer uses `GgufFile` or `QwenTokenizer`, and the card says `Tokenizer check: by the training side.` | — |
 | **accepted** = the verifier's outcome `accepted` with class `compiled-run` or `fpc-approx`, and the program block demands no compile error (no `expect-error:` marker; the verifier accepts such a pitfall file without running it); Oxygene stays `static-only` until its filter row (M3, a change of T06), so its records are rejected (`verify: static-ok`) | `VerifyRecord` (3.6 step 4) |
-| the split: per dialect × task type, the records ordered by `SplitKey` (MD5 of `<seed>:<id>`), the first `ValidCount` = `(n · percent + 50) div 100` go to valid (`--valid-percent`, default 5, 8.16's quota); the rest to train, both in raw order | `ValidCount` (2.11), `SplitKey` (2.12), `RunDatasetCLI` steps 5–6 (3.8) |
+| the split: per dialect × task type, the records ordered by `SplitKey` (MD5 of `<seed>:<id>`), the first `ValidCount` = `(n · percent + 50) div 100` go to valid (`--valid-percent`, default 5, 8.16's quota); a `fix` record goes to the split of its base record instead (2026-12-29); the rest to train, both in raw order | `ValidCount` (2.11), `SplitKey` (2.12), `RunDatasetCLI` steps 5–6 (3.8) |
 | the outputs in `OUTDIR`: `train.jsonl`, `valid.jsonl` (the raw object plus `class`, as fpjson's `AsJSON`), `manifest.jsonl` (id, MD5 of the output line, the source key, class, split, the specification version, the generator object), `rejects.jsonl` (line, id, reason, the verifier's detail), `card.md` (totals, yield, the table dialect × task type × class with train and valid counts, reject reasons up to their colon with counts) | `RunDatasetCLI` step 6 (3.8) |
 
 ## 6. Change history
@@ -1591,3 +1642,4 @@ where they are handled
 |---|---|---|
 | T19a (initial) | First edition: module composition, the two units function by function (verbatim interfaces and implementations of the facts), the run step by step, the checks and messages in their order, the facts' decisions and where they are handled. | new units and program (T19; documents only in T19a — no source code, no tests) |
 | T28 (2026-12-14) | The tokenizer check is removed from `DatasetCli`: no `GgufFile` / `QwenTokenizer`, no `--model` / `--ref-tokens` (now unknown options, exit 2), no `TokensOf` / `EncodeText`, no reasons `tokenizer` / `tokenizer: no reference`; the card line ends `Tokenizer check: by the training side.` | The check moved to tch-fpc's `qlora_tokenize --check`. |
+| 2026-12-29 | The split (`RunDatasetCLI` step 5): a `fix` record goes to the split of its base record (`BaseOf`); the card has the line `A fix record goes with its base record.` | A fix record has its base record's answer; 13 to 21 of the 56 to 59 valid records of the Mistral sets had their answer in train too. |

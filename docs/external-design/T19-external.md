@@ -115,7 +115,13 @@ Records are split into train and validation:
 2. Within each group, order by `SplitKey` (MD5 of `<seed>:<id>`)
 3. First `ValidCount` records go to valid, rest to train
 4. `ValidCount = (n * percent + 50) div 100` (rounded half-up)
-5. Both outputs maintain raw order of accepted records
+5. Fix records (2026-12-29): a `fix` record has the same answer as the record it
+   was made from, so it goes to the split of its **base record**: the accepted
+   non-fix record with the same source, else the nearest one with Jaccard
+   ≥ 0.5. Only fix records without a base record are chosen by steps 2–4, for
+   the places the others leave free; the number of fix records in valid can
+   therefore differ from `ValidCount` when more follow their base records
+6. Both outputs maintain raw order of accepted records
 
 ## Output Files
 
@@ -130,6 +136,7 @@ All files written to `OUTDIR`:
 5. `card.md`: summary statistics
    - Totals, yield percentage
    - Specification, seed, valid percentage, and `Tokenizer check: by the training side.`
+   - `A fix record goes with its base record.` (2026-12-29)
    - Table: dialect × task type × class with train/valid counts
    - Reject reasons up to colon with counts
 
