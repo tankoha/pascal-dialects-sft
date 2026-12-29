@@ -133,3 +133,9 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | ITa-T19-004 | OK | - | 2026-12-29 | manifest: one line per accepted record with the MD5 of its output line, its split and class (count of mismatches): value 0, limit 0 (after the split change: fix records follow their base record) |
 | ITa-T19-005 | OK | - | 2026-12-29 | card: totals and reject reasons against rejects.jsonl (count of mismatches): value 0, limit 0 (after the split change: fix records follow their base record) |
 | ITa-T19-006 | OK | - | 2026-12-29 | a second run from another directory: the five output files byte-identical (count of files that differ): value 0, limit 0 (after the split change: fix records follow their base record) |
+| ITa-T31-001 | OK | - | 2026-12-29 | four programs with input: accepted accepted accepted accepted : value 0, limit 0 |
+| ITa-T31-002 | OK | - | 2026-12-29 | without its .stdin file: timeout: value 0, limit 0 |
+| ITa-T31-003 | OK | - | 2026-12-29 | T24 and T30 files, lines differing from the filter before T31 (13 lines): value 0, limit 0 |
+| ITa-T31-004 | OK | - | 2026-12-29 | qlora_dataset with stdin: 1 of 2 records accepted (train 1, valid 0) into work/ita/T31/ds/: value 0, limit 0 |
+| ITa-T31-005 | OK | - | 2026-12-29 | the T19 ITa with this src/: NG cases (6 OK): value 0, limit 0 |
+| ITa-T31-006 | OK | - | 2026-12-29 | the T20 ITa with this src/: NG cases (5 OK): value 0, limit 0 |

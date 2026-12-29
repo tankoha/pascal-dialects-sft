@@ -224,6 +224,8 @@ begin
     else
       SaveText(ADir + UnitNameOf(R.Blocks[I]) + '.pas', R.Blocks[I]);
   SaveText(ADir + 'main.expected', R.Expected);
+  if R.HasStdin then  { T31: the verifier feeds it to the program }
+    SaveText(ADir + 'main.stdin', R.Stdin);
   Rep := 1;
   for I := 0 to High(R.Blocks) do
     if IsConcurrentSource(R.Blocks[I]) then

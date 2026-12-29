@@ -14,3 +14,4 @@ Error rows compare the whole message (`AssertEquals`).
 | UT-DatasetFilter-008 | Jaccard: equal, disjoint, partial, empty | Jaccard | `Jaccard` of [1,2,3]/[1,2,3]; [1,2]/[3,4]; [1,2,3]/[2,3,4]; [1,5]/[1,2,3,4]; []/[]; [1]/[] | 1; 0; 0.5; 0.2; 0; 0 | |
 | UT-DatasetFilter-009 | ValidCount: rounding and bounds | ValidCount | `ValidCount` (0,5), (9,5), (10,5), (29,5), (30,5), (1,25), (2,25), (6,25), (5,100), (5,0) | 0, 0, 1, 1, 2, 0, 1, 2, 5, 0 | |
 | UT-DatasetFilter-010 | SplitKey: seed and id, negative seed, empty id | SplitKey | `SplitKey(1, 'o1')`; `SplitKey(-3, 'Id')`; `SplitKey(0, '')` | `MD5Print(MD5String('1:o1'))`; of `'-3:Id'`; 32 characters | |
+| UT-DatasetFilter-011 | ParseRecord: the optional field stdin (T31) | ParseRecord | `RecWith` stdin `"21\n5\n"`; `""`; removed; `null`; `7`; `["1"]` | `` with HasStdin and the text; `` with HasStdin and an empty text; `` without HasStdin; `schema: stdin` (three times) | |

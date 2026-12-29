@@ -33,6 +33,9 @@ type
     function RepVerify(const ADir, AExe, ASrc, ARoot: string; ATimeout: Integer;
       ALeak: Boolean; ARepeat: Integer; out OK: Boolean): string;
     function CountIn(const ARoot: string): string;
+    { T31 helper }
+    function InVerify(const ADir, AExe, ASrc, AIn: string; AHasIn: Boolean;
+      ATimeout: Integer; ALeak: Boolean; ARepeat: Integer; out OK: Boolean): string;
   published
     procedure TestUT_DialectVerify_001;
     procedure TestUT_DialectVerify_002;
@@ -202,6 +205,15 @@ type
     procedure TestUT_DialectVerify_449;
     procedure TestUT_DialectVerify_450;
     procedure TestUT_DialectVerify_451;
+    procedure TestUT_DialectVerify_452;
+    procedure TestUT_DialectVerify_453;
+    procedure TestUT_DialectVerify_454;
+    procedure TestUT_DialectVerify_455;
+    procedure TestUT_DialectVerify_456;
+    procedure TestUT_DialectVerify_457;
+    procedure TestUT_DialectVerify_458;
+    procedure TestUT_DialectVerify_459;
+    procedure TestUT_DialectVerify_460;
   end;
 
 procedure TTestDialectVerify.WriteTestFile(const APath, AContent: string);
@@ -2923,6 +2935,178 @@ begin
   AssertTrue(VerifyMain(['--repeat', '2', '--repeat', '4', P], 'work/ut/dv-451/w2', E, L, EC));
   AssertEquals('accepted', Cell(L[0], 4));
   AssertEquals('4', CountIn('work/ut/dv-451/w2'));
+end;
+
+{ ---- T31: standard input from <name>.stdin -------------------------------- }
+
+{ a fresh ADir with the fake fpc whose exe runs AExe, s.pas (ASrc), s.expected
+  `ok` and, with AHasIn, s.stdin (AIn); VerifyFile in ADir/w }
+function TTestDialectVerify.InVerify(const ADir, AExe, ASrc, AIn: string; AHasIn: Boolean;
+  ATimeout: Integer; ALeak: Boolean; ARepeat: Integer; out OK: Boolean): string;
+var
+  E: TEnvRec;
+begin
+  RemoveTree(ADir);
+  E := LeakFake(ADir, AExe, '');
+  WriteTestFile(ADir + '/s.pas', ASrc);
+  WriteTestFile(ADir + '/s.expected', 'ok'#10);
+  if AHasIn then
+    WriteTestFile(ADir + '/s.stdin', AIn);
+  Result := VerifyFile(ADir + '/s.pas', '', ATimeout, E, ADir + '/w', ALeak, ARepeat, OK);
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_452;
+begin
+  AssertEquals('a/b/P.stdin', StdinPathFor('a/b/P.pas'));
+  AssertEquals('/x.y/P.stdin', StdinPathFor('/x.y/P.pas'));
+  AssertEquals('main.stdin', StdinPathFor('main.pas'));
+  AssertEquals('main.stdin', StdinPathFor('main'));
+  AssertEquals('Main.stdin', StdinPathFor('Main.PAS'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_453;
+var
+  O: string;
+  C: Integer;
+  T: Boolean;
+
+  procedure Feed(const AIn, AWant: string);
+  begin
+    AssertTrue(RunLimitedInput('/bin/cat', [], '', '', AIn, 5000, O, C, T));
+    AssertFalse('timed out', T);
+    AssertEquals(0, C);
+    AssertEquals(AWant, O);
+  end;
+
+begin
+  Feed('5'#10'abc'#10, '5'#10'abc'#10);
+  Feed('no final break', 'no final break');
+  Feed('', '');
+  AssertTrue(RunLimitedInput('/bin/sh', ['-c', 'read a; echo "$a $T31_VAR"'], '',
+    'T31_VAR=v', 'line'#10, 5000, O, C, T));
+  AssertEquals('line v'#10, O);
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_454;
+var
+  O: string;
+  C: Integer;
+  T: Boolean;
+begin
+  { more than a pipe holds, read late: written in parts }
+  AssertTrue(RunLimitedInput('/bin/sh', ['-c', 'sleep 0.2; wc -c'], '', '',
+    StringOfChar('x', 300000), 10000, O, C, T));
+  AssertFalse('timed out', T);
+  AssertEquals('300000', Trim(O));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_455;
+var
+  O, Before: string;
+  C: Integer;
+  T: Boolean;
+begin
+  AssertTrue(RunLimited('/bin/grep', ['SigIgn', '/proc/self/status'], '', 5000, Before, C, T));
+  { the reader closes its end or ends while input is left: no SIGPIPE here }
+  AssertTrue(RunLimitedInput('/bin/sh', ['-c', 'exec <&-; sleep 0.2; echo ok'], '', '',
+    StringOfChar('x', 300000), 5000, O, C, T));
+  AssertFalse('timed out', T);
+  AssertEquals('ok'#10, O);
+  AssertEquals(0, C);
+  AssertTrue(RunLimitedInput('/bin/true', [], '', '', StringOfChar('x', 300000), 5000, O, C, T));
+  AssertEquals(0, C);
+  { a program started later inherits the same signal settings as before }
+  AssertTrue(RunLimited('/bin/grep', ['SigIgn', '/proc/self/status'], '', 5000, O, C, T));
+  AssertEquals(Before, O);
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_456;
+var
+  OK: Boolean;
+  O: string;
+const
+  D = 'work/ut/dv-456';
+  SRC = 'program s; begin end.';
+begin
+  O := InVerify(D, 'read a; echo "$a"', SRC, 'ok'#10, True, 20, False, 1, OK);
+  AssertTrue(O, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  O := InVerify(D, 'read a; echo "$a"', SRC, 'no'#10, True, 20, False, 1, OK);
+  AssertEquals('wrong-output', Cell(O, 4));
+  O := InVerify(D, 'echo ok', SRC, 'unread'#10, True, 20, False, 1, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  { reads past the end, and an empty file: end of file, no wait }
+  O := InVerify(D, 'cat > /dev/null; read a; echo ok', SRC, '1'#10, True, 20, False, 1, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  O := InVerify(D, 'cat > /dev/null; echo ok', SRC, '', True, 20, False, 1, OK);
+  AssertEquals('accepted', Cell(O, 4));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_457;
+var
+  OK: Boolean;
+  O: string;
+begin
+  { no .stdin file: as before T31, a program that reads runs out of time }
+  O := InVerify('work/ut/dv-457', 'read a; echo ok', 'program s; begin end.', '', False, 1,
+    False, 1, OK);
+  AssertFalse(O, OK);
+  AssertEquals('timeout', Cell(O, 4));
+  AssertEquals('1', Cell(O, 5));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_458;
+var
+  OK: Boolean;
+  O: string;
+begin
+  { every repeated run gets the whole input again }
+  O := InVerify('work/ut/dv-458', T30_CNT + #10 + 'read a; echo "$a"', T30_SRC, 'ok'#10, True,
+    20, False, 4, OK);
+  AssertTrue(O, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  AssertEquals('4', CountIn('work/ut/dv-458/w'));
+end;
+
+procedure TTestDialectVerify.TestUT_DialectVerify_459;
+var
+  OK: Boolean;
+  O: string;
+const
+  REP = 'l=${HEAPTRC#log=}; echo "%s unfreed memory blocks : 0" > "$l"';
+begin
+  { the leak check and the input together }
+  O := InVerify('work/ut/dv-459', 'read a; echo "$a"' + #10 + Format(REP, ['0']),
+    'program s; begin end.', 'ok'#10, True, 20, True, 1, OK);
+  AssertEquals('accepted', Cell(O, 4));
+  O := InVerify('work/ut/dv-459', 'read a; echo "$a"' + #10 + Format(REP, ['2']),
+    'program s; begin end.', 'ok'#10, True, 20, True, 1, OK);
+  AssertEquals('leak', Cell(O, 4));
+end;
+
+{ real EBuild and dotnet in the Elements flatpak, as 303 }
+procedure TTestDialectVerify.TestUT_DialectVerify_460;
+var
+  E: TEnvRec;
+  OK: Boolean;
+  O: string;
+const
+  D = 'work/ut/dv-460';
+begin
+  RemoveTree(D);
+  E := OxyEnv('dv-460');
+  WriteTestFile(D + '/s.pas', 'namespace Ex;'#10'interface'#10'type'#10
+    + '  Program = class'#10'  public'#10
+    + '    class method Main(args: array of String): Int32;'#10'  end;'#10
+    + 'implementation'#10
+    + 'class method Program.Main(args: array of String): Int32;'#10'begin'#10
+    + '  var line := readLn();'#10
+    + '  while assigned(line) do begin'#10'    writeLn(Int32.Parse(line) * 2);'#10
+    + '    line := readLn();'#10'  end;'#10'  exit 0;'#10'end;'#10'end.'#10);
+  WriteTestFile(D + '/s.expected', '42'#10'10'#10);
+  WriteTestFile(D + '/s.stdin', '21'#10'5'#10);
+  O := VerifyFile(D + '/s.pas', 'oxygene', 120, E, D + '/w', False, 1, OK);
+  AssertEquals(O, 'accepted', Cell(O, 4));
 end;
 
 var

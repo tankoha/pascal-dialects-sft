@@ -252,3 +252,14 @@ Rows up to 2026-12-13 were copied from tch-fpc `samples/qwen-lora/test-results/`
 | UT-DatasetCli-117 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
 | UT-DatasetCli-118 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
 | UT-DatasetCli-119 | OK | | 2026-12-29 | fix records follow their base record: work/ut/DatasetCli_test.run.log, 18 run, 0 errors, 0 failures |
+| UT-DialectVerify-452 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-453 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-454 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-455 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-456 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-457 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-458 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-459 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DialectVerify-460 | OK | | 2026-12-29 | T31 standard input: work/ut/DialectVerify_test.run.log, 170 run, 0 errors, 0 failures |
+| UT-DatasetFilter-011 | OK | | 2026-12-29 | T31 standard input: work/ut/DatasetFilter_test.run.log, 11 run, 0 errors, 0 failures |
+| UT-DatasetCli-120 | OK | | 2026-12-29 | T31 standard input: work/ut/DatasetCli_test.run.log, 19 run, 0 errors, 0 failures |

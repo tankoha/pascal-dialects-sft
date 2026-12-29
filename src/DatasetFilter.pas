@@ -24,6 +24,8 @@ type
   { The fields of a raw record the filter uses. }
   TRawRecord = record
     Id, Dialect, TaskType, Prompt, Answer, Expected: string;
+    Stdin: string;          { T31: the field stdin ('' without it) }
+    HasStdin: Boolean;
     Blocks: TStringArray;   { the fenced blocks of Answer, in order }
   end;
   TShingles = array of QWord;   { ascending, unique }
@@ -32,7 +34,7 @@ type
   'schema: <what>'. Checks, in order: a JSON object; the strings id
   (non-empty), dialect (one of K_DIALECTS), task_type (one of
   K_TASK_TYPES), topic, language, prompt (non-empty), answer (non-empty),
-  expected_stdout; the array features; the object generator; at least one
+  expected_stdout; stdin only when present (T31); the array features; the object generator; at least one
   fenced block in answer. }
 function ParseRecord(const ALine: string; out R: TRawRecord): string;
 
@@ -124,6 +126,9 @@ begin
       Exit('schema: answer');
     if not Str('expected_stdout', False, R.Expected) then
       Exit('schema: expected_stdout');
+    R.HasStdin := O.Find('stdin') <> nil;
+    if R.HasStdin and not Str('stdin', False, R.Stdin) then
+      Exit('schema: stdin');
     V := O.Find('features');
     if (V = nil) or (V.JSONType <> jtArray) then
       Exit('schema: features');

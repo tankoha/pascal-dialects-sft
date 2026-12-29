@@ -34,6 +34,7 @@ type
     procedure TestUT_DatasetCli_117;
     procedure TestUT_DatasetCli_118;
     procedure TestUT_DatasetCli_119;
+    procedure TestUT_DatasetCli_120;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -746,6 +747,46 @@ begin
     Dir + 'raw2.jsonl', Dir + 'o2'], Out, Err));
   AssertEquals('a c o-fix', IdsOf(Dir + 'o2/valid.jsonl'));
   AssertEquals('b b-fix', IdsOf(Dir + 'o2/train.jsonl'));
+end;
+
+{ T31: Rec with the field stdin }
+function RecIn(const AId, APrompt: string; const ASrcs: array of string;
+  const AExpected, AStdin: string): string;
+var
+  O: TJSONObject;
+begin
+  O := GetJSON(Rec(AId, APrompt, ASrcs, AExpected), False) as TJSONObject;
+  try
+    O.Add('stdin', AStdin);
+    Result := O.AsJSON;
+  finally
+    O.Free;
+  end;
+end;
+
+procedure TDatasetCliTest.TestUT_DatasetCli_120;
+const
+  PDouble = 'program Dbl;' + #10 + '{$mode objfpc}{$H+}' + #10 + 'var' + #10 + '  N: Integer;' + #10 +
+    'begin' + #10 + '  Write(''N: '');' + #10 + '  ReadLn(N);' + #10 + '  WriteLn(N * 2);' + #10 + 'end.' + #10;
+var
+  Dir, Out, Err, Rej, T: string;
+begin
+  Dir := NewDir();
+  SaveLines(Dir + 'raw.jsonl', [
+    RecIn('in', 'read a number and double it', [PDouble], 'N: 42' + #10, '21' + #10),
+    Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  AssertEquals(0, RunCli(['--valid-percent', '0', Dir + 'raw.jsonl', Dir + 'o'], Out, Err));
+  AssertEquals('in a', IdsOf(Dir + 'o/train.jsonl'));
+  T := FileText(Dir + 'o/train.jsonl');
+  AssertTrue(T, Pos('"stdin"', T) > 0);
+  { the same program with other input gives other output }
+  SaveLines(Dir + 'raw2.jsonl', [
+    RecIn('bad', 'read a number and double it', [PDouble], 'N: 42' + #10, '5' + #10),
+    Rec('a', 'sum the first 4 numbers', [PSum], PSumOut)]);
+  AssertEquals(0, RunCli(['--valid-percent', '0', Dir + 'raw2.jsonl', Dir + 'o2'], Out, Err));
+  AssertEquals('a', IdsOf(Dir + 'o2/train.jsonl'));
+  Rej := FileText(Dir + 'o2/rejects.jsonl');
+  AssertTrue(Rej, Pos('verify: wrong-output', Rej) > 0);
 end;
 
 var

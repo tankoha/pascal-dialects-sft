@@ -23,7 +23,10 @@
   - T30 (docs/detailed-design/T30-detailed.md): a concurrent program
     whose first run is accepted runs again up to N - 1 times (--repeat N);
     a differing run gives the outcome flaky-output (IsConcurrentSource,
-    the eight-argument VerifyFile) }
+    the eight-argument VerifyFile)
+  - T31 (docs/detailed-design/T31-detailed.md): the text of <name>.stdin
+    next to the source, when there is one, is the program's standard input
+    (StdinPathFor, RunLimitedInput) }
 unit DialectVerify;
 
 {$mode objfpc}{$H+}
@@ -104,6 +107,7 @@ function ExtractExpectErrorText(AText: string): string;
 function FirstCompilerErrorLine(ALog: string): string;
 function NormalizeDetail(A: string): string;
 function ExpectedPathFor(ASrcName: string): string;
+function StdinPathFor(ASrcName: string): string;
 function ReadTextFile(APath: string; out AText: string): Boolean;
 function IsPathUsable(APath: string): Boolean;
 function IsGoodOutcome(AOutcome: string): Boolean;
@@ -115,6 +119,9 @@ function RunLimited(const AExe: string; const AArgs: array of string;
   out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
 function RunLimitedEnv(const AExe: string; const AArgs: array of string;
   const ADir, AExtraEnv: string; ATimeoutMs: Integer; out AOutput: string;
+  out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
+function RunLimitedInput(const AExe: string; const AArgs: array of string;
+  const ADir, AExtraEnv, AInput: string; ATimeoutMs: Integer; out AOutput: string;
   out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
 function CompileStep(ACompiler, ASrcPath, AOutDir: string; ATimeoutMs: Integer;
   ADelphi: Boolean; out ALog: string; out AExePath: string): TCompileState; overload;
@@ -451,6 +458,12 @@ begin
     Result := ChangeFileExt(Fn, '.expected');
 end;
 
+{ T31 2.1: the standard input file of a source: main.pas -> main.stdin }
+function StdinPathFor(ASrcName: string): string;
+begin
+  Result := ChangeFileExt(ExpectedPathFor(ASrcName), '.stdin');
+end;
+
 { 2.11 }
 function ReadTextFile(APath: string; out AText: string): Boolean;
 var
@@ -639,16 +652,41 @@ end;
 var
   GGroupHook: TGroupHook;
 
+{ T31 2.2: writes what the pipe AHandle takes now of AText after its first
+  ADone bytes; the new count, or -1 when all is written or the reader is gone.
+  SIGPIPE is ignored for the call only: a child started later would inherit
+  the setting. }
+function FeedInput(AHandle: THandle; const AText: string; ADone: Integer): Integer;
+var
+  Old: signalhandler;
+  N: TsSize;
+begin
+  Result := ADone;
+  Old := FpSignal(SIGPIPE, signalhandler(SIG_IGN));
+  repeat
+    N := FpWrite(AHandle, PChar(AText) + Result, Length(AText) - Result);
+    if N > 0 then
+      Inc(Result, N);
+  until N <= 0;
+  if (Result = Length(AText)) or (fpgeterrno <> ESysEAGAIN) then
+    Result := -1;
+  FpSignal(SIGPIPE, Old);
+end;
+
 { T24 2.4 RunLimited with one extra environment variable (`NAME=value`).
   TProcess.Environment replaces the whole environment when it is not empty,
   so the variables of this process are copied first; an empty AExtraEnv
-  leaves the Environment empty (the child inherits as before). }
-function RunLimitedEnv(const AExe: string; const AArgs: array of string;
-  const ADir, AExtraEnv: string; ATimeoutMs: Integer; out AOutput: string;
-  out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
+  leaves the Environment empty (the child inherits as before).
+  T31 2.2: with AFeed the child's standard input is AInput and then its end;
+  the text is written in parts while the child runs, so one that does not
+  read it cannot block this process. Without AFeed the pipe stays open and
+  empty, as before T31. }
+function RunFed(const AExe: string; const AArgs: array of string;
+  const ADir, AExtraEnv, AInput: string; AFeed: Boolean; ATimeoutMs: Integer;
+  out AOutput: string; out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
 var
   P: TProcess;
-  K: Integer;
+  K, Fed: Integer;
   Buf: array[0..4095] of Byte;
   N: LongInt;
   OutS: TStringStream;
@@ -704,10 +742,19 @@ begin
         Exit(False);
       end;
     end;
+    Fed := 0;
+    if AFeed then
+      FpFcntl(P.Input.Handle, F_SETFL, O_NONBLOCK);
     T0 := GetTickCount64;
     { liveness and timeout polling; captured output is read in one go,
       in the drain loop below, once the process has ended or been killed }
     repeat
+      if AFeed and (Fed >= 0) then
+      begin
+        Fed := FeedInput(P.Input.Handle, AInput, Fed);
+        if Fed < 0 then
+          P.CloseInput;
+      end;
       if not P.Running then
         Break;
       if GetTickCount64 - T0 > QWord(ATimeoutMs) then
@@ -739,6 +786,23 @@ begin
     P.Free;
     OutS.Free;
   end;
+end;
+
+function RunLimitedEnv(const AExe: string; const AArgs: array of string;
+  const ADir, AExtraEnv: string; ATimeoutMs: Integer; out AOutput: string;
+  out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
+begin
+  Result := RunFed(AExe, AArgs, ADir, AExtraEnv, '', False, ATimeoutMs, AOutput,
+    AExitCode, ATimedOut);
+end;
+
+{ T31 2.2: RunLimitedEnv with AInput as the standard input }
+function RunLimitedInput(const AExe: string; const AArgs: array of string;
+  const ADir, AExtraEnv, AInput: string; ATimeoutMs: Integer; out AOutput: string;
+  out AExitCode: Integer; out ATimedOut: Boolean): Boolean;
+begin
+  Result := RunFed(AExe, AArgs, ADir, AExtraEnv, AInput, True, ATimeoutMs, AOutput,
+    AExitCode, ATimedOut);
 end;
 
 function RunLimited(const AExe: string; const AArgs: array of string;
@@ -1108,16 +1172,18 @@ var
   TimedOut, Ran: Boolean;
   State: TCompileState;
   W, Outcome, Detail: string;
-  Leak: Boolean;
+  Leak, Feed: Boolean;
+  InText: string;
 
-  { one run of the built program in W (T30: the body of the run before T30) }
+  { one run of the built program in W (T30: the body of the run before T30;
+    T31: with Feed every run gets InText from its start) }
   function RunOnce: Boolean;
   begin
     if Dialect = D_OXYGENE then
-      Result := RunLimited(Comp, ['run', '--command=/app/dotnet/dotnet', AEnv.Elements,
-        'Bin/Ex.dll'], W, ATimeoutSec * 1000, RunOut, Code, TimedOut)
+      Result := RunFed(Comp, ['run', '--command=/app/dotnet/dotnet', AEnv.Elements,
+        'Bin/Ex.dll'], W, '', InText, Feed, ATimeoutSec * 1000, RunOut, Code, TimedOut)
     else
-      Result := RunLimitedEnv(ExePath, [], W, HeapEnv, ATimeoutSec * 1000,
+      Result := RunFed(ExePath, [], W, HeapEnv, InText, Feed, ATimeoutSec * 1000,
         RunOut, Code, TimedOut);
   end;
 
@@ -1125,6 +1191,7 @@ begin
   { the source must exist (CLI checks the path); a missing file flows
     through as empty text and is classified, never raised }
   ReadTextFile(ASrcName, Text);
+  Feed := ReadTextFile(StdinPathFor(ASrcName), InText);
   Log := '';
   Dialect := LowerCase(AForcedDialect);
   if Dialect = '' then

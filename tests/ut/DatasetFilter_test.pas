@@ -23,6 +23,7 @@ type
     procedure TestUT_DatasetFilter_008;
     procedure TestUT_DatasetFilter_009;
     procedure TestUT_DatasetFilter_010;
+    procedure TestUT_DatasetFilter_011;
   end;
 
 { ---- helpers (harness owner's; nobody changes them) ---- }
@@ -250,6 +251,25 @@ begin
   AssertEquals(MD5Print(MD5String('1:o1')), SplitKey(1, 'o1'));
   AssertEquals(MD5Print(MD5String('-3:Id')), SplitKey(-3, 'Id'));
   AssertEquals(32, Length(SplitKey(0, '')));
+end;
+
+{ T31: the optional string field stdin }
+procedure TDatasetFilterTest.TestUT_DatasetFilter_011;
+var
+  R: TRawRecord;
+begin
+  AssertEquals('', ParseRecord(RecWith('stdin', '"21\n5\n"'), R));
+  AssertTrue('stdin given', R.HasStdin);
+  AssertEquals('21' + #10 + '5' + #10, R.Stdin);
+  AssertEquals('', ParseRecord(RecWith('stdin', '""'), R));
+  AssertTrue('empty stdin is given', R.HasStdin);
+  AssertEquals('', R.Stdin);
+  AssertEquals('', ParseRecord(RecWith('stdin', ''), R));
+  AssertFalse('no stdin', R.HasStdin);
+  AssertEquals('', R.Stdin);
+  AssertEquals('schema: stdin', ReasonOf(RecWith('stdin', 'null')));
+  AssertEquals('schema: stdin', ReasonOf(RecWith('stdin', '7')));
+  AssertEquals('schema: stdin', ReasonOf(RecWith('stdin', '["1"]')));
 end;
 
 var
