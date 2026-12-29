@@ -7,6 +7,7 @@
 # Scratch: work/tmp.gen-family.*, work/tmp.gen-fewshot.*, work/tmp.gen-lint.*, work/tmp.gen-plan.*, work/tmp.gen-copy.*,
 # data/mistral/runs/t26-test-*, data/mistral/runs/copy-test-*, data/mistral/runs/blocks-test-*, data/mistral/runs/fix-test-*,
 # work/tmp.gen-abort.*, data/mistral/runs/abort-test-*, work/tmp.gen-oxygene.*, data/mistral/runs/oxygene-test-* (git-ignored).
+# work/tmp.gen-blanks.* (blanks.cases.md, 2026-12-29).
 # GEN-OXY-003 needs work/bin/qlora_verify and flatpak (skipped without; about 1 min).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -21,3 +22,4 @@ bb tests/gen/abort_test.bb
 bb tests/gen/oxygene_test.bb
 bb tests/gen/objfpc_test.bb
 bb tests/gen/fpcdelphi_test.bb
+bb tests/gen/blanks_test.bb

@@ -7,7 +7,8 @@
 ;; when the two are related: 5-gram Jaccard >= GEN_FIX_MIN (default 0.1,
 ;; 2026-12-16); the accepted record says generator.fix_similarity and
 ;; generator.fix_written.
-;; For wrong-output the repair message carries the program's actual output.
+;; For wrong-output the repair message carries the program's actual output,
+;; or says that only blanks differ, and where (blanks-text).
 ;; Writes, under OUT (data/<family>/runs/<name>, not in git, or elsewhere
 ;; outside the repository with GEN_FAMILY):
 ;;   raw.jsonl   every final record, accepted or not, as the generator wrote
@@ -47,6 +48,11 @@
 ;;   bb gen/gen.bb quota OUT TARGET     quotas, yields, expected shortfalls
 ;;   bb gen/gen.bb reverify OUT VERIFY verify the rejected records again
 ;;                                     (no Bedrock): errors, actual output
+;;   bb gen/gen.bb redo-blanks OUT NEW  a new run directory NEW with the jobs
+;;                                     of OUT whose output was wrong only in
+;;                                     blanks at line ends or final line
+;;                                     breaks; `run NEW ...` goes on from
+;;                                     their last replies
 ;;   bb gen/gen.bb stats OUT            counts, yield, tokens
 ;;   bb gen/gen.bb clean-features IN OUT
 ;;                                     copy the JSONL records of IN to OUT
@@ -151,18 +157,18 @@
   (System/exit 2))
 
 (def usage
-  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|reverify|stats|fewshot|check-family|family|pool|pick|clean-features ...\n"
+  (str "usage: bb gen/gen.bb plan|plan-more|run|quota|redo-blanks|reverify|stats|fewshot|check-family|family|pool|pick|clean-features ...\n"
        "(the comment at the head of gen/gen.bb explains each; every command needs a family:\n"
        " GEN_FAMILY=<family> or an OUT under data/<family>/runs/)"))
 
-(def commands #{"plan" "plan-more" "run" "quota" "reverify" "stats" "fewshot" "check-family" "family" "pool" "pick" "clean-features"})
+(def commands #{"plan" "plan-more" "run" "quota" "redo-blanks" "reverify" "stats" "fewshot" "check-family" "family" "pool" "pick" "clean-features"})
 (when-not (commands cmd) (die usage))
 
 (def out-arg
   ;; the OUT argument that may name the family
   (case cmd
     ("plan" "plan-more") (nth cli 2 nil)
-    ("run" "quota" "reverify" "stats" "check-family" "pool" "pick") (nth cli 1 nil)
+    ("run" "quota" "redo-blanks" "reverify" "stats" "check-family" "pool" "pick") (nth cli 1 nil)
     "fewshot" (some-> (second cli) (str/split #"@") first (str/split #":" 2) first)
     nil))
 
@@ -441,7 +447,8 @@
                              c (str/split line #"\t" -1)
                              v {:outcome (nth c 3 "") :detail (nth c 4 "") :program prog}]
                          (case (:outcome v)
-                           "wrong-output" (assoc v :actual (actual-output w dialect prog))
+                           "wrong-output" (assoc v :actual (actual-output w dialect prog)
+                                                 :expected (:expected_stdout rec))
                            "compile-error" (assoc v :context (error-context (:detail v) bs prog))
                            v)))
                   v (if (= dialect "oxygene") (locking oxy-lock (go)) (go))]
@@ -481,6 +488,36 @@
   (when (and hints-on (= "compile-error" (:outcome v)))
     (some (fn [[re h]] (when (re-find re (str (:detail v))) h)) (get repair-hints dialect))))
 
+(defn trim-blanks [s]
+  ;; without blanks at line ends and empty lines at the end
+  (str/replace (str/replace (str s) #"[ \t\r]+(?=\n|\z)" "") #"\n+\z" ""))
+
+(defn blank-only? [actual expected]
+  ;; output and expected_stdout differ, but only in blanks at line ends or in
+  ;; the final line breaks (tests/gen/cases/blanks.cases.md, 2026-12-29)
+  (and (not (str/blank? actual)) (some? expected) (not= actual expected)
+       (= (trim-blanks actual) (trim-blanks expected))))
+
+(defn blanks-text [actual expected]
+  (let [as (str/split actual #"\n") es (str/split expected #"\n") ; not split-lines: keeps a \r
+        i (first (keep-indexed (fn [i [a e]] (when (not= a e) i)) (map vector as es)))]
+    (str "The program ran, and its output differs from expected_stdout only in blanks at the ends of lines"
+         " or in the final line breaks. "
+         (if i
+           (let [a (nth as i) e (nth es i)]
+             (str "Line " (inc i) " of the output is " (pr-str a) ", in expected_stdout it is " (pr-str e) ". "
+                  (cond
+                    (str/ends-with? a "\r")
+                    (str "Change the program: that line ends with a carriage return (\\r, #13). End lines with WriteLn or "
+                         "LineEnding, never with #13#10, and print no blank before the line break.")
+                    (> (count a) (count e))
+                    (str "Change the program so that no line it prints ends with a blank: write the separator before "
+                         "every item except the first, not after each item. Keep expected_stdout without blanks at line ends.")
+                    :else "Correct expected_stdout: its lines must not end with blanks the program does not print.")))
+           (str "Change the program so that its last output ends with exactly one final line break (WriteLn), "
+                "with no empty lines after it that expected_stdout does not show."))
+         " Change nothing else. Return the whole corrected reply.")))
+
 (defn repair-text [dialect v prev]
   (case (:outcome v)
     "compile-error" (str "The verifier could not compile the program. First error: " (:detail v)
@@ -494,13 +531,15 @@
                                 " \"Common mistakes\" in the specification, and rewrite that part another way,"
                                 " with simpler constructs if needed."))
                          "\nReturn the whole corrected reply.")
-    "wrong-output" (str "The program ran, but its output differs from expected_stdout."
+    "wrong-output" (if (blank-only? (:actual v) (:expected v))
+                     (blanks-text (:actual v) (:expected v))
+                     (str "The program ran, but its output differs from expected_stdout."
                         (if (:actual v)
                           (str " The program printed exactly this:\n\n```text\n" (:actual v)
                                (when-not (str/ends-with? (:actual v) "\n") "\n[no final line break]\n")
                                "```\n\nDecide which is wrong, the program or expected_stdout, and fix it.")
                           "")
-                        " Make the program and expected_stdout agree exactly (every line break included). Return the whole corrected reply.")
+                        " Make the program and expected_stdout agree exactly (every line break included). Return the whole corrected reply."))
     "run-error" (str "The program stopped with exit code " (:detail v) ". It must end normally with code 0. Return the whole corrected reply.")
     "timeout" "The program did not finish within the time limit. Return the whole corrected reply."
     "leak" (str "The program printed the expected output, but it does not free all the memory it allocates: "
@@ -675,17 +714,20 @@
         (println "  topics" (str/join ", " (map (fn [[t c]] (str t " " c)) (take 3 tc))) "..."
                  (str/join ", " (map (fn [[t c]] (str t " " c)) (take-last 2 tc))))))))
 
-(defn run-job [tmp verify-bin system job logw emit]
+(defn run-job [tmp verify-bin system job logw emit redo]
   ;; one job with its repairs; EMIT takes each line for raw.jsonl; returns
-  ;; the outcome
-  (loop [messages (conj (fewshot-messages job) {:role "user" :content [{:text (job-text job)}]})
-         attempt 0 first-fail nil prev nil hints 0]
+  ;; the outcome. REDO (redo-blanks; else nil) is the job's last reply and
+  ;; verdict in an earlier run: the job goes on from there
+  (loop [messages (cond-> (conj (fewshot-messages job) {:role "user" :content [{:text (job-text job)}]})
+                    redo (conj {:role "assistant" :content [{:text (:reply redo)}]}
+                               {:role "user" :content [{:text (repair-text (:dialect job) (:v redo) nil)}]}))
+         attempt 0 first-fail nil prev (:v redo) hints 0]
     (let [r (try (converse tmp system messages)
                  (catch clojure.lang.ExceptionInfo e
                    (if (:model-abort (ex-data e))
                      {:abort (str (:body (ex-data e)))}
                      (throw e))))
-          rec (when-not (:abort r) (parse-record (:text r) job attempt))
+          rec (when-not (:abort r) (parse-record (:text r) job (+ attempt (:attempts redo 0))))
           rec (when rec (assoc-in rec [:generator :repair_hints] hints))
           v (cond (:abort r) {:outcome "model-abort" :detail (:abort r)}
                   rec (verify verify-bin (:dialect job) rec)
@@ -810,6 +852,7 @@
   ;; do GEN_ABORT_MAX model aborts in a row (abort-gate).
   ;; Order of jobs in the files may differ from jobs.edn
   (let [jobs (edn/read-string (slurp (str out "/jobs.edn")))
+        redo (let [f (io/file out "redo.edn")] (when (.exists f) (edn/read-string (slurp f))))
         done (done-jobs out)
         queue (atom (vec (remove #(done (:id %)) jobs)))
         q (when target (quotas target))
@@ -834,7 +877,7 @@
                     (let [tmp (str out "/tmp/w" k)]
                       (loop []
                         (when-let [job (and (nil? @stop) (take-job))]
-                          (try (let [o (run-job tmp verify-bin system job logw emit)]
+                          (try (let [o (run-job tmp verify-bin system job logw emit (get redo (:id job)))]
                                  (when (= "accepted" o)
                                    (swap! acc #(-> % (update [:tt (:dialect job) (:task_type job)] (fnil inc 0))
                                                    (update [:topic (:dialect job) (:topic job)] (fnil inc 0)))))
@@ -850,6 +893,25 @@
     (when @stop
       (binding [*out* *err*] (println "stopped:" @stop))
       (System/exit 4))))
+
+(defn redo-blanks [out new]
+  ;; the jobs of OUT whose last program was wrong only in blanks
+  ;; (blank-only?), as a new run directory NEW for `run`: jobs.edn and
+  ;; redo.edn (job id -> last reply, verdict, requests so far). OUT is only read
+  (when-not (and out new) (die "usage: bb gen/gen.bb redo-blanks OUT NEW"))
+  (when (fs/exists? new) (die (str new " exists; a redo needs a new directory")))
+  (let [ls #(map second (read-lines (str out "/" %)))
+        lst (into {} (map (juxt :job :actual)) (ls "log.jsonl")) ; the last line of a job wins
+        rs (vec (for [r (ls "raw.jsonl")
+                      :let [a (get lst (get-in r [:job :id]))]
+                      :when (and (= "wrong-output" (:verify r)) (blank-only? a (:expected_stdout r)))]
+                  [(:job r) {:reply (reply-text r) :attempts (inc (get-in r [:generator :repair_attempts]))
+                             :v {:outcome "wrong-output" :actual a :expected (:expected_stdout r)}}]))]
+    (when (empty? rs) (die (str "no job of " out " differs only in blanks; nothing written")))
+    (fs/create-dirs new)
+    (spit (str new "/redo.edn") (pr-str (into {} (map (fn [[j x]] [(:id j) x])) rs)))
+    (spit (str new "/jobs.edn") (pr-str (mapv first rs)))
+    (println (count rs) "jobs in" (str new "/jobs.edn"))))
 
 (defn reverify [out verify-bin]
   ;; verifies the final records that were not accepted again (no Bedrock):
@@ -1024,6 +1086,7 @@
       "plan-more" (do (guard-make) (plan-more a b (parse-long (or c "1")) d e f))
       "quota" (quota-report a (parse-long b))
       "run" (do (guard-generate) (run a b (some-> c parse-long) (parse-long (or d "1")) (some-> e parse-long)))
+      "redo-blanks" (do (guard-make) (redo-blanks a b))
       "reverify" (reverify a b)
       "stats" (stats a)
       "fewshot" (do (guard-make) (when-not fewshot-file (die (str "family " (:family fam) " has no :pool; set GEN_FEWSHOT_FILE")))
