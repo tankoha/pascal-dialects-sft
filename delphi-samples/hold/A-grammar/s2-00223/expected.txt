@@ -1,0 +1,11 @@
+Monthly Sales Report
+--------------------
+Day       Sales
+--------------------
+      Monday    1200
+     Tuesday    1500
+   Wednesday    1300
+    Thursday    1100
+      Friday    1400
+    Saturday     900
+      Sunday     800

@@ -1,0 +1,2 @@
+Mean: 4.40
+Trimmed: 3.33

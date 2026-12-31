@@ -1,0 +1,6 @@
+5
+4
+3
+2
+1
+Caught exception: Cannot pop from an empty stack

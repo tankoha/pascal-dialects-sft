@@ -1,0 +1,13 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(35,21) Error: Illegal expression
+main.pas(35,27) Error: Type identifier expected
+main.pas(35,28) Error: Type identifier expected
+main.pas(35,29) Error: Error in type definition
+main.pas(38,22) Error: Identifier not found "TList"
+main.pas(38,23) Error: Illegal expression
+main.pas(38,31) Error: Illegal expression
+main.pas(38,32) Fatal: Syntax error, ";" expected but "identifier CREATE" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

@@ -1,0 +1,19 @@
+{
+  "task_type" : "extend",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(14,11) Error: Duplicate identifier \"Value\"",
+  "outcome" : "compile-error",
+  "topic" : "containers",
+  "note_ja" : "後ろの行で集合をそのまま Writeln に渡しており、Delphi でもエラーになる。",
+  "label" : "A",
+  "id" : "s2-00235-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00235",
+  "model" : "devstral-small-2-64k:latest"
+}

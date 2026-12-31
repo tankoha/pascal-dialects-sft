@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "D",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(20,14) Error: There is no method in an ancestor class to be overridden: \"ToString:System.UnicodeString;\"",
+  "outcome" : "compile-error",
+  "topic" : "matrices",
+  "note_ja" : "Delphi では TObject.ToString を override できる。この FPC の設定では親の戻り値の型が string と合わない。override を外すとコンパイルできた。",
+  "label" : "D",
+  "id" : "s2-00549-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00549",
+  "model" : "devstral-small-2-64k:latest"
+}

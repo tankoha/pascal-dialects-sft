@@ -1,0 +1,2 @@
+Console: Logger 1
+File: Logger 2

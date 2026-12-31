@@ -1,0 +1,18 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-syntax",
+  "fpc_limit_first" : false,
+  "first_error" : "MatrixTools.pas(11,53) Error: Type identifier expected",
+  "outcome" : "compile-error",
+  "topic" : "matrices",
+  "label" : "A",
+  "id" : "s2-00300",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "MatrixTools" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00300",
+  "model" : "devstral-small-2-64k:latest"
+}

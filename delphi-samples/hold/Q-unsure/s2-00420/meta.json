@@ -1,0 +1,19 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "Q",
+  "fpc_limit_first" : true,
+  "first_error" : "ReportGenerator.pas(29,57) Fatal: Internal error 2015052501",
+  "outcome" : "compile-error",
+  "topic" : "text-report",
+  "note_ja" : "FPC の内部エラー。型 T の値を Format に渡す行を Delphi が受け付けるか確認できない。",
+  "label" : "Q",
+  "id" : "s2-00420",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "ReportGenerator" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00420",
+  "model" : "devstral-small-2-64k:latest"
+}

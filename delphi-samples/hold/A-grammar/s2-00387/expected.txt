@@ -1,0 +1,2 @@
+Exception: Division by zero
+Result: 0

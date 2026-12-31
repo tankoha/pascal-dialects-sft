@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-self",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(24,31) Error: Incompatible type for arg no. 2: Got \"TDateTime\", expected \"UnicodeString\"",
+  "outcome" : "compile-error",
+  "topic" : "dates",
+  "label" : "A",
+  "id" : "cs-00124",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00124",
+  "model" : "devstral-small-2-64k:latest"
+}

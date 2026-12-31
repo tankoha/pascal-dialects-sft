@@ -1,0 +1,4 @@
+LOG: Starting the program
+ERROR: Division failed
+Exception: EDivByZero - Division by zero
+LOG: Program completed

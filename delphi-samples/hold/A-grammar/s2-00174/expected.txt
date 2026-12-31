@@ -1,0 +1,12 @@
+Before sorting:
+Alice 20
+Bob 22
+Charlie 19
+After sorting by name:
+Alice 20
+Bob 22
+Charlie 19
+After sorting by age:
+Charlie 19
+Alice 20
+Bob 22

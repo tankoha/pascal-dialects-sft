@@ -1,0 +1,3 @@
+Product: Laptop, Price: 1000, Quantity: 10
+Product: Mouse, Price: 26, Quantity: 50
+Product: Keyboard, Price: 75, Quantity: 30

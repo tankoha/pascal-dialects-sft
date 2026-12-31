@@ -1,0 +1,18 @@
+{
+  "task_type" : "extend",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "B-lib",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(43,70) Error: Incompatible type for arg no. 1: Got \"Constant String\", expected \"TFormatSettings\"",
+  "outcome" : "compile-error",
+  "topic" : "simulation",
+  "label" : "B",
+  "id" : "s2-00515-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00515",
+  "model" : "devstral-small-2-64k:latest"
+}

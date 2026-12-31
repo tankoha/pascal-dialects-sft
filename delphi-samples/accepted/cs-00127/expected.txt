@@ -1,0 +1,4 @@
+Colors1 contains Red: TRUE
+Colors1 contains Green: FALSE
+Colors1 contains Blue: TRUE
+Colors2 contains Green: TRUE

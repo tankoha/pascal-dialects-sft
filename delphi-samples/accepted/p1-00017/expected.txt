@@ -1,0 +1,5 @@
+Product Report
+-------------
+Product A: $10.50
+Product B: $20.30
+Product C: $15.70

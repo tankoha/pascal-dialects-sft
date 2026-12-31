@@ -1,0 +1,2 @@
+Total price before discount: 1300.00
+Total price after 10% discount: 1170.00

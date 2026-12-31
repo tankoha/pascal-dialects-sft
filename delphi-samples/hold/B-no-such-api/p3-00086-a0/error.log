@@ -1,0 +1,10 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(63,30) Error: Illegal qualifier
+main.pas(64,11) Error: Duplicate identifier "i"
+main.pas(70,24) Error: Method identifier expected
+main.pas(72,13) Error: Methods can be only in other methods called direct with type identifier of the class
+main.pas(72,13) Fatal: Syntax error, ";" expected but "identifier DISPLAY" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

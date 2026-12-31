@@ -1,0 +1,4 @@
+Employee Report
+Total employees: 3
+Total salary: 180000
+Average salary: 60000.00

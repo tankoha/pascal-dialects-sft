@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot4",
+  "stage" : "final attempt",
+  "sublabel" : "C",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(23,12) Error: Identifier not found \"block\"",
+  "outcome" : "compile-error",
+  "topic" : "floating",
+  "label" : "C",
+  "id" : "p4-00111",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00111",
+  "model" : "devstral-small-2-64k:latest"
+}

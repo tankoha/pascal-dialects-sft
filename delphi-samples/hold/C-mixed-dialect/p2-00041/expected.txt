@@ -1,0 +1,5 @@
+ID         Name                Department          Salary
+------------------------------------------------------------
+1          Alice               Engineering         75000
+2          Bob                 Marketing           65000
+3          Charlie             HR                  60000

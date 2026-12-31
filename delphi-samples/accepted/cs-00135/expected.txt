@@ -1,0 +1,4 @@
+State after Start: stRunning
+State after Stop: stIdle
+State after Suspend: stSuspended
+State after Resume: stRunning

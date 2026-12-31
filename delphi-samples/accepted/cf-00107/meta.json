@@ -1,0 +1,14 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-fixed",
+  "outcome" : "accepted",
+  "never_training" : true,
+  "topic" : "algorithms",
+  "id" : "cf-00107",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00107",
+  "model" : "devstral-small-2-64k:latest"
+}

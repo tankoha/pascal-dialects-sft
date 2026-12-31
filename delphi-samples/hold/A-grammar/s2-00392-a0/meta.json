@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(11,59) Error: Identifier not found \"TProc\"",
+  "outcome" : "compile-error",
+  "topic" : "games",
+  "note_ja" : "TProc が無い FPC 制限で先に止まるが、and の両側の比較に括弧が無い。",
+  "label" : "A",
+  "id" : "s2-00392-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00392",
+  "model" : "devstral-small-2-64k:latest"
+}

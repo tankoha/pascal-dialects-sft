@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-fixed-ex",
+  "stage" : "final attempt",
+  "sublabel" : "B-lib",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(70,29) Error: Illegal qualifier",
+  "outcome" : "compile-error",
+  "never_training" : true,
+  "topic" : "generics",
+  "label" : "B",
+  "id" : "cx-00129",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00129",
+  "model" : "devstral-small-2-64k:latest"
+}

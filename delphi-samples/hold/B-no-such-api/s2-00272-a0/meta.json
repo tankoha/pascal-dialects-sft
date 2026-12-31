@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "B-lib",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(6,13) Fatal: Can't find unit System.Linq used by CalculatorDemo",
+  "outcome" : "compile-error",
+  "topic" : "numbers",
+  "label" : "B",
+  "id" : "s2-00272-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00272",
+  "model" : "devstral-small-2-64k:latest"
+}

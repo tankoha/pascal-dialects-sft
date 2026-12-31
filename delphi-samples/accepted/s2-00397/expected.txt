@@ -1,0 +1,4 @@
+Deposited 500.00. New balance: 1500.00
+Withdrawn 200.00. New balance: 1300.00
+Deposited 300.00. New balance: 1600.00
+Withdrawn 100.00. New balance: 1500.00

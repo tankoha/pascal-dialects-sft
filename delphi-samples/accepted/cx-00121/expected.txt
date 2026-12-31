@@ -1,0 +1,4 @@
+Candidate 1: 2
+Candidate 2: 1
+Candidate 3: 3
+Winner: 3

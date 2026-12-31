@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-self",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-uses",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(14,11) Error: Identifier not found \"TList\"",
+  "outcome" : "compile-error",
+  "topic" : "geometry",
+  "label" : "A",
+  "id" : "cs-00102-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00102",
+  "model" : "devstral-small-2-64k:latest"
+}

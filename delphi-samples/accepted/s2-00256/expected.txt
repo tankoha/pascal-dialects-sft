@@ -1,0 +1,8 @@
+Unsorted:
+banana
+apple
+cherry
+Sorted:
+apple
+banana
+cherry

@@ -1,0 +1,5 @@
+Name            Species         Age
+--------------- --------------- ---
+Leo             Lion            5
+Milo            Tiger           3
+Charlie         Giraffe         7

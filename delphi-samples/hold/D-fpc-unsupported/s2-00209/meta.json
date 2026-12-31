@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "D",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(12,54) Error: Identifier not found \"TFunc\"",
+  "outcome" : "compile-error",
+  "topic" : "objects",
+  "note_ja" : "TFunc は Delphi の System.SysUtils にある。FPC の SysUtils に無い。TFunc を補うとコンパイルでき、出力も期待どおり。",
+  "label" : "D",
+  "id" : "s2-00209",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00209",
+  "model" : "devstral-small-2-64k:latest"
+}

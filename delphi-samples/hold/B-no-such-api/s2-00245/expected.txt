@@ -1,0 +1,5 @@
+Error processing element: Division by zero
+Result: 2
+Result: 4
+Result: 6
+Result: 8

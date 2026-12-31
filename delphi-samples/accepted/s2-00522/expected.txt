@@ -1,0 +1,3 @@
+Name: Apple, Price: 120, Stock: 50
+Name: Banana, Price: 80, Stock: 30
+Name: Orange, Price: 150, Stock: 20

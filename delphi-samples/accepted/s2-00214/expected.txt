@@ -1,0 +1,2 @@
+LOG: Starting calculation
+LOG: Error: Division by zero

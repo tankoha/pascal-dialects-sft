@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "B-own",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(26,5) Error: Identifier idents no member \"Swap\"",
+  "outcome" : "compile-error",
+  "topic" : "generics",
+  "label" : "B",
+  "id" : "s2-00329",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00329",
+  "model" : "devstral-small-2-64k:latest"
+}

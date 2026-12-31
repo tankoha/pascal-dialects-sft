@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+Compiling AccountTypes.pas
+main.pas(16,23) Error: Identifier idents no member "Create"
+main.pas(16,23) Fatal: Syntax error, ";" expected but "identifier CREATE" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

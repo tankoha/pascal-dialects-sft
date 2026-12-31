@@ -1,0 +1,3 @@
+Product: 42
+Joined: a+b+c
+Error: nothing to reduce

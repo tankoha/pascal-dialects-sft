@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "Q",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(48,13) Error: Duplicate identifier \"CurrentItem\"",
+  "outcome" : "compile-error",
+  "topic" : "state",
+  "note_ja" : "同じ名前の変数を inline var で宣言し直す形と、型 T の値を WriteLn に渡す行を、Delphi が受け付けるか確認できない。",
+  "label" : "Q",
+  "id" : "s2-00263",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00263",
+  "model" : "devstral-small-2-64k:latest"
+}

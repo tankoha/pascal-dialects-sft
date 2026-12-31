@@ -1,0 +1,2 @@
+Occurrences of "ab" in "abababab": 4
+Occurrences of "hello" in "hello world hello": 2

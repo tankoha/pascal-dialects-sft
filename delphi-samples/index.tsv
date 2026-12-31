@@ -1,0 +1,634 @@
+id	run	stage	label	sublabel	fpc_limit_first	path	first_error
+p1-00001	delphi-pilot	accepted				accepted/p1-00001	
+p1-00003	delphi-pilot	accepted				accepted/p1-00003	
+p1-00003-a0	delphi-pilot	first	B	B-own	yes	hold/B-no-such-api/p1-00003-a0	main.pas(15,15) Error: Identifier not found "TProc"
+p1-00006	delphi-pilot	accepted				accepted/p1-00006	
+p1-00007	delphi-pilot	accepted				accepted/p1-00007	
+p1-00007-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00007-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+p1-00008	delphi-pilot	accepted				accepted/p1-00008	
+p1-00010	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00010	main.pas(13,30) Error: No matching implementation for interface method "Create:T;" found
+p1-00011	delphi-pilot	accepted				accepted/p1-00011	
+p1-00012	delphi-pilot	accepted				accepted/p1-00012	
+p1-00012-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00012-a0	main.pas(17,22) Error: Method identifier expected
+p1-00014	delphi-pilot	accepted				accepted/p1-00014	
+p1-00016	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00016	main.pas(31,36) Error: Class or COM interface type expected, but got "TUnicodeStringArray"
+p1-00017	delphi-pilot	accepted				accepted/p1-00017	
+p1-00019	delphi-pilot	accepted				accepted/p1-00019	
+p2-00021	delphi-pilot2	accepted				accepted/p2-00021	
+p2-00023	delphi-pilot2	accepted				accepted/p2-00023	
+p2-00022	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00022	main.pas(17,27) Fatal: Syntax error, "." expected but ";" found
+p2-00025	delphi-pilot2	accepted				accepted/p2-00025	
+p2-00024	delphi-pilot2	accepted				accepted/p2-00024	
+p2-00024-a0	delphi-pilot2	first	C	C		hold/C-mixed-dialect/p2-00024-a0	main.pas(10,9) Error: Procedure or Function expected
+p2-00026	delphi-pilot2	accepted				accepted/p2-00026	
+p2-00028	delphi-pilot2	accepted				accepted/p2-00028	
+p2-00027	delphi-pilot2	accepted				accepted/p2-00027	
+p2-00027-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00027-a0	main.pas(39,3) Error: Identifier not found "WriteLnToFile"
+p2-00030	delphi-pilot2	accepted				accepted/p2-00030	
+p2-00029	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00029	main.pas(34,27) Error: Operator is not overloaded: "UnicodeString(1200)" = "^untyped"
+p2-00032	delphi-pilot2	accepted				accepted/p2-00032	
+p2-00031	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00031	main.pas(16,26) Error: Identifier not found "Math"
+p2-00034	delphi-pilot2	accepted				accepted/p2-00034	
+p2-00033	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00033	main.pas(56,22) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
+p2-00035	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00035	main.pas(26,36) Error: Incompatible types: got "TUnicodeStringArray" expected "AnsiString"
+p2-00036	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00036	main.pas(59,23) Error: Incompatible types: got "Boolean" expected "Int64"
+p2-00037	delphi-pilot2	accepted				accepted/p2-00037	
+p2-00038	delphi-pilot2	accepted				accepted/p2-00038	
+p2-00040	delphi-pilot2	accepted				accepted/p2-00040	
+p2-00041	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00041	main.pas(28,25) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+p2-00042	delphi-pilot2	accepted				accepted/p2-00042	
+p2-00042-a0	delphi-pilot2	first	B	B-own		hold/B-no-such-api/p2-00042-a0	main.pas(25,21) Error: Identifier idents no member "Create"
+p2-00043	delphi-pilot2	accepted				accepted/p2-00043	
+p2-00044	delphi-pilot2	accepted				accepted/p2-00044	
+p2-00046	delphi-pilot2	accepted				accepted/p2-00046	
+p2-00046-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00046-a0	main.pas(9,43) Error: Identifier not found "IException"
+p2-00047	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00047	main.pas(15,34) Error: Identifier not found "Matrix3x2"
+p2-00048	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00048	main.pas(61,8) Error: Identifier idents no member "CopyTo"
+p2-00051	delphi-pilot2	accepted				accepted/p2-00051	
+p2-00052	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00052	main.pas(57,37) Error: Identifier idents no member "Add"
+p2-00054	delphi-pilot2	accepted				accepted/p2-00054	
+p2-00057	delphi-pilot2	accepted				accepted/p2-00057	
+p2-00058	delphi-pilot2	accepted				accepted/p2-00058	
+p3-00061	delphi-pilot3	accepted				accepted/p3-00061	
+p3-00061-a0	delphi-pilot3	first	C	C	yes	hold/C-mixed-dialect/p3-00061-a0	main.pas(35,21) Error: Illegal expression
+p3-00063	delphi-pilot3	final	B	B-lib		hold/B-no-such-api/p3-00063	main.pas(29,7) Error: Wrong number of parameters specified for call to "Create"
+p3-00064	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00064	main.pas(18,21) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
+p3-00065	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00065	main.pas(93,70) Error: Incompatible type for arg no. 2: Got "Matrix<System.UnicodeString>", expected "Matrix<System.LongInt>"
+p3-00068	delphi-pilot3	accepted				accepted/p3-00068	
+p3-00067	delphi-pilot3	accepted				accepted/p3-00067	
+p3-00067-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00067-a0	main.pas(9,12) Error: Identifier not found "TStringDynArray"
+p3-00071	delphi-pilot3	accepted				accepted/p3-00071	
+p3-00071-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00071-a0	main.pas(26,13) Error: Illegal qualifier
+p3-00072	delphi-pilot3	accepted				accepted/p3-00072	
+p3-00072-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00072-a0	main.pas(10,20) Error: Class methods must be static in records
+p3-00074	delphi-pilot3	accepted				accepted/p3-00074	
+p3-00074-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00074-a0	main.pas(34,20) Error: Identifier not found "Math"
+p3-00073	delphi-pilot3	accepted				accepted/p3-00073	
+p3-00073-a0	delphi-pilot3	first	A	A-syntax	yes	hold/A-grammar/p3-00073-a0	main.pas(11,73) Error: Identifier not found "TFunc"
+p3-00075	delphi-pilot3	accepted				accepted/p3-00075	
+p3-00078	delphi-pilot3	accepted				accepted/p3-00078	
+p3-00077	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00077	main.pas(20,28) Error: Generics without specialization cannot be used as a type for a variable
+p3-00079	delphi-pilot3	accepted				accepted/p3-00079	
+p3-00081	delphi-pilot3	accepted				accepted/p3-00081	
+p3-00080	delphi-pilot3	accepted				accepted/p3-00080	
+p3-00082	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00082	main.pas(111,57) Error: Wrong number of parameters specified for call to "Parse"
+p3-00084	delphi-pilot3	accepted				accepted/p3-00084	
+p3-00085	delphi-pilot3	accepted				accepted/p3-00085	
+p3-00086	delphi-pilot3	accepted				accepted/p3-00086	
+p3-00086-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00086-a0	main.pas(63,30) Error: Illegal qualifier
+p3-00088	delphi-pilot3	accepted				accepted/p3-00088	
+p3-00087	delphi-pilot3	final	A	A-rule	yes	hold/A-grammar/p3-00087	main.pas(41,42) Error: Illegal expression
+p3-00090	delphi-pilot3	accepted				accepted/p3-00090	
+p3-00090-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00090-a0	main.pas(35,16) Error: Identifier not found "TComparer"
+p3-00089	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00089	main.pas(12,50) Error: Type identifier expected
+p3-00091	delphi-pilot3	accepted				accepted/p3-00091	
+p3-00091-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00091-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+p3-00093	delphi-pilot3	accepted				accepted/p3-00093	
+p3-00096	delphi-pilot3	accepted				accepted/p3-00096	
+p3-00096-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00096-a0	main.pas(11,39) Error: Identifier not found "TSet"
+p3-00098	delphi-pilot3	accepted				accepted/p3-00098	
+p3-00100	delphi-pilot3	accepted				accepted/p3-00100	
+p4-00101	delphi-pilot4	accepted				accepted/p4-00101	
+p4-00106	delphi-pilot4	accepted				accepted/p4-00106	
+p4-00107	delphi-pilot4	accepted				accepted/p4-00107	
+p4-00109	delphi-pilot4	accepted				accepted/p4-00109	
+p4-00108	delphi-pilot4	accepted				accepted/p4-00108	
+p4-00108-a0	delphi-pilot4	first	A	A-syntax		hold/A-grammar/p4-00108-a0	main.pas(13,77) Error: Type identifier expected
+p4-00111	delphi-pilot4	final	C	C		hold/C-mixed-dialect/p4-00111	main.pas(23,12) Error: Identifier not found "block"
+p4-00113	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00113	main.pas(13,20) Error: Forward declaration not solved "class FindMax$1(TLIST$1$crc563D0791_crc1CEAE787):T;"
+p4-00114	delphi-pilot4	accepted				accepted/p4-00114	
+p4-00117	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00117	main.pas(11,17) Error: Forward declaration not solved "constructor Create(const UnicodeString);"
+p4-00118	delphi-pilot4	accepted				accepted/p4-00118	
+p4-00122	delphi-pilot4	accepted				accepted/p4-00122	
+p4-00125	delphi-pilot4	accepted				accepted/p4-00125	
+p4-00125-a0	delphi-pilot4	first	A	A-rule	yes	hold/A-grammar/p4-00125-a0	main.pas(17,41) Error: Identifier not found "TFunc"
+p4-00126	delphi-pilot4	final	B	B-lib		hold/B-no-such-api/p4-00126	main.pas(24,29) Error: Illegal qualifier
+p4-00127	delphi-pilot4	accepted				accepted/p4-00127	
+p4-00127-a0	delphi-pilot4	first	A	A-rule		hold/A-grammar/p4-00127-a0	main.pas(13,12) Error: Identifier not found "TDaySet"
+p4-00129	delphi-pilot4	final	A	A-syntax		hold/A-grammar/p4-00129	main.pas(13,44) Error: Identifier not found "reference"
+p4-00133	delphi-pilot4	accepted				accepted/p4-00133	
+p4-00135	delphi-pilot4	accepted				accepted/p4-00135	
+p4-00136	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00136	main.pas(37,12) Fatal: Syntax error, "DO" expected but "(" found
+p4-00140	delphi-pilot4	accepted				accepted/p4-00140	
+p4-00139	delphi-pilot4	accepted				accepted/p4-00139	
+s2-00141	delphi-stage2	accepted				accepted/s2-00141	
+s2-00141-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00141-a0	main.pas(28,23) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
+s2-00143	delphi-stage2	accepted				accepted/s2-00143	
+s2-00145	delphi-stage2	accepted				accepted/s2-00145	
+s2-00146	delphi-stage2	accepted				accepted/s2-00146	
+s2-00150	delphi-stage2	accepted				accepted/s2-00150	
+s2-00152	delphi-stage2	accepted				accepted/s2-00152	
+s2-00152-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00152-a0	main.pas(25,21) Error: Illegal assignment to for-loop variable "Number"
+s2-00151	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00151	main.pas(15,34) Error: Type identifier expected
+s2-00154	delphi-stage2	accepted				accepted/s2-00154	
+s2-00154-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00154-a0	main.pas(21,9) Error: Duplicate identifier "RESULT"
+s2-00153	delphi-stage2	accepted				accepted/s2-00153	
+s2-00155	delphi-stage2	accepted				accepted/s2-00155	
+s2-00155-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00155-a0	main.pas(23,139) Error: Incompatible type for arg no. 2: Got "Extended", expected "Array Of Const"
+s2-00157	delphi-stage2	accepted				accepted/s2-00157	
+s2-00156	delphi-stage2	accepted				accepted/s2-00156	
+s2-00156-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00156-a0	main.pas(41,36) Fatal: Syntax error, ")" expected but ":" found
+s2-00159	delphi-stage2	accepted				accepted/s2-00159	
+s2-00160	delphi-stage2	accepted				accepted/s2-00160	
+s2-00161	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00161	main.pas(17,38) Error: Wrong number of parameters specified for call to "DaysBetween"
+s2-00162	delphi-stage2	accepted				accepted/s2-00162	
+s2-00162-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00162-a0	main.pas(44,26) Error: Operator is not overloaded: "^untyped" or "Int64"
+s2-00164	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00164	main.pas(37,21) Error: Argument cannot be assigned to
+s2-00166	delphi-stage2	accepted				accepted/s2-00166	
+s2-00165	delphi-stage2	accepted				accepted/s2-00165	
+s2-00165-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00165-a0	main.pas(10,3) Error: Class type expected, but got "UnicodeString"
+s2-00167	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00167	main.pas(11,38) Fatal: Syntax error, ";" expected but ":" found
+s2-00169	delphi-stage2	accepted				accepted/s2-00169	
+s2-00170	delphi-stage2	accepted				accepted/s2-00170	
+s2-00171	delphi-stage2	accepted				accepted/s2-00171	
+s2-00172	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00172	main.pas(31,24) Error: Not all declarations of "ToString" are declared with OVERLOAD
+s2-00173	delphi-stage2	accepted				accepted/s2-00173	
+s2-00173-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00173-a0	main.pas(12,9) Error: Procedure or Function expected
+s2-00174	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00174	main.pas(19,33) Error: Type identifier expected
+s2-00175	delphi-stage2	accepted				accepted/s2-00175	
+s2-00176	delphi-stage2	accepted				accepted/s2-00176	
+s2-00176-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00176-a0	main.pas(15,9) Error: Duplicate identifier "RESULT"
+s2-00177	delphi-stage2	accepted				accepted/s2-00177	
+s2-00178	delphi-stage2	accepted				accepted/s2-00178	
+s2-00180	delphi-stage2	accepted				accepted/s2-00180	
+s2-00179	delphi-stage2	accepted				accepted/s2-00179	
+s2-00183	delphi-stage2	accepted				accepted/s2-00183	
+s2-00184	delphi-stage2	accepted				accepted/s2-00184	
+s2-00185	delphi-stage2	accepted				accepted/s2-00185	
+s2-00185-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00185-a0	main.pas(37,30) Error: Identifier not found "GetEnumName"
+s2-00187	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00187	main.pas(20,22) Error: Type mismatch
+s2-00188	delphi-stage2	accepted				accepted/s2-00188	
+s2-00188-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00188-a0	main.pas(17,12) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00190	delphi-stage2	accepted				accepted/s2-00190	
+s2-00189	delphi-stage2	accepted				accepted/s2-00189	
+s2-00189-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00189-a0	main.pas(23,13) Error: Incompatible types: got "UnicodeString" expected "TArray$1$crcFA84C70B_crc39B5D60D"
+s2-00192	delphi-stage2	accepted				accepted/s2-00192	
+s2-00192-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00192-a0	main.pas(35,9) Error: Wrong number of parameters specified for call to "Move"
+s2-00193	delphi-stage2	accepted				accepted/s2-00193	
+s2-00195	delphi-stage2	accepted				accepted/s2-00195	
+s2-00194	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00194	main.pas(28,68) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
+s2-00198	delphi-stage2	accepted				accepted/s2-00198	
+s2-00199	delphi-stage2	accepted				accepted/s2-00199	
+s2-00200	delphi-stage2	accepted				accepted/s2-00200	
+s2-00202	delphi-stage2	accepted				accepted/s2-00202	
+s2-00203	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00203	main.pas(31,22) Error: Identifier not found "TList"
+s2-00207	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00207	main.pas(22,10) Fatal: Syntax error, "CREATE" expected but "SORT" found
+s2-00210	delphi-stage2	accepted				accepted/s2-00210	
+s2-00209	delphi-stage2	final	D	D	yes	hold/D-fpc-unsupported/s2-00209	main.pas(12,54) Error: Identifier not found "TFunc"
+s2-00211	delphi-stage2	accepted				accepted/s2-00211	
+s2-00213	delphi-stage2	accepted				accepted/s2-00213	
+s2-00212	delphi-stage2	accepted				accepted/s2-00212	
+s2-00212-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00212-a0	main.pas(39,17) Error: Identifier not found "TComparer"
+s2-00214	delphi-stage2	accepted				accepted/s2-00214	
+s2-00215	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00215	main.pas(27,10) Error: Identifier not found "TStringList"
+s2-00216	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00216	main.pas(23,26) Error: Pointer to object expected
+s2-00218	delphi-stage2	accepted				accepted/s2-00218	
+s2-00217	delphi-stage2	accepted				accepted/s2-00217	
+s2-00219	delphi-stage2	accepted				accepted/s2-00219	
+s2-00221	delphi-stage2	accepted				accepted/s2-00221	
+s2-00222	delphi-stage2	accepted				accepted/s2-00222	
+s2-00224	delphi-stage2	accepted				accepted/s2-00224	
+s2-00223	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00223	main.pas(19,34) Error: Cannot find an enumerator for the type "TDayOfWeek"
+s2-00228	delphi-stage2	accepted				accepted/s2-00228	
+s2-00228-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00228-a0	main.pas(12,55) Error: Type identifier expected
+s2-00227	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00227	main.pas(24,13) Error: Illegal type conversion: "Extended" to "Int64"
+s2-00229	delphi-stage2	accepted				accepted/s2-00229	
+s2-00231	delphi-stage2	accepted				accepted/s2-00231	
+s2-00231-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00231-a0	main.pas(16,12) Error: Identifier not found "TProc"
+s2-00230	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00230	main.pas(44,9) Error: Duplicate identifier "RESULT"
+s2-00232	delphi-stage2	accepted				accepted/s2-00232	
+s2-00234	delphi-stage2	accepted				accepted/s2-00234	
+s2-00235	delphi-stage2	accepted				accepted/s2-00235	
+s2-00235-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00235-a0	main.pas(14,11) Error: Duplicate identifier "Value"
+s2-00237	delphi-stage2	accepted				accepted/s2-00237	
+s2-00238	delphi-stage2	accepted				accepted/s2-00238	
+s2-00241	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00241	main.pas(48,23) Error: Error in type definition
+s2-00243	delphi-stage2	accepted				accepted/s2-00243	
+s2-00242	delphi-stage2	accepted				accepted/s2-00242	
+s2-00242-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00242-a0	main.pas(73,31) Error: Ordinal or string expression expected
+s2-00244	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00244	main.pas(31,3) Error: Wrong number of parameters specified for call to "Randomize"
+s2-00245	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00245	main.pas(45,24) Error: Identifier idents no member "Create"
+s2-00246	delphi-stage2	accepted				accepted/s2-00246	
+s2-00246-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00246-a0	main.pas(24,27) Error: Identifier idents no member "Create"
+s2-00247	delphi-stage2	accepted				accepted/s2-00247	
+s2-00247-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00247-a0	main.pas(12,9) Fatal: Syntax error, "identifier" expected but ":" found
+s2-00249	delphi-stage2	accepted				accepted/s2-00249	
+s2-00251	delphi-stage2	accepted				accepted/s2-00251	
+s2-00252	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00252	main.pas(16,20) Error: Cannot find an enumerator for the type "T"
+s2-00253	delphi-stage2	accepted				accepted/s2-00253	
+s2-00253-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00253-a0	main.pas(27,62) Error: Incompatible type for arg no. 1: Got "{Array Of Const/Constant Open} Array of <enumeration type>", expected "TENUMERABLE<ParseKeyValue.TPair<System.UnicodeString,System.UnicodeS
+s2-00255	delphi-stage2	accepted				accepted/s2-00255	
+s2-00254	delphi-stage2	accepted				accepted/s2-00254	
+s2-00254-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00254-a0	main.pas(9,27) Error: Type identifier expected
+s2-00256	delphi-stage2	accepted				accepted/s2-00256	
+s2-00256-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00256-a0	main.pas(19,16) Error: Identifier not found "TComparer"
+s2-00257	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00257	main.pas(41,3) Fatal: Syntax error, "ON" expected but "FINALLY" found
+s2-00258	delphi-stage2	accepted				accepted/s2-00258	
+s2-00260	delphi-stage2	accepted				accepted/s2-00260	
+s2-00261	delphi-stage2	accepted				accepted/s2-00261	
+s2-00263	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00263	main.pas(48,13) Error: Duplicate identifier "CurrentItem"
+s2-00264	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00264	main.pas(20,24) Error: Type mismatch
+s2-00267	delphi-stage2	accepted				accepted/s2-00267	
+s2-00269	delphi-stage2	accepted				accepted/s2-00269	
+s2-00268	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00268	main.pas(31,18) Error: Wrong number of parameters specified for call to "ProcessString"
+s2-00272	delphi-stage2	accepted				accepted/s2-00272	
+s2-00272-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00272-a0	main.pas(6,13) Fatal: Can't find unit System.Linq used by CalculatorDemo
+s2-00274	delphi-stage2	accepted				accepted/s2-00274	
+s2-00273	delphi-stage2	accepted				accepted/s2-00273	
+s2-00275	delphi-stage2	accepted				accepted/s2-00275	
+s2-00277	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00277	main.pas(33,30) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+s2-00278	delphi-stage2	accepted				accepted/s2-00278	
+s2-00279	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00279	main.pas(25,15) Error: Identifier idents no member "Free"
+s2-00281	delphi-stage2	accepted				accepted/s2-00281	
+s2-00282	delphi-stage2	accepted				accepted/s2-00282	
+s2-00282-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00282-a0	main.pas(36,16) Error: Identifier not found "GCD"
+s2-00283	delphi-stage2	accepted				accepted/s2-00283	
+s2-00283-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00283-a0	main.pas(23,24) Error: Identifier not found "GetEnumName"
+s2-00284	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00284	main.pas(20,26) Error: Identifier not found "TArray"
+s2-00286	delphi-stage2	accepted				accepted/s2-00286	
+s2-00287	delphi-stage2	accepted				accepted/s2-00287	
+s2-00287-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00287-a0	main.pas(13,28) Error: Identifier not found "T"
+s2-00288	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00288	main.pas(10,33) Error: Illegal type declaration of set elements
+s2-00290	delphi-stage2	accepted				accepted/s2-00290	
+s2-00290-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00290-a0	main.pas(14,25) Error: Type identifier expected
+s2-00293	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00293	main.pas(21,13) Fatal: Syntax error, ";" expected but "(" found
+s2-00294	delphi-stage2	accepted				accepted/s2-00294	
+s2-00295	delphi-stage2	accepted				accepted/s2-00295	
+s2-00297	delphi-stage2	accepted				accepted/s2-00297	
+s2-00299	delphi-stage2	accepted				accepted/s2-00299	
+s2-00298	delphi-stage2	accepted				accepted/s2-00298	
+s2-00301	delphi-stage2	accepted				accepted/s2-00301	
+s2-00302	delphi-stage2	accepted				accepted/s2-00302	
+s2-00300	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00300	MatrixTools.pas(11,53) Error: Type identifier expected
+s2-00304	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00304	main.pas(11,26) Error: Duplicate identifier "ReverseDigits"
+s2-00306	delphi-stage2	accepted				accepted/s2-00306	
+s2-00307	delphi-stage2	accepted				accepted/s2-00307	
+s2-00307-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00307-a0	main.pas(17,13) Error: Identifier not found "DayToStr"
+s2-00309	delphi-stage2	accepted				accepted/s2-00309	
+s2-00309-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00309-a0	main.pas(22,29) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00308	delphi-stage2	accepted				accepted/s2-00308	
+s2-00308-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00308-a0	main.pas(25,20) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+s2-00310	delphi-stage2	accepted				accepted/s2-00310	
+s2-00311	delphi-stage2	accepted				accepted/s2-00311	
+s2-00311-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00311-a0	main.pas(17,25) Error: Identifier not found "TList"
+s2-00312	delphi-stage2	accepted				accepted/s2-00312	
+s2-00312-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00312-a0	main.pas(35,26) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00313	delphi-stage2	accepted				accepted/s2-00313	
+s2-00314	delphi-stage2	accepted				accepted/s2-00314	
+s2-00316	delphi-stage2	accepted				accepted/s2-00316	
+s2-00315	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00315	main.pas(23,39) Fatal: Syntax error, ";" expected but ":" found
+s2-00323	delphi-stage2	accepted				accepted/s2-00323	
+s2-00325	delphi-stage2	accepted				accepted/s2-00325	
+s2-00325-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00325-a0	main.pas(59,67) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+s2-00324	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00324	main.pas(13,42) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00327	delphi-stage2	accepted				accepted/s2-00327	
+s2-00327-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00327-a0	main.pas(29,11) Error: Duplicate identifier "RESULT"
+s2-00328	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00328	main.pas(46,17) Error: Incompatible types: got "TBox<System.UnicodeString>" expected "TBox<System.LongInt>"
+s2-00329	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00329	main.pas(26,5) Error: Identifier idents no member "Swap"
+s2-00330	delphi-stage2	accepted				accepted/s2-00330	
+s2-00330-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00330-a0	main.pas(16,13) Error: Identifier not found "IComparer"
+s2-00332	delphi-stage2	accepted				accepted/s2-00332	
+s2-00332-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00332-a0	main.pas(14,73) Error: Identifier not found "TComparer"
+s2-00333	delphi-stage2	accepted				accepted/s2-00333	
+s2-00333-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00333-a0	main.pas(21,23) Error: Can't read or write variables of this type
+s2-00335	delphi-stage2	accepted				accepted/s2-00335	
+s2-00334	delphi-stage2	accepted				accepted/s2-00334	
+s2-00334-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00334-a1	main.pas(57,70) Error: Incompatible type for arg no. 2: Got "Double", expected "Array Of Const"
+s2-00337	delphi-stage2	accepted				accepted/s2-00337	
+s2-00336	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00336	main.pas(71,20) Error: Identifier idents no member "Create"
+s2-00338	delphi-stage2	accepted				accepted/s2-00338	
+s2-00339	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00339	main.pas(21,8) Error: Incompatible type for arg no. 1: Got "anonymous procedure(var Double);", expected "TPROC<System.Double>"
+s2-00343	delphi-stage2	accepted				accepted/s2-00343	
+s2-00343-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00343-a0	main.pas(22,19) Fatal: Syntax error, ":=" expected but "=" found
+s2-00344	delphi-stage2	accepted				accepted/s2-00344	
+s2-00346	delphi-stage2	accepted				accepted/s2-00346	
+s2-00345	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00345	main.pas(45,17) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+s2-00348	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00348	main.pas(12,26) Error: Identifier not found "E"
+s2-00350	delphi-stage2	accepted				accepted/s2-00350	
+s2-00349	delphi-stage2	accepted				accepted/s2-00349	
+s2-00349-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00349-a0	main.pas(32,29) Error: Identifier idents no member "Create"
+s2-00351	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00351	main.pas(17,35) Error: Identifier not found "TProc"
+s2-00352	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00352	main.pas(10,5) Error: Class type expected, but got "UnicodeString"
+s2-00354	delphi-stage2	accepted				accepted/s2-00354	
+s2-00354-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00354-a0	main.pas(14,3) Fatal: Syntax error, "BEGIN" expected but "FILE" found
+s2-00355	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00355	main.pas(55,3) Error: Wrong number of parameters specified for call to "Randomize"
+s2-00358	delphi-stage2	accepted				accepted/s2-00358	
+s2-00359	delphi-stage2	accepted				accepted/s2-00359	
+s2-00360	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00360	main.pas(10,13) Error: Identifier not found "TComparer"
+s2-00362	delphi-stage2	accepted				accepted/s2-00362	
+s2-00362-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00362-a0	main.pas(21,14) Error: There is no method in an ancestor class to be overridden: "Add(const Matrix):Matrix;"
+s2-00363	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00363	main.pas(19,14) Error: Forward declaration not solved "Add(Double;Double):System.Double;"
+s2-00364	delphi-stage2	accepted				accepted/s2-00364	
+s2-00364-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00364-a0	main.pas(17,29) Error: Identifier not found "TSplitOptions"
+s2-00365	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00365	main.pas(59,4) Fatal: Syntax error, ";" expected but "." found
+s2-00367	delphi-stage2	accepted				accepted/s2-00367	
+s2-00369	delphi-stage2	accepted				accepted/s2-00369	
+s2-00370	delphi-stage2	accepted				accepted/s2-00370	
+s2-00372	delphi-stage2	accepted				accepted/s2-00372	
+s2-00371	delphi-stage2	accepted				accepted/s2-00371	
+s2-00371-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00371-a0	main.pas(13,29) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00373	delphi-stage2	accepted				accepted/s2-00373	
+s2-00373-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00373-a0	main.pas(55,47) Error: Incompatible type for arg no. 3: Got "Single", expected "LongInt"
+s2-00375	delphi-stage2	accepted				accepted/s2-00375	
+s2-00376	delphi-stage2	accepted				accepted/s2-00376	
+s2-00376-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00376-a0	main.pas(56,55) Error: Operator is not overloaded: "Int64" and "WideChar"
+s2-00379	delphi-stage2	accepted				accepted/s2-00379	
+s2-00381	delphi-stage2	accepted				accepted/s2-00381	
+s2-00381-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00381-a0	main.pas(41,9) Error: Duplicate identifier "Parser"
+s2-00380	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00380	MathUtils.pas(19,7) Error: Identifier not found "each"
+s2-00382	delphi-stage2	accepted				accepted/s2-00382	
+s2-00384	delphi-stage2	accepted				accepted/s2-00384	
+s2-00384-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00384-a0	main.pas(16,36) Error: Type identifier expected
+s2-00385	delphi-stage2	accepted				accepted/s2-00385	
+s2-00386	delphi-stage2	accepted				accepted/s2-00386	
+s2-00387	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00387	main.pas(56,24) Error: Division by zero
+s2-00389	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00389	main.pas(26,9) Error: type identifier not allowed here
+s2-00390	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00390	main.pas(42,16) Error: Identifier not found "TComparer"
+s2-00391	delphi-stage2	accepted				accepted/s2-00391	
+s2-00392	delphi-stage2	accepted				accepted/s2-00392	
+s2-00392-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00392-a0	main.pas(11,59) Error: Identifier not found "TProc"
+s2-00393	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00393	main.pas(18,52) Error: Operator is not overloaded: "AnsiChar" or "WideChar"
+s2-00395	delphi-stage2	accepted				accepted/s2-00395	
+s2-00397	delphi-stage2	accepted				accepted/s2-00397	
+s2-00396	delphi-stage2	accepted				accepted/s2-00396	
+s2-00396-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00396-a0	main.pas(12,43) Error: Identifier not found "TSet"
+s2-00398	delphi-stage2	accepted				accepted/s2-00398	
+s2-00399	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00399	TokenizerUnit.pas(54,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
+s2-00401	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00401	main.pas(22,18) Error: Identifier not found "Sqrt"
+s2-00405	delphi-stage2	accepted				accepted/s2-00405	
+s2-00404	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00404	main.pas(15,45) Error: Identifier not found "TIntProc"
+s2-00406	delphi-stage2	accepted				accepted/s2-00406	
+s2-00406-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00406-a0	main.pas(79,45) Error: Identifier idents no member "ToString"
+s2-00407	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00407	main.pas(12,40) Error: Identifier not found "TKeyToStr"
+s2-00409	delphi-stage2	accepted				accepted/s2-00409	
+s2-00408	delphi-stage2	accepted				accepted/s2-00408	
+s2-00408-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00408-a0	main.pas(13,65) Error: Identifier not found "TSet"
+s2-00411	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00411	main.pas(26,19) Fatal: Syntax error, ";" expected but "(" found
+s2-00413	delphi-stage2	accepted				accepted/s2-00413	
+s2-00413-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00413-a0	main.pas(14,20) Error: Class methods must be static in records
+s2-00414	delphi-stage2	accepted				accepted/s2-00414	
+s2-00417	delphi-stage2	accepted				accepted/s2-00417	
+s2-00419	delphi-stage2	accepted				accepted/s2-00419	
+s2-00421	delphi-stage2	accepted				accepted/s2-00421	
+s2-00420	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00420	ReportGenerator.pas(29,57) Fatal: Internal error 2015052501
+s2-00422	delphi-stage2	accepted				accepted/s2-00422	
+s2-00423	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00423	main.pas(29,28) Error: Expression type must be class or record type, got Array[0..1] Of Array[0..1] Of Double
+s2-00424	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00424	main.pas(14,35) Error: Type identifier expected
+s2-00426	delphi-stage2	accepted				accepted/s2-00426	
+s2-00425	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00425	main.pas(26,35) Error: Illegal qualifier
+s2-00427	delphi-stage2	accepted				accepted/s2-00427	
+s2-00427-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00427-a0	main.pas(15,4) Error: Duplicate identifier "S"
+s2-00428	delphi-stage2	accepted				accepted/s2-00428	
+s2-00430	delphi-stage2	accepted				accepted/s2-00430	
+s2-00430-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00430-a0	main.pas(14,21) Error: Identifier not found "IntToBin"
+s2-00431	delphi-stage2	accepted				accepted/s2-00431	
+s2-00433	delphi-stage2	accepted				accepted/s2-00433	
+s2-00433-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00433-a0	main.pas(22,40) Error: Illegal qualifier
+s2-00432	delphi-stage2	accepted				accepted/s2-00432	
+s2-00436	delphi-stage2	accepted				accepted/s2-00436	
+s2-00435	delphi-stage2	accepted				accepted/s2-00435	
+s2-00435-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00435-a0	main.pas(47,17) Error: Identifier idents no member "Free"
+s2-00437	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00437	main.pas(15,44) Error: Wrong number of parameters specified for call to "DaysBetween"
+s2-00438	delphi-stage2	accepted				accepted/s2-00438	
+s2-00439	delphi-stage2	accepted				accepted/s2-00439	
+s2-00441	delphi-stage2	accepted				accepted/s2-00441	
+s2-00440	delphi-stage2	accepted				accepted/s2-00440	
+s2-00443	delphi-stage2	accepted				accepted/s2-00443	
+s2-00444	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00444	main.pas(9,31) Error: Illegal type declaration of set elements
+s2-00445	delphi-stage2	accepted				accepted/s2-00445	
+s2-00446	delphi-stage2	accepted				accepted/s2-00446	
+s2-00446-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00446-a0	main.pas(22,15) Error: There is no method in an ancestor class to be overridden: "Print;"
+s2-00447	delphi-stage2	accepted				accepted/s2-00447	
+s2-00447-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00447-a0	main.pas(31,34) Error: Interface type IParser has no valid GUID
+s2-00450	delphi-stage2	accepted				accepted/s2-00450	
+s2-00450-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00450-a1	main.pas(23,20) Error: Operator is not overloaded: "^untyped" or "Int64"
+s2-00452	delphi-stage2	accepted				accepted/s2-00452	
+s2-00452-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00452-a0	main.pas(11,36) Error: Identifier not found "TProc"
+s2-00455	delphi-stage2	accepted				accepted/s2-00455	
+s2-00456	delphi-stage2	accepted				accepted/s2-00456	
+s2-00457	delphi-stage2	accepted				accepted/s2-00457	
+s2-00459	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00459	main.pas(11,15) Error: Forward declaration not solved "RaiseException;"
+s2-00460	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00460	main.pas(9,16) Error: Generics without specialization cannot be used as a type for a variable
+s2-00462	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00462	main.pas(26,13) Error: Identifier not found "IComparer"
+s2-00463	delphi-stage2	accepted				accepted/s2-00463	
+s2-00465	delphi-stage2	accepted				accepted/s2-00465	
+s2-00465-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00465-a0	main.pas(53,31) Error: Identifier not found "GetEnumName"
+s2-00466	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00466	main.pas(33,35) Error: Incompatible type for arg no. 2: Got "Double", expected "TFormatSettings"
+s2-00467	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00467	main.pas(46,61) Error: Incompatible type for arg no. 2: Got "Double", expected "TCONVERTER<System.LongInt>"
+s2-00469	delphi-stage2	accepted				accepted/s2-00469	
+s2-00468	delphi-stage2	accepted				accepted/s2-00468	
+s2-00468-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00468-a0	main.pas(11,11) Error: Procedure or Function expected
+s2-00471	delphi-stage2	accepted				accepted/s2-00471	
+s2-00471-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00471-a0	main.pas(42,44) Error: Identifier not found "Math"
+s2-00472	delphi-stage2	accepted				accepted/s2-00472	
+s2-00472-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00472-a0	main.pas(77,32) Error: Identifier idents no member "Create"
+s2-00473	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00473	main.pas(20,35) Error: Wrong number of parameters specified for call to "Round"
+s2-00475	delphi-stage2	accepted				accepted/s2-00475	
+s2-00475-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00475-a0	main.pas(14,59) Error: Identifier not found "TLIST"
+s2-00474	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00474	main.pas(53,29) Error: Illegal assignment to for-loop variable "Row"
+s2-00476	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00476	main.pas(18,40) Error: Identifier not found "TProc"
+s2-00478	delphi-stage2	accepted				accepted/s2-00478	
+s2-00481	delphi-stage2	accepted				accepted/s2-00481	
+s2-00483	delphi-stage2	accepted				accepted/s2-00483	
+s2-00483-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00483-a0	main.pas(10,33) Error: Identifier not found "TPoint"
+s2-00482	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00482	main.pas(19,15) Error: There is no method in an ancestor class to be overridden: "Add(LongInt);"
+s2-00484	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00484	main.pas(27,19) Fatal: Syntax error, "." expected but "(" found
+s2-00487	delphi-stage2	accepted				accepted/s2-00487	
+s2-00486	delphi-stage2	accepted				accepted/s2-00486	
+s2-00489	delphi-stage2	accepted				accepted/s2-00489	
+s2-00490	delphi-stage2	accepted				accepted/s2-00490	
+s2-00488	delphi-stage2	accepted				accepted/s2-00488	
+s2-00488-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00488-a0	main.pas(18,62) Error: Identifier not found "I"
+s2-00491	delphi-stage2	accepted				accepted/s2-00491	
+s2-00492	delphi-stage2	accepted				accepted/s2-00492	
+s2-00493	delphi-stage2	accepted				accepted/s2-00493	
+s2-00494	delphi-stage2	accepted				accepted/s2-00494	
+s2-00495	delphi-stage2	accepted				accepted/s2-00495	
+s2-00495-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00495-a0	main.pas(58,7) Error: Identifier not found "Result"
+s2-00497	delphi-stage2	accepted				accepted/s2-00497	
+s2-00499	delphi-stage2	accepted				accepted/s2-00499	
+s2-00498	delphi-stage2	accepted				accepted/s2-00498	
+s2-00500	delphi-stage2	accepted				accepted/s2-00500	
+s2-00502	delphi-stage2	accepted				accepted/s2-00502	
+s2-00503	delphi-stage2	accepted				accepted/s2-00503	
+s2-00501	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00501	main.pas(35,37) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+s2-00504	delphi-stage2	accepted				accepted/s2-00504	
+s2-00506	delphi-stage2	accepted				accepted/s2-00506	
+s2-00505	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00505	main.pas(27,23) Error: Identifier not found "TList"
+s2-00507	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00507	main.pas(68,52) Error: Incompatible type for arg no. 1: Got "TCountry", expected "ICountry"
+s2-00508	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00508	main.pas(5,19) Error: Duplicate identifier "SYSTEM"
+s2-00509	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00509	main.pas(71,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
+s2-00510	delphi-stage2	accepted				accepted/s2-00510	
+s2-00512	delphi-stage2	accepted				accepted/s2-00512	
+s2-00514	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00514	main.pas(21,17) Error: Forward declaration not solved "constructor Create;"
+s2-00515	delphi-stage2	accepted				accepted/s2-00515	
+s2-00515-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00515-a0	main.pas(43,70) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+s2-00517	delphi-stage2	accepted				accepted/s2-00517	
+s2-00522	delphi-stage2	accepted				accepted/s2-00522	
+s2-00523	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00523	main.pas(31,28) Error: Illegal type conversion: "TNumbers" to "LongWord"
+s2-00524	delphi-stage2	accepted				accepted/s2-00524	
+s2-00524-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00524-a0	main.pas(11,89) Error: Identifier not found "TFunc"
+s2-00526	delphi-stage2	accepted				accepted/s2-00526	
+s2-00527	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00527	generics.defaults.pas(35,26) Fatal: Internal error 2024041201
+s2-00528	delphi-stage2	accepted				accepted/s2-00528	
+s2-00528-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00528-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+s2-00530	delphi-stage2	accepted				accepted/s2-00530	
+s2-00529	delphi-stage2	accepted				accepted/s2-00529	
+s2-00529-a0	delphi-stage2	first	Q	Q	yes	hold/Q-unsure/s2-00529-a0	main.pas(26,23) Error: Identifier not found "TList"
+s2-00531	delphi-stage2	accepted				accepted/s2-00531	
+s2-00531-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00531-a0	main.pas(10,48) Error: Identifier not found "TFunction"
+s2-00533	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00533	main.pas(20,8) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00534	delphi-stage2	accepted				accepted/s2-00534	
+s2-00535	delphi-stage2	accepted				accepted/s2-00535	
+s2-00536	delphi-stage2	accepted				accepted/s2-00536	
+s2-00538	delphi-stage2	accepted				accepted/s2-00538	
+s2-00542	delphi-stage2	accepted				accepted/s2-00542	
+s2-00541	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00541	main.pas(19,24) Error: Incompatible types: got "ICOMPARER<System.UnicodeString>" expected "TComparer<System.UnicodeString>"
+s2-00543	delphi-stage2	accepted				accepted/s2-00543	
+s2-00543-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00543-a0	main.pas(9,68) Error: Identifier not found "TFunc"
+s2-00545	delphi-stage2	accepted				accepted/s2-00545	
+s2-00545-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00545-a0	main.pas(13,11) Error: Procedure or Function expected
+s2-00548	delphi-stage2	accepted				accepted/s2-00548	
+s2-00549	delphi-stage2	accepted				accepted/s2-00549	
+s2-00549-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00549-a0	main.pas(20,14) Error: There is no method in an ancestor class to be overridden: "ToString:System.UnicodeString;"
+s2-00551	delphi-stage2	accepted				accepted/s2-00551	
+s2-00552	delphi-stage2	accepted				accepted/s2-00552	
+cs-00101	devstral-self	accepted				accepted/cs-00101	
+cs-00101-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00101-a0	main.pas(15,17) Error: Parameterless constructors are not allowed in records or record/type helpers
+cs-00102	devstral-self	accepted				accepted/cs-00102	
+cs-00102-a0	devstral-self	first	A	A-uses		hold/A-grammar/cs-00102-a0	main.pas(14,11) Error: Identifier not found "TList"
+cs-00104	devstral-self	accepted				accepted/cs-00104	
+cs-00104-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00104-a0	main.pas(35,30) Error: Identifier not found "func"
+cs-00105	devstral-self	accepted				accepted/cs-00105	
+cs-00106	devstral-self	accepted				accepted/cs-00106	
+cs-00106-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00106-a0	main.pas(24,21) Error: Identifier idents no member "Sum"
+cs-00107	devstral-self	final	D	D	yes	hold/D-fpc-unsupported/cs-00107	main.pas(33,22) Error: Identifier not found "TList"
+cs-00109	devstral-self	accepted				accepted/cs-00109	
+cs-00111	devstral-self	final	A	A-rule		hold/A-grammar/cs-00111	main.pas(15,14) Error: Forward declaration not solved "CalculateAverage(const TARRAY$1$crc6A3BDA9A_crc39B5D60D):System.Double;"
+cs-00112	devstral-self	final	A	A-rule		hold/A-grammar/cs-00112	main.pas(26,21) Fatal: Syntax error, ";" expected but "(" found
+cs-00114	devstral-self	accepted				accepted/cs-00114	
+cs-00116	devstral-self	accepted				accepted/cs-00116	
+cs-00117	devstral-self	accepted				accepted/cs-00117	
+cs-00122	devstral-self	accepted				accepted/cs-00122	
+cs-00122-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00122-a0	main.pas(47,13) Error: Identifier not found "Math"
+cs-00123	devstral-self	accepted				accepted/cs-00123	
+cs-00123-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00123-a0	main.pas(59,15) Error: Only class methods, class properties and class variables can be referred with class references
+cs-00124	devstral-self	final	A	A-rule		hold/A-grammar/cs-00124	main.pas(24,31) Error: Incompatible type for arg no. 2: Got "TDateTime", expected "UnicodeString"
+cs-00125	devstral-self	accepted				accepted/cs-00125	
+cs-00125-a0	devstral-self	first	Q	Q	yes	hold/Q-unsure/cs-00125-a0	main.pas(11,55) Error: Identifier not found "TFunc"
+cs-00126	devstral-self	accepted				accepted/cs-00126	
+cs-00126-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00126-a0	main.pas(18,21) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+cs-00127	devstral-self	accepted				accepted/cs-00127	
+cs-00128	devstral-self	accepted				accepted/cs-00128	
+cs-00128-a0	devstral-self	first	A	A-rule	yes	hold/A-grammar/cs-00128-a0	main.pas(16,46) Error: Identifier not found "TProc"
+cs-00129	devstral-self	accepted				accepted/cs-00129	
+cs-00129-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00129-a0	main.pas(57,33) Error: Illegal qualifier
+cs-00133	devstral-self	accepted				accepted/cs-00133	
+cs-00133-a0	devstral-self	first	A	A-syntax		hold/A-grammar/cs-00133-a0	main.pas(73,3) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cs-00132	devstral-self	accepted				accepted/cs-00132	
+cs-00132-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00132-a0	main.pas(9,20) Error: Class methods must be static in records
+cs-00134	devstral-self	accepted				accepted/cs-00134	
+cs-00134-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00134-a0	main.pas(31,12) Error: Duplicate identifier "Converter"
+cs-00135	devstral-self	accepted				accepted/cs-00135	
+cs-00135-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00135-a0	main.pas(99,26) Error: Overloaded functions have the same parameter list
+cs-00137	devstral-self	accepted				accepted/cs-00137	
+cs-00138	devstral-self	final	A	A-rule		hold/A-grammar/cs-00138	main.pas(14,14) Error: Forward declaration not solved "Compare(const TPoint;const TPoint):System.LongInt;"
+cs-00140	devstral-self	accepted				accepted/cs-00140	
+cf-00102	devstral-fixed	accepted				accepted/cf-00102	
+cf-00101	devstral-fixed	accepted				accepted/cf-00101	
+cf-00101-a0	devstral-fixed	first	C	C		hold/C-mixed-dialect/cf-00101-a0	main.pas(14,11) Error: Procedure or Function expected
+cf-00103	devstral-fixed	accepted				accepted/cf-00103	
+cf-00103-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00103-a0	main.pas(12,31) Error: Type identifier expected
+cf-00104	devstral-fixed	accepted				accepted/cf-00104	
+cf-00104-a0	devstral-fixed	first	Q	Q	yes	hold/Q-unsure/cf-00104-a0	main.pas(11,22) Error: Identifier not found "TProc"
+cf-00106	devstral-fixed	accepted				accepted/cf-00106	
+cf-00105	devstral-fixed	accepted				accepted/cf-00105	
+cf-00105-a0	devstral-fixed	first	B	B-lib		hold/B-no-such-api/cf-00105-a0	main.pas(28,13) Error: Wrong number of parameters specified for call to "IntToStr"
+cf-00107	devstral-fixed	accepted				accepted/cf-00107	
+cf-00107-a0	devstral-fixed	first	A	A-uses		hold/A-grammar/cf-00107-a0	main.pas(17,60) Error: Identifier not found "TComparison"
+cf-00108	devstral-fixed	accepted				accepted/cf-00108	
+cf-00109	devstral-fixed	accepted				accepted/cf-00109	
+cf-00109-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00109-a0	main.pas(16,34) Error: Unknown class field or method identifier "GetCount"
+cf-00111	devstral-fixed	accepted				accepted/cf-00111	
+cf-00111-a0	devstral-fixed	first	A	A-rule	yes	hold/A-grammar/cf-00111-a0	main.pas(9,68) Error: Identifier not found "TFunc"
+cf-00112	devstral-fixed	accepted				accepted/cf-00112	
+cf-00114	devstral-fixed	accepted				accepted/cf-00114	
+cf-00114-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00114-a0	main.pas(33,44) Fatal: Syntax error, ")" expected but "," found
+cf-00113	devstral-fixed	accepted				accepted/cf-00113	
+cf-00116	devstral-fixed	accepted				accepted/cf-00116	
+cf-00116-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00116-a0	main.pas(66,55) Fatal: Syntax error, ":" expected but ")" found
+cf-00115	devstral-fixed	final	D	D	yes	hold/D-fpc-unsupported/cf-00115	main.pas(65,36) Error: Error in type definition
+cf-00117	devstral-fixed	accepted				accepted/cf-00117	
+cf-00118	devstral-fixed	accepted				accepted/cf-00118	
+cf-00121	devstral-fixed	accepted				accepted/cf-00121	
+cf-00122	devstral-fixed	accepted				accepted/cf-00122	
+cf-00124	devstral-fixed	accepted				accepted/cf-00124	
+cf-00124-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00124-a0	main.pas(24,36) Error: Call by var for arg no. 2 has to match exactly: Got "Word" expected "LongInt"
+cf-00125	devstral-fixed	accepted				accepted/cf-00125	
+cf-00125-a0	devstral-fixed	first	D	D	yes	hold/D-fpc-unsupported/cf-00125-a0	main.pas(13,76) Error: Identifier not found "TFunc"
+cf-00127	devstral-fixed	accepted				accepted/cf-00127	
+cf-00126	devstral-fixed	accepted				accepted/cf-00126	
+cf-00126-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00126-a0	main.pas(30,28) Error: Operator is not overloaded: "Int64" and "WideChar"
+cf-00128	devstral-fixed	accepted				accepted/cf-00128	
+cf-00128-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00128-a0	main.pas(20,38) Error: Identifier not found "TProc"
+cf-00129	devstral-fixed	final	A	A-uses	yes	hold/A-grammar/cf-00129	main.pas(56,62) Fatal: Internal error 2015052501
+cf-00130	devstral-fixed	accepted				accepted/cf-00130	
+cf-00130-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00130-a0	main.pas(28,29) Error: Operator is not overloaded: "Double" or "Double"
+cf-00131	devstral-fixed	accepted				accepted/cf-00131	
+cf-00131-a0	devstral-fixed	first	B	B-own		hold/B-no-such-api/cf-00131-a0	main.pas(39,50) Error: Identifier idents no member "Create"
+cf-00133	devstral-fixed	accepted				accepted/cf-00133	
+cf-00133-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cf-00134	devstral-fixed	accepted				accepted/cf-00134	
+cf-00134-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00134-a0	main.pas(33,13) Error: Incompatible types: got "{Open} Array Of Double" expected "TArray$1$crc6A3BDA9A_crc39B5D60D"
+cf-00137	devstral-fixed	accepted				accepted/cf-00137	
+cf-00136	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00136	main.pas(19,24) Error: constructors, destructors and class operators must be methods
+cf-00138	devstral-fixed	accepted				accepted/cf-00138	
+cf-00140	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00140	main.pas(24,32) Error: Incompatible types: got "Boolean" expected "Int64"
+cx-00101	devstral-fixed-ex	accepted				accepted/cx-00101	
+cx-00102	devstral-fixed-ex	accepted				accepted/cx-00102	
+cx-00102-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00102-a0	main.pas(26,27) Error: Identifier idents no member "Create"
+cx-00104	devstral-fixed-ex	accepted				accepted/cx-00104	
+cx-00104-a0	devstral-fixed-ex	first	A	A-uses		hold/A-grammar/cx-00104-a0	main.pas(13,13) Error: Identifier not found "TList"
+cx-00105	devstral-fixed-ex	accepted				accepted/cx-00105	
+cx-00105-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00105-a0	main.pas(28,13) Error: Identifier not found "IntToBin"
+cx-00106	devstral-fixed-ex	accepted				accepted/cx-00106	
+cx-00107	devstral-fixed-ex	accepted				accepted/cx-00107	
+cx-00107-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00107-a0	main.pas(58,21) Error: Identifier not found "Name"
+cx-00108	devstral-fixed-ex	accepted				accepted/cx-00108	
+cx-00109	devstral-fixed-ex	accepted				accepted/cx-00109	
+cx-00109-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00109-a0	main.pas(15,34) Error: Unknown class field or method identifier "GetCount"
+cx-00111	devstral-fixed-ex	accepted				accepted/cx-00111	
+cx-00111-a0	devstral-fixed-ex	first	A	A-rule	yes	hold/A-grammar/cx-00111-a0	main.pas(10,38) Error: Identifier not found "TProc"
+cx-00110	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00110	main.pas(34,3) Error: Wrong number of parameters specified for call to "IncMonth"
+cx-00113	devstral-fixed-ex	accepted				accepted/cx-00113	
+cx-00113-a0	devstral-fixed-ex	first	B	B-lib		hold/B-no-such-api/cx-00113-a0	main.pas(40,74) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+cx-00112	devstral-fixed-ex	final	A	A-syntax		hold/A-grammar/cx-00112	main.pas(18,33) Error: Type identifier expected
+cx-00114	devstral-fixed-ex	accepted				accepted/cx-00114	
+cx-00114-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00114-a0	main.pas(33,55) Fatal: Syntax error, "identifier" expected but "ordinal const" found
+cx-00115	devstral-fixed-ex	final	D	D	yes	hold/D-fpc-unsupported/cx-00115	main.pas(66,33) Error: Error in type definition
+cx-00116	devstral-fixed-ex	accepted				accepted/cx-00116	
+cx-00118	devstral-fixed-ex	accepted				accepted/cx-00118	
+cx-00117	devstral-fixed-ex	accepted				accepted/cx-00117	
+cx-00119	devstral-fixed-ex	final	B	B-own		hold/B-no-such-api/cx-00119	main.pas(16,23) Error: Identifier idents no member "Create"
+cx-00120	devstral-fixed-ex	accepted				accepted/cx-00120	
+cx-00121	devstral-fixed-ex	accepted				accepted/cx-00121	
+cx-00121-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00121-a0	main.pas(56,27) Error: Incompatible types: got "Boolean" expected "Int64"
+cx-00124	devstral-fixed-ex	accepted				accepted/cx-00124	
+cx-00125	devstral-fixed-ex	accepted				accepted/cx-00125	
+cx-00126	devstral-fixed-ex	accepted				accepted/cx-00126	
+cx-00126-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00126-a0	main.pas(46,25) Error: Identifier idents no member "Create"
+cx-00127	devstral-fixed-ex	accepted				accepted/cx-00127	
+cx-00128	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00128	main.pas(19,48) Error: Identifier not found "TProcEdge"
+cx-00129	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00129	main.pas(70,29) Error: Illegal qualifier
+cx-00131	devstral-fixed-ex	accepted				accepted/cx-00131	
+cx-00131-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00131-a0	main.pas(46,13) Error: Identifier idents no member "Create"
+cx-00133	devstral-fixed-ex	accepted				accepted/cx-00133	
+cx-00133-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cx-00135	devstral-fixed-ex	accepted				accepted/cx-00135	
+cx-00134	devstral-fixed-ex	accepted				accepted/cx-00134	
+cx-00134-a1	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00134-a1	main.pas(41,11) Error: Duplicate identifier "I"
+cx-00136	devstral-fixed-ex	accepted				accepted/cx-00136	
+cx-00136-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00136-a0	main.pas(24,30) Error: Incompatible type for arg no. 1: Got "AnsiChar", expected "{Open} Array Of UnicodeString"
+cx-00137	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00137	main.pas(49,38) Error: Incompatible types: got "ShortInt" expected "TPlace"
+cx-00138	devstral-fixed-ex	accepted				accepted/cx-00138	
+cx-00140	devstral-fixed-ex	accepted				accepted/cx-00140	

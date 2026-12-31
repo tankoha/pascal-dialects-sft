@@ -1,0 +1,5 @@
+Item: viSoda, Price: 120 cents
+Item: viChips, Price: 80 cents
+Item: viCandy, Price: 60 cents
+Dispensed: viSoda
+Change: 130 cents

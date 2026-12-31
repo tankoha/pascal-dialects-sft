@@ -1,0 +1,5 @@
+Top element: 30
+Popped element: 30
+Remaining elements:
+20
+10

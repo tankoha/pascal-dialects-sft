@@ -1,0 +1,3 @@
+Rock defeats Scissors
+Paper defeats Rock
+Scissors defeats Paper

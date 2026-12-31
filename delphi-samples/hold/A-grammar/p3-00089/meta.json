@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot3",
+  "stage" : "final attempt",
+  "sublabel" : "A-syntax",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(12,50) Error: Type identifier expected",
+  "outcome" : "compile-error",
+  "topic" : "matrices",
+  "label" : "A",
+  "id" : "p3-00089",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00089",
+  "model" : "devstral-small-2-64k:latest"
+}

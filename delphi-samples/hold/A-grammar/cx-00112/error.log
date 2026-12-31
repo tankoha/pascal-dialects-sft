@@ -1,0 +1,18 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(18,33) Error: Type identifier expected
+main.pas(18,34) Error: Type identifier expected
+main.pas(18,35) Error: Error in type definition
+main.pas(18,35) Error: Definition System. from module system.pp registered with current module main.pas
+main.pas(31,13) Error: Illegal expression
+main.pas(37,15) Error: Illegal expression
+main.pas(44,35) Warning: Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+main.pas(45,20) Error: Illegal qualifier
+main.pas(47,20) Error: Illegal qualifier
+main.pas(52,28) Error: Illegal qualifier
+main.pas(54,19) Error: Illegal qualifier
+main.pas(56,26) Error: Illegal qualifier
+main.pas(56,28) Fatal: Syntax error, ")" expected but "." found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

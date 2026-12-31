@@ -1,0 +1,2 @@
+Uppercase: HELLO WORLD
+Title case: Hello World

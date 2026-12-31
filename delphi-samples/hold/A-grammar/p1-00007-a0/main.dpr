@@ -1,0 +1,23 @@
+program SetIntersection;
+
+{$APPTYPE CONSOLE}
+
+uses
+  System.SysUtils;
+
+type
+  TIntSet = set of 0..MaxInt;
+
+function IntersectSets(A, B: TIntSet): TIntSet;
+begin
+  Result := A * B;
+end;
+
+var
+  Set1, Set2, ResultSet: TIntSet;
+begin
+  Set1 := [1, 2, 3, 4, 5];
+  Set2 := [3, 4, 5, 6, 7];
+  ResultSet := IntersectSets(Set1, Set2);
+  Writeln('Intersection: ', ResultSet);
+end.

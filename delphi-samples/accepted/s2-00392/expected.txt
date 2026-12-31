@@ -1,0 +1,3 @@
+Player 1 wins
+It's a tie
+Player 2 wins

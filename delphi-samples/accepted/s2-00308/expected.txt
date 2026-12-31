@@ -1,0 +1,3 @@
+Name: Alice, Age: 30, Score: 85
+Name: Bob, Age: 25, Score: 92
+Name: Charlie, Age: 35, Score: 78

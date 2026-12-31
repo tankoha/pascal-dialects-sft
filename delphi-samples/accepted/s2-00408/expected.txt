@@ -1,0 +1,4 @@
+Can proceed when light is green? TRUE
+Can proceed when light is red? FALSE
+Can stop when light is yellow? TRUE
+Can stop when light is green? FALSE

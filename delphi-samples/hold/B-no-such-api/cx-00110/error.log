@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(34,3) Error: Wrong number of parameters specified for call to "IncMonth"
+dati.inc(304,10) Error: Found declaration: IncMonth(const TDateTime;LongInt=`1`):System.TDateTime;
+main.pas(72) Fatal: There were 2 errors compiling module, stopping
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

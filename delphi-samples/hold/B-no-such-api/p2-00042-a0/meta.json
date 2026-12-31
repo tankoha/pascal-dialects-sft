@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "B-own",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(25,21) Error: Identifier idents no member \"Create\"",
+  "outcome" : "compile-error",
+  "topic" : "functional",
+  "label" : "B",
+  "id" : "p2-00042-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00042",
+  "model" : "devstral-small-2-64k:latest"
+}

@@ -1,0 +1,3 @@
+AB12 ok
+"AB1" has 3 characters
+"A-34" is wrong at 2

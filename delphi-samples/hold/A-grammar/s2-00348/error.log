@@ -1,0 +1,12 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(12,26) Error: Identifier not found "E"
+main.pas(12,27) Error: Error in type definition
+main.pas(12,27) Error: Illegal type declaration of set elements
+main.pas(12,27) Error: Definition System. from module system.pp registered with current module main.pas
+main.pas(13,3) Error: This type cannot be a generic
+main.pas(21,16) Error: Cannot find an enumerator for the type "TSetHelper$1"
+main.pas(21,18) Fatal: Syntax error, ";" expected but "DO" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

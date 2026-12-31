@@ -1,0 +1,3 @@
+Logged: Start
+Logged: End
+Error: Cannot log to error.log

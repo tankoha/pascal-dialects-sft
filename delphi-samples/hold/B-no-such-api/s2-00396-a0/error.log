@@ -1,0 +1,12 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(12,43) Error: Identifier not found "TSet"
+main.pas(12,53) Error: Identifier not found "TSet"
+main.pas(17,53) Error: Identifier not found "TSet"
+main.pas(17,63) Error: Identifier not found "TSet"
+main.pas(19,14) Error: Identifier not found "TSet"
+main.pas(19,18) Error: Error in type definition
+main.pas(19,18) Fatal: Syntax error, ";" expected but "<" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

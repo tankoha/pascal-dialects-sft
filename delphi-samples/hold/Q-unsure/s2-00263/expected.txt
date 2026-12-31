@@ -1,0 +1,4 @@
+Current inventory:
+3 x Coke
+3 x Pepsi
+7 x Water

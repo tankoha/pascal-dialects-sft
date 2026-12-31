@@ -1,0 +1,6 @@
+Hello
+World
+Delphi
+
+Length 6: 1 lines
+Length 5: 2 lines

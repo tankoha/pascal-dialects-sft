@@ -1,0 +1,8 @@
+Queue before serving:
+Customer: Alice
+Customer: Bob
+Customer: Charlie
+Serving...
+Customer: Alice
+Customer: Bob
+Customer: Charlie

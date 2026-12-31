@@ -1,0 +1,5 @@
+Current state: Idle
+Current state: InsertedMoney
+Dispensing product
+Current state: Dispensing
+Current state: Idle

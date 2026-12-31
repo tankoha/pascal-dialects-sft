@@ -1,0 +1,3 @@
+Balance after deposit: 150.00
+Balance after withdrawal: 120.00
+Overdraft attempted

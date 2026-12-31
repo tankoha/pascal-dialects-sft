@@ -1,0 +1,5 @@
+Union: Red
+Union: Green
+Union: Blue
+Intersection: Green
+Difference: Red

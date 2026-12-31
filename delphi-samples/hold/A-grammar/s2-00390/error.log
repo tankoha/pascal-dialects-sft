@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(42,16) Error: Identifier not found "TComparer"
+main.pas(42,39) Error: Illegal expression
+main.pas(42,40) Fatal: Syntax error, ")" expected but "identifier CONSTRUCT" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

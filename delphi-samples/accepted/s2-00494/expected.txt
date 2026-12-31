@@ -1,0 +1,4 @@
+Balance after transaction: 150
+Balance after transaction: 120
+Balance after transaction: 120
+Final balance: 120

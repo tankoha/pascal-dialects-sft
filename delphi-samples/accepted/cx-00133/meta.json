@@ -1,0 +1,14 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-fixed-ex",
+  "outcome" : "accepted",
+  "never_training" : true,
+  "topic" : "records",
+  "id" : "cx-00133",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 2,
+  "job" : "delphi-00133",
+  "model" : "devstral-small-2-64k:latest"
+}

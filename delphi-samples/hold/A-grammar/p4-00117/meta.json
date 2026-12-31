@@ -1,0 +1,18 @@
+{
+  "task_type" : "convert",
+  "run" : "delphi-pilot4",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(11,17) Error: Forward declaration not solved \"constructor Create(const UnicodeString);\"",
+  "outcome" : "compile-error",
+  "topic" : "containers",
+  "label" : "A",
+  "id" : "p4-00117",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00117",
+  "model" : "devstral-small-2-64k:latest"
+}

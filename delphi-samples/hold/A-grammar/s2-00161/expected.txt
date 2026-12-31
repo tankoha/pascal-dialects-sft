@@ -1,0 +1,3 @@
+Valid pair: 9 days
+Exception: First date must not be later than second date
+Exception: First date must not be later than second date

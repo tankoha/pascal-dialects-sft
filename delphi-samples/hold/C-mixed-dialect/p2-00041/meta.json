@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot2",
+  "stage" : "final attempt",
+  "sublabel" : "C",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(28,25) Error: Incompatible types: got \"TUnicodeStringArray\" expected \"TStringArray\"",
+  "outcome" : "compile-error",
+  "topic" : "text-report",
+  "label" : "C",
+  "id" : "p2-00041",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00041",
+  "model" : "devstral-small-2-64k:latest"
+}

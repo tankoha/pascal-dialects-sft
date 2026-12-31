@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "B-own",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(15,15) Error: Identifier not found \"TProc\"",
+  "outcome" : "compile-error",
+  "topic" : "containers",
+  "note_ja" : "TProc が無い FPC 制限で先に止まるが、インターフェースに無い OnProcess を使っている。",
+  "label" : "B",
+  "id" : "p1-00003-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00003",
+  "model" : "devstral-small-2-64k:latest"
+}

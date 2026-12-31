@@ -1,0 +1,5 @@
+HasMoney
+Dispensing product
+Idle
+Idle
+HasMoney

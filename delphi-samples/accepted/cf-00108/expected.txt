@@ -1,0 +1,4 @@
+8 at 1
+7 at -1
+Sunday at 2
+Weekend days: 2

@@ -1,0 +1,36 @@
+Turn 1: Player
+Heap: 5
+Heap: 3
+Heap: 4
+Enter heap index (0-2) and number of stones to take: 0 2
+Turn 2: Computer
+Heap: 3
+Heap: 3
+Heap: 4
+Computer takes 1 stones from heap 1
+Turn 3: Player
+Heap: 3
+Heap: 2
+Heap: 4
+Enter heap index (0-2) and number of stones to take: 2 1
+Turn 4: Computer
+Heap: 3
+Heap: 2
+Heap: 3
+Computer takes 3 stones from heap 0
+Turn 5: Player
+Heap: 0
+Heap: 2
+Heap: 3
+Enter heap index (0-2) and number of stones to take: 1 1
+Turn 6: Computer
+Heap: 0
+Heap: 1
+Heap: 3
+Computer takes 1 stones from heap 1
+Turn 7: Player
+Heap: 0
+Heap: 0
+Heap: 3
+Enter heap index (0-2) and number of stones to take: 2 3
+Player 7 wins!

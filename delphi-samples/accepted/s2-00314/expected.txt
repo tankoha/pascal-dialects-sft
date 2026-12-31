@@ -1,0 +1,2 @@
+Rectangle area: 24.00
+Circle area: 78.54

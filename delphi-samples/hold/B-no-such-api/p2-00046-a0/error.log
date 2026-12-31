@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(9,43) Error: Identifier not found "IException"
+main.pas(9,43) Error: Class type expected, but got "<erroneous type>"
+main.pas(15,15) Fatal: Syntax error, "identifier" expected but "RAISE" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

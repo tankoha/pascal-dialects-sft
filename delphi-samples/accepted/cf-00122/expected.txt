@@ -1,0 +1,4 @@
+square, area 16
+area 15
+square, area 4
+Total: 35

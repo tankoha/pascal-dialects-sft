@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-pilot4",
+  "outcome" : "accepted",
+  "topic" : "dates",
+  "id" : "p4-00140",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "DateCalculatorUnit" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 2,
+  "job" : "delphi-00140",
+  "model" : "devstral-small-2-64k:latest"
+}

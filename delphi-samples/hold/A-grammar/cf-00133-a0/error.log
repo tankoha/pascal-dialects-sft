@@ -1,0 +1,5 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

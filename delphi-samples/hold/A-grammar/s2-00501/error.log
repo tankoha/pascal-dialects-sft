@@ -1,0 +1,11 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(30,34) Warning: Implicit string type conversion from "AnsiString" to "UnicodeString"
+main.pas(35,37) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+main.pas(37,34) Warning: Implicit string type conversion from "AnsiString" to "UnicodeString"
+main.pas(42,40) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+main.pas(44,34) Warning: Implicit string type conversion from "AnsiString" to "UnicodeString"
+main.pas(54,41) Fatal: Syntax error, "EXCEPT" expected but "identifier S" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

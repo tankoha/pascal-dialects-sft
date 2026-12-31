@@ -1,0 +1,5 @@
+Initial account state: Name: Alice, Balance: 1000.00
+Debited $500.00: Name: Alice, Balance: 500.00
+Debited $600.00: Name: Alice, Balance: -100.00
+Credited $200.00: Name: Alice, Balance: 100.00
+Debit failed

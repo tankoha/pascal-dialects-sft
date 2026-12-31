@@ -1,0 +1,10 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(10,48) Error: Identifier not found "TFunction"
+main.pas(10,48) Error: Identifier not found "TFunction"
+main.pas(20,48) Error: Identifier not found "TFunction"
+main.pas(37,57) Error: Identifier not found "TFunction"
+main.pas(39,15) Fatal: Syntax error, "THEN" expected but "(" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

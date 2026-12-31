@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(20,22) Error: Type mismatch",
+  "outcome" : "compile-error",
+  "topic" : "matrices",
+  "label" : "A",
+  "id" : "s2-00187",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00187",
+  "model" : "devstral-small-2-64k:latest"
+}

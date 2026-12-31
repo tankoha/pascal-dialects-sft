@@ -1,0 +1,1 @@
+Rectangle: Width = 3.00, Height = 4.00

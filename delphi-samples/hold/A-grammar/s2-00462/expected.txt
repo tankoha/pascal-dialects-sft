@@ -1,0 +1,5 @@
+Employees with salary > 50000:
+Bob: 60000
+Charlie: 55000
+Diana: 70000
+Total salary: 185000

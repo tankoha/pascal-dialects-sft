@@ -1,0 +1,2 @@
+Min: 5 at position 3
+Max: 30 at position 4

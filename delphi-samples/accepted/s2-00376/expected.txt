@@ -1,0 +1,3 @@
+Shortest: flow
+Longest: flower
+Prefix: flo

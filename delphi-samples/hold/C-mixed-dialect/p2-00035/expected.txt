@@ -1,0 +1,6 @@
+Value: 1, Valid: True
+Value: 2, Valid: True
+Value: 0, Valid: False
+Value: 3, Valid: True
+Value: 0, Valid: False
+Value: 4, Valid: True

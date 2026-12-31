@@ -1,0 +1,15 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(17,14) Warning: An inherited method is hidden by "ToString:System.UnicodeString;"
+main.pas(44,9) Error: Duplicate identifier "RESULT"
+main.pas(50,14) Error: Wrong number of parameters specified for call to "Add"
+main.pas(41,17) Error: Found declaration: Add(const Matrix;const Matrix):Matrix;
+main.pas(56,9) Error: Duplicate identifier "RESULT"
+main.pas(62,18) Error: Incompatible type for arg no. 1: Got "Matrix", expected "Double"
+main.pas(76,16) Warning: Implicit string type conversion from "AnsiString" to "UnicodeString"
+main.pas(103,16) Error: Wrong number of parameters specified for call to "Add"
+main.pas(41,17) Error: Found declaration: Add(const Matrix;const Matrix):Matrix;
+main.pas(110) Fatal: There were 7 errors compiling module, stopping
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

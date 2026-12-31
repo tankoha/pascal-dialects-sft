@@ -1,0 +1,4 @@
+Account 0 balance after deposit: 150
+Account 0 balance after withdrawal: 120
+Account 1 balance after deposit: 120
+Account 1 balance after withdrawal: 110

@@ -1,0 +1,2 @@
+Valid temperature: 25.50°C
+Error: Temperature below absolute zero: -300.00

@@ -1,0 +1,4 @@
+invalid input
+refused: 80
+Balance: 60
+Bookings: 3

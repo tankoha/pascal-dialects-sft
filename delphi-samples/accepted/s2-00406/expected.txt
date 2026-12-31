@@ -1,0 +1,2 @@
+List after adding:10,20,30
+List after removing:10,30

@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(44,26) Error: Operator is not overloaded: \"^untyped\" or \"Int64\"",
+  "outcome" : "compile-error",
+  "topic" : "algorithms",
+  "label" : "A",
+  "id" : "s2-00162-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00162",
+  "model" : "devstral-small-2-64k:latest"
+}

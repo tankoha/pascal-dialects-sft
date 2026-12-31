@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-self",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(15,14) Error: Forward declaration not solved \"CalculateAverage(const TARRAY$1$crc6A3BDA9A_crc39B5D60D):System.Double;\"",
+  "outcome" : "compile-error",
+  "topic" : "floating",
+  "label" : "A",
+  "id" : "cs-00111",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00111",
+  "model" : "devstral-small-2-64k:latest"
+}

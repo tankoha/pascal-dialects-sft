@@ -1,0 +1,4 @@
+take rope
+take tent
+take map
+value 41, room left 0

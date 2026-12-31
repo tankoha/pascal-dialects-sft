@@ -1,0 +1,18 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(11,15) Error: Forward declaration not solved \"RaiseException;\"",
+  "outcome" : "compile-error",
+  "topic" : "errors",
+  "label" : "A",
+  "id" : "s2-00459",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "ExceptionHandler" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00459",
+  "model" : "devstral-small-2-64k:latest"
+}

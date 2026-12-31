@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "devstral-self",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(9,20) Error: Class methods must be static in records",
+  "outcome" : "compile-error",
+  "topic" : "numbers",
+  "label" : "A",
+  "id" : "cs-00132-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00132",
+  "model" : "devstral-small-2-64k:latest"
+}

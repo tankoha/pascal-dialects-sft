@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot4",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(13,20) Error: Forward declaration not solved \"class FindMax$1(TLIST$1$crc563D0791_crc1CEAE787):T;\"",
+  "outcome" : "compile-error",
+  "topic" : "generics",
+  "label" : "A",
+  "id" : "p4-00113",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00113",
+  "model" : "devstral-small-2-64k:latest"
+}

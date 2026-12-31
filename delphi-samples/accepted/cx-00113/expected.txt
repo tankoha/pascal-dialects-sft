@@ -1,0 +1,3 @@
+Integer: 9
+Double: 2.50
+Error: array is empty

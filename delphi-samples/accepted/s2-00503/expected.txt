@@ -1,0 +1,8 @@
+Integer Stack:
+30
+20
+10
+String Stack:
+Delphi
+World
+Hello

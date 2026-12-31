@@ -1,0 +1,3 @@
+Player chose: Rock
+Computer chose: Rock
+It's a tie!

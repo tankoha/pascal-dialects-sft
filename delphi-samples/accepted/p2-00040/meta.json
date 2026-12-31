@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-pilot2",
+  "outcome" : "accepted",
+  "topic" : "functional",
+  "id" : "p2-00040",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "StringTransform" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 3,
+  "job" : "delphi-00040",
+  "model" : "devstral-small-2-64k:latest"
+}

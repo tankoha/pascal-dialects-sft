@@ -1,0 +1,4 @@
+Player 1 removes 9 stones from pile 3
+Player 2 removes 7 stones from pile 2
+Player 1 removes 5 stones from pile 1
+Player 2 wins!

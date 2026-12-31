@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "outcome" : "accepted",
+  "topic" : "simulation",
+  "id" : "s2-00500",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "Simulation" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00500",
+  "model" : "devstral-small-2-64k:latest"
+}

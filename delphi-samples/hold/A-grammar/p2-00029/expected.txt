@@ -1,0 +1,3 @@
+Added: Hello
+Added: World
+Exception: Cannot add nil item

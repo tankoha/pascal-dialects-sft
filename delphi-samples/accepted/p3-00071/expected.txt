@@ -1,0 +1,4 @@
+String: Hello123World
+Length: 13
+Digits: 3
+Uppercase: 2

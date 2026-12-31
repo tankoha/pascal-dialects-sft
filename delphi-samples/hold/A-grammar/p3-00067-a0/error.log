@@ -1,0 +1,11 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(9,12) Error: Identifier not found "TStringDynArray"
+main.pas(9,27) Error: Error in type definition
+main.pas(11,21) Warning: Reducing Widechar set to single-byte AnsiChar set.
+main.pas(15,31) Error: Incompatible type for arg no. 1: Got "Set Of AnsiChar", expected "{Open} Array Of UnicodeString"
+main.pas(17,21) Error: Cannot find an enumerator for the type "<erroneous type>"
+main.pas(17,29) Fatal: Syntax error, ";" expected but "DO" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

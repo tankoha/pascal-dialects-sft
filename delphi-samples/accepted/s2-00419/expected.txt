@@ -1,0 +1,3 @@
+Has winner: True
+Is (0,0) empty? False
+Is (0,1) empty? True

@@ -1,0 +1,13 @@
+{
+  "task_type" : "convert",
+  "run" : "delphi-pilot2",
+  "outcome" : "accepted",
+  "topic" : "parsing",
+  "id" : "p2-00057",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00057",
+  "model" : "devstral-small-2-64k:latest"
+}

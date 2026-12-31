@@ -1,0 +1,10 @@
+number 12
+symbol +
+symbol (
+name x1
+symbol *
+number 3
+symbol )
+symbol -
+number 45
+Tokens: 9

@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot3",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(41,42) Error: Illegal expression",
+  "outcome" : "compile-error",
+  "topic" : "generics",
+  "note_ja" : "入れ子ジェネリクスの FPC 制限で先に止まるが、文字列の引数に数値 5 を渡している。",
+  "label" : "A",
+  "id" : "p3-00087",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00087",
+  "model" : "devstral-small-2-64k:latest"
+}

@@ -1,0 +1,18 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-syntax",
+  "fpc_limit_first" : false,
+  "first_error" : "TokenizerUnit.pas(54,3) Fatal: Syntax error, \"EXCEPT\" expected but \"END\" found",
+  "outcome" : "compile-error",
+  "topic" : "parsing",
+  "label" : "A",
+  "id" : "s2-00399",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "TokenizerUnit" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00399",
+  "model" : "devstral-small-2-64k:latest"
+}

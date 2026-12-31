@@ -1,0 +1,13 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot",
+  "outcome" : "accepted",
+  "topic" : "containers",
+  "id" : "p1-00003",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00003",
+  "model" : "devstral-small-2-64k:latest"
+}

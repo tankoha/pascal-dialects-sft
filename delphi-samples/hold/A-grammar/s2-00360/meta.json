@@ -1,0 +1,19 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-uses",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(10,13) Error: Identifier not found \"TComparer\"",
+  "outcome" : "compile-error",
+  "topic" : "text-report",
+  "label" : "A",
+  "id" : "s2-00360",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "Students" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "global_generic_routine" : true,
+  "job" : "delphi-00360",
+  "model" : "devstral-small-2-64k:latest"
+}

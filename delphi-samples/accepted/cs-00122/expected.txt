@@ -1,0 +1,3 @@
+Distance: 5.00
+Distance: 5.24
+Distance: 5.00

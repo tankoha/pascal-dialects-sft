@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-pilot",
+  "outcome" : "accepted",
+  "topic" : "errors",
+  "id" : "p1-00019",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "NumberParser" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 2,
+  "job" : "delphi-00019",
+  "model" : "devstral-small-2-64k:latest"
+}

@@ -1,0 +1,4 @@
+Popped: 30
+Popped: 20
+Peeked: 10
+Popped: 10

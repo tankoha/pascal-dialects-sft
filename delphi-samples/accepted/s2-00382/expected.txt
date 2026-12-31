@@ -1,0 +1,2 @@
+Log: Starting program
+Log: Caught exception: Something went wrong

@@ -1,0 +1,3 @@
+GCD(12, 18) = 12
+LCM(12, 18) = 18
+Error: invalid input

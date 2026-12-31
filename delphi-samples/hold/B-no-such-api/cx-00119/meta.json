@@ -1,0 +1,19 @@
+{
+  "task_type" : "unit",
+  "run" : "devstral-fixed-ex",
+  "stage" : "final attempt",
+  "sublabel" : "B-own",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(16,23) Error: Identifier idents no member \"Create\"",
+  "outcome" : "compile-error",
+  "never_training" : true,
+  "topic" : "input",
+  "label" : "B",
+  "id" : "cx-00119",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "AccountTypes" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00119",
+  "model" : "devstral-small-2-64k:latest"
+}

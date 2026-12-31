@@ -1,0 +1,3 @@
+Deposited 100.00. New balance: 100.00
+Withdrew 30.00. New balance: 70.00
+Error: Insufficient funds for withdrawal

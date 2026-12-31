@@ -1,0 +1,7 @@
+Available Products:
+ - Soda: $1.50
+ - Chips: $1.25
+ - Candy: $0.75
+
+Purchased Chips for $1.25
+Product Cookie not available

@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "Q",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(25,21) Error: Illegal assignment to for-loop variable \"Number\"",
+  "outcome" : "compile-error",
+  "topic" : "objects",
+  "note_ja" : "for-in のループ変数を var 引数に渡している。Delphi もこれを禁止するか確認できない。",
+  "label" : "Q",
+  "id" : "s2-00152-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00152",
+  "model" : "devstral-small-2-64k:latest"
+}

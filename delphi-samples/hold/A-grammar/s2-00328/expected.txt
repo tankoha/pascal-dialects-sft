@@ -1,0 +1,6 @@
+Before swap:
+IntBox: 10
+StrBox: Hello
+After swap:
+IntBox: 20
+StrBox: World

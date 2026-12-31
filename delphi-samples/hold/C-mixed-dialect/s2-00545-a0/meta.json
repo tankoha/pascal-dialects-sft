@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "C",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(13,11) Error: Procedure or Function expected",
+  "outcome" : "compile-error",
+  "topic" : "functional",
+  "label" : "C",
+  "id" : "s2-00545-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00545",
+  "model" : "devstral-small-2-64k:latest"
+}

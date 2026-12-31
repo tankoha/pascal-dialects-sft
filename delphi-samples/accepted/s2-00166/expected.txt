@@ -1,0 +1,2 @@
+10 + 2 = 12
+Division by zero error

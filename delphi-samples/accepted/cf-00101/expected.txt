@@ -1,0 +1,6 @@
+30
+20
+10
+Error: stack is empty
+last
+Error: stack is empty

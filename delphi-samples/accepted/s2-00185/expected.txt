@@ -1,0 +1,5 @@
+Current state: Yellow
+Current state: Green
+Current state: Yellow
+Current state: Red
+Exception: Cannot transition from Red to Green

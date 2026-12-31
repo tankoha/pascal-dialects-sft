@@ -1,0 +1,3 @@
+Occurrences of "aba": 3
+Occurrences of "o": 2
+Error: Substring cannot be empty

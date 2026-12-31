@@ -1,0 +1,6 @@
+Before swap:
+P1: (1, 2)
+P2: (3, 4)
+After swap:
+P1: (3, 4)
+P2: (1, 2)

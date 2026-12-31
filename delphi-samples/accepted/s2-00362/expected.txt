@@ -1,0 +1,8 @@
+M1 + M2:
+  10  10  10
+  10  10  10
+  10  10  10
+DiagonalMatrix + DiagonalMatrix:
+   5   0   0
+   0   7   0
+   0   0   9

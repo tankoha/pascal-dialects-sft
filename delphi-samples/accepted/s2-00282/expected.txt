@@ -1,0 +1,3 @@
+Error: Invalid input encountered.
+Number: 6 GCD: 6 LCM: 12
+Number: 8 GCD: 4 LCM: 24

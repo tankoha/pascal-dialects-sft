@@ -1,0 +1,2 @@
+ID: 1, Name: Alice, Salary: 50000.00
+ID: 3, Name: Charlie, Salary: 70000.00

@@ -1,0 +1,3 @@
+Digits: 3
+Letters: 10
+All: 13

@@ -1,0 +1,11 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(9,68) Error: Identifier not found "TFunc"
+main.pas(14,68) Error: Identifier not found "TFunc"
+main.pas(19,75) Error: Identifier not found "TFunc"
+main.pas(30,10) Error: Incompatible types: got "Boolean" expected "Int64"
+main.pas(31,18) Error: Operator is not overloaded: "Double" + "<erroneous type>"
+main.pas(31,21) Fatal: Syntax error, ";" expected but "(" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

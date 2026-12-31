@@ -1,0 +1,18 @@
+{
+  "task_type" : "extend",
+  "run" : "delphi-pilot",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(31,36) Error: Class or COM interface type expected, but got \"TUnicodeStringArray\"",
+  "outcome" : "compile-error",
+  "topic" : "text-report",
+  "label" : "A",
+  "id" : "p1-00016",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00016",
+  "model" : "devstral-small-2-64k:latest"
+}

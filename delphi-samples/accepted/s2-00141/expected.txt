@@ -1,0 +1,5 @@
+State: PROCESSING
+State: PROCESSING
+State: PROCESSING
+State: DONE
+Total commands in PROCESSING: 2

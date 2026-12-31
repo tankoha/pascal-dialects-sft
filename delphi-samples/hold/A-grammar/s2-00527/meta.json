@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : true,
+  "first_error" : "generics.defaults.pas(35,26) Fatal: Internal error 2024041201",
+  "outcome" : "compile-error",
+  "topic" : "records",
+  "note_ja" : "FPC の内部エラーで先に止まるが、型 T の値を Integer(A) で変換している。",
+  "label" : "A",
+  "id" : "s2-00527",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00527",
+  "model" : "devstral-small-2-64k:latest"
+}

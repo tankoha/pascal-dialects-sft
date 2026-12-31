@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(22,40) Error: Illegal qualifier
+main.pas(22,26) Error: Cannot find an enumerator for the type "<erroneous type>"
+main.pas(22,48) Fatal: Syntax error, "EXCEPT" expected but "DO" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

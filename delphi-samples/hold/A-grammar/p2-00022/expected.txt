@@ -1,0 +1,7 @@
+State: WaitingForMoney
+State: WaitingForSelection
+State: Dispensing
+State: Idle
+State: WaitingForMoney
+State: Dispensing
+State: Idle

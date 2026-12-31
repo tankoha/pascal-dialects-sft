@@ -1,0 +1,2 @@
+Count of 'e': 3
+Count of 'a': 1

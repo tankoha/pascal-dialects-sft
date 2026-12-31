@@ -1,0 +1,5 @@
+Field 0: Hello
+Field 1: World
+Field 2: Delphi
+
+Error: Line 1: Unbalanced quotes

@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(24,35) Warning: Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+main.pas(24,32) Warning: Implicit string type conversion with potential data loss from "UnicodeString" to "AnsiString"
+main.pas(27,19) Fatal: Syntax error, "." expected but "(" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

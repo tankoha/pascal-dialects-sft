@@ -1,0 +1,3 @@
+Token position: 2
+Token position: 1
+Token position: 0

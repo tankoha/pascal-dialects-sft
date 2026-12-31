@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "B-lib",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(22,18) Error: Identifier not found \"Sqrt\"",
+  "outcome" : "compile-error",
+  "topic" : "geometry",
+  "label" : "B",
+  "id" : "s2-00401",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00401",
+  "model" : "devstral-small-2-64k:latest"
+}

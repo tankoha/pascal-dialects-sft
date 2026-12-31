@@ -1,0 +1,3 @@
+Key: 42, Value: Answer
+Key: 3.14159, Value: Pi
+Key: Name, Value: Alice

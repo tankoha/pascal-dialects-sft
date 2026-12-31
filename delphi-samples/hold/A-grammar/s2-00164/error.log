@@ -1,0 +1,16 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(37,21) Error: Argument cannot be assigned to
+main.pas(37,46) Error: Argument cannot be assigned to
+main.pas(38,25) Error: Argument cannot be assigned to
+main.pas(38,55) Error: Argument cannot be assigned to
+main.pas(42,21) Error: Argument cannot be assigned to
+main.pas(42,46) Error: Argument cannot be assigned to
+main.pas(43,25) Error: Argument cannot be assigned to
+main.pas(43,54) Error: Argument cannot be assigned to
+main.pas(46,21) Error: Identifier not found "TComparer"
+main.pas(46,41) Error: Illegal expression
+main.pas(46,42) Fatal: Syntax error, ")" expected but "identifier CONSTRUCT" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

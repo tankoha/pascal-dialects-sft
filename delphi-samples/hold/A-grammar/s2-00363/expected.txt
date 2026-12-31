@@ -1,0 +1,4 @@
+Enter first number: 10
+Enter operator (+, -, *, /): +
+Enter second number: 5
+Result: 15.00

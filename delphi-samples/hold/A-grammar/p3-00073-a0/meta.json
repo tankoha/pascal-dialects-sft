@@ -1,0 +1,19 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-pilot3",
+  "stage" : "first failed attempt, the job was accepted later",
+  "sublabel" : "A-syntax",
+  "fpc_limit_first" : true,
+  "first_error" : "main.pas(11,73) Error: Identifier not found \"TFunc\"",
+  "outcome" : "compile-error",
+  "topic" : "functional",
+  "note_ja" : "TFunc が無い FPC 制限で先に止まるが、Result := A > B then A else B という文が文法に合わない。",
+  "label" : "A",
+  "id" : "p3-00073-a0",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-00073",
+  "model" : "devstral-small-2-64k:latest"
+}

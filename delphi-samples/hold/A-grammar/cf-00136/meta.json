@@ -1,0 +1,19 @@
+{
+  "task_type" : "extend",
+  "run" : "devstral-fixed",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(19,24) Error: constructors, destructors and class operators must be methods",
+  "outcome" : "compile-error",
+  "never_training" : true,
+  "topic" : "strings",
+  "label" : "A",
+  "id" : "cf-00136",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00136",
+  "model" : "devstral-small-2-64k:latest"
+}

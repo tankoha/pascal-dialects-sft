@@ -1,0 +1,7 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(3,2) Note: APPTYPE is not supported by the target OS
+main.pas(24,13) Error: Illegal type conversion: "Extended" to "Int64"
+main.pas(34) Fatal: There were 1 errors compiling module, stopping
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

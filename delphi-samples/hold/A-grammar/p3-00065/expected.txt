@@ -1,0 +1,7 @@
+Multiplying two integer matrices:
+Result[0, 0] = 19
+Result[0, 1] = 22
+Result[1, 0] = 43
+Result[1, 1] = 50
+Attempting to multiply an integer matrix with a string matrix:
+Exception: Type mismatch in matrix multiplication

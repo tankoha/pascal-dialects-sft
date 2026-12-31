@@ -1,0 +1,4 @@
+Vector3D(0, 0, 1)
+Vector3D(2, 2, 2)
+Vector3D(1, 2, 3)
+Vector3D(3, 3, 3)

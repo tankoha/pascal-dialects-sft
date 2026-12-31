@@ -1,0 +1,2 @@
+Average: 3.456000
+Rounded to 1 decimal places: 3.460000

@@ -1,0 +1,2 @@
+Manager: Alice, Salary: 80000
+Developer: Bob, Salary: 70000

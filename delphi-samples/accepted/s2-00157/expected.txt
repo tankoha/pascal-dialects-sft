@@ -1,0 +1,7 @@
+Insufficient funds for withdrawal: Rent
+Current balance: 120.00
+Transactions:
+100.00 - Initial deposit
+50.00 - Salary
+-30.00 - Groceries
+-200.00 - Rent

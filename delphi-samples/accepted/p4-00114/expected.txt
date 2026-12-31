@@ -1,0 +1,4 @@
+Area: 100
+Area: 100
+Area: 100
+Total area: 300

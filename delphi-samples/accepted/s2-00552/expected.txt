@@ -1,0 +1,4 @@
+System is on.
+System is in standby mode.
+System is off.
+System is on.

@@ -1,0 +1,9 @@
+# LF in the repository, CRLF in every checkout (what Delphi on Windows expects)
+*.dpr       text eol=crlf
+*.pas       text eol=crlf
+expected.txt text eol=crlf
+stdin.txt   text eol=crlf
+*.log       text eol=lf
+*.json      text eol=lf
+*.tsv       text eol=lf
+*.md        text eol=lf

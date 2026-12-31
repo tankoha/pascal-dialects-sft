@@ -1,0 +1,5 @@
+prime
+not prime
+prime
+prime
+prime

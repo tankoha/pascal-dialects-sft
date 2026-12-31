@@ -1,0 +1,18 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "stage" : "final attempt",
+  "sublabel" : "A-rule",
+  "fpc_limit_first" : false,
+  "first_error" : "main.pas(18,52) Error: Operator is not overloaded: \"AnsiChar\" or \"WideChar\"",
+  "outcome" : "compile-error",
+  "topic" : "errors",
+  "label" : "A",
+  "id" : "s2-00393",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-00393",
+  "model" : "devstral-small-2-64k:latest"
+}

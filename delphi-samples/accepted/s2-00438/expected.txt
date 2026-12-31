@@ -1,0 +1,3 @@
+Withdraw $50 from account with $100: True
+Withdraw $50 from account with $200: True
+Withdraw $50 from account with $300: True

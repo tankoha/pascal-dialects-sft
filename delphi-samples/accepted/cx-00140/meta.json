@@ -1,0 +1,14 @@
+{
+  "task_type" : "unit",
+  "run" : "devstral-fixed-ex",
+  "outcome" : "accepted",
+  "never_training" : true,
+  "topic" : "dates",
+  "id" : "cx-00140",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "Calendar" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 3,
+  "job" : "delphi-00140",
+  "model" : "devstral-small-2-64k:latest"
+}

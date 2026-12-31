@@ -1,0 +1,5 @@
+width: number 40
+height: number 25
+title: text Main
+depth: text x
+Sum of numbers: 65

@@ -1,0 +1,3 @@
+Rounded value: 3.14
+Rounded value: 10
+Error: Decimals must be non-negative

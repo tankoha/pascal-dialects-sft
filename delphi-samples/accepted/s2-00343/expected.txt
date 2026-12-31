@@ -1,0 +1,3 @@
+Day: Monday; Importance: Medium
+Day: Wednesday; Importance: Medium
+Day: Friday; Importance: Medium

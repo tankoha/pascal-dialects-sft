@@ -1,0 +1,3 @@
+Name: Bob, Age: 21, Grade: 90
+Name: Charlie, Age: 22, Grade: 88
+Name: Alice, Age: 20, Grade: 85

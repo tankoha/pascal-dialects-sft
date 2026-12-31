@@ -1,0 +1,10 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(10,38) Error: Identifier not found "TProc"
+main.pas(15,38) Error: Identifier not found "TProc"
+main.pas(20,21) Error: Function header doesn't match any method of this class "Integrate(const TPROC$1$crc6A3BDA9A_crcEE7E12DB;Double;Double;LongInt):System.Double;"
+main.pas(15,14) Error: Found declaration: Integrate(const <erroneous type>;Double;Double;LongInt):System.Double;
+main.pas(41,75) Fatal: Syntax error, "BEGIN" expected but ":" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode

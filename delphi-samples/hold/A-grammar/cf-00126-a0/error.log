@@ -1,0 +1,8 @@
+Target OS: Linux for x86-64
+Compiling main.pas
+main.pas(2,2) Note: APPTYPE is not supported by the target OS
+main.pas(30,28) Error: Operator is not overloaded: "Int64" and "WideChar"
+main.pas(33,25) Error: Identifier idents no member "Create"
+main.pas(33,25) Fatal: Syntax error, ")" expected but "identifier CREATE" found
+Fatal: Compilation aborted
+Error: <fpc>/ppcx64 returned an error exitcode
