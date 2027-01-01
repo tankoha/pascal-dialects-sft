@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+1
+1
+Lose

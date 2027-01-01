@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Today: 2027/01/02
+Future date: 2028/01/02
+Days between: 365

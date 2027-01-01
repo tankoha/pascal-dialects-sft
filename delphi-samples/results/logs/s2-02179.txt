@@ -1,0 +1,3 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Meeting on 2024/01/01 (Monday)

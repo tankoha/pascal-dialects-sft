@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+ID: E001, Salary: 50000
+ID: E002, Salary: 60000
+ID: E003, Salary: 70000

@@ -1,0 +1,18 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'RomanNumeralConverter'
+[dcc32 エラー] main.dpr(16): E2004 識別子が再宣言されています: 'RomanNumeralConverter'
+[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 's'
+[dcc32 エラー] main.dpr(63): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(64): E2029 ';' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(65): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(67): E2029 ',' または ')' が必要な場所に 識別子 'Convert' があります
+[dcc32 エラー] main.dpr(67): E2125 except または finally が必要です
+[dcc32 エラー] main.dpr(70): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(11): E2065 forward または external 宣言された ':1.Convert' が見つかりません
+失敗
+経過時間: 00:00:02.1

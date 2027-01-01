@@ -1,0 +1,24 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(10): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です
+[dcc32 エラー] main.dpr(10): E2029 ',' または ':' が必要な場所に '(' があります
+[dcc32 エラー] main.dpr(10): E2029 ',' または ')' が必要な場所に ':' があります
+[dcc32 エラー] main.dpr(10): E2029 ',' または ':' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(11): E2029 型 が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(15): E2357 PROCEDURE，FUNCTION，または CONSTRUCTOR が必要です
+[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'Result'
+[dcc32 エラー] main.dpr(17): E2015 この型には指定した演算子は使えません
+[dcc32 エラー] main.dpr(18): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(21): E2004 識別子が再宣言されています: 'a'
+[dcc32 エラー] main.dpr(21): E2029 '..' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(29): E2010 'Enumeration' と 'System.Integer' には互換性がありません
+[dcc32 エラー] main.dpr(30): E2010 'Enumeration' と 'System.Integer' には互換性がありません
+[dcc32 エラー] main.dpr(31): E2010 'Enumeration' と 'System.Integer' には互換性がありません
+[dcc32 エラー] main.dpr(32): E2010 'Enumeration' と 'System.Integer' には互換性がありません
+[dcc32 エラー] main.dpr(40): E2096 メソッド識別子が必要です
+失敗
+経過時間: 00:00:01.9

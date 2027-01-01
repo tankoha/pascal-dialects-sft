@@ -1,0 +1,18 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'PrimeChecker'
+[dcc32 エラー] main.dpr(16): E2004 識別子が再宣言されています: 'PrimeChecker'
+[dcc32 エラー] main.dpr(20): E2003 未定義の識別子 : 'number'
+[dcc32 エラー] main.dpr(31): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(32): E1030 間違ったコンパイル指令 : 'printPrimes'
+[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(41): E2029 'THEN' が必要な場所に 識別子 'IsPrime' があります
+[dcc32 エラー] main.dpr(50): E2029 文 が必要な場所に ファイルの末尾 があります
+[dcc32 エラー] main.dpr(50): E2125 except または finally が必要です
+[dcc32 エラー] main.dpr(11): E2065 forward または external 宣言された ':1.IsPrime' が見つかりません
+失敗
+経過時間: 00:00:01.6

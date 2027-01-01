@@ -1,0 +1,6 @@
+run: run-error, exit code: 1, output matches expected.txt: False
+--- stdout
+
+--- stderr
+EArgumentOutOfRangeException がモジュール main.exe の 000D0964 で発生しました。
+リストのインデックスが範囲を超えています (52115024).  TList<System.AnsiString> 範囲は 0..0 です.

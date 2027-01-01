@@ -1,0 +1,2 @@
+run: timeout, exit code: , output matches expected.txt: False
+--- stdout

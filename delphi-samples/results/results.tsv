@@ -1,0 +1,913 @@
+id	path	compile	first_error	run	exit_code
+p1-00001	accepted/p1-00001	ok		ok	0
+p3-00079	accepted/p3-00079	ok		ok	0
+s2-00141	accepted/s2-00141	ok		ok	0
+s2-00143	accepted/s2-00143	fail	[dcc32 エラー] main.dpr(19): E2015 この型には指定した演算子は使えません	skipped	
+s2-00145	accepted/s2-00145	ok		ok	0
+s2-00146	accepted/s2-00146	fail	[dcc32 エラー] main.dpr(38): E2004 識別子が再宣言されています: 'weightedAverage'	skipped	
+s2-00150	accepted/s2-00150	ok		ok	0
+s2-00152	accepted/s2-00152	ok		ok	0
+s2-00154	accepted/s2-00154	ok		ok	0
+s2-00153	accepted/s2-00153	ok		ok	0
+s2-00155	accepted/s2-00155	ok		ok	0
+s2-00157	accepted/s2-00157	ok		ok	0
+s2-00156	accepted/s2-00156	ok		ok	0
+s2-00159	accepted/s2-00159	ok		ok	0
+s2-00160	accepted/s2-00160	ok		ok	0
+s2-00162	accepted/s2-00162	ok		ok	0
+s2-00166	accepted/s2-00166	ok		ok	0
+s2-00165	accepted/s2-00165	ok		ok	0
+s2-00169	accepted/s2-00169	ok		ok	0
+s2-00170	accepted/s2-00170	ok		ok	0
+s2-00171	accepted/s2-00171	ok		ok	0
+s2-00173	accepted/s2-00173	ok		ok	0
+s2-00175	accepted/s2-00175	ok		ok	0
+s2-00176	accepted/s2-00176	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'FindMinMax'	skipped	
+s2-00177	accepted/s2-00177	ok		ok	0
+s2-00178	accepted/s2-00178	ok		ok	0
+s2-00180	accepted/s2-00180	ok		ok	0
+s2-00179	accepted/s2-00179	ok		ok	0
+s2-00183	accepted/s2-00183	ok		ok	0
+s2-00184	accepted/s2-00184	ok		ok	0
+s2-00185	accepted/s2-00185	ok		ok	0
+s2-00188	accepted/s2-00188	fail	[dcc32 エラー] main.dpr(52): E2008 互換性の無い型です	skipped	
+s2-00190	accepted/s2-00190	ok		ok	0
+s2-00189	accepted/s2-00189	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'RomanNumeralConverter'	skipped	
+s2-00192	accepted/s2-00192	fail	[dcc32 エラー] main.dpr(24): E2008 互換性の無い型です	skipped	
+s2-00193	accepted/s2-00193	ok		wrong-output	0
+s2-00195	accepted/s2-00195	fail	[dcc32 エラー] main.dpr(21): E2010 'TDateDiff' と 'Procedure' には互換性がありません	skipped	
+s2-00198	accepted/s2-00198	ok		ok	0
+s2-00199	accepted/s2-00199	ok		ok	0
+s2-00200	accepted/s2-00200	ok		ok	0
+s2-00202	accepted/s2-00202	ok		ok	0
+s2-00210	accepted/s2-00210	ok		ok	0
+s2-00211	accepted/s2-00211	ok		timeout	
+s2-00213	accepted/s2-00213	ok		ok	0
+s2-00212	accepted/s2-00212	ok		ok	0
+s2-00214	accepted/s2-00214	ok		ok	0
+s2-00218	accepted/s2-00218	ok		ok	0
+s2-00217	accepted/s2-00217	ok		run-error	1
+s2-00219	accepted/s2-00219	ok		wrong-output	0
+s2-00221	accepted/s2-00221	ok		ok	0
+s2-00222	accepted/s2-00222	ok		ok	0
+s2-00224	accepted/s2-00224	ok		ok	0
+s2-00228	accepted/s2-00228	ok		ok	0
+s2-00229	accepted/s2-00229	ok		ok	0
+s2-00231	accepted/s2-00231	ok		ok	0
+s2-00232	accepted/s2-00232	fail	[dcc32 エラー] main.dpr(8): E2004 識別子が再宣言されています: 'LongestString'	skipped	
+s2-00234	accepted/s2-00234	ok		ok	0
+s2-00235	accepted/s2-00235	ok		ok	0
+s2-00237	accepted/s2-00237	ok		ok	0
+s2-00238	accepted/s2-00238	ok		ok	0
+s2-00243	accepted/s2-00243	ok		ok	0
+s2-00242	accepted/s2-00242	ok		wrong-output	0
+s2-00246	accepted/s2-00246	fail	[dcc32 エラー] main.dpr(33): E2004 識別子が再宣言されています: 'Expense'	skipped	
+s2-00247	accepted/s2-00247	fail	[dcc32 エラー] main.dpr(43): E2004 識別子が再宣言されています: 'i'	skipped	
+s2-00249	accepted/s2-00249	ok		ok	0
+s2-00251	accepted/s2-00251	ok		ok	0
+s2-00253	accepted/s2-00253	ok		wrong-output	0
+s2-00255	accepted/s2-00255	ok		ok	0
+s2-00254	accepted/s2-00254	ok		ok	0
+s2-00256	accepted/s2-00256	ok		ok	0
+s2-00258	accepted/s2-00258	ok		ok	0
+s2-00260	accepted/s2-00260	ok		ok	0
+s2-00261	accepted/s2-00261	ok		ok	0
+s2-00267	accepted/s2-00267	ok		ok	0
+s2-00269	accepted/s2-00269	fail	[dcc32 エラー] main.dpr(39): E2015 この型には指定した演算子は使えません	skipped	
+s2-00272	accepted/s2-00272	ok		ok	0
+s2-00274	accepted/s2-00274	ok		ok	0
+s2-00273	accepted/s2-00273	ok		ok	0
+s2-00275	accepted/s2-00275	ok		ok	0
+s2-00278	accepted/s2-00278	ok		ok	0
+s2-00281	accepted/s2-00281	ok		ok	0
+s2-00282	accepted/s2-00282	ok		ok	0
+s2-00283	accepted/s2-00283	ok		ok	0
+s2-00286	accepted/s2-00286	ok		ok	0
+s2-00287	accepted/s2-00287	ok		ok	0
+s2-00290	accepted/s2-00290	ok		ok	0
+s2-00294	accepted/s2-00294	ok		ok	0
+s2-00295	accepted/s2-00295	ok		ok	0
+s2-00297	accepted/s2-00297	ok		ok	0
+s2-00299	accepted/s2-00299	ok		ok	0
+s2-00298	accepted/s2-00298	ok		ok	0
+s2-00301	accepted/s2-00301	ok		ok	0
+s2-00302	accepted/s2-00302	ok		ok	0
+s2-00306	accepted/s2-00306	ok		ok	0
+s2-00307	accepted/s2-00307	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'meetingDays'	skipped	
+s2-00309	accepted/s2-00309	ok		ok	0
+s2-00308	accepted/s2-00308	ok		ok	0
+s2-00310	accepted/s2-00310	ok		ok	0
+s2-00311	accepted/s2-00311	ok		ok	0
+s2-00312	accepted/s2-00312	ok		ok	0
+s2-00313	accepted/s2-00313	ok		ok	0
+s2-00314	accepted/s2-00314	ok		ok	0
+s2-00316	accepted/s2-00316	fail	[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'Float'	skipped	
+s2-00323	accepted/s2-00323	fail	[dcc32 エラー] main.dpr(19): E2089 正しくない型キャスト	skipped	
+s2-00325	accepted/s2-00325	ok		ok	0
+s2-00327	accepted/s2-00327	ok		ok	0
+s2-00330	accepted/s2-00330	ok		ok	0
+s2-00332	accepted/s2-00332	ok		ok	0
+s2-00333	accepted/s2-00333	ok		ok	0
+s2-00335	accepted/s2-00335	ok		ok	0
+s2-00334	accepted/s2-00334	ok		ok	0
+s2-00337	accepted/s2-00337	ok		ok	0
+s2-00338	accepted/s2-00338	ok		ok	0
+s2-00343	accepted/s2-00343	fail	[dcc32 エラー] main.dpr(17): E2004 識別子が再宣言されています: 'ImportantDays'	skipped	
+s2-00344	accepted/s2-00344	ok		ok	0
+s2-00346	accepted/s2-00346	ok		ok	0
+s2-00350	accepted/s2-00350	ok		ok	0
+s2-00349	accepted/s2-00349	ok		ok	0
+s2-00354	accepted/s2-00354	ok		ok	0
+s2-00358	accepted/s2-00358	ok		ok	0
+s2-00359	accepted/s2-00359	fail	[dcc32 エラー] SorterUnit.pas(24): E2015 この型には指定した演算子は使えません	skipped	
+s2-00362	accepted/s2-00362	ok		timeout	
+s2-00364	accepted/s2-00364	ok		ok	0
+s2-00367	accepted/s2-00367	fail	[dcc32 エラー] main.dpr(8): E2004 識別子が再宣言されています: 'CalculateAverage'	skipped	
+s2-00369	accepted/s2-00369	ok		ok	0
+s2-00370	accepted/s2-00370	ok		ok	0
+s2-00372	accepted/s2-00372	ok		ok	0
+s2-00371	accepted/s2-00371	ok		ok	0
+s2-00373	accepted/s2-00373	ok		ok	0
+s2-00375	accepted/s2-00375	ok		ok	0
+s2-00376	accepted/s2-00376	ok		ok	0
+s2-00379	accepted/s2-00379	ok		ok	0
+s2-00381	accepted/s2-00381	ok		ok	0
+s2-00382	accepted/s2-00382	ok		ok	0
+s2-00384	accepted/s2-00384	ok		ok	0
+s2-00385	accepted/s2-00385	ok		ok	0
+s2-00386	accepted/s2-00386	ok		ok	0
+s2-00391	accepted/s2-00391	ok		wrong-output	0
+s2-00392	accepted/s2-00392	ok		ok	0
+s2-00395	accepted/s2-00395	ok		ok	0
+s2-00397	accepted/s2-00397	ok		ok	0
+s2-00396	accepted/s2-00396	ok		ok	0
+s2-00398	accepted/s2-00398	ok		ok	0
+s2-00405	accepted/s2-00405	ok		ok	0
+s2-00406	accepted/s2-00406	ok		ok	0
+s2-00409	accepted/s2-00409	ok		ok	0
+s2-00408	accepted/s2-00408	fail	[dcc32 エラー] main.dpr(21): E2015 この型には指定した演算子は使えません	skipped	
+s2-00413	accepted/s2-00413	fail	[dcc32 エラー] main.dpr(19): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-00414	accepted/s2-00414	ok		ok	0
+s2-00417	accepted/s2-00417	ok		ok	0
+s2-00419	accepted/s2-00419	ok		ok	0
+s2-00421	accepted/s2-00421	ok		ok	0
+s2-00422	accepted/s2-00422	ok		ok	0
+s2-00426	accepted/s2-00426	ok		ok	0
+s2-00427	accepted/s2-00427	ok		ok	0
+s2-00428	accepted/s2-00428	ok		ok	0
+s2-00430	accepted/s2-00430	ok		ok	0
+s2-00431	accepted/s2-00431	fail	[dcc32 エラー] main.dpr(23): E2010 'Double' と 'T' には互換性がありません	skipped	
+s2-00433	accepted/s2-00433	ok		ok	0
+s2-00432	accepted/s2-00432	fail	[dcc32 エラー] main.dpr(19): E2010 'TShapeType' と 'T' には互換性がありません	skipped	
+s2-00436	accepted/s2-00436	ok		ok	0
+s2-00435	accepted/s2-00435	ok		ok	0
+s2-00438	accepted/s2-00438	ok		ok	0
+s2-00439	accepted/s2-00439	ok		ok	0
+s2-00441	accepted/s2-00441	ok		ok	0
+s2-00440	accepted/s2-00440	ok		ok	0
+s2-00443	accepted/s2-00443	ok		ok	0
+s2-00445	accepted/s2-00445	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'VowelCounter'	skipped	
+s2-00446	accepted/s2-00446	ok		ok	0
+s2-00447	accepted/s2-00447	ok		ok	0
+s2-00450	accepted/s2-00450	ok		ok	0
+s2-00452	accepted/s2-00452	ok		ok	0
+s2-00455	accepted/s2-00455	fail	[dcc32 エラー] main.dpr(15): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-00456	accepted/s2-00456	fail	[dcc32 エラー] main.dpr(30): E2015 この型には指定した演算子は使えません	skipped	
+s2-00457	accepted/s2-00457	ok		ok	0
+s2-00463	accepted/s2-00463	ok		ok	0
+s2-00465	accepted/s2-00465	ok		ok	0
+s2-00469	accepted/s2-00469	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'StringReverser'	skipped	
+s2-00468	accepted/s2-00468	ok		ok	0
+s2-00471	accepted/s2-00471	ok		ok	0
+s2-00472	accepted/s2-00472	ok		ok	0
+s2-00475	accepted/s2-00475	ok		ok	0
+s2-00478	accepted/s2-00478	ok		ok	0
+s2-00481	accepted/s2-00481	ok		ok	0
+s2-00483	accepted/s2-00483	ok		ok	0
+s2-00487	accepted/s2-00487	ok		ok	0
+s2-00486	accepted/s2-00486	ok		ok	0
+s2-00489	accepted/s2-00489	ok		ok	0
+s2-00490	accepted/s2-00490	ok		ok	0
+s2-00488	accepted/s2-00488	ok		ok	0
+s2-00491	accepted/s2-00491	ok		ok	0
+s2-00492	accepted/s2-00492	ok		ok	0
+s2-00493	accepted/s2-00493	ok		ok	0
+s2-00494	accepted/s2-00494	ok		ok	0
+s2-00495	accepted/s2-00495	ok		ok	0
+s2-00497	accepted/s2-00497	fail	[dcc32 エラー] main.dpr(15): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'TryStrToInt' が定義されていません	skipped	
+s2-00499	accepted/s2-00499	ok		ok	0
+s2-00498	accepted/s2-00498	ok		ok	0
+s2-00500	accepted/s2-00500	fail	[dcc32 エラー] Simulation.pas(30): E2008 互換性の無い型です	skipped	
+s2-00502	accepted/s2-00502	ok		ok	0
+s2-00503	accepted/s2-00503	ok		ok	0
+s2-00504	accepted/s2-00504	ok		ok	0
+s2-00506	accepted/s2-00506	ok		ok	0
+s2-00510	accepted/s2-00510	ok		ok	0
+s2-00512	accepted/s2-00512	ok		ok	0
+s2-00515	accepted/s2-00515	ok		ok	0
+s2-00517	accepted/s2-00517	ok		ok	0
+s2-00522	accepted/s2-00522	ok		ok	0
+s2-00524	accepted/s2-00524	ok		ok	0
+s2-00526	accepted/s2-00526	ok		ok	0
+s2-00528	accepted/s2-00528	ok		ok	0
+s2-00530	accepted/s2-00530	ok		ok	0
+s2-00529	accepted/s2-00529	ok		ok	0
+s2-00531	accepted/s2-00531	ok		ok	0
+s2-00534	accepted/s2-00534	ok		ok	0
+s2-00535	accepted/s2-00535	ok		ok	0
+s2-00536	accepted/s2-00536	ok		ok	0
+s2-00538	accepted/s2-00538	ok		ok	0
+s2-00542	accepted/s2-00542	ok		ok	0
+s2-00543	accepted/s2-00543	ok		ok	0
+s2-00545	accepted/s2-00545	ok		ok	0
+s2-00548	accepted/s2-00548	ok		ok	0
+s2-00549	accepted/s2-00549	ok		ok	0
+s2-00551	accepted/s2-00551	ok		ok	0
+s2-00552	accepted/s2-00552	ok		ok	0
+cs-00134	accepted/cs-00134	ok		ok	0
+cs-00140	accepted/cs-00140	fail	[dcc32 エラー] MyDateUtils.pas(15): E2070 不正なコンパイラ指令 : 'static'	skipped	
+cf-00121	accepted/cf-00121	ok		ok	0
+s2-00553	accepted/s2-00553	ok		ok	0
+s2-00554	accepted/s2-00554	fail	[dcc32 エラー] main.dpr(50): E2004 識別子が再宣言されています: 'S'	skipped	
+s2-00555	accepted/s2-00555	ok		ok	0
+s2-00557	accepted/s2-00557	ok		ok	0
+s2-00558	accepted/s2-00558	ok		ok	0
+s2-00567	accepted/s2-00567	ok		ok	0
+s2-00568	accepted/s2-00568	ok		ok	0
+s2-00570	accepted/s2-00570	ok		ok	0
+s2-00571	accepted/s2-00571	ok		ok	0
+s2-00572	accepted/s2-00572	ok		ok	0
+s2-00573	accepted/s2-00573	ok		ok	0
+s2-00576	accepted/s2-00576	ok		ok	0
+s2-00578	accepted/s2-00578	ok		ok	0
+s2-00579	accepted/s2-00579	ok		ok	0
+s2-00581	accepted/s2-00581	fail	[dcc32 エラー] main.dpr(27): E2089 正しくない型キャスト	skipped	
+s2-00582	accepted/s2-00582	ok		ok	0
+s2-00583	accepted/s2-00583	fail	[dcc32 エラー] main.dpr(19): E2010 'array[1..5] of Char' と 'Set' には互換性がありません	skipped	
+s2-00584	accepted/s2-00584	ok		ok	0
+s2-00586	accepted/s2-00586	ok		ok	0
+s2-00587	accepted/s2-00587	ok		ok	0
+s2-00590	accepted/s2-00590	ok		ok	0
+s2-00591	accepted/s2-00591	ok		ok	0
+s2-00595	accepted/s2-00595	ok		ok	0
+s2-00596	accepted/s2-00596	ok		ok	0
+s2-00597	accepted/s2-00597	ok		ok	0
+s2-00598	accepted/s2-00598	fail	[dcc32 エラー] main.dpr(25): E2003 未定義の識別子 : 'DateUtils'	skipped	
+s2-00602	accepted/s2-00602	ok		ok	0
+s2-00604	accepted/s2-00604	ok		ok	0
+s2-00608	accepted/s2-00608	ok		ok	0
+s2-00609	accepted/s2-00609	ok		ok	0
+s2-00610	accepted/s2-00610	ok		ok	0
+s2-00613	accepted/s2-00613	ok		ok	0
+s2-00614	accepted/s2-00614	ok		ok	0
+s2-00615	accepted/s2-00615	ok		ok	0
+s2-00616	accepted/s2-00616	fail	[dcc32 エラー] main.dpr(35): E2004 識別子が再宣言されています: 'R'	skipped	
+s2-00617	accepted/s2-00617	ok		ok	0
+s2-00619	accepted/s2-00619	ok		ok	0
+s2-00621	accepted/s2-00621	ok		ok	0
+s2-00622	accepted/s2-00622	ok		ok	0
+s2-00623	accepted/s2-00623	ok		ok	0
+s2-00626	accepted/s2-00626	ok		ok	0
+s2-00627	accepted/s2-00627	ok		ok	0
+s2-00628	accepted/s2-00628	ok		ok	0
+s2-00630	accepted/s2-00630	ok		ok	0
+s2-00631	accepted/s2-00631	ok		ok	0
+s2-00633	accepted/s2-00633	ok		ok	0
+s2-00634	accepted/s2-00634	ok		ok	0
+s2-00635	accepted/s2-00635	ok		ok	0
+s2-00636	accepted/s2-00636	fail	[dcc32 エラー] main.dpr(21): E2089 正しくない型キャスト	skipped	
+s2-00642	accepted/s2-00642	ok		ok	0
+s2-00643	accepted/s2-00643	ok		ok	0
+s2-00644	accepted/s2-00644	ok		ok	0
+s2-00645	accepted/s2-00645	ok		ok	0
+s2-00646	accepted/s2-00646	ok		ok	0
+s2-00647	accepted/s2-00647	ok		ok	0
+s2-00649	accepted/s2-00649	ok		ok	0
+s2-00650	accepted/s2-00650	fail	[dcc32 エラー] main.dpr(14): E2004 識別子が再宣言されています: 'GCDCalculator'	skipped	
+s2-00652	accepted/s2-00652	ok		ok	0
+s2-00654	accepted/s2-00654	ok		ok	0
+s2-00655	accepted/s2-00655	ok		ok	0
+s2-00657	accepted/s2-00657	ok		ok	0
+s2-00661	accepted/s2-00661	ok		wrong-output	0
+s2-00662	accepted/s2-00662	ok		ok	0
+s2-00667	accepted/s2-00667	fail	[dcc32 エラー] main.dpr(15): E2004 識別子が再宣言されています: 'Day'	skipped	
+s2-00670	accepted/s2-00670	ok		ok	0
+s2-00673	accepted/s2-00673	ok		ok	0
+s2-00676	accepted/s2-00676	ok		ok	0
+s2-00678	accepted/s2-00678	ok		ok	0
+s2-00680	accepted/s2-00680	ok		ok	0
+s2-00686	accepted/s2-00686	ok		ok	0
+s2-00690	accepted/s2-00690	ok		ok	0
+s2-00694	accepted/s2-00694	ok		ok	0
+s2-00696	accepted/s2-00696	ok		ok	0
+s2-00698	accepted/s2-00698	ok		wrong-output	0
+s2-00702	accepted/s2-00702	ok		ok	0
+s2-00704	accepted/s2-00704	ok		ok	0
+s2-00705	accepted/s2-00705	ok		ok	0
+s2-00707	accepted/s2-00707	ok		ok	0
+s2-00709	accepted/s2-00709	ok		ok	0
+s2-00711	accepted/s2-00711	ok		ok	0
+s2-00712	accepted/s2-00712	ok		ok	0
+s2-00713	accepted/s2-00713	fail	[dcc32 エラー] main.dpr(26): E2089 正しくない型キャスト	skipped	
+s2-00714	accepted/s2-00714	ok		ok	0
+s2-00718	accepted/s2-00718	ok		ok	0
+s2-00724	accepted/s2-00724	ok		ok	0
+s2-00725	accepted/s2-00725	ok		ok	0
+s2-00726	accepted/s2-00726	ok		ok	0
+s2-00728	accepted/s2-00728	ok		ok	0
+s2-00729	accepted/s2-00729	ok		ok	0
+s2-00730	accepted/s2-00730	ok		ok	0
+s2-00731	accepted/s2-00731	ok		ok	0
+s2-00732	accepted/s2-00732	ok		ok	0
+s2-00733	accepted/s2-00733	ok		ok	0
+s2-00734	accepted/s2-00734	ok		ok	0
+s2-00735	accepted/s2-00735	ok		ok	0
+s2-00736	accepted/s2-00736	ok		ok	0
+s2-00739	accepted/s2-00739	ok		ok	0
+s2-00742	accepted/s2-00742	ok		ok	0
+s2-00744	accepted/s2-00744	ok		ok	0
+s2-00749	accepted/s2-00749	fail	[dcc32 エラー] main.dpr(23): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-00750	accepted/s2-00750	ok		ok	0
+s2-00756	accepted/s2-00756	ok		ok	0
+s2-00757	accepted/s2-00757	ok		ok	0
+s2-00758	accepted/s2-00758	ok		ok	0
+s2-00762	accepted/s2-00762	ok		ok	0
+s2-00766	accepted/s2-00766	ok		ok	0
+s2-00767	accepted/s2-00767	fail	[dcc32 エラー] main.dpr(28): E2089 正しくない型キャスト	skipped	
+s2-00769	accepted/s2-00769	ok		ok	0
+s2-00770	accepted/s2-00770	ok		ok	0
+s2-00772	accepted/s2-00772	ok		ok	0
+s2-00774	accepted/s2-00774	ok		ok	0
+s2-00776	accepted/s2-00776	ok		ok	0
+s2-00777	accepted/s2-00777	ok		ok	0
+s2-00778	accepted/s2-00778	ok		ok	0
+s2-00779	accepted/s2-00779	ok		ok	0
+s2-00781	accepted/s2-00781	ok		ok	0
+s2-00782	accepted/s2-00782	ok		ok	0
+s2-00784	accepted/s2-00784	ok		ok	0
+s2-00786	accepted/s2-00786	ok		ok	0
+s2-00787	accepted/s2-00787	ok		ok	0
+s2-00789	accepted/s2-00789	ok		ok	0
+s2-00790	accepted/s2-00790	ok		ok	0
+s2-00791	accepted/s2-00791	fail	[dcc32 エラー] main.dpr(21): E2008 互換性の無い型です	skipped	
+s2-00793	accepted/s2-00793	ok		ok	0
+s2-00795	accepted/s2-00795	ok		ok	0
+s2-00796	accepted/s2-00796	ok		ok	0
+s2-00797	accepted/s2-00797	ok		ok	0
+s2-00798	accepted/s2-00798	ok		ok	0
+s2-00799	accepted/s2-00799	fail	[dcc32 エラー] main.dpr(12): E2029 '(' が必要な場所に 'DO' があります	skipped	
+s2-00800	accepted/s2-00800	fail	[dcc32 エラー] PointUnit.pas(24): E2008 互換性の無い型です	skipped	
+s2-00802	accepted/s2-00802	ok		ok	0
+s2-00805	accepted/s2-00805	ok		ok	0
+s2-00808	accepted/s2-00808	ok		ok	0
+s2-00809	accepted/s2-00809	ok		ok	0
+s2-00815	accepted/s2-00815	ok		ok	0
+s2-00817	accepted/s2-00817	fail	[dcc32 エラー] main.dpr(25): E2029 式 が必要な場所に '=' があります	skipped	
+s2-00818	accepted/s2-00818	ok		ok	0
+s2-00819	accepted/s2-00819	ok		ok	0
+s2-00822	accepted/s2-00822	ok		ok	0
+s2-00824	accepted/s2-00824	ok		ok	0
+s2-00826	accepted/s2-00826	ok		ok	0
+s2-00830	accepted/s2-00830	ok		ok	0
+s2-00832	accepted/s2-00832	ok		ok	0
+s2-00833	accepted/s2-00833	ok		ok	0
+s2-00836	accepted/s2-00836	ok		ok	0
+s2-00839	accepted/s2-00839	ok		ok	0
+s2-00841	accepted/s2-00841	ok		ok	0
+s2-00842	accepted/s2-00842	fail	[dcc32 エラー] main.dpr(66): E2004 識別子が再宣言されています: 'animal'	skipped	
+s2-00845	accepted/s2-00845	ok		ok	0
+s2-00846	accepted/s2-00846	ok		ok	0
+s2-00848	accepted/s2-00848	ok		ok	0
+s2-00849	accepted/s2-00849	ok		ok	0
+s2-00850	accepted/s2-00850	ok		ok	0
+s2-00852	accepted/s2-00852	ok		ok	0
+s2-00853	accepted/s2-00853	ok		ok	0
+s2-00854	accepted/s2-00854	ok		ok	0
+s2-00856	accepted/s2-00856	ok		ok	0
+s2-00857	accepted/s2-00857	ok		ok	0
+s2-00858	accepted/s2-00858	ok		ok	0
+s2-00860	accepted/s2-00860	ok		ok	0
+s2-00861	accepted/s2-00861	fail	[dcc32 エラー] main.dpr(20): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'StrToDate' が定義されていません	skipped	
+s2-00862	accepted/s2-00862	ok		wrong-output	0
+s2-00863	accepted/s2-00863	ok		ok	0
+s2-00864	accepted/s2-00864	ok		ok	0
+s2-00865	accepted/s2-00865	ok		ok	0
+s2-00867	accepted/s2-00867	ok		ok	0
+s2-00869	accepted/s2-00869	ok		ok	0
+s2-00870	accepted/s2-00870	fail	[dcc32 エラー] main.dpr(20): E2010 'array[0..2] of Integer' と 'Set' には互換性がありません	skipped	
+s2-00871	accepted/s2-00871	ok		ok	0
+s2-00872	accepted/s2-00872	ok		ok	0
+s2-00875	accepted/s2-00875	ok		ok	0
+s2-00876	accepted/s2-00876	ok		ok	0
+s2-00877	accepted/s2-00877	ok		ok	0
+s2-00878	accepted/s2-00878	ok		ok	0
+s2-00882	accepted/s2-00882	ok		ok	0
+s2-00886	accepted/s2-00886	ok		ok	0
+s2-00887	accepted/s2-00887	ok		ok	0
+s2-00889	accepted/s2-00889	ok		ok	0
+s2-00890	accepted/s2-00890	ok		ok	0
+s2-00891	accepted/s2-00891	ok		ok	0
+s2-00892	accepted/s2-00892	fail	[dcc32 エラー] main.dpr(19): E2016 配列型が必要です	skipped	
+s2-00894	accepted/s2-00894	ok		ok	0
+s2-00895	accepted/s2-00895	ok		ok	0
+s2-00896	accepted/s2-00896	ok		ok	0
+s2-00897	accepted/s2-00897	ok		ok	0
+s2-00898	accepted/s2-00898	ok		ok	0
+s2-00899	accepted/s2-00899	fail	[dcc32 エラー] MatrixUnit.pas(65): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-00901	accepted/s2-00901	ok		ok	0
+s2-00902	accepted/s2-00902	ok		ok	0
+s2-00906	accepted/s2-00906	ok		ok	0
+s2-00907	accepted/s2-00907	ok		ok	0
+s2-00909	accepted/s2-00909	ok		ok	0
+s2-00910	accepted/s2-00910	ok		ok	0
+s2-00913	accepted/s2-00913	ok		ok	0
+s2-00914	accepted/s2-00914	ok		ok	0
+s2-00916	accepted/s2-00916	ok		wrong-output	0
+s2-00917	accepted/s2-00917	ok		ok	0
+s2-00920	accepted/s2-00920	ok		ok	0
+s2-00922	accepted/s2-00922	ok		ok	0
+s2-00923	accepted/s2-00923	ok		ok	0
+s2-00926	accepted/s2-00926	ok		ok	0
+s2-00927	accepted/s2-00927	ok		ok	0
+s2-00930	accepted/s2-00930	fail	[dcc32 エラー] main.dpr(25): E2010 'array of string' と 'TArray<string>' には互換性がありません	skipped	
+s2-00932	accepted/s2-00932	fail	[dcc32 エラー] main.dpr(28): E2008 互換性の無い型です	skipped	
+s2-00933	accepted/s2-00933	ok		ok	0
+s2-00936	accepted/s2-00936	ok		ok	0
+s2-00941	accepted/s2-00941	ok		ok	0
+s2-00942	accepted/s2-00942	ok		ok	0
+s2-00943	accepted/s2-00943	ok		ok	0
+s2-00944	accepted/s2-00944	ok		ok	0
+s2-00945	accepted/s2-00945	ok		ok	0
+s2-00947	accepted/s2-00947	ok		ok	0
+s2-00949	accepted/s2-00949	ok		ok	0
+s2-00953	accepted/s2-00953	ok		ok	0
+s2-00954	accepted/s2-00954	ok		ok	0
+s2-00955	accepted/s2-00955	ok		ok	0
+s2-00957	accepted/s2-00957	fail	[dcc32 エラー] main.dpr(39): E2010 'TStringFunc' と 'Procedure' には互換性がありません	skipped	
+s2-00958	accepted/s2-00958	fail	[dcc32 エラー] main.dpr(26): E2004 識別子が再宣言されています: 'Game'	skipped	
+s2-00959	accepted/s2-00959	fail	[dcc32 エラー] BoxUnit.pas(24): E2010 'Integer' と 'T' には互換性がありません	skipped	
+s2-00962	accepted/s2-00962	ok		ok	0
+s2-00963	accepted/s2-00963	ok		ok	0
+s2-00965	accepted/s2-00965	ok		ok	0
+s2-00966	accepted/s2-00966	fail	[dcc32 エラー] main.dpr(36): E2004 識別子が再宣言されています: 'P'	skipped	
+s2-00967	accepted/s2-00967	ok		ok	0
+s2-00968	accepted/s2-00968	ok		ok	0
+s2-00969	accepted/s2-00969	ok		ok	0
+s2-00971	accepted/s2-00971	ok		ok	0
+s2-00973	accepted/s2-00973	ok		ok	0
+s2-00976	accepted/s2-00976	ok		ok	0
+s2-00978	accepted/s2-00978	ok		ok	0
+s2-00980	accepted/s2-00980	ok		ok	0
+s2-00981	accepted/s2-00981	ok		ok	0
+s2-00982	accepted/s2-00982	ok		ok	0
+s2-00984	accepted/s2-00984	fail	[dcc32 エラー] main.dpr(20): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-00985	accepted/s2-00985	ok		ok	0
+s2-00988	accepted/s2-00988	ok		ok	0
+s2-00989	accepted/s2-00989	ok		ok	0
+s2-00990	accepted/s2-00990	ok		ok	0
+s2-00993	accepted/s2-00993	ok		ok	0
+s2-00994	accepted/s2-00994	ok		ok	0
+s2-00996	accepted/s2-00996	ok		ok	0
+s2-00999	accepted/s2-00999	fail	[dcc32 エラー] main.dpr(16): E2010 'System.Classes.TNotifyEvent' と 'Procedure' には互換性がありません	skipped	
+s2-01000	accepted/s2-01000	ok		ok	0
+s2-01002	accepted/s2-01002	ok		ok	0
+s2-01004	accepted/s2-01004	ok		ok	0
+s2-01005	accepted/s2-01005	ok		ok	0
+s2-01006	accepted/s2-01006	ok		ok	0
+s2-01007	accepted/s2-01007	ok		ok	0
+s2-01010	accepted/s2-01010	ok		ok	0
+s2-01013	accepted/s2-01013	ok		ok	0
+s2-01014	accepted/s2-01014	ok		ok	0
+s2-01016	accepted/s2-01016	ok		ok	0
+s2-01017	accepted/s2-01017	ok		ok	0
+s2-01018	accepted/s2-01018	ok		ok	0
+s2-01019	accepted/s2-01019	fail	[dcc32 エラー] Utils.pas(26): E2010 'TKey' と 'TValue' には互換性がありません	skipped	
+s2-01020	accepted/s2-01020	fail	[dcc32 エラー] ColorsUnit.pas(21): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-01021	accepted/s2-01021	ok		ok	0
+s2-01022	accepted/s2-01022	ok		ok	0
+s2-01023	accepted/s2-01023	ok		ok	0
+s2-01024	accepted/s2-01024	ok		ok	0
+s2-01026	accepted/s2-01026	ok		ok	0
+s2-01027	accepted/s2-01027	fail	[dcc32 エラー] main.dpr(23): E2004 識別子が再宣言されています: 'i'	skipped	
+s2-01029	accepted/s2-01029	ok		ok	0
+s2-01030	accepted/s2-01030	ok		ok	0
+s2-01031	accepted/s2-01031	ok		ok	0
+s2-01035	accepted/s2-01035	ok		ok	0
+s2-01037	accepted/s2-01037	fail	[dcc32 エラー] main.dpr(23): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-01038	accepted/s2-01038	ok		ok	0
+s2-01041	accepted/s2-01041	ok		ok	0
+s2-01042	accepted/s2-01042	ok		ok	0
+s2-01043	accepted/s2-01043	ok		ok	0
+s2-01044	accepted/s2-01044	fail	[dcc32 エラー] main.dpr(20): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01045	accepted/s2-01045	ok		ok	0
+s2-01046	accepted/s2-01046	ok		ok	0
+s2-01047	accepted/s2-01047	fail	[dcc32 エラー] main.dpr(33): E2008 互換性の無い型です	skipped	
+s2-01049	accepted/s2-01049	fail	[dcc32 エラー] main.dpr(19): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-01050	accepted/s2-01050	ok		ok	0
+s2-01052	accepted/s2-01052	fail	[dcc32 エラー] main.dpr(22): E2008 互換性の無い型です	skipped	
+s2-01053	accepted/s2-01053	ok		ok	0
+s2-01058	accepted/s2-01058	ok		ok	0
+s2-01062	accepted/s2-01062	ok		ok	0
+s2-01063	accepted/s2-01063	ok		ok	0
+s2-01064	accepted/s2-01064	fail	[dcc32 エラー] main.dpr(31): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01068	accepted/s2-01068	ok		ok	0
+s2-01070	accepted/s2-01070	ok		ok	0
+s2-01071	accepted/s2-01071	ok		ok	0
+s2-01073	accepted/s2-01073	ok		ok	0
+s2-01074	accepted/s2-01074	ok		ok	0
+s2-01078	accepted/s2-01078	ok		ok	0
+s2-01079	accepted/s2-01079	ok		ok	0
+s2-01081	accepted/s2-01081	ok		ok	0
+s2-01082	accepted/s2-01082	ok		ok	0
+s2-01085	accepted/s2-01085	fail	[dcc32 エラー] main.dpr(28): E2010 'T' と 'Integer' には互換性がありません	skipped	
+s2-01087	accepted/s2-01087	ok		ok	0
+s2-01089	accepted/s2-01089	fail	[dcc32 エラー] main.dpr(49): E2010 'string' と 'T' には互換性がありません	skipped	
+s2-01090	accepted/s2-01090	ok		ok	0
+s2-01093	accepted/s2-01093	ok		ok	0
+s2-01094	accepted/s2-01094	ok		ok	0
+s2-01097	accepted/s2-01097	ok		ok	0
+s2-01099	accepted/s2-01099	fail	[dcc32 エラー] MatrixMath.pas(21): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01101	accepted/s2-01101	ok		ok	0
+s2-01102	accepted/s2-01102	fail	[dcc32 エラー] main.dpr(65): E2004 識別子が再宣言されています: 'Line'	skipped	
+s2-01107	accepted/s2-01107	ok		ok	0
+s2-01108	accepted/s2-01108	ok		ok	0
+s2-01110	accepted/s2-01110	ok		ok	0
+s2-01111	accepted/s2-01111	ok		ok	0
+s2-01113	accepted/s2-01113	ok		ok	0
+s2-01114	accepted/s2-01114	ok		ok	0
+s2-01115	accepted/s2-01115	ok		ok	0
+s2-01116	accepted/s2-01116	ok		ok	0
+s2-01117	accepted/s2-01117	ok		ok	0
+s2-01118	accepted/s2-01118	ok		ok	0
+s2-01119	accepted/s2-01119	ok		ok	0
+s2-01120	accepted/s2-01120	ok		ok	0
+s2-01121	accepted/s2-01121	fail	[dcc32 エラー] main.dpr(24): E2015 この型には指定した演算子は使えません	skipped	
+s2-01122	accepted/s2-01122	ok		ok	0
+s2-01123	accepted/s2-01123	ok		ok	0
+s2-01125	accepted/s2-01125	ok		ok	0
+s2-01126	accepted/s2-01126	ok		ok	0
+s2-01127	accepted/s2-01127	ok		ok	0
+s2-01129	accepted/s2-01129	ok		ok	0
+s2-01132	accepted/s2-01132	ok		ok	0
+s2-01133	accepted/s2-01133	fail	[dcc32 エラー] main.dpr(51): E2015 この型には指定した演算子は使えません	skipped	
+s2-01134	accepted/s2-01134	fail	[dcc32 エラー] main.dpr(26): E2004 識別子が再宣言されています: 'DP'	skipped	
+s2-01135	accepted/s2-01135	ok		ok	0
+s2-01136	accepted/s2-01136	fail	[dcc32 エラー] main.dpr(47): E2004 識別子が再宣言されています: 'Employee'	skipped	
+s2-01137	accepted/s2-01137	ok		ok	0
+s2-01138	accepted/s2-01138	ok		ok	0
+s2-01140	accepted/s2-01140	fail	[dcc32 エラー] RectangleIntersection.pas(21): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-01143	accepted/s2-01143	fail	[dcc32 エラー] main.dpr(24): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01146	accepted/s2-01146	ok		ok	0
+s2-01148	accepted/s2-01148	ok		wrong-output	0
+s2-01149	accepted/s2-01149	ok		ok	0
+s2-01153	accepted/s2-01153	ok		ok	0
+s2-01154	accepted/s2-01154	fail	[dcc32 エラー] main.dpr(33): E2004 識別子が再宣言されています: 'I'	skipped	
+s2-01157	accepted/s2-01157	ok		ok	0
+s2-01158	accepted/s2-01158	ok		ok	0
+s2-01159	accepted/s2-01159	ok		ok	0
+s2-01161	accepted/s2-01161	ok		ok	0
+s2-01162	accepted/s2-01162	ok		ok	0
+s2-01163	accepted/s2-01163	fail	[dcc32 エラー] main.dpr(39): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-01164	accepted/s2-01164	fail	[dcc32 エラー] main.dpr(31): E2010 'T' と 'TLightState' には互換性がありません	skipped	
+s2-01165	accepted/s2-01165	ok		ok	0
+s2-01166	accepted/s2-01166	ok		ok	0
+s2-01167	accepted/s2-01167	ok		ok	0
+s2-01169	accepted/s2-01169	fail	[dcc32 エラー] main.dpr(28): E2089 正しくない型キャスト	skipped	
+s2-01170	accepted/s2-01170	ok		ok	0
+s2-01171	accepted/s2-01171	ok		ok	0
+s2-01172	accepted/s2-01172	ok		ok	0
+s2-01174	accepted/s2-01174	ok		ok	0
+s2-01177	accepted/s2-01177	ok		ok	0
+s2-01178	accepted/s2-01178	ok		ok	0
+s2-01182	accepted/s2-01182	ok		ok	0
+s2-01183	accepted/s2-01183	ok		ok	0
+s2-01186	accepted/s2-01186	ok		ok	0
+s2-01189	accepted/s2-01189	ok		ok	0
+s2-01194	accepted/s2-01194	ok		ok	0
+s2-01196	accepted/s2-01196	fail	[dcc32 エラー] main.dpr(26): E2008 互換性の無い型です	skipped	
+s2-01197	accepted/s2-01197	ok		ok	0
+s2-01203	accepted/s2-01203	ok		ok	0
+s2-01207	accepted/s2-01207	ok		ok	0
+s2-01208	accepted/s2-01208	ok		ok	0
+s2-01211	accepted/s2-01211	ok		ok	0
+s2-01215	accepted/s2-01215	ok		ok	0
+s2-01217	accepted/s2-01217	ok		wrong-output	0
+s2-01221	accepted/s2-01221	ok		ok	0
+s2-01222	accepted/s2-01222	ok		ok	0
+s2-01224	accepted/s2-01224	ok		ok	0
+s2-01226	accepted/s2-01226	ok		ok	0
+s2-01230	accepted/s2-01230	ok		ok	0
+s2-01231	accepted/s2-01231	ok		ok	0
+s2-01233	accepted/s2-01233	ok		ok	0
+s2-01234	accepted/s2-01234	fail	[dcc32 エラー] main.dpr(27): E2004 識別子が再宣言されています: 'square'	skipped	
+s2-01236	accepted/s2-01236	ok		ok	0
+s2-01237	accepted/s2-01237	ok		ok	0
+s2-01241	accepted/s2-01241	fail	[dcc32 エラー] main.dpr(22): E2089 正しくない型キャスト	skipped	
+s2-01243	accepted/s2-01243	ok		ok	0
+s2-01244	accepted/s2-01244	ok		ok	0
+s2-01246	accepted/s2-01246	ok		wrong-output	0
+s2-01249	accepted/s2-01249	ok		ok	0
+s2-01250	accepted/s2-01250	ok		ok	0
+s2-01251	accepted/s2-01251	ok		ok	0
+s2-01253	accepted/s2-01253	ok		ok	0
+s2-01255	accepted/s2-01255	ok		ok	0
+s2-01257	accepted/s2-01257	fail	[dcc32 エラー] main.dpr(24): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01258	accepted/s2-01258	ok		ok	0
+s2-01262	accepted/s2-01262	ok		ok	0
+s2-01263	accepted/s2-01263	ok		ok	0
+s2-01264	accepted/s2-01264	ok		ok	0
+s2-01266	accepted/s2-01266	ok		ok	0
+s2-01267	accepted/s2-01267	ok		ok	0
+s2-01268	accepted/s2-01268	ok		ok	0
+s2-01269	accepted/s2-01269	ok		ok	0
+s2-01270	accepted/s2-01270	ok		ok	0
+s2-01271	accepted/s2-01271	fail	[dcc32 エラー] main.dpr(31): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-01276	accepted/s2-01276	ok		ok	0
+s2-01277	accepted/s2-01277	ok		ok	0
+s2-01280	accepted/s2-01280	ok		ok	0
+s2-01281	accepted/s2-01281	ok		ok	0
+s2-01285	accepted/s2-01285	ok		ok	0
+s2-01288	accepted/s2-01288	fail	[dcc32 エラー] main.dpr(20): E2010 'T' と 'Char' には互換性がありません	skipped	
+s2-01290	accepted/s2-01290	ok		ok	0
+s2-01291	accepted/s2-01291	ok		ok	0
+s2-01294	accepted/s2-01294	ok		ok	0
+s2-01296	accepted/s2-01296	fail	[dcc32 エラー] main.dpr(38): E2004 識別子が再宣言されています: 'Stack'	skipped	
+s2-01301	accepted/s2-01301	ok		ok	0
+s2-01302	accepted/s2-01302	ok		ok	0
+s2-01304	accepted/s2-01304	ok		ok	0
+s2-01305	accepted/s2-01305	ok		ok	0
+s2-01306	accepted/s2-01306	ok		ok	0
+s2-01307	accepted/s2-01307	ok		ok	0
+s2-01308	accepted/s2-01308	ok		ok	0
+s2-01309	accepted/s2-01309	ok		ok	0
+s2-01310	accepted/s2-01310	ok		ok	0
+s2-01311	accepted/s2-01311	ok		ok	0
+s2-01314	accepted/s2-01314	ok		ok	0
+s2-01315	accepted/s2-01315	ok		ok	0
+s2-01318	accepted/s2-01318	ok		ok	0
+s2-01321	accepted/s2-01321	ok		ok	0
+s2-01322	accepted/s2-01322	ok		ok	0
+s2-01329	accepted/s2-01329	ok		ok	0
+s2-01330	accepted/s2-01330	ok		ok	0
+s2-01333	accepted/s2-01333	ok		ok	0
+s2-01334	accepted/s2-01334	ok		ok	0
+s2-01335	accepted/s2-01335	ok		ok	0
+s2-01337	accepted/s2-01337	ok		ok	0
+s2-01338	accepted/s2-01338	ok		ok	0
+s2-01339	accepted/s2-01339	ok		ok	0
+s2-01342	accepted/s2-01342	ok		ok	0
+s2-01354	accepted/s2-01354	ok		ok	0
+s2-01357	accepted/s2-01357	ok		ok	0
+s2-01361	accepted/s2-01361	ok		ok	0
+s2-01364	accepted/s2-01364	ok		ok	0
+s2-01365	accepted/s2-01365	ok		ok	0
+s2-01366	accepted/s2-01366	ok		ok	0
+s2-01367	accepted/s2-01367	ok		ok	0
+s2-01368	accepted/s2-01368	ok		ok	0
+s2-01369	accepted/s2-01369	ok		ok	0
+s2-01370	accepted/s2-01370	ok		ok	0
+s2-01372	accepted/s2-01372	fail	[dcc32 エラー] main.dpr(13): E2010 'TStringArray' と 'TArray<string>' には互換性がありません	skipped	
+s2-01373	accepted/s2-01373	ok		ok	0
+s2-01374	accepted/s2-01374	ok		ok	0
+s2-01375	accepted/s2-01375	ok		ok	0
+s2-01377	accepted/s2-01377	ok		ok	0
+s2-01378	accepted/s2-01378	ok		ok	0
+s2-01382	accepted/s2-01382	ok		ok	0
+s2-01385	accepted/s2-01385	fail	[dcc32 エラー] main.dpr(21): E2015 この型には指定した演算子は使えません	skipped	
+s2-01387	accepted/s2-01387	ok		ok	0
+s2-01389	accepted/s2-01389	ok		ok	0
+s2-01392	accepted/s2-01392	ok		ok	0
+s2-01393	accepted/s2-01393	ok		wrong-output	0
+s2-01394	accepted/s2-01394	ok		ok	0
+s2-01395	accepted/s2-01395	ok		ok	0
+s2-01399	accepted/s2-01399	ok		ok	0
+s2-01403	accepted/s2-01403	ok		ok	0
+s2-01405	accepted/s2-01405	ok		ok	0
+s2-01410	accepted/s2-01410	ok		ok	0
+s2-01411	accepted/s2-01411	ok		ok	0
+s2-01412	accepted/s2-01412	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'PrimeChecker'	skipped	
+s2-01413	accepted/s2-01413	ok		ok	0
+s2-01415	accepted/s2-01415	ok		ok	0
+s2-01418	accepted/s2-01418	ok		ok	0
+s2-01419	accepted/s2-01419	ok		ok	0
+s2-01423	accepted/s2-01423	ok		ok	0
+s2-01424	accepted/s2-01424	ok		ok	0
+s2-01425	accepted/s2-01425	ok		ok	0
+s2-01426	accepted/s2-01426	ok		ok	0
+s2-01427	accepted/s2-01427	ok		ok	0
+s2-01429	accepted/s2-01429	ok		ok	0
+s2-01430	accepted/s2-01430	ok		ok	0
+s2-01432	accepted/s2-01432	ok		ok	0
+s2-01434	accepted/s2-01434	ok		ok	0
+s2-01437	accepted/s2-01437	ok		ok	0
+s2-01445	accepted/s2-01445	ok		ok	0
+s2-01446	accepted/s2-01446	ok		ok	0
+s2-01447	accepted/s2-01447	fail	[dcc32 エラー] main.dpr(16): E2004 識別子が再宣言されています: 'MeetingDays'	skipped	
+s2-01448	accepted/s2-01448	ok		ok	0
+s2-01451	accepted/s2-01451	fail	[dcc32 エラー] main.dpr(18): E2015 この型には指定した演算子は使えません	skipped	
+s2-01453	accepted/s2-01453	ok		ok	0
+s2-01454	accepted/s2-01454	ok		ok	0
+s2-01457	accepted/s2-01457	ok		ok	0
+s2-01459	accepted/s2-01459	ok		ok	0
+s2-01460	accepted/s2-01460	ok		ok	0
+s2-01461	accepted/s2-01461	ok		ok	0
+s2-01462	accepted/s2-01462	ok		wrong-output	0
+s2-01463	accepted/s2-01463	fail	[dcc32 エラー] main.dpr(20): E2015 この型には指定した演算子は使えません	skipped	
+s2-01465	accepted/s2-01465	ok		ok	0
+s2-01466	accepted/s2-01466	ok		ok	0
+s2-01470	accepted/s2-01470	ok		ok	0
+s2-01471	accepted/s2-01471	ok		ok	0
+s2-01472	accepted/s2-01472	ok		ok	0
+s2-01474	accepted/s2-01474	ok		wrong-output	0
+s2-01478	accepted/s2-01478	ok		ok	0
+s2-01480	accepted/s2-01480	ok		ok	0
+s2-01481	accepted/s2-01481	fail	[dcc32 エラー] main.dpr(21): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-01482	accepted/s2-01482	ok		ok	0
+s2-01483	accepted/s2-01483	ok		ok	0
+s2-01484	accepted/s2-01484	ok		ok	0
+s2-01485	accepted/s2-01485	ok		ok	0
+s2-01486	accepted/s2-01486	ok		ok	0
+s2-01489	accepted/s2-01489	ok		ok	0
+s2-01490	accepted/s2-01490	fail	[dcc32 エラー] main.dpr(57): E2004 識別子が再宣言されています: 'totalArea'	skipped	
+s2-01492	accepted/s2-01492	fail	[dcc32 エラー] main.dpr(8): E2004 識別子が再宣言されています: 'LongestString'	skipped	
+s2-01493	accepted/s2-01493	ok		ok	0
+s2-01494	accepted/s2-01494	ok		ok	0
+s2-01495	accepted/s2-01495	ok		ok	0
+s2-01502	accepted/s2-01502	ok		ok	0
+s2-01504	accepted/s2-01504	ok		ok	0
+s2-01505	accepted/s2-01505	ok		ok	0
+s2-01506	accepted/s2-01506	ok		ok	0
+s2-01511	accepted/s2-01511	fail	[dcc32 エラー] main.dpr(31): E2004 識別子が再宣言されています: 'kv'	skipped	
+s2-01512	accepted/s2-01512	ok		ok	0
+s2-01513	accepted/s2-01513	ok		ok	0
+s2-01514	accepted/s2-01514	ok		ok	0
+s2-01515	accepted/s2-01515	ok		timeout	
+s2-01516	accepted/s2-01516	ok		ok	0
+s2-01518	accepted/s2-01518	ok		ok	0
+s2-01521	accepted/s2-01521	ok		ok	0
+s2-01522	accepted/s2-01522	ok		ok	0
+s2-01525	accepted/s2-01525	ok		wrong-output	0
+s2-01526	accepted/s2-01526	ok		ok	0
+s2-01530	accepted/s2-01530	ok		ok	0
+s2-01531	accepted/s2-01531	ok		ok	0
+s2-01532	accepted/s2-01532	ok		ok	0
+s2-01533	accepted/s2-01533	ok		ok	0
+s2-01534	accepted/s2-01534	ok		ok	0
+s2-01535	accepted/s2-01535	ok		ok	0
+s2-01536	accepted/s2-01536	ok		ok	0
+s2-01537	accepted/s2-01537	ok		ok	0
+s2-01538	accepted/s2-01538	ok		wrong-output	0
+s2-01541	accepted/s2-01541	ok		ok	0
+s2-01542	accepted/s2-01542	ok		ok	0
+s2-01543	accepted/s2-01543	ok		ok	0
+s2-01546	accepted/s2-01546	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'DiceGame'	skipped	
+s2-01547	accepted/s2-01547	fail	[dcc32 エラー] main.dpr(23): E2015 この型には指定した演算子は使えません	skipped	
+s2-01549	accepted/s2-01549	ok		ok	0
+s2-01553	accepted/s2-01553	fail	[dcc32 エラー] main.dpr(20): E2133 TYPEINFO には型情報を持つ型が必要です	skipped	
+s2-01554	accepted/s2-01554	ok		ok	0
+s2-01557	accepted/s2-01557	ok		ok	0
+s2-01558	accepted/s2-01558	ok		ok	0
+s2-01561	accepted/s2-01561	ok		ok	0
+s2-01567	accepted/s2-01567	ok		ok	0
+s2-01568	accepted/s2-01568	ok		ok	0
+s2-01569	accepted/s2-01569	ok		ok	0
+s2-01570	accepted/s2-01570	ok		ok	0
+s2-01572	accepted/s2-01572	ok		ok	0
+s2-01573	accepted/s2-01573	ok		ok	0
+s2-01574	accepted/s2-01574	ok		ok	0
+s2-01575	accepted/s2-01575	ok		ok	0
+s2-01579	accepted/s2-01579	fail	[dcc32 エラー] main.dpr(19): E2004 識別子が再宣言されています: 'i'	skipped	
+s2-01585	accepted/s2-01585	ok		ok	0
+s2-01586	accepted/s2-01586	fail	[dcc32 エラー] main.dpr(63): E2004 識別子が再宣言されています: 'i'	skipped	
+s2-01587	accepted/s2-01587	ok		ok	0
+s2-01588	accepted/s2-01588	ok		ok	0
+s2-01589	accepted/s2-01589	fail	[dcc32 エラー] main.dpr(29): E2008 互換性の無い型です	skipped	
+s2-01590	accepted/s2-01590	ok		ok	0
+s2-01591	accepted/s2-01591	fail	[dcc32 エラー] main.dpr(23): E2004 識別子が再宣言されています: 'i'	skipped	
+s2-01593	accepted/s2-01593	ok		ok	0
+s2-01594	accepted/s2-01594	ok		ok	0
+s2-01598	accepted/s2-01598	ok		ok	0
+s2-01600	accepted/s2-01600	fail	[dcc32 エラー] FloatFormatter.pas(29): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Format' が定義されていません	skipped	
+s2-01602	accepted/s2-01602	ok		ok	0
+s2-01604	accepted/s2-01604	ok		ok	0
+s2-01605	accepted/s2-01605	ok		ok	0
+s2-01607	accepted/s2-01607	ok		ok	0
+s2-01615	accepted/s2-01615	ok		ok	0
+s2-01617	accepted/s2-01617	ok		wrong-output	0
+s2-01619	accepted/s2-01619	ok		ok	0
+s2-01621	accepted/s2-01621	ok		ok	0
+s2-01622	accepted/s2-01622	ok		ok	0
+s2-01624	accepted/s2-01624	ok		ok	0
+s2-01629	accepted/s2-01629	ok		ok	0
+s2-01630	accepted/s2-01630	ok		ok	0
+s2-01631	accepted/s2-01631	ok		ok	0
+s2-01632	accepted/s2-01632	ok		ok	0
+s2-01633	accepted/s2-01633	ok		ok	0
+s2-01634	accepted/s2-01634	ok		ok	0
+s2-01638	accepted/s2-01638	ok		ok	0
+s2-01639	accepted/s2-01639	ok		ok	0
+s2-01640	accepted/s2-01640	ok		ok	0
+s2-01641	accepted/s2-01641	ok		ok	0
+s2-01654	accepted/s2-01654	ok		ok	0
+s2-01657	accepted/s2-01657	ok		ok	0
+s2-01660	accepted/s2-01660	fail	[dcc32 エラー] StateMachine.pas(50): E2008 互換性の無い型です	skipped	
+s2-01674	accepted/s2-01674	ok		ok	0
+s2-01677	accepted/s2-01677	ok		ok	0
+s2-01678	accepted/s2-01678	ok		ok	0
+s2-01680	accepted/s2-01680	ok		ok	0
+s2-01698	accepted/s2-01698	fail	[dcc32 エラー] main.dpr(31): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01699	accepted/s2-01699	ok		ok	0
+s2-01716	accepted/s2-01716	ok		ok	0
+s2-01717	accepted/s2-01717	ok		ok	0
+s2-01718	accepted/s2-01718	ok		ok	0
+s2-01719	accepted/s2-01719	ok		ok	0
+s2-01720	accepted/s2-01720	ok		ok	0
+s2-01735	accepted/s2-01735	ok		ok	0
+s2-01737	accepted/s2-01737	ok		ok	0
+s2-01738	accepted/s2-01738	ok		ok	0
+s2-01754	accepted/s2-01754	ok		ok	0
+s2-01756	accepted/s2-01756	fail	[dcc32 エラー] main.dpr(20): E2015 この型には指定した演算子は使えません	skipped	
+s2-01759	accepted/s2-01759	ok		ok	0
+s2-01760	accepted/s2-01760	ok		ok	0
+s2-01774	accepted/s2-01774	fail	[dcc32 エラー] main.dpr(50): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01775	accepted/s2-01775	ok		ok	0
+s2-01776	accepted/s2-01776	fail	[dcc32 エラー] main.dpr(28): E2010 'TPixel' と 'T' には互換性がありません	skipped	
+s2-01778	accepted/s2-01778	ok		ok	0
+s2-01780	accepted/s2-01780	ok		ok	0
+s2-01794	accepted/s2-01794	ok		ok	0
+s2-01795	accepted/s2-01795	ok		ok	0
+s2-01797	accepted/s2-01797	ok		ok	0
+s2-01799	accepted/s2-01799	ok		ok	0
+s2-01814	accepted/s2-01814	ok		ok	0
+s2-01816	accepted/s2-01816	ok		ok	0
+s2-01818	accepted/s2-01818	ok		ok	0
+s2-01819	accepted/s2-01819	ok		ok	0
+s2-01820	accepted/s2-01820	ok		ok	0
+s2-01835	accepted/s2-01835	fail	[dcc32 エラー] main.dpr(30): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01837	accepted/s2-01837	ok		ok	0
+s2-01857	accepted/s2-01857	ok		ok	0
+s2-01858	accepted/s2-01858	ok		wrong-output	0
+s2-01874	accepted/s2-01874	ok		ok	0
+s2-01899	accepted/s2-01899	ok		ok	0
+s2-01915	accepted/s2-01915	fail	[dcc32 エラー] main.dpr(8): E2004 識別子が再宣言されています: 'CountInRange'	skipped	
+s2-01936	accepted/s2-01936	ok		ok	0
+s2-01940	accepted/s2-01940	ok		ok	0
+s2-01959	accepted/s2-01959	fail	[dcc32 エラー] main.dpr(30): E2029 式 が必要な場所に '=' があります	skipped	
+s2-01975	accepted/s2-01975	ok		ok	0
+s2-01994	accepted/s2-01994	ok		ok	0
+s2-01995	accepted/s2-01995	fail	[dcc32 エラー] main.dpr(106): E2004 識別子が再宣言されています: 'S'	skipped	
+s2-01996	accepted/s2-01996	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'Points'	skipped	
+s2-02014	accepted/s2-02014	ok		ok	0
+s2-02019	accepted/s2-02019	ok		ok	0
+s2-02034	accepted/s2-02034	ok		ok	0
+s2-02035	accepted/s2-02035	ok		ok	0
+s2-02039	accepted/s2-02039	ok		ok	0
+s2-02054	accepted/s2-02054	fail	[dcc32 エラー] main.dpr(35): E2010 'array of string' と 'TArray<string>' には互換性がありません	skipped	
+s2-02056	accepted/s2-02056	ok		ok	0
+s2-02074	accepted/s2-02074	ok		ok	0
+s2-02076	accepted/s2-02076	ok		ok	0
+s2-02095	accepted/s2-02095	ok		ok	0
+s2-02114	accepted/s2-02114	ok		ok	0
+s2-02119	accepted/s2-02119	ok		ok	0
+s2-02120	accepted/s2-02120	ok		ok	0
+s2-02139	accepted/s2-02139	ok		ok	0
+s2-02140	accepted/s2-02140	fail	[dcc32 エラー] NumberToWords.pas(20): E2195 ローカル変数は初期化できません	skipped	
+s2-02160	accepted/s2-02160	fail	[dcc32 エラー] RectangleUnit.pas(13): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-02179	accepted/s2-02179	ok		wrong-output	0
+s2-02199	accepted/s2-02199	ok		ok	0
+s2-02239	accepted/s2-02239	ok		ok	0
+s2-02260	accepted/s2-02260	fail	[dcc32 エラー] Geometry.pas(18): E2003 未定義の識別子 : 'Float'	skipped	
+s2-02279	accepted/s2-02279	fail	[dcc32 エラー] main.dpr(53): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-02299	accepted/s2-02299	ok		ok	0
+s2-02300	accepted/s2-02300	ok		ok	0
+s2-02339	accepted/s2-02339	ok		ok	0
+s2-02360	accepted/s2-02360	ok		ok	0
+s2-02440	accepted/s2-02440	ok		ok	0
+s2-02479	accepted/s2-02479	ok		ok	0
+s2-02499	accepted/s2-02499	ok		ok	0
+s2-02539	accepted/s2-02539	fail	[dcc32 エラー] main.dpr(14): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-02547	accepted/s2-02547	ok		ok	0
+s2-02553	accepted/s2-02553	ok		ok	0
+s2-02565	accepted/s2-02565	ok		ok	0
+s2-02574	accepted/s2-02574	ok		ok	0
+s2-02577	accepted/s2-02577	ok		ok	0
+s2-02598	accepted/s2-02598	ok		ok	0
+s2-02601	accepted/s2-02601	ok		ok	0
+s2-02607	accepted/s2-02607	fail	[dcc32 エラー] main.dpr(15): E2010 'BankAccountUnit.TOnBalanceChangedEvent' と 'Procedure' には互換性がありません	skipped	
+s2-02613	accepted/s2-02613	ok		ok	0
+s2-02616	accepted/s2-02616	fail	[dcc32 エラー] FloatingStats.pas(44): E2015 この型には指定した演算子は使えません	skipped	
+s2-02634	accepted/s2-02634	ok		ok	0
+s2-02640	accepted/s2-02640	ok		ok	0
+s2-02643	accepted/s2-02643	ok		ok	0
+s2-02646	accepted/s2-02646	ok		ok	0
+s2-02649	accepted/s2-02649	fail	[dcc32 エラー] StringProcessor.pas(27): E2010 'string' と 'T' には互換性がありません	skipped	
+s2-02664	accepted/s2-02664	ok		ok	0
+s2-02673	accepted/s2-02673	ok		ok	0
+s2-02676	accepted/s2-02676	ok		ok	0
+s2-02679	accepted/s2-02679	ok		ok	0
+s2-02682	accepted/s2-02682	ok		ok	0
+p1-00003-a0	hold/B-no-such-api/p1-00003-a0	fail	[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'OnProcess'	skipped	
+p1-00007-a0	hold/A-grammar/p1-00007-a0	fail	[dcc32 エラー] main.dpr(9): E2028 集合型は 256 個以下の要素しか持てません	skipped	
+p2-00024-a0	hold/C-mixed-dialect/p2-00024-a0	fail	[dcc32 エラー] main.dpr(10): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+s2-00152-a0	hold/Q-unsure/s2-00152-a0	ok		ok	0
+s2-00209	hold/D-fpc-unsupported/s2-00209	ok		ok	0
