@@ -1,0 +1,5 @@
+Key: 10, Value: First
+Key: 20, Value: Second
+Key: 30, Value: Third
+Index of key 20: 1
+Index of key 99: -1

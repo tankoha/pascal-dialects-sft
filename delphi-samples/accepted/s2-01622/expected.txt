@@ -1,0 +1,2 @@
+Savings account after interest: 1050.00
+Checking account after interest: 502.50

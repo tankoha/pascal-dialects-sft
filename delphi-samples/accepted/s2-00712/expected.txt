@@ -1,0 +1,6 @@
+After push: [First]
+After push: [First, Second]
+After push: [First, Second, Third]
+After undo: [First, Second]
+After undo: [First]
+After redo: [First, Second]

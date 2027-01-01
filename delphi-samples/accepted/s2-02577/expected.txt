@@ -1,0 +1,2 @@
+Area: 12.00
+Rectangle with area 12.00

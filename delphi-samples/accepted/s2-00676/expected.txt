@@ -1,0 +1,6 @@
+A B C
+D E F
+G H I
+A D G
+B E H
+C F I

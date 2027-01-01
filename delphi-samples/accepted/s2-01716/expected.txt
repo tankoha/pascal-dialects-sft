@@ -1,0 +1,2 @@
+Max of 5 and 10: 10
+Sum of [1, 2, 3]: 6

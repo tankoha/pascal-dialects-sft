@@ -1,0 +1,2 @@
+Validation Error: Invalid input data
+Generic Error: Connection failed

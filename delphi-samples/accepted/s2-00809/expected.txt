@@ -1,0 +1,4 @@
+Initial balance: 100
+After deposit of 50: 150
+After withdrawal of 30: 120
+Exception: Insufficient funds for withdrawal

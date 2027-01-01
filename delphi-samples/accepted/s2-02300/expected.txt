@@ -1,0 +1,4 @@
+Initial state: Idle
+After inserting coin: Inserted
+After selecting product: Dispensing
+After dispensing: Idle

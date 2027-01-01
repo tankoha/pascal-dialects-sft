@@ -1,0 +1,3 @@
+Pile 1: 3
+Pile 2: 3
+Pile 3: 3

@@ -1,0 +1,9 @@
+Rectangle 1: Width = 5, Height = 3
+Area = 15
+Perimeter = 16
+Rectangle 2: Width = 4, Height = 6
+Area = 24
+Perimeter = 20
+Rectangle 3: Width = 7, Height = 7
+Area = 49
+Perimeter = 28

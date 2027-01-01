@@ -1,0 +1,3 @@
+Name: Alice, Grade: 90
+Name: Bob, Grade: 85
+Name: Charlie, Grade: 92

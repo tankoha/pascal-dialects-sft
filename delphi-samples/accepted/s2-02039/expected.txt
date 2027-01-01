@@ -1,0 +1,3 @@
+IntPair1: 2, 1
+IntPair2: 4, 3
+StrPair: World, Hello

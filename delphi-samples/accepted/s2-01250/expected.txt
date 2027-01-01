@@ -1,0 +1,5 @@
+All books in the library:
+"The Great Gatsby" by F. Scott Fitzgerald
+"To Kill a Mockingbird" by Harper Lee
+"1984" by George Orwell
+Found "1984" at index 2

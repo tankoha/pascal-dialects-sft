@@ -1,0 +1,4 @@
+Input: abc123def456
+Extracted numbers: 123456
+Input: 789xyz123
+Extracted numbers: 789123

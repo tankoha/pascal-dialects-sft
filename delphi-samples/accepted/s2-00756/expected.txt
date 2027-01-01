@@ -1,0 +1,7 @@
+Item 1: Coke (Price: 100)
+Item 2: Pepsi (Price: 120)
+Item 3: Water (Price: 80)
+Item 4: Chips (Price: 60)
+Item 5: Chocolate (Price: 70)
+Dispensed: Coke
+Payment rejected. Returning money.

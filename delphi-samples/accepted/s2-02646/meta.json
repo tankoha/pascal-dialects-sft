@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "outcome" : "accepted",
+  "topic" : "matrices",
+  "id" : "s2-02646",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "MatrixMath" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 1,
+  "job" : "delphi-02646",
+  "model" : "devstral-small-2-64k:latest"
+}

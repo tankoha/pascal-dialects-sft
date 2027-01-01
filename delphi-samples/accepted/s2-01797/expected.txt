@@ -1,0 +1,3 @@
+Alice chose Rock
+Bob chose Scissors
+Alice wins!

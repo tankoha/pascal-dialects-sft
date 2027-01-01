@@ -1,0 +1,4 @@
+Point(1, 2)
+Point(4, 6)
+Distance: 5.00
+Error: Coordinates must be non-negative.

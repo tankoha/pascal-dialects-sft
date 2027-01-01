@@ -1,0 +1,2 @@
+Total quantity: 18
+Error: Negative quantity not allowed

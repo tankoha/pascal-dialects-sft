@@ -1,0 +1,5 @@
+After adding:
+10 20 30
+Exception caught: Value not found in container
+After failed removal:
+10 20 30

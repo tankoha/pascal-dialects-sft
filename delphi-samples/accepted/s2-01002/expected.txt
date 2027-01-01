@@ -1,0 +1,2 @@
+Sum of even numbers: 2550
+Count of even numbers: 50

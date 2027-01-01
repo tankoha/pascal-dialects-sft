@@ -1,0 +1,2 @@
+IntBox: 42
+StrBox: Hello

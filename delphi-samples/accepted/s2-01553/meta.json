@@ -1,0 +1,13 @@
+{
+  "task_type" : "write",
+  "run" : "delphi-stage2",
+  "outcome" : "accepted",
+  "topic" : "records",
+  "id" : "s2-01553",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 2,
+  "job" : "delphi-01553",
+  "model" : "devstral-small-2-64k:latest"
+}

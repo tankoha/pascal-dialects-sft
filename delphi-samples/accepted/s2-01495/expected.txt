@@ -1,0 +1,5 @@
+Set contents:
+apple
+banana
+cherry
+Count: 3

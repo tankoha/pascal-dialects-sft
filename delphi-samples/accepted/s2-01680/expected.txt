@@ -1,0 +1,5 @@
+Initial state: Idle
+After Start: Running
+After Pause: Paused
+After Resume: Running
+After Stop: Stopped

@@ -1,0 +1,2 @@
+Circle: Area = 78.53981634
+Rectangle: Area = 24

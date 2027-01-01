@@ -1,0 +1,10 @@
+Employee Report
+---------------
+Total Salary: 155000.00
+Average Salary: 51666.67
+Number of Employees: 3
+
+Employees sorted by salary (descending):
+Bob: 60000.00
+Alice: 50000.00
+Charlie: 45000.00

@@ -1,0 +1,5 @@
+10 / 2 = 5
+10 / 0 = 10 / 0 = Division by zero
+10 / 5 = 2
+10 / 0 = 10 / 0 = Division by zero
+10 / 10 = 1

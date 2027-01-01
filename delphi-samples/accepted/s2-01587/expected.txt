@@ -1,0 +1,10 @@
+Entered State A
+Executing State A
+Exiting State A
+Entered State B
+Executing State B
+Exiting State B
+Entered State C
+Executing State C
+Exiting State C
+Entered State A

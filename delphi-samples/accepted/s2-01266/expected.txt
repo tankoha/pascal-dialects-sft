@@ -1,0 +1,6 @@
+Account holder: Alice
+Balance: $1000.50
+Account holder: Bob
+Balance: $500.75
+Account holder: Charlie
+Balance: $2000.00

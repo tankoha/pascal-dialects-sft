@@ -1,0 +1,2 @@
+Box contains: 42
+Box contains: Hello

@@ -1,0 +1,7 @@
+Toggled: bsOn
+Blinking started
+Blinking stopped
+Toggled: bsOff
+Blinking started
+Blinking stopped
+Toggled: bsOff

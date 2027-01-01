@@ -1,0 +1,3 @@
+Error: Invalid input "abc"
+Error: Invalid input "xyz"
+Final balance: 125

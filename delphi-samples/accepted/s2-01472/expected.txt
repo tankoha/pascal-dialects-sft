@@ -1,0 +1,4 @@
+Balance after transaction: 1000.00
+Balance after transaction: 500.00
+Balance after transaction: 700.00
+Balance after transaction: 400.00

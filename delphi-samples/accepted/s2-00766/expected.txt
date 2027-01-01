@@ -1,0 +1,6 @@
+Savings balance after deposit: 1200.00
+Savings balance after withdrawal: 898.50
+Checking balance after deposit: 600.00
+Checking balance after withdrawal: 200.00
+Error in savings account: Insufficient funds for withdrawal and fee.
+Error in checking account: Overdraft limit exceeded.

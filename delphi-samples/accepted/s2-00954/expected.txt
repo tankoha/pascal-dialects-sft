@@ -1,0 +1,9 @@
+Matrix A:
+   1   2
+   3   4
+Matrix B:
+   5   6
+   7   8
+Matrix C (A * B):
+  19  22
+  43  50

@@ -1,0 +1,4 @@
+Rectangle area: 15.00
+Circle area: 50.27
+Error: Width or Height cannot be negative
+Error: Radius cannot be negative

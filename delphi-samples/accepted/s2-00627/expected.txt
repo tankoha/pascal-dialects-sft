@@ -1,0 +1,2 @@
+Error: Unknown command "X"
+Final position: (5, -1)

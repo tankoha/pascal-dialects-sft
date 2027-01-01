@@ -1,0 +1,2 @@
+Invalid price: abc
+Total after discount: 540

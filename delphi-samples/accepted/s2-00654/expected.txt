@@ -1,0 +1,5 @@
+hello (5)
+world (5)
+delphi (6)
+programming (11)
+The longest word is: programming (11)

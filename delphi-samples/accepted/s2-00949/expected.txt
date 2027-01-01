@@ -1,0 +1,2 @@
+Account 1: 800 yen
+Account 2: 800 yen

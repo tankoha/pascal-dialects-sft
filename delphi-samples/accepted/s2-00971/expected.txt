@@ -1,0 +1,5 @@
+Pile: 8
+Pile: 5
+Pile: 4
+Pile: 2
+Player 1 wins!

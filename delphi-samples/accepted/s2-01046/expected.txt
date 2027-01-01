@@ -1,0 +1,5 @@
+Balance after inserting 5 coins: 5
+Balance after inserting 10 coins: 15
+Dispensing item 1: Chips
+Dispensing item 2: Insufficient balance
+Balance after dispensing: 5

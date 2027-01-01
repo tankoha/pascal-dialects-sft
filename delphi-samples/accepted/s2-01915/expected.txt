@@ -1,0 +1,1 @@
+Count of numbers between 3 and 7: 3

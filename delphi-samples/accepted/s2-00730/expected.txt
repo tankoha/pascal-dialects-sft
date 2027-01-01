@@ -1,0 +1,2 @@
+Processing value: 10
+Error: Negative value not allowed

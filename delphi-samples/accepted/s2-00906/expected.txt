@@ -1,0 +1,7 @@
+Account Statement for John Doe
+Balance: 1250.00
+Transactions:
+  Salary: 200.00
+  Grocery: -50.00
+  Bonus: 300.00
+  Rent: -200.00

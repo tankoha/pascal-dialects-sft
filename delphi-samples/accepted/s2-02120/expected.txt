@@ -1,0 +1,2 @@
+Sum: (4, 6)
+Dot product: 11

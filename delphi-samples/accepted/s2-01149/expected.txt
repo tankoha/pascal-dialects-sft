@@ -1,0 +1,2 @@
+Checking balance: $795.00
+Savings balance: $810.00

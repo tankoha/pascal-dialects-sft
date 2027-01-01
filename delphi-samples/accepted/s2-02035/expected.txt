@@ -1,0 +1,6 @@
+Set1:
+{2, 4, 6}
+All even? True
+Set2:
+{1, 3, 5}
+All even? False

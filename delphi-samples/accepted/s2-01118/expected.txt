@@ -1,0 +1,4 @@
+Initial state: Red
+State after step 1: Green
+State after step 2: Yellow
+State after step 3: Red

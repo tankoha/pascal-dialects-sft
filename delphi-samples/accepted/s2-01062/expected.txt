@@ -1,0 +1,3 @@
+Account 101: Alice, Balance: $1000.00
+Account 102: Bob, Balance: $2000.00
+Account 103: Charlie, Balance: $3000.00

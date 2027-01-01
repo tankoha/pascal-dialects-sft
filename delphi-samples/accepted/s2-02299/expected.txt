@@ -1,0 +1,4 @@
+Stack is empty: False
+Popped: 30
+Popped: 20
+Stack is empty: False

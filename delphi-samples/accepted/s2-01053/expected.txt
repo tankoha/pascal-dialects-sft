@@ -1,0 +1,2 @@
+Initial balance: 1000
+Balance after interest: 1100

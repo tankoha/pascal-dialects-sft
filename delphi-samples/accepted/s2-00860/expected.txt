@@ -1,0 +1,2 @@
+Caught DivideByZeroError: Division by zero is not allowed.
+5

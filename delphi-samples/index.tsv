@@ -1,91 +1,55 @@
 id	run	stage	label	sublabel	fpc_limit_first	path	first_error
 p1-00001	delphi-pilot	accepted				accepted/p1-00001	
 p1-00003	delphi-pilot	accepted				accepted/p1-00003	
-p1-00003-a0	delphi-pilot	first	B	B-own	yes	hold/B-no-such-api/p1-00003-a0	main.pas(15,15) Error: Identifier not found "TProc"
 p1-00006	delphi-pilot	accepted				accepted/p1-00006	
 p1-00007	delphi-pilot	accepted				accepted/p1-00007	
-p1-00007-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00007-a0	main.pas(9,29) Error: Illegal type declaration of set elements
 p1-00008	delphi-pilot	accepted				accepted/p1-00008	
-p1-00010	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00010	main.pas(13,30) Error: No matching implementation for interface method "Create:T;" found
 p1-00011	delphi-pilot	accepted				accepted/p1-00011	
 p1-00012	delphi-pilot	accepted				accepted/p1-00012	
-p1-00012-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00012-a0	main.pas(17,22) Error: Method identifier expected
 p1-00014	delphi-pilot	accepted				accepted/p1-00014	
-p1-00016	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00016	main.pas(31,36) Error: Class or COM interface type expected, but got "TUnicodeStringArray"
 p1-00017	delphi-pilot	accepted				accepted/p1-00017	
 p1-00019	delphi-pilot	accepted				accepted/p1-00019	
 p2-00021	delphi-pilot2	accepted				accepted/p2-00021	
 p2-00023	delphi-pilot2	accepted				accepted/p2-00023	
-p2-00022	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00022	main.pas(17,27) Fatal: Syntax error, "." expected but ";" found
 p2-00025	delphi-pilot2	accepted				accepted/p2-00025	
 p2-00024	delphi-pilot2	accepted				accepted/p2-00024	
-p2-00024-a0	delphi-pilot2	first	C	C		hold/C-mixed-dialect/p2-00024-a0	main.pas(10,9) Error: Procedure or Function expected
 p2-00026	delphi-pilot2	accepted				accepted/p2-00026	
 p2-00028	delphi-pilot2	accepted				accepted/p2-00028	
 p2-00027	delphi-pilot2	accepted				accepted/p2-00027	
-p2-00027-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00027-a0	main.pas(39,3) Error: Identifier not found "WriteLnToFile"
 p2-00030	delphi-pilot2	accepted				accepted/p2-00030	
-p2-00029	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00029	main.pas(34,27) Error: Operator is not overloaded: "UnicodeString(1200)" = "^untyped"
 p2-00032	delphi-pilot2	accepted				accepted/p2-00032	
-p2-00031	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00031	main.pas(16,26) Error: Identifier not found "Math"
 p2-00034	delphi-pilot2	accepted				accepted/p2-00034	
-p2-00033	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00033	main.pas(56,22) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
-p2-00035	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00035	main.pas(26,36) Error: Incompatible types: got "TUnicodeStringArray" expected "AnsiString"
-p2-00036	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00036	main.pas(59,23) Error: Incompatible types: got "Boolean" expected "Int64"
 p2-00037	delphi-pilot2	accepted				accepted/p2-00037	
 p2-00038	delphi-pilot2	accepted				accepted/p2-00038	
 p2-00040	delphi-pilot2	accepted				accepted/p2-00040	
-p2-00041	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00041	main.pas(28,25) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
 p2-00042	delphi-pilot2	accepted				accepted/p2-00042	
-p2-00042-a0	delphi-pilot2	first	B	B-own		hold/B-no-such-api/p2-00042-a0	main.pas(25,21) Error: Identifier idents no member "Create"
 p2-00043	delphi-pilot2	accepted				accepted/p2-00043	
 p2-00044	delphi-pilot2	accepted				accepted/p2-00044	
 p2-00046	delphi-pilot2	accepted				accepted/p2-00046	
-p2-00046-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00046-a0	main.pas(9,43) Error: Identifier not found "IException"
-p2-00047	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00047	main.pas(15,34) Error: Identifier not found "Matrix3x2"
-p2-00048	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00048	main.pas(61,8) Error: Identifier idents no member "CopyTo"
 p2-00051	delphi-pilot2	accepted				accepted/p2-00051	
-p2-00052	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00052	main.pas(57,37) Error: Identifier idents no member "Add"
 p2-00054	delphi-pilot2	accepted				accepted/p2-00054	
 p2-00057	delphi-pilot2	accepted				accepted/p2-00057	
 p2-00058	delphi-pilot2	accepted				accepted/p2-00058	
 p3-00061	delphi-pilot3	accepted				accepted/p3-00061	
-p3-00061-a0	delphi-pilot3	first	C	C	yes	hold/C-mixed-dialect/p3-00061-a0	main.pas(35,21) Error: Illegal expression
-p3-00063	delphi-pilot3	final	B	B-lib		hold/B-no-such-api/p3-00063	main.pas(29,7) Error: Wrong number of parameters specified for call to "Create"
-p3-00064	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00064	main.pas(18,21) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
-p3-00065	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00065	main.pas(93,70) Error: Incompatible type for arg no. 2: Got "Matrix<System.UnicodeString>", expected "Matrix<System.LongInt>"
 p3-00068	delphi-pilot3	accepted				accepted/p3-00068	
 p3-00067	delphi-pilot3	accepted				accepted/p3-00067	
-p3-00067-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00067-a0	main.pas(9,12) Error: Identifier not found "TStringDynArray"
 p3-00071	delphi-pilot3	accepted				accepted/p3-00071	
-p3-00071-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00071-a0	main.pas(26,13) Error: Illegal qualifier
 p3-00072	delphi-pilot3	accepted				accepted/p3-00072	
-p3-00072-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00072-a0	main.pas(10,20) Error: Class methods must be static in records
 p3-00074	delphi-pilot3	accepted				accepted/p3-00074	
-p3-00074-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00074-a0	main.pas(34,20) Error: Identifier not found "Math"
 p3-00073	delphi-pilot3	accepted				accepted/p3-00073	
-p3-00073-a0	delphi-pilot3	first	A	A-syntax	yes	hold/A-grammar/p3-00073-a0	main.pas(11,73) Error: Identifier not found "TFunc"
 p3-00075	delphi-pilot3	accepted				accepted/p3-00075	
 p3-00078	delphi-pilot3	accepted				accepted/p3-00078	
-p3-00077	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00077	main.pas(20,28) Error: Generics without specialization cannot be used as a type for a variable
 p3-00079	delphi-pilot3	accepted				accepted/p3-00079	
 p3-00081	delphi-pilot3	accepted				accepted/p3-00081	
 p3-00080	delphi-pilot3	accepted				accepted/p3-00080	
-p3-00082	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00082	main.pas(111,57) Error: Wrong number of parameters specified for call to "Parse"
 p3-00084	delphi-pilot3	accepted				accepted/p3-00084	
 p3-00085	delphi-pilot3	accepted				accepted/p3-00085	
 p3-00086	delphi-pilot3	accepted				accepted/p3-00086	
-p3-00086-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00086-a0	main.pas(63,30) Error: Illegal qualifier
 p3-00088	delphi-pilot3	accepted				accepted/p3-00088	
-p3-00087	delphi-pilot3	final	A	A-rule	yes	hold/A-grammar/p3-00087	main.pas(41,42) Error: Illegal expression
 p3-00090	delphi-pilot3	accepted				accepted/p3-00090	
-p3-00090-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00090-a0	main.pas(35,16) Error: Identifier not found "TComparer"
-p3-00089	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00089	main.pas(12,50) Error: Type identifier expected
 p3-00091	delphi-pilot3	accepted				accepted/p3-00091	
-p3-00091-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00091-a0	main.pas(9,29) Error: Illegal type declaration of set elements
 p3-00093	delphi-pilot3	accepted				accepted/p3-00093	
 p3-00096	delphi-pilot3	accepted				accepted/p3-00096	
-p3-00096-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00096-a0	main.pas(11,39) Error: Identifier not found "TSet"
 p3-00098	delphi-pilot3	accepted				accepted/p3-00098	
 p3-00100	delphi-pilot3	accepted				accepted/p3-00100	
 p4-00101	delphi-pilot4	accepted				accepted/p4-00101	
@@ -93,61 +57,37 @@ p4-00106	delphi-pilot4	accepted				accepted/p4-00106
 p4-00107	delphi-pilot4	accepted				accepted/p4-00107	
 p4-00109	delphi-pilot4	accepted				accepted/p4-00109	
 p4-00108	delphi-pilot4	accepted				accepted/p4-00108	
-p4-00108-a0	delphi-pilot4	first	A	A-syntax		hold/A-grammar/p4-00108-a0	main.pas(13,77) Error: Type identifier expected
-p4-00111	delphi-pilot4	final	C	C		hold/C-mixed-dialect/p4-00111	main.pas(23,12) Error: Identifier not found "block"
-p4-00113	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00113	main.pas(13,20) Error: Forward declaration not solved "class FindMax$1(TLIST$1$crc563D0791_crc1CEAE787):T;"
 p4-00114	delphi-pilot4	accepted				accepted/p4-00114	
-p4-00117	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00117	main.pas(11,17) Error: Forward declaration not solved "constructor Create(const UnicodeString);"
 p4-00118	delphi-pilot4	accepted				accepted/p4-00118	
 p4-00122	delphi-pilot4	accepted				accepted/p4-00122	
 p4-00125	delphi-pilot4	accepted				accepted/p4-00125	
-p4-00125-a0	delphi-pilot4	first	A	A-rule	yes	hold/A-grammar/p4-00125-a0	main.pas(17,41) Error: Identifier not found "TFunc"
-p4-00126	delphi-pilot4	final	B	B-lib		hold/B-no-such-api/p4-00126	main.pas(24,29) Error: Illegal qualifier
 p4-00127	delphi-pilot4	accepted				accepted/p4-00127	
-p4-00127-a0	delphi-pilot4	first	A	A-rule		hold/A-grammar/p4-00127-a0	main.pas(13,12) Error: Identifier not found "TDaySet"
-p4-00129	delphi-pilot4	final	A	A-syntax		hold/A-grammar/p4-00129	main.pas(13,44) Error: Identifier not found "reference"
 p4-00133	delphi-pilot4	accepted				accepted/p4-00133	
 p4-00135	delphi-pilot4	accepted				accepted/p4-00135	
-p4-00136	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00136	main.pas(37,12) Fatal: Syntax error, "DO" expected but "(" found
 p4-00140	delphi-pilot4	accepted				accepted/p4-00140	
 p4-00139	delphi-pilot4	accepted				accepted/p4-00139	
 s2-00141	delphi-stage2	accepted				accepted/s2-00141	
-s2-00141-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00141-a0	main.pas(28,23) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
 s2-00143	delphi-stage2	accepted				accepted/s2-00143	
 s2-00145	delphi-stage2	accepted				accepted/s2-00145	
 s2-00146	delphi-stage2	accepted				accepted/s2-00146	
 s2-00150	delphi-stage2	accepted				accepted/s2-00150	
 s2-00152	delphi-stage2	accepted				accepted/s2-00152	
-s2-00152-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00152-a0	main.pas(25,21) Error: Illegal assignment to for-loop variable "Number"
-s2-00151	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00151	main.pas(15,34) Error: Type identifier expected
 s2-00154	delphi-stage2	accepted				accepted/s2-00154	
-s2-00154-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00154-a0	main.pas(21,9) Error: Duplicate identifier "RESULT"
 s2-00153	delphi-stage2	accepted				accepted/s2-00153	
 s2-00155	delphi-stage2	accepted				accepted/s2-00155	
-s2-00155-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00155-a0	main.pas(23,139) Error: Incompatible type for arg no. 2: Got "Extended", expected "Array Of Const"
 s2-00157	delphi-stage2	accepted				accepted/s2-00157	
 s2-00156	delphi-stage2	accepted				accepted/s2-00156	
-s2-00156-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00156-a0	main.pas(41,36) Fatal: Syntax error, ")" expected but ":" found
 s2-00159	delphi-stage2	accepted				accepted/s2-00159	
 s2-00160	delphi-stage2	accepted				accepted/s2-00160	
-s2-00161	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00161	main.pas(17,38) Error: Wrong number of parameters specified for call to "DaysBetween"
 s2-00162	delphi-stage2	accepted				accepted/s2-00162	
-s2-00162-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00162-a0	main.pas(44,26) Error: Operator is not overloaded: "^untyped" or "Int64"
-s2-00164	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00164	main.pas(37,21) Error: Argument cannot be assigned to
 s2-00166	delphi-stage2	accepted				accepted/s2-00166	
 s2-00165	delphi-stage2	accepted				accepted/s2-00165	
-s2-00165-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00165-a0	main.pas(10,3) Error: Class type expected, but got "UnicodeString"
-s2-00167	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00167	main.pas(11,38) Fatal: Syntax error, ";" expected but ":" found
 s2-00169	delphi-stage2	accepted				accepted/s2-00169	
 s2-00170	delphi-stage2	accepted				accepted/s2-00170	
 s2-00171	delphi-stage2	accepted				accepted/s2-00171	
-s2-00172	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00172	main.pas(31,24) Error: Not all declarations of "ToString" are declared with OVERLOAD
 s2-00173	delphi-stage2	accepted				accepted/s2-00173	
-s2-00173-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00173-a0	main.pas(12,9) Error: Procedure or Function expected
-s2-00174	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00174	main.pas(19,33) Error: Type identifier expected
 s2-00175	delphi-stage2	accepted				accepted/s2-00175	
 s2-00176	delphi-stage2	accepted				accepted/s2-00176	
-s2-00176-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00176-a0	main.pas(15,9) Error: Duplicate identifier "RESULT"
 s2-00177	delphi-stage2	accepted				accepted/s2-00177	
 s2-00178	delphi-stage2	accepted				accepted/s2-00178	
 s2-00180	delphi-stage2	accepted				accepted/s2-00180	
@@ -155,103 +95,61 @@ s2-00179	delphi-stage2	accepted				accepted/s2-00179
 s2-00183	delphi-stage2	accepted				accepted/s2-00183	
 s2-00184	delphi-stage2	accepted				accepted/s2-00184	
 s2-00185	delphi-stage2	accepted				accepted/s2-00185	
-s2-00185-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00185-a0	main.pas(37,30) Error: Identifier not found "GetEnumName"
-s2-00187	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00187	main.pas(20,22) Error: Type mismatch
 s2-00188	delphi-stage2	accepted				accepted/s2-00188	
-s2-00188-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00188-a0	main.pas(17,12) Fatal: Syntax error, "identifier" expected but "END" found
 s2-00190	delphi-stage2	accepted				accepted/s2-00190	
 s2-00189	delphi-stage2	accepted				accepted/s2-00189	
-s2-00189-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00189-a0	main.pas(23,13) Error: Incompatible types: got "UnicodeString" expected "TArray$1$crcFA84C70B_crc39B5D60D"
 s2-00192	delphi-stage2	accepted				accepted/s2-00192	
-s2-00192-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00192-a0	main.pas(35,9) Error: Wrong number of parameters specified for call to "Move"
 s2-00193	delphi-stage2	accepted				accepted/s2-00193	
 s2-00195	delphi-stage2	accepted				accepted/s2-00195	
-s2-00194	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00194	main.pas(28,68) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
 s2-00198	delphi-stage2	accepted				accepted/s2-00198	
 s2-00199	delphi-stage2	accepted				accepted/s2-00199	
 s2-00200	delphi-stage2	accepted				accepted/s2-00200	
 s2-00202	delphi-stage2	accepted				accepted/s2-00202	
-s2-00203	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00203	main.pas(31,22) Error: Identifier not found "TList"
-s2-00207	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00207	main.pas(22,10) Fatal: Syntax error, "CREATE" expected but "SORT" found
 s2-00210	delphi-stage2	accepted				accepted/s2-00210	
-s2-00209	delphi-stage2	final	D	D	yes	hold/D-fpc-unsupported/s2-00209	main.pas(12,54) Error: Identifier not found "TFunc"
 s2-00211	delphi-stage2	accepted				accepted/s2-00211	
 s2-00213	delphi-stage2	accepted				accepted/s2-00213	
 s2-00212	delphi-stage2	accepted				accepted/s2-00212	
-s2-00212-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00212-a0	main.pas(39,17) Error: Identifier not found "TComparer"
 s2-00214	delphi-stage2	accepted				accepted/s2-00214	
-s2-00215	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00215	main.pas(27,10) Error: Identifier not found "TStringList"
-s2-00216	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00216	main.pas(23,26) Error: Pointer to object expected
 s2-00218	delphi-stage2	accepted				accepted/s2-00218	
 s2-00217	delphi-stage2	accepted				accepted/s2-00217	
 s2-00219	delphi-stage2	accepted				accepted/s2-00219	
 s2-00221	delphi-stage2	accepted				accepted/s2-00221	
 s2-00222	delphi-stage2	accepted				accepted/s2-00222	
 s2-00224	delphi-stage2	accepted				accepted/s2-00224	
-s2-00223	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00223	main.pas(19,34) Error: Cannot find an enumerator for the type "TDayOfWeek"
 s2-00228	delphi-stage2	accepted				accepted/s2-00228	
-s2-00228-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00228-a0	main.pas(12,55) Error: Type identifier expected
-s2-00227	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00227	main.pas(24,13) Error: Illegal type conversion: "Extended" to "Int64"
 s2-00229	delphi-stage2	accepted				accepted/s2-00229	
 s2-00231	delphi-stage2	accepted				accepted/s2-00231	
-s2-00231-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00231-a0	main.pas(16,12) Error: Identifier not found "TProc"
-s2-00230	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00230	main.pas(44,9) Error: Duplicate identifier "RESULT"
 s2-00232	delphi-stage2	accepted				accepted/s2-00232	
 s2-00234	delphi-stage2	accepted				accepted/s2-00234	
 s2-00235	delphi-stage2	accepted				accepted/s2-00235	
-s2-00235-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00235-a0	main.pas(14,11) Error: Duplicate identifier "Value"
 s2-00237	delphi-stage2	accepted				accepted/s2-00237	
 s2-00238	delphi-stage2	accepted				accepted/s2-00238	
-s2-00241	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00241	main.pas(48,23) Error: Error in type definition
 s2-00243	delphi-stage2	accepted				accepted/s2-00243	
 s2-00242	delphi-stage2	accepted				accepted/s2-00242	
-s2-00242-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00242-a0	main.pas(73,31) Error: Ordinal or string expression expected
-s2-00244	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00244	main.pas(31,3) Error: Wrong number of parameters specified for call to "Randomize"
-s2-00245	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00245	main.pas(45,24) Error: Identifier idents no member "Create"
 s2-00246	delphi-stage2	accepted				accepted/s2-00246	
-s2-00246-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00246-a0	main.pas(24,27) Error: Identifier idents no member "Create"
 s2-00247	delphi-stage2	accepted				accepted/s2-00247	
-s2-00247-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00247-a0	main.pas(12,9) Fatal: Syntax error, "identifier" expected but ":" found
 s2-00249	delphi-stage2	accepted				accepted/s2-00249	
 s2-00251	delphi-stage2	accepted				accepted/s2-00251	
-s2-00252	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00252	main.pas(16,20) Error: Cannot find an enumerator for the type "T"
 s2-00253	delphi-stage2	accepted				accepted/s2-00253	
-s2-00253-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00253-a0	main.pas(27,62) Error: Incompatible type for arg no. 1: Got "{Array Of Const/Constant Open} Array of <enumeration type>", expected "TENUMERABLE<ParseKeyValue.TPair<System.UnicodeString,System.UnicodeS
 s2-00255	delphi-stage2	accepted				accepted/s2-00255	
 s2-00254	delphi-stage2	accepted				accepted/s2-00254	
-s2-00254-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00254-a0	main.pas(9,27) Error: Type identifier expected
 s2-00256	delphi-stage2	accepted				accepted/s2-00256	
-s2-00256-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00256-a0	main.pas(19,16) Error: Identifier not found "TComparer"
-s2-00257	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00257	main.pas(41,3) Fatal: Syntax error, "ON" expected but "FINALLY" found
 s2-00258	delphi-stage2	accepted				accepted/s2-00258	
 s2-00260	delphi-stage2	accepted				accepted/s2-00260	
 s2-00261	delphi-stage2	accepted				accepted/s2-00261	
-s2-00263	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00263	main.pas(48,13) Error: Duplicate identifier "CurrentItem"
-s2-00264	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00264	main.pas(20,24) Error: Type mismatch
 s2-00267	delphi-stage2	accepted				accepted/s2-00267	
 s2-00269	delphi-stage2	accepted				accepted/s2-00269	
-s2-00268	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00268	main.pas(31,18) Error: Wrong number of parameters specified for call to "ProcessString"
 s2-00272	delphi-stage2	accepted				accepted/s2-00272	
-s2-00272-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00272-a0	main.pas(6,13) Fatal: Can't find unit System.Linq used by CalculatorDemo
 s2-00274	delphi-stage2	accepted				accepted/s2-00274	
 s2-00273	delphi-stage2	accepted				accepted/s2-00273	
 s2-00275	delphi-stage2	accepted				accepted/s2-00275	
-s2-00277	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00277	main.pas(33,30) Error: Procedure directive "OVERRIDE" not allowed in implementation section
 s2-00278	delphi-stage2	accepted				accepted/s2-00278	
-s2-00279	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00279	main.pas(25,15) Error: Identifier idents no member "Free"
 s2-00281	delphi-stage2	accepted				accepted/s2-00281	
 s2-00282	delphi-stage2	accepted				accepted/s2-00282	
-s2-00282-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00282-a0	main.pas(36,16) Error: Identifier not found "GCD"
 s2-00283	delphi-stage2	accepted				accepted/s2-00283	
-s2-00283-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00283-a0	main.pas(23,24) Error: Identifier not found "GetEnumName"
-s2-00284	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00284	main.pas(20,26) Error: Identifier not found "TArray"
 s2-00286	delphi-stage2	accepted				accepted/s2-00286	
 s2-00287	delphi-stage2	accepted				accepted/s2-00287	
-s2-00287-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00287-a0	main.pas(13,28) Error: Identifier not found "T"
-s2-00288	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00288	main.pas(10,33) Error: Illegal type declaration of set elements
 s2-00290	delphi-stage2	accepted				accepted/s2-00290	
-s2-00290-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00290-a0	main.pas(14,25) Error: Type identifier expected
-s2-00293	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00293	main.pas(21,13) Fatal: Syntax error, ";" expected but "(" found
 s2-00294	delphi-stage2	accepted				accepted/s2-00294	
 s2-00295	delphi-stage2	accepted				accepted/s2-00295	
 s2-00297	delphi-stage2	accepted				accepted/s2-00297	
@@ -259,376 +157,1157 @@ s2-00299	delphi-stage2	accepted				accepted/s2-00299
 s2-00298	delphi-stage2	accepted				accepted/s2-00298	
 s2-00301	delphi-stage2	accepted				accepted/s2-00301	
 s2-00302	delphi-stage2	accepted				accepted/s2-00302	
-s2-00300	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00300	MatrixTools.pas(11,53) Error: Type identifier expected
-s2-00304	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00304	main.pas(11,26) Error: Duplicate identifier "ReverseDigits"
 s2-00306	delphi-stage2	accepted				accepted/s2-00306	
 s2-00307	delphi-stage2	accepted				accepted/s2-00307	
-s2-00307-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00307-a0	main.pas(17,13) Error: Identifier not found "DayToStr"
 s2-00309	delphi-stage2	accepted				accepted/s2-00309	
-s2-00309-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00309-a0	main.pas(22,29) Error: Incompatible types: got "Boolean" expected "Int64"
 s2-00308	delphi-stage2	accepted				accepted/s2-00308	
-s2-00308-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00308-a0	main.pas(25,20) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
 s2-00310	delphi-stage2	accepted				accepted/s2-00310	
 s2-00311	delphi-stage2	accepted				accepted/s2-00311	
-s2-00311-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00311-a0	main.pas(17,25) Error: Identifier not found "TList"
 s2-00312	delphi-stage2	accepted				accepted/s2-00312	
-s2-00312-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00312-a0	main.pas(35,26) Error: Incompatible types: got "Boolean" expected "Int64"
 s2-00313	delphi-stage2	accepted				accepted/s2-00313	
 s2-00314	delphi-stage2	accepted				accepted/s2-00314	
 s2-00316	delphi-stage2	accepted				accepted/s2-00316	
-s2-00315	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00315	main.pas(23,39) Fatal: Syntax error, ";" expected but ":" found
 s2-00323	delphi-stage2	accepted				accepted/s2-00323	
 s2-00325	delphi-stage2	accepted				accepted/s2-00325	
-s2-00325-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00325-a0	main.pas(59,67) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
-s2-00324	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00324	main.pas(13,42) Fatal: Syntax error, "identifier" expected but "END" found
 s2-00327	delphi-stage2	accepted				accepted/s2-00327	
-s2-00327-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00327-a0	main.pas(29,11) Error: Duplicate identifier "RESULT"
-s2-00328	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00328	main.pas(46,17) Error: Incompatible types: got "TBox<System.UnicodeString>" expected "TBox<System.LongInt>"
-s2-00329	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00329	main.pas(26,5) Error: Identifier idents no member "Swap"
 s2-00330	delphi-stage2	accepted				accepted/s2-00330	
-s2-00330-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00330-a0	main.pas(16,13) Error: Identifier not found "IComparer"
 s2-00332	delphi-stage2	accepted				accepted/s2-00332	
-s2-00332-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00332-a0	main.pas(14,73) Error: Identifier not found "TComparer"
 s2-00333	delphi-stage2	accepted				accepted/s2-00333	
-s2-00333-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00333-a0	main.pas(21,23) Error: Can't read or write variables of this type
 s2-00335	delphi-stage2	accepted				accepted/s2-00335	
 s2-00334	delphi-stage2	accepted				accepted/s2-00334	
-s2-00334-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00334-a1	main.pas(57,70) Error: Incompatible type for arg no. 2: Got "Double", expected "Array Of Const"
 s2-00337	delphi-stage2	accepted				accepted/s2-00337	
-s2-00336	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00336	main.pas(71,20) Error: Identifier idents no member "Create"
 s2-00338	delphi-stage2	accepted				accepted/s2-00338	
-s2-00339	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00339	main.pas(21,8) Error: Incompatible type for arg no. 1: Got "anonymous procedure(var Double);", expected "TPROC<System.Double>"
 s2-00343	delphi-stage2	accepted				accepted/s2-00343	
-s2-00343-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00343-a0	main.pas(22,19) Fatal: Syntax error, ":=" expected but "=" found
 s2-00344	delphi-stage2	accepted				accepted/s2-00344	
 s2-00346	delphi-stage2	accepted				accepted/s2-00346	
-s2-00345	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00345	main.pas(45,17) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
-s2-00348	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00348	main.pas(12,26) Error: Identifier not found "E"
 s2-00350	delphi-stage2	accepted				accepted/s2-00350	
 s2-00349	delphi-stage2	accepted				accepted/s2-00349	
-s2-00349-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00349-a0	main.pas(32,29) Error: Identifier idents no member "Create"
-s2-00351	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00351	main.pas(17,35) Error: Identifier not found "TProc"
-s2-00352	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00352	main.pas(10,5) Error: Class type expected, but got "UnicodeString"
 s2-00354	delphi-stage2	accepted				accepted/s2-00354	
-s2-00354-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00354-a0	main.pas(14,3) Fatal: Syntax error, "BEGIN" expected but "FILE" found
-s2-00355	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00355	main.pas(55,3) Error: Wrong number of parameters specified for call to "Randomize"
 s2-00358	delphi-stage2	accepted				accepted/s2-00358	
 s2-00359	delphi-stage2	accepted				accepted/s2-00359	
-s2-00360	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00360	main.pas(10,13) Error: Identifier not found "TComparer"
 s2-00362	delphi-stage2	accepted				accepted/s2-00362	
-s2-00362-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00362-a0	main.pas(21,14) Error: There is no method in an ancestor class to be overridden: "Add(const Matrix):Matrix;"
-s2-00363	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00363	main.pas(19,14) Error: Forward declaration not solved "Add(Double;Double):System.Double;"
 s2-00364	delphi-stage2	accepted				accepted/s2-00364	
-s2-00364-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00364-a0	main.pas(17,29) Error: Identifier not found "TSplitOptions"
-s2-00365	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00365	main.pas(59,4) Fatal: Syntax error, ";" expected but "." found
 s2-00367	delphi-stage2	accepted				accepted/s2-00367	
 s2-00369	delphi-stage2	accepted				accepted/s2-00369	
 s2-00370	delphi-stage2	accepted				accepted/s2-00370	
 s2-00372	delphi-stage2	accepted				accepted/s2-00372	
 s2-00371	delphi-stage2	accepted				accepted/s2-00371	
-s2-00371-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00371-a0	main.pas(13,29) Fatal: Syntax error, "identifier" expected but "END" found
 s2-00373	delphi-stage2	accepted				accepted/s2-00373	
-s2-00373-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00373-a0	main.pas(55,47) Error: Incompatible type for arg no. 3: Got "Single", expected "LongInt"
 s2-00375	delphi-stage2	accepted				accepted/s2-00375	
 s2-00376	delphi-stage2	accepted				accepted/s2-00376	
-s2-00376-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00376-a0	main.pas(56,55) Error: Operator is not overloaded: "Int64" and "WideChar"
 s2-00379	delphi-stage2	accepted				accepted/s2-00379	
 s2-00381	delphi-stage2	accepted				accepted/s2-00381	
-s2-00381-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00381-a0	main.pas(41,9) Error: Duplicate identifier "Parser"
-s2-00380	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00380	MathUtils.pas(19,7) Error: Identifier not found "each"
 s2-00382	delphi-stage2	accepted				accepted/s2-00382	
 s2-00384	delphi-stage2	accepted				accepted/s2-00384	
-s2-00384-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00384-a0	main.pas(16,36) Error: Type identifier expected
 s2-00385	delphi-stage2	accepted				accepted/s2-00385	
 s2-00386	delphi-stage2	accepted				accepted/s2-00386	
-s2-00387	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00387	main.pas(56,24) Error: Division by zero
-s2-00389	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00389	main.pas(26,9) Error: type identifier not allowed here
-s2-00390	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00390	main.pas(42,16) Error: Identifier not found "TComparer"
 s2-00391	delphi-stage2	accepted				accepted/s2-00391	
 s2-00392	delphi-stage2	accepted				accepted/s2-00392	
-s2-00392-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00392-a0	main.pas(11,59) Error: Identifier not found "TProc"
-s2-00393	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00393	main.pas(18,52) Error: Operator is not overloaded: "AnsiChar" or "WideChar"
 s2-00395	delphi-stage2	accepted				accepted/s2-00395	
 s2-00397	delphi-stage2	accepted				accepted/s2-00397	
 s2-00396	delphi-stage2	accepted				accepted/s2-00396	
-s2-00396-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00396-a0	main.pas(12,43) Error: Identifier not found "TSet"
 s2-00398	delphi-stage2	accepted				accepted/s2-00398	
-s2-00399	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00399	TokenizerUnit.pas(54,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
-s2-00401	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00401	main.pas(22,18) Error: Identifier not found "Sqrt"
 s2-00405	delphi-stage2	accepted				accepted/s2-00405	
-s2-00404	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00404	main.pas(15,45) Error: Identifier not found "TIntProc"
 s2-00406	delphi-stage2	accepted				accepted/s2-00406	
-s2-00406-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00406-a0	main.pas(79,45) Error: Identifier idents no member "ToString"
-s2-00407	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00407	main.pas(12,40) Error: Identifier not found "TKeyToStr"
 s2-00409	delphi-stage2	accepted				accepted/s2-00409	
 s2-00408	delphi-stage2	accepted				accepted/s2-00408	
-s2-00408-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00408-a0	main.pas(13,65) Error: Identifier not found "TSet"
-s2-00411	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00411	main.pas(26,19) Fatal: Syntax error, ";" expected but "(" found
 s2-00413	delphi-stage2	accepted				accepted/s2-00413	
-s2-00413-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00413-a0	main.pas(14,20) Error: Class methods must be static in records
 s2-00414	delphi-stage2	accepted				accepted/s2-00414	
 s2-00417	delphi-stage2	accepted				accepted/s2-00417	
 s2-00419	delphi-stage2	accepted				accepted/s2-00419	
 s2-00421	delphi-stage2	accepted				accepted/s2-00421	
-s2-00420	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00420	ReportGenerator.pas(29,57) Fatal: Internal error 2015052501
 s2-00422	delphi-stage2	accepted				accepted/s2-00422	
-s2-00423	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00423	main.pas(29,28) Error: Expression type must be class or record type, got Array[0..1] Of Array[0..1] Of Double
-s2-00424	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00424	main.pas(14,35) Error: Type identifier expected
 s2-00426	delphi-stage2	accepted				accepted/s2-00426	
-s2-00425	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00425	main.pas(26,35) Error: Illegal qualifier
 s2-00427	delphi-stage2	accepted				accepted/s2-00427	
-s2-00427-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00427-a0	main.pas(15,4) Error: Duplicate identifier "S"
 s2-00428	delphi-stage2	accepted				accepted/s2-00428	
 s2-00430	delphi-stage2	accepted				accepted/s2-00430	
-s2-00430-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00430-a0	main.pas(14,21) Error: Identifier not found "IntToBin"
 s2-00431	delphi-stage2	accepted				accepted/s2-00431	
 s2-00433	delphi-stage2	accepted				accepted/s2-00433	
-s2-00433-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00433-a0	main.pas(22,40) Error: Illegal qualifier
 s2-00432	delphi-stage2	accepted				accepted/s2-00432	
 s2-00436	delphi-stage2	accepted				accepted/s2-00436	
 s2-00435	delphi-stage2	accepted				accepted/s2-00435	
-s2-00435-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00435-a0	main.pas(47,17) Error: Identifier idents no member "Free"
-s2-00437	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00437	main.pas(15,44) Error: Wrong number of parameters specified for call to "DaysBetween"
 s2-00438	delphi-stage2	accepted				accepted/s2-00438	
 s2-00439	delphi-stage2	accepted				accepted/s2-00439	
 s2-00441	delphi-stage2	accepted				accepted/s2-00441	
 s2-00440	delphi-stage2	accepted				accepted/s2-00440	
 s2-00443	delphi-stage2	accepted				accepted/s2-00443	
-s2-00444	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00444	main.pas(9,31) Error: Illegal type declaration of set elements
 s2-00445	delphi-stage2	accepted				accepted/s2-00445	
 s2-00446	delphi-stage2	accepted				accepted/s2-00446	
-s2-00446-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00446-a0	main.pas(22,15) Error: There is no method in an ancestor class to be overridden: "Print;"
 s2-00447	delphi-stage2	accepted				accepted/s2-00447	
-s2-00447-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00447-a0	main.pas(31,34) Error: Interface type IParser has no valid GUID
 s2-00450	delphi-stage2	accepted				accepted/s2-00450	
-s2-00450-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00450-a1	main.pas(23,20) Error: Operator is not overloaded: "^untyped" or "Int64"
 s2-00452	delphi-stage2	accepted				accepted/s2-00452	
-s2-00452-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00452-a0	main.pas(11,36) Error: Identifier not found "TProc"
 s2-00455	delphi-stage2	accepted				accepted/s2-00455	
 s2-00456	delphi-stage2	accepted				accepted/s2-00456	
 s2-00457	delphi-stage2	accepted				accepted/s2-00457	
-s2-00459	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00459	main.pas(11,15) Error: Forward declaration not solved "RaiseException;"
-s2-00460	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00460	main.pas(9,16) Error: Generics without specialization cannot be used as a type for a variable
-s2-00462	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00462	main.pas(26,13) Error: Identifier not found "IComparer"
 s2-00463	delphi-stage2	accepted				accepted/s2-00463	
 s2-00465	delphi-stage2	accepted				accepted/s2-00465	
-s2-00465-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00465-a0	main.pas(53,31) Error: Identifier not found "GetEnumName"
-s2-00466	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00466	main.pas(33,35) Error: Incompatible type for arg no. 2: Got "Double", expected "TFormatSettings"
-s2-00467	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00467	main.pas(46,61) Error: Incompatible type for arg no. 2: Got "Double", expected "TCONVERTER<System.LongInt>"
 s2-00469	delphi-stage2	accepted				accepted/s2-00469	
 s2-00468	delphi-stage2	accepted				accepted/s2-00468	
-s2-00468-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00468-a0	main.pas(11,11) Error: Procedure or Function expected
 s2-00471	delphi-stage2	accepted				accepted/s2-00471	
-s2-00471-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00471-a0	main.pas(42,44) Error: Identifier not found "Math"
 s2-00472	delphi-stage2	accepted				accepted/s2-00472	
-s2-00472-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00472-a0	main.pas(77,32) Error: Identifier idents no member "Create"
-s2-00473	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00473	main.pas(20,35) Error: Wrong number of parameters specified for call to "Round"
 s2-00475	delphi-stage2	accepted				accepted/s2-00475	
-s2-00475-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00475-a0	main.pas(14,59) Error: Identifier not found "TLIST"
-s2-00474	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00474	main.pas(53,29) Error: Illegal assignment to for-loop variable "Row"
-s2-00476	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00476	main.pas(18,40) Error: Identifier not found "TProc"
 s2-00478	delphi-stage2	accepted				accepted/s2-00478	
 s2-00481	delphi-stage2	accepted				accepted/s2-00481	
 s2-00483	delphi-stage2	accepted				accepted/s2-00483	
-s2-00483-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00483-a0	main.pas(10,33) Error: Identifier not found "TPoint"
-s2-00482	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00482	main.pas(19,15) Error: There is no method in an ancestor class to be overridden: "Add(LongInt);"
-s2-00484	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00484	main.pas(27,19) Fatal: Syntax error, "." expected but "(" found
 s2-00487	delphi-stage2	accepted				accepted/s2-00487	
 s2-00486	delphi-stage2	accepted				accepted/s2-00486	
 s2-00489	delphi-stage2	accepted				accepted/s2-00489	
 s2-00490	delphi-stage2	accepted				accepted/s2-00490	
 s2-00488	delphi-stage2	accepted				accepted/s2-00488	
-s2-00488-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00488-a0	main.pas(18,62) Error: Identifier not found "I"
 s2-00491	delphi-stage2	accepted				accepted/s2-00491	
 s2-00492	delphi-stage2	accepted				accepted/s2-00492	
 s2-00493	delphi-stage2	accepted				accepted/s2-00493	
 s2-00494	delphi-stage2	accepted				accepted/s2-00494	
 s2-00495	delphi-stage2	accepted				accepted/s2-00495	
-s2-00495-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00495-a0	main.pas(58,7) Error: Identifier not found "Result"
 s2-00497	delphi-stage2	accepted				accepted/s2-00497	
 s2-00499	delphi-stage2	accepted				accepted/s2-00499	
 s2-00498	delphi-stage2	accepted				accepted/s2-00498	
 s2-00500	delphi-stage2	accepted				accepted/s2-00500	
 s2-00502	delphi-stage2	accepted				accepted/s2-00502	
 s2-00503	delphi-stage2	accepted				accepted/s2-00503	
-s2-00501	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00501	main.pas(35,37) Error: Procedure directive "OVERRIDE" not allowed in implementation section
 s2-00504	delphi-stage2	accepted				accepted/s2-00504	
 s2-00506	delphi-stage2	accepted				accepted/s2-00506	
-s2-00505	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00505	main.pas(27,23) Error: Identifier not found "TList"
-s2-00507	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00507	main.pas(68,52) Error: Incompatible type for arg no. 1: Got "TCountry", expected "ICountry"
-s2-00508	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00508	main.pas(5,19) Error: Duplicate identifier "SYSTEM"
-s2-00509	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00509	main.pas(71,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
 s2-00510	delphi-stage2	accepted				accepted/s2-00510	
 s2-00512	delphi-stage2	accepted				accepted/s2-00512	
-s2-00514	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00514	main.pas(21,17) Error: Forward declaration not solved "constructor Create;"
 s2-00515	delphi-stage2	accepted				accepted/s2-00515	
-s2-00515-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00515-a0	main.pas(43,70) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
 s2-00517	delphi-stage2	accepted				accepted/s2-00517	
 s2-00522	delphi-stage2	accepted				accepted/s2-00522	
-s2-00523	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00523	main.pas(31,28) Error: Illegal type conversion: "TNumbers" to "LongWord"
 s2-00524	delphi-stage2	accepted				accepted/s2-00524	
-s2-00524-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00524-a0	main.pas(11,89) Error: Identifier not found "TFunc"
 s2-00526	delphi-stage2	accepted				accepted/s2-00526	
-s2-00527	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00527	generics.defaults.pas(35,26) Fatal: Internal error 2024041201
 s2-00528	delphi-stage2	accepted				accepted/s2-00528	
-s2-00528-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00528-a0	main.pas(9,29) Error: Illegal type declaration of set elements
 s2-00530	delphi-stage2	accepted				accepted/s2-00530	
 s2-00529	delphi-stage2	accepted				accepted/s2-00529	
-s2-00529-a0	delphi-stage2	first	Q	Q	yes	hold/Q-unsure/s2-00529-a0	main.pas(26,23) Error: Identifier not found "TList"
 s2-00531	delphi-stage2	accepted				accepted/s2-00531	
-s2-00531-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00531-a0	main.pas(10,48) Error: Identifier not found "TFunction"
-s2-00533	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00533	main.pas(20,8) Error: Incompatible types: got "Boolean" expected "Int64"
 s2-00534	delphi-stage2	accepted				accepted/s2-00534	
 s2-00535	delphi-stage2	accepted				accepted/s2-00535	
 s2-00536	delphi-stage2	accepted				accepted/s2-00536	
 s2-00538	delphi-stage2	accepted				accepted/s2-00538	
 s2-00542	delphi-stage2	accepted				accepted/s2-00542	
-s2-00541	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00541	main.pas(19,24) Error: Incompatible types: got "ICOMPARER<System.UnicodeString>" expected "TComparer<System.UnicodeString>"
 s2-00543	delphi-stage2	accepted				accepted/s2-00543	
-s2-00543-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00543-a0	main.pas(9,68) Error: Identifier not found "TFunc"
 s2-00545	delphi-stage2	accepted				accepted/s2-00545	
-s2-00545-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00545-a0	main.pas(13,11) Error: Procedure or Function expected
 s2-00548	delphi-stage2	accepted				accepted/s2-00548	
 s2-00549	delphi-stage2	accepted				accepted/s2-00549	
-s2-00549-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00549-a0	main.pas(20,14) Error: There is no method in an ancestor class to be overridden: "ToString:System.UnicodeString;"
 s2-00551	delphi-stage2	accepted				accepted/s2-00551	
 s2-00552	delphi-stage2	accepted				accepted/s2-00552	
 cs-00101	devstral-self	accepted				accepted/cs-00101	
-cs-00101-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00101-a0	main.pas(15,17) Error: Parameterless constructors are not allowed in records or record/type helpers
 cs-00102	devstral-self	accepted				accepted/cs-00102	
-cs-00102-a0	devstral-self	first	A	A-uses		hold/A-grammar/cs-00102-a0	main.pas(14,11) Error: Identifier not found "TList"
 cs-00104	devstral-self	accepted				accepted/cs-00104	
-cs-00104-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00104-a0	main.pas(35,30) Error: Identifier not found "func"
 cs-00105	devstral-self	accepted				accepted/cs-00105	
 cs-00106	devstral-self	accepted				accepted/cs-00106	
-cs-00106-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00106-a0	main.pas(24,21) Error: Identifier idents no member "Sum"
-cs-00107	devstral-self	final	D	D	yes	hold/D-fpc-unsupported/cs-00107	main.pas(33,22) Error: Identifier not found "TList"
 cs-00109	devstral-self	accepted				accepted/cs-00109	
-cs-00111	devstral-self	final	A	A-rule		hold/A-grammar/cs-00111	main.pas(15,14) Error: Forward declaration not solved "CalculateAverage(const TARRAY$1$crc6A3BDA9A_crc39B5D60D):System.Double;"
-cs-00112	devstral-self	final	A	A-rule		hold/A-grammar/cs-00112	main.pas(26,21) Fatal: Syntax error, ";" expected but "(" found
 cs-00114	devstral-self	accepted				accepted/cs-00114	
 cs-00116	devstral-self	accepted				accepted/cs-00116	
 cs-00117	devstral-self	accepted				accepted/cs-00117	
 cs-00122	devstral-self	accepted				accepted/cs-00122	
-cs-00122-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00122-a0	main.pas(47,13) Error: Identifier not found "Math"
 cs-00123	devstral-self	accepted				accepted/cs-00123	
-cs-00123-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00123-a0	main.pas(59,15) Error: Only class methods, class properties and class variables can be referred with class references
-cs-00124	devstral-self	final	A	A-rule		hold/A-grammar/cs-00124	main.pas(24,31) Error: Incompatible type for arg no. 2: Got "TDateTime", expected "UnicodeString"
 cs-00125	devstral-self	accepted				accepted/cs-00125	
-cs-00125-a0	devstral-self	first	Q	Q	yes	hold/Q-unsure/cs-00125-a0	main.pas(11,55) Error: Identifier not found "TFunc"
 cs-00126	devstral-self	accepted				accepted/cs-00126	
-cs-00126-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00126-a0	main.pas(18,21) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
 cs-00127	devstral-self	accepted				accepted/cs-00127	
 cs-00128	devstral-self	accepted				accepted/cs-00128	
-cs-00128-a0	devstral-self	first	A	A-rule	yes	hold/A-grammar/cs-00128-a0	main.pas(16,46) Error: Identifier not found "TProc"
 cs-00129	devstral-self	accepted				accepted/cs-00129	
-cs-00129-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00129-a0	main.pas(57,33) Error: Illegal qualifier
 cs-00133	devstral-self	accepted				accepted/cs-00133	
-cs-00133-a0	devstral-self	first	A	A-syntax		hold/A-grammar/cs-00133-a0	main.pas(73,3) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
 cs-00132	devstral-self	accepted				accepted/cs-00132	
-cs-00132-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00132-a0	main.pas(9,20) Error: Class methods must be static in records
 cs-00134	devstral-self	accepted				accepted/cs-00134	
-cs-00134-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00134-a0	main.pas(31,12) Error: Duplicate identifier "Converter"
 cs-00135	devstral-self	accepted				accepted/cs-00135	
-cs-00135-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00135-a0	main.pas(99,26) Error: Overloaded functions have the same parameter list
 cs-00137	devstral-self	accepted				accepted/cs-00137	
-cs-00138	devstral-self	final	A	A-rule		hold/A-grammar/cs-00138	main.pas(14,14) Error: Forward declaration not solved "Compare(const TPoint;const TPoint):System.LongInt;"
 cs-00140	devstral-self	accepted				accepted/cs-00140	
 cf-00102	devstral-fixed	accepted				accepted/cf-00102	
 cf-00101	devstral-fixed	accepted				accepted/cf-00101	
-cf-00101-a0	devstral-fixed	first	C	C		hold/C-mixed-dialect/cf-00101-a0	main.pas(14,11) Error: Procedure or Function expected
 cf-00103	devstral-fixed	accepted				accepted/cf-00103	
-cf-00103-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00103-a0	main.pas(12,31) Error: Type identifier expected
 cf-00104	devstral-fixed	accepted				accepted/cf-00104	
-cf-00104-a0	devstral-fixed	first	Q	Q	yes	hold/Q-unsure/cf-00104-a0	main.pas(11,22) Error: Identifier not found "TProc"
 cf-00106	devstral-fixed	accepted				accepted/cf-00106	
 cf-00105	devstral-fixed	accepted				accepted/cf-00105	
-cf-00105-a0	devstral-fixed	first	B	B-lib		hold/B-no-such-api/cf-00105-a0	main.pas(28,13) Error: Wrong number of parameters specified for call to "IntToStr"
 cf-00107	devstral-fixed	accepted				accepted/cf-00107	
-cf-00107-a0	devstral-fixed	first	A	A-uses		hold/A-grammar/cf-00107-a0	main.pas(17,60) Error: Identifier not found "TComparison"
 cf-00108	devstral-fixed	accepted				accepted/cf-00108	
 cf-00109	devstral-fixed	accepted				accepted/cf-00109	
-cf-00109-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00109-a0	main.pas(16,34) Error: Unknown class field or method identifier "GetCount"
 cf-00111	devstral-fixed	accepted				accepted/cf-00111	
-cf-00111-a0	devstral-fixed	first	A	A-rule	yes	hold/A-grammar/cf-00111-a0	main.pas(9,68) Error: Identifier not found "TFunc"
 cf-00112	devstral-fixed	accepted				accepted/cf-00112	
 cf-00114	devstral-fixed	accepted				accepted/cf-00114	
-cf-00114-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00114-a0	main.pas(33,44) Fatal: Syntax error, ")" expected but "," found
 cf-00113	devstral-fixed	accepted				accepted/cf-00113	
 cf-00116	devstral-fixed	accepted				accepted/cf-00116	
-cf-00116-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00116-a0	main.pas(66,55) Fatal: Syntax error, ":" expected but ")" found
-cf-00115	devstral-fixed	final	D	D	yes	hold/D-fpc-unsupported/cf-00115	main.pas(65,36) Error: Error in type definition
 cf-00117	devstral-fixed	accepted				accepted/cf-00117	
 cf-00118	devstral-fixed	accepted				accepted/cf-00118	
 cf-00121	devstral-fixed	accepted				accepted/cf-00121	
 cf-00122	devstral-fixed	accepted				accepted/cf-00122	
 cf-00124	devstral-fixed	accepted				accepted/cf-00124	
-cf-00124-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00124-a0	main.pas(24,36) Error: Call by var for arg no. 2 has to match exactly: Got "Word" expected "LongInt"
 cf-00125	devstral-fixed	accepted				accepted/cf-00125	
-cf-00125-a0	devstral-fixed	first	D	D	yes	hold/D-fpc-unsupported/cf-00125-a0	main.pas(13,76) Error: Identifier not found "TFunc"
 cf-00127	devstral-fixed	accepted				accepted/cf-00127	
 cf-00126	devstral-fixed	accepted				accepted/cf-00126	
-cf-00126-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00126-a0	main.pas(30,28) Error: Operator is not overloaded: "Int64" and "WideChar"
 cf-00128	devstral-fixed	accepted				accepted/cf-00128	
-cf-00128-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00128-a0	main.pas(20,38) Error: Identifier not found "TProc"
-cf-00129	devstral-fixed	final	A	A-uses	yes	hold/A-grammar/cf-00129	main.pas(56,62) Fatal: Internal error 2015052501
 cf-00130	devstral-fixed	accepted				accepted/cf-00130	
-cf-00130-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00130-a0	main.pas(28,29) Error: Operator is not overloaded: "Double" or "Double"
 cf-00131	devstral-fixed	accepted				accepted/cf-00131	
-cf-00131-a0	devstral-fixed	first	B	B-own		hold/B-no-such-api/cf-00131-a0	main.pas(39,50) Error: Identifier idents no member "Create"
 cf-00133	devstral-fixed	accepted				accepted/cf-00133	
-cf-00133-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
 cf-00134	devstral-fixed	accepted				accepted/cf-00134	
-cf-00134-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00134-a0	main.pas(33,13) Error: Incompatible types: got "{Open} Array Of Double" expected "TArray$1$crc6A3BDA9A_crc39B5D60D"
 cf-00137	devstral-fixed	accepted				accepted/cf-00137	
-cf-00136	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00136	main.pas(19,24) Error: constructors, destructors and class operators must be methods
 cf-00138	devstral-fixed	accepted				accepted/cf-00138	
-cf-00140	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00140	main.pas(24,32) Error: Incompatible types: got "Boolean" expected "Int64"
 cx-00101	devstral-fixed-ex	accepted				accepted/cx-00101	
 cx-00102	devstral-fixed-ex	accepted				accepted/cx-00102	
-cx-00102-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00102-a0	main.pas(26,27) Error: Identifier idents no member "Create"
 cx-00104	devstral-fixed-ex	accepted				accepted/cx-00104	
-cx-00104-a0	devstral-fixed-ex	first	A	A-uses		hold/A-grammar/cx-00104-a0	main.pas(13,13) Error: Identifier not found "TList"
 cx-00105	devstral-fixed-ex	accepted				accepted/cx-00105	
-cx-00105-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00105-a0	main.pas(28,13) Error: Identifier not found "IntToBin"
 cx-00106	devstral-fixed-ex	accepted				accepted/cx-00106	
 cx-00107	devstral-fixed-ex	accepted				accepted/cx-00107	
-cx-00107-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00107-a0	main.pas(58,21) Error: Identifier not found "Name"
 cx-00108	devstral-fixed-ex	accepted				accepted/cx-00108	
 cx-00109	devstral-fixed-ex	accepted				accepted/cx-00109	
-cx-00109-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00109-a0	main.pas(15,34) Error: Unknown class field or method identifier "GetCount"
 cx-00111	devstral-fixed-ex	accepted				accepted/cx-00111	
-cx-00111-a0	devstral-fixed-ex	first	A	A-rule	yes	hold/A-grammar/cx-00111-a0	main.pas(10,38) Error: Identifier not found "TProc"
-cx-00110	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00110	main.pas(34,3) Error: Wrong number of parameters specified for call to "IncMonth"
 cx-00113	devstral-fixed-ex	accepted				accepted/cx-00113	
-cx-00113-a0	devstral-fixed-ex	first	B	B-lib		hold/B-no-such-api/cx-00113-a0	main.pas(40,74) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
-cx-00112	devstral-fixed-ex	final	A	A-syntax		hold/A-grammar/cx-00112	main.pas(18,33) Error: Type identifier expected
 cx-00114	devstral-fixed-ex	accepted				accepted/cx-00114	
-cx-00114-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00114-a0	main.pas(33,55) Fatal: Syntax error, "identifier" expected but "ordinal const" found
-cx-00115	devstral-fixed-ex	final	D	D	yes	hold/D-fpc-unsupported/cx-00115	main.pas(66,33) Error: Error in type definition
 cx-00116	devstral-fixed-ex	accepted				accepted/cx-00116	
 cx-00118	devstral-fixed-ex	accepted				accepted/cx-00118	
 cx-00117	devstral-fixed-ex	accepted				accepted/cx-00117	
-cx-00119	devstral-fixed-ex	final	B	B-own		hold/B-no-such-api/cx-00119	main.pas(16,23) Error: Identifier idents no member "Create"
 cx-00120	devstral-fixed-ex	accepted				accepted/cx-00120	
 cx-00121	devstral-fixed-ex	accepted				accepted/cx-00121	
-cx-00121-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00121-a0	main.pas(56,27) Error: Incompatible types: got "Boolean" expected "Int64"
 cx-00124	devstral-fixed-ex	accepted				accepted/cx-00124	
 cx-00125	devstral-fixed-ex	accepted				accepted/cx-00125	
 cx-00126	devstral-fixed-ex	accepted				accepted/cx-00126	
-cx-00126-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00126-a0	main.pas(46,25) Error: Identifier idents no member "Create"
 cx-00127	devstral-fixed-ex	accepted				accepted/cx-00127	
-cx-00128	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00128	main.pas(19,48) Error: Identifier not found "TProcEdge"
-cx-00129	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00129	main.pas(70,29) Error: Illegal qualifier
 cx-00131	devstral-fixed-ex	accepted				accepted/cx-00131	
-cx-00131-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00131-a0	main.pas(46,13) Error: Identifier idents no member "Create"
 cx-00133	devstral-fixed-ex	accepted				accepted/cx-00133	
-cx-00133-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
 cx-00135	devstral-fixed-ex	accepted				accepted/cx-00135	
 cx-00134	devstral-fixed-ex	accepted				accepted/cx-00134	
-cx-00134-a1	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00134-a1	main.pas(41,11) Error: Duplicate identifier "I"
 cx-00136	devstral-fixed-ex	accepted				accepted/cx-00136	
-cx-00136-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00136-a0	main.pas(24,30) Error: Incompatible type for arg no. 1: Got "AnsiChar", expected "{Open} Array Of UnicodeString"
-cx-00137	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00137	main.pas(49,38) Error: Incompatible types: got "ShortInt" expected "TPlace"
 cx-00138	devstral-fixed-ex	accepted				accepted/cx-00138	
 cx-00140	devstral-fixed-ex	accepted				accepted/cx-00140	
+s2-00553	delphi-stage2	accepted				accepted/s2-00553	
+s2-00554	delphi-stage2	accepted				accepted/s2-00554	
+s2-00555	delphi-stage2	accepted				accepted/s2-00555	
+s2-00557	delphi-stage2	accepted				accepted/s2-00557	
+s2-00558	delphi-stage2	accepted				accepted/s2-00558	
+s2-00567	delphi-stage2	accepted				accepted/s2-00567	
+s2-00568	delphi-stage2	accepted				accepted/s2-00568	
+s2-00570	delphi-stage2	accepted				accepted/s2-00570	
+s2-00571	delphi-stage2	accepted				accepted/s2-00571	
+s2-00572	delphi-stage2	accepted				accepted/s2-00572	
+s2-00573	delphi-stage2	accepted				accepted/s2-00573	
+s2-00576	delphi-stage2	accepted				accepted/s2-00576	
+s2-00578	delphi-stage2	accepted				accepted/s2-00578	
+s2-00579	delphi-stage2	accepted				accepted/s2-00579	
+s2-00581	delphi-stage2	accepted				accepted/s2-00581	
+s2-00582	delphi-stage2	accepted				accepted/s2-00582	
+s2-00583	delphi-stage2	accepted				accepted/s2-00583	
+s2-00584	delphi-stage2	accepted				accepted/s2-00584	
+s2-00586	delphi-stage2	accepted				accepted/s2-00586	
+s2-00587	delphi-stage2	accepted				accepted/s2-00587	
+s2-00590	delphi-stage2	accepted				accepted/s2-00590	
+s2-00591	delphi-stage2	accepted				accepted/s2-00591	
+s2-00595	delphi-stage2	accepted				accepted/s2-00595	
+s2-00596	delphi-stage2	accepted				accepted/s2-00596	
+s2-00597	delphi-stage2	accepted				accepted/s2-00597	
+s2-00598	delphi-stage2	accepted				accepted/s2-00598	
+s2-00602	delphi-stage2	accepted				accepted/s2-00602	
+s2-00604	delphi-stage2	accepted				accepted/s2-00604	
+s2-00608	delphi-stage2	accepted				accepted/s2-00608	
+s2-00609	delphi-stage2	accepted				accepted/s2-00609	
+s2-00610	delphi-stage2	accepted				accepted/s2-00610	
+s2-00613	delphi-stage2	accepted				accepted/s2-00613	
+s2-00614	delphi-stage2	accepted				accepted/s2-00614	
+s2-00615	delphi-stage2	accepted				accepted/s2-00615	
+s2-00616	delphi-stage2	accepted				accepted/s2-00616	
+s2-00617	delphi-stage2	accepted				accepted/s2-00617	
+s2-00619	delphi-stage2	accepted				accepted/s2-00619	
+s2-00621	delphi-stage2	accepted				accepted/s2-00621	
+s2-00622	delphi-stage2	accepted				accepted/s2-00622	
+s2-00623	delphi-stage2	accepted				accepted/s2-00623	
+s2-00626	delphi-stage2	accepted				accepted/s2-00626	
+s2-00627	delphi-stage2	accepted				accepted/s2-00627	
+s2-00628	delphi-stage2	accepted				accepted/s2-00628	
+s2-00630	delphi-stage2	accepted				accepted/s2-00630	
+s2-00631	delphi-stage2	accepted				accepted/s2-00631	
+s2-00633	delphi-stage2	accepted				accepted/s2-00633	
+s2-00634	delphi-stage2	accepted				accepted/s2-00634	
+s2-00635	delphi-stage2	accepted				accepted/s2-00635	
+s2-00636	delphi-stage2	accepted				accepted/s2-00636	
+s2-00642	delphi-stage2	accepted				accepted/s2-00642	
+s2-00643	delphi-stage2	accepted				accepted/s2-00643	
+s2-00644	delphi-stage2	accepted				accepted/s2-00644	
+s2-00645	delphi-stage2	accepted				accepted/s2-00645	
+s2-00646	delphi-stage2	accepted				accepted/s2-00646	
+s2-00647	delphi-stage2	accepted				accepted/s2-00647	
+s2-00649	delphi-stage2	accepted				accepted/s2-00649	
+s2-00650	delphi-stage2	accepted				accepted/s2-00650	
+s2-00652	delphi-stage2	accepted				accepted/s2-00652	
+s2-00654	delphi-stage2	accepted				accepted/s2-00654	
+s2-00655	delphi-stage2	accepted				accepted/s2-00655	
+s2-00657	delphi-stage2	accepted				accepted/s2-00657	
+s2-00661	delphi-stage2	accepted				accepted/s2-00661	
+s2-00662	delphi-stage2	accepted				accepted/s2-00662	
+s2-00667	delphi-stage2	accepted				accepted/s2-00667	
+s2-00670	delphi-stage2	accepted				accepted/s2-00670	
+s2-00673	delphi-stage2	accepted				accepted/s2-00673	
+s2-00676	delphi-stage2	accepted				accepted/s2-00676	
+s2-00678	delphi-stage2	accepted				accepted/s2-00678	
+s2-00680	delphi-stage2	accepted				accepted/s2-00680	
+s2-00686	delphi-stage2	accepted				accepted/s2-00686	
+s2-00690	delphi-stage2	accepted				accepted/s2-00690	
+s2-00694	delphi-stage2	accepted				accepted/s2-00694	
+s2-00696	delphi-stage2	accepted				accepted/s2-00696	
+s2-00698	delphi-stage2	accepted				accepted/s2-00698	
+s2-00702	delphi-stage2	accepted				accepted/s2-00702	
+s2-00704	delphi-stage2	accepted				accepted/s2-00704	
+s2-00705	delphi-stage2	accepted				accepted/s2-00705	
+s2-00707	delphi-stage2	accepted				accepted/s2-00707	
+s2-00709	delphi-stage2	accepted				accepted/s2-00709	
+s2-00711	delphi-stage2	accepted				accepted/s2-00711	
+s2-00712	delphi-stage2	accepted				accepted/s2-00712	
+s2-00713	delphi-stage2	accepted				accepted/s2-00713	
+s2-00714	delphi-stage2	accepted				accepted/s2-00714	
+s2-00718	delphi-stage2	accepted				accepted/s2-00718	
+s2-00724	delphi-stage2	accepted				accepted/s2-00724	
+s2-00725	delphi-stage2	accepted				accepted/s2-00725	
+s2-00726	delphi-stage2	accepted				accepted/s2-00726	
+s2-00728	delphi-stage2	accepted				accepted/s2-00728	
+s2-00729	delphi-stage2	accepted				accepted/s2-00729	
+s2-00730	delphi-stage2	accepted				accepted/s2-00730	
+s2-00731	delphi-stage2	accepted				accepted/s2-00731	
+s2-00732	delphi-stage2	accepted				accepted/s2-00732	
+s2-00733	delphi-stage2	accepted				accepted/s2-00733	
+s2-00734	delphi-stage2	accepted				accepted/s2-00734	
+s2-00735	delphi-stage2	accepted				accepted/s2-00735	
+s2-00736	delphi-stage2	accepted				accepted/s2-00736	
+s2-00739	delphi-stage2	accepted				accepted/s2-00739	
+s2-00742	delphi-stage2	accepted				accepted/s2-00742	
+s2-00744	delphi-stage2	accepted				accepted/s2-00744	
+s2-00749	delphi-stage2	accepted				accepted/s2-00749	
+s2-00750	delphi-stage2	accepted				accepted/s2-00750	
+s2-00756	delphi-stage2	accepted				accepted/s2-00756	
+s2-00757	delphi-stage2	accepted				accepted/s2-00757	
+s2-00758	delphi-stage2	accepted				accepted/s2-00758	
+s2-00762	delphi-stage2	accepted				accepted/s2-00762	
+s2-00766	delphi-stage2	accepted				accepted/s2-00766	
+s2-00767	delphi-stage2	accepted				accepted/s2-00767	
+s2-00769	delphi-stage2	accepted				accepted/s2-00769	
+s2-00770	delphi-stage2	accepted				accepted/s2-00770	
+s2-00772	delphi-stage2	accepted				accepted/s2-00772	
+s2-00774	delphi-stage2	accepted				accepted/s2-00774	
+s2-00776	delphi-stage2	accepted				accepted/s2-00776	
+s2-00777	delphi-stage2	accepted				accepted/s2-00777	
+s2-00778	delphi-stage2	accepted				accepted/s2-00778	
+s2-00779	delphi-stage2	accepted				accepted/s2-00779	
+s2-00781	delphi-stage2	accepted				accepted/s2-00781	
+s2-00782	delphi-stage2	accepted				accepted/s2-00782	
+s2-00784	delphi-stage2	accepted				accepted/s2-00784	
+s2-00786	delphi-stage2	accepted				accepted/s2-00786	
+s2-00787	delphi-stage2	accepted				accepted/s2-00787	
+s2-00789	delphi-stage2	accepted				accepted/s2-00789	
+s2-00790	delphi-stage2	accepted				accepted/s2-00790	
+s2-00791	delphi-stage2	accepted				accepted/s2-00791	
+s2-00793	delphi-stage2	accepted				accepted/s2-00793	
+s2-00795	delphi-stage2	accepted				accepted/s2-00795	
+s2-00796	delphi-stage2	accepted				accepted/s2-00796	
+s2-00797	delphi-stage2	accepted				accepted/s2-00797	
+s2-00798	delphi-stage2	accepted				accepted/s2-00798	
+s2-00799	delphi-stage2	accepted				accepted/s2-00799	
+s2-00800	delphi-stage2	accepted				accepted/s2-00800	
+s2-00802	delphi-stage2	accepted				accepted/s2-00802	
+s2-00805	delphi-stage2	accepted				accepted/s2-00805	
+s2-00808	delphi-stage2	accepted				accepted/s2-00808	
+s2-00809	delphi-stage2	accepted				accepted/s2-00809	
+s2-00815	delphi-stage2	accepted				accepted/s2-00815	
+s2-00817	delphi-stage2	accepted				accepted/s2-00817	
+s2-00818	delphi-stage2	accepted				accepted/s2-00818	
+s2-00819	delphi-stage2	accepted				accepted/s2-00819	
+s2-00822	delphi-stage2	accepted				accepted/s2-00822	
+s2-00824	delphi-stage2	accepted				accepted/s2-00824	
+s2-00826	delphi-stage2	accepted				accepted/s2-00826	
+s2-00830	delphi-stage2	accepted				accepted/s2-00830	
+s2-00832	delphi-stage2	accepted				accepted/s2-00832	
+s2-00833	delphi-stage2	accepted				accepted/s2-00833	
+s2-00836	delphi-stage2	accepted				accepted/s2-00836	
+s2-00839	delphi-stage2	accepted				accepted/s2-00839	
+s2-00841	delphi-stage2	accepted				accepted/s2-00841	
+s2-00842	delphi-stage2	accepted				accepted/s2-00842	
+s2-00845	delphi-stage2	accepted				accepted/s2-00845	
+s2-00846	delphi-stage2	accepted				accepted/s2-00846	
+s2-00848	delphi-stage2	accepted				accepted/s2-00848	
+s2-00849	delphi-stage2	accepted				accepted/s2-00849	
+s2-00850	delphi-stage2	accepted				accepted/s2-00850	
+s2-00852	delphi-stage2	accepted				accepted/s2-00852	
+s2-00853	delphi-stage2	accepted				accepted/s2-00853	
+s2-00854	delphi-stage2	accepted				accepted/s2-00854	
+s2-00856	delphi-stage2	accepted				accepted/s2-00856	
+s2-00857	delphi-stage2	accepted				accepted/s2-00857	
+s2-00858	delphi-stage2	accepted				accepted/s2-00858	
+s2-00860	delphi-stage2	accepted				accepted/s2-00860	
+s2-00861	delphi-stage2	accepted				accepted/s2-00861	
+s2-00862	delphi-stage2	accepted				accepted/s2-00862	
+s2-00863	delphi-stage2	accepted				accepted/s2-00863	
+s2-00864	delphi-stage2	accepted				accepted/s2-00864	
+s2-00865	delphi-stage2	accepted				accepted/s2-00865	
+s2-00867	delphi-stage2	accepted				accepted/s2-00867	
+s2-00869	delphi-stage2	accepted				accepted/s2-00869	
+s2-00870	delphi-stage2	accepted				accepted/s2-00870	
+s2-00871	delphi-stage2	accepted				accepted/s2-00871	
+s2-00872	delphi-stage2	accepted				accepted/s2-00872	
+s2-00875	delphi-stage2	accepted				accepted/s2-00875	
+s2-00876	delphi-stage2	accepted				accepted/s2-00876	
+s2-00877	delphi-stage2	accepted				accepted/s2-00877	
+s2-00878	delphi-stage2	accepted				accepted/s2-00878	
+s2-00882	delphi-stage2	accepted				accepted/s2-00882	
+s2-00886	delphi-stage2	accepted				accepted/s2-00886	
+s2-00887	delphi-stage2	accepted				accepted/s2-00887	
+s2-00889	delphi-stage2	accepted				accepted/s2-00889	
+s2-00890	delphi-stage2	accepted				accepted/s2-00890	
+s2-00891	delphi-stage2	accepted				accepted/s2-00891	
+s2-00892	delphi-stage2	accepted				accepted/s2-00892	
+s2-00894	delphi-stage2	accepted				accepted/s2-00894	
+s2-00895	delphi-stage2	accepted				accepted/s2-00895	
+s2-00896	delphi-stage2	accepted				accepted/s2-00896	
+s2-00897	delphi-stage2	accepted				accepted/s2-00897	
+s2-00898	delphi-stage2	accepted				accepted/s2-00898	
+s2-00899	delphi-stage2	accepted				accepted/s2-00899	
+s2-00901	delphi-stage2	accepted				accepted/s2-00901	
+s2-00902	delphi-stage2	accepted				accepted/s2-00902	
+s2-00906	delphi-stage2	accepted				accepted/s2-00906	
+s2-00907	delphi-stage2	accepted				accepted/s2-00907	
+s2-00909	delphi-stage2	accepted				accepted/s2-00909	
+s2-00910	delphi-stage2	accepted				accepted/s2-00910	
+s2-00913	delphi-stage2	accepted				accepted/s2-00913	
+s2-00914	delphi-stage2	accepted				accepted/s2-00914	
+s2-00916	delphi-stage2	accepted				accepted/s2-00916	
+s2-00917	delphi-stage2	accepted				accepted/s2-00917	
+s2-00920	delphi-stage2	accepted				accepted/s2-00920	
+s2-00922	delphi-stage2	accepted				accepted/s2-00922	
+s2-00923	delphi-stage2	accepted				accepted/s2-00923	
+s2-00926	delphi-stage2	accepted				accepted/s2-00926	
+s2-00927	delphi-stage2	accepted				accepted/s2-00927	
+s2-00930	delphi-stage2	accepted				accepted/s2-00930	
+s2-00932	delphi-stage2	accepted				accepted/s2-00932	
+s2-00933	delphi-stage2	accepted				accepted/s2-00933	
+s2-00936	delphi-stage2	accepted				accepted/s2-00936	
+s2-00941	delphi-stage2	accepted				accepted/s2-00941	
+s2-00942	delphi-stage2	accepted				accepted/s2-00942	
+s2-00943	delphi-stage2	accepted				accepted/s2-00943	
+s2-00944	delphi-stage2	accepted				accepted/s2-00944	
+s2-00945	delphi-stage2	accepted				accepted/s2-00945	
+s2-00947	delphi-stage2	accepted				accepted/s2-00947	
+s2-00949	delphi-stage2	accepted				accepted/s2-00949	
+s2-00953	delphi-stage2	accepted				accepted/s2-00953	
+s2-00954	delphi-stage2	accepted				accepted/s2-00954	
+s2-00955	delphi-stage2	accepted				accepted/s2-00955	
+s2-00957	delphi-stage2	accepted				accepted/s2-00957	
+s2-00958	delphi-stage2	accepted				accepted/s2-00958	
+s2-00959	delphi-stage2	accepted				accepted/s2-00959	
+s2-00962	delphi-stage2	accepted				accepted/s2-00962	
+s2-00963	delphi-stage2	accepted				accepted/s2-00963	
+s2-00965	delphi-stage2	accepted				accepted/s2-00965	
+s2-00966	delphi-stage2	accepted				accepted/s2-00966	
+s2-00967	delphi-stage2	accepted				accepted/s2-00967	
+s2-00968	delphi-stage2	accepted				accepted/s2-00968	
+s2-00969	delphi-stage2	accepted				accepted/s2-00969	
+s2-00971	delphi-stage2	accepted				accepted/s2-00971	
+s2-00973	delphi-stage2	accepted				accepted/s2-00973	
+s2-00976	delphi-stage2	accepted				accepted/s2-00976	
+s2-00978	delphi-stage2	accepted				accepted/s2-00978	
+s2-00980	delphi-stage2	accepted				accepted/s2-00980	
+s2-00981	delphi-stage2	accepted				accepted/s2-00981	
+s2-00982	delphi-stage2	accepted				accepted/s2-00982	
+s2-00984	delphi-stage2	accepted				accepted/s2-00984	
+s2-00985	delphi-stage2	accepted				accepted/s2-00985	
+s2-00988	delphi-stage2	accepted				accepted/s2-00988	
+s2-00989	delphi-stage2	accepted				accepted/s2-00989	
+s2-00990	delphi-stage2	accepted				accepted/s2-00990	
+s2-00993	delphi-stage2	accepted				accepted/s2-00993	
+s2-00994	delphi-stage2	accepted				accepted/s2-00994	
+s2-00996	delphi-stage2	accepted				accepted/s2-00996	
+s2-00999	delphi-stage2	accepted				accepted/s2-00999	
+s2-01000	delphi-stage2	accepted				accepted/s2-01000	
+s2-01002	delphi-stage2	accepted				accepted/s2-01002	
+s2-01004	delphi-stage2	accepted				accepted/s2-01004	
+s2-01005	delphi-stage2	accepted				accepted/s2-01005	
+s2-01006	delphi-stage2	accepted				accepted/s2-01006	
+s2-01007	delphi-stage2	accepted				accepted/s2-01007	
+s2-01010	delphi-stage2	accepted				accepted/s2-01010	
+s2-01013	delphi-stage2	accepted				accepted/s2-01013	
+s2-01014	delphi-stage2	accepted				accepted/s2-01014	
+s2-01016	delphi-stage2	accepted				accepted/s2-01016	
+s2-01017	delphi-stage2	accepted				accepted/s2-01017	
+s2-01018	delphi-stage2	accepted				accepted/s2-01018	
+s2-01019	delphi-stage2	accepted				accepted/s2-01019	
+s2-01020	delphi-stage2	accepted				accepted/s2-01020	
+s2-01021	delphi-stage2	accepted				accepted/s2-01021	
+s2-01022	delphi-stage2	accepted				accepted/s2-01022	
+s2-01023	delphi-stage2	accepted				accepted/s2-01023	
+s2-01024	delphi-stage2	accepted				accepted/s2-01024	
+s2-01026	delphi-stage2	accepted				accepted/s2-01026	
+s2-01027	delphi-stage2	accepted				accepted/s2-01027	
+s2-01029	delphi-stage2	accepted				accepted/s2-01029	
+s2-01030	delphi-stage2	accepted				accepted/s2-01030	
+s2-01031	delphi-stage2	accepted				accepted/s2-01031	
+s2-01035	delphi-stage2	accepted				accepted/s2-01035	
+s2-01037	delphi-stage2	accepted				accepted/s2-01037	
+s2-01038	delphi-stage2	accepted				accepted/s2-01038	
+s2-01041	delphi-stage2	accepted				accepted/s2-01041	
+s2-01042	delphi-stage2	accepted				accepted/s2-01042	
+s2-01043	delphi-stage2	accepted				accepted/s2-01043	
+s2-01044	delphi-stage2	accepted				accepted/s2-01044	
+s2-01045	delphi-stage2	accepted				accepted/s2-01045	
+s2-01046	delphi-stage2	accepted				accepted/s2-01046	
+s2-01047	delphi-stage2	accepted				accepted/s2-01047	
+s2-01049	delphi-stage2	accepted				accepted/s2-01049	
+s2-01050	delphi-stage2	accepted				accepted/s2-01050	
+s2-01052	delphi-stage2	accepted				accepted/s2-01052	
+s2-01053	delphi-stage2	accepted				accepted/s2-01053	
+s2-01058	delphi-stage2	accepted				accepted/s2-01058	
+s2-01062	delphi-stage2	accepted				accepted/s2-01062	
+s2-01063	delphi-stage2	accepted				accepted/s2-01063	
+s2-01064	delphi-stage2	accepted				accepted/s2-01064	
+s2-01068	delphi-stage2	accepted				accepted/s2-01068	
+s2-01070	delphi-stage2	accepted				accepted/s2-01070	
+s2-01071	delphi-stage2	accepted				accepted/s2-01071	
+s2-01073	delphi-stage2	accepted				accepted/s2-01073	
+s2-01074	delphi-stage2	accepted				accepted/s2-01074	
+s2-01078	delphi-stage2	accepted				accepted/s2-01078	
+s2-01079	delphi-stage2	accepted				accepted/s2-01079	
+s2-01081	delphi-stage2	accepted				accepted/s2-01081	
+s2-01082	delphi-stage2	accepted				accepted/s2-01082	
+s2-01085	delphi-stage2	accepted				accepted/s2-01085	
+s2-01087	delphi-stage2	accepted				accepted/s2-01087	
+s2-01089	delphi-stage2	accepted				accepted/s2-01089	
+s2-01090	delphi-stage2	accepted				accepted/s2-01090	
+s2-01093	delphi-stage2	accepted				accepted/s2-01093	
+s2-01094	delphi-stage2	accepted				accepted/s2-01094	
+s2-01097	delphi-stage2	accepted				accepted/s2-01097	
+s2-01099	delphi-stage2	accepted				accepted/s2-01099	
+s2-01101	delphi-stage2	accepted				accepted/s2-01101	
+s2-01102	delphi-stage2	accepted				accepted/s2-01102	
+s2-01107	delphi-stage2	accepted				accepted/s2-01107	
+s2-01108	delphi-stage2	accepted				accepted/s2-01108	
+s2-01110	delphi-stage2	accepted				accepted/s2-01110	
+s2-01111	delphi-stage2	accepted				accepted/s2-01111	
+s2-01113	delphi-stage2	accepted				accepted/s2-01113	
+s2-01114	delphi-stage2	accepted				accepted/s2-01114	
+s2-01115	delphi-stage2	accepted				accepted/s2-01115	
+s2-01116	delphi-stage2	accepted				accepted/s2-01116	
+s2-01117	delphi-stage2	accepted				accepted/s2-01117	
+s2-01118	delphi-stage2	accepted				accepted/s2-01118	
+s2-01119	delphi-stage2	accepted				accepted/s2-01119	
+s2-01120	delphi-stage2	accepted				accepted/s2-01120	
+s2-01121	delphi-stage2	accepted				accepted/s2-01121	
+s2-01122	delphi-stage2	accepted				accepted/s2-01122	
+s2-01123	delphi-stage2	accepted				accepted/s2-01123	
+s2-01125	delphi-stage2	accepted				accepted/s2-01125	
+s2-01126	delphi-stage2	accepted				accepted/s2-01126	
+s2-01127	delphi-stage2	accepted				accepted/s2-01127	
+s2-01129	delphi-stage2	accepted				accepted/s2-01129	
+s2-01132	delphi-stage2	accepted				accepted/s2-01132	
+s2-01133	delphi-stage2	accepted				accepted/s2-01133	
+s2-01134	delphi-stage2	accepted				accepted/s2-01134	
+s2-01135	delphi-stage2	accepted				accepted/s2-01135	
+s2-01136	delphi-stage2	accepted				accepted/s2-01136	
+s2-01137	delphi-stage2	accepted				accepted/s2-01137	
+s2-01138	delphi-stage2	accepted				accepted/s2-01138	
+s2-01140	delphi-stage2	accepted				accepted/s2-01140	
+s2-01143	delphi-stage2	accepted				accepted/s2-01143	
+s2-01146	delphi-stage2	accepted				accepted/s2-01146	
+s2-01148	delphi-stage2	accepted				accepted/s2-01148	
+s2-01149	delphi-stage2	accepted				accepted/s2-01149	
+s2-01153	delphi-stage2	accepted				accepted/s2-01153	
+s2-01154	delphi-stage2	accepted				accepted/s2-01154	
+s2-01157	delphi-stage2	accepted				accepted/s2-01157	
+s2-01158	delphi-stage2	accepted				accepted/s2-01158	
+s2-01159	delphi-stage2	accepted				accepted/s2-01159	
+s2-01161	delphi-stage2	accepted				accepted/s2-01161	
+s2-01162	delphi-stage2	accepted				accepted/s2-01162	
+s2-01163	delphi-stage2	accepted				accepted/s2-01163	
+s2-01164	delphi-stage2	accepted				accepted/s2-01164	
+s2-01165	delphi-stage2	accepted				accepted/s2-01165	
+s2-01166	delphi-stage2	accepted				accepted/s2-01166	
+s2-01167	delphi-stage2	accepted				accepted/s2-01167	
+s2-01169	delphi-stage2	accepted				accepted/s2-01169	
+s2-01170	delphi-stage2	accepted				accepted/s2-01170	
+s2-01171	delphi-stage2	accepted				accepted/s2-01171	
+s2-01172	delphi-stage2	accepted				accepted/s2-01172	
+s2-01174	delphi-stage2	accepted				accepted/s2-01174	
+s2-01177	delphi-stage2	accepted				accepted/s2-01177	
+s2-01178	delphi-stage2	accepted				accepted/s2-01178	
+s2-01182	delphi-stage2	accepted				accepted/s2-01182	
+s2-01183	delphi-stage2	accepted				accepted/s2-01183	
+s2-01186	delphi-stage2	accepted				accepted/s2-01186	
+s2-01189	delphi-stage2	accepted				accepted/s2-01189	
+s2-01194	delphi-stage2	accepted				accepted/s2-01194	
+s2-01196	delphi-stage2	accepted				accepted/s2-01196	
+s2-01197	delphi-stage2	accepted				accepted/s2-01197	
+s2-01203	delphi-stage2	accepted				accepted/s2-01203	
+s2-01207	delphi-stage2	accepted				accepted/s2-01207	
+s2-01208	delphi-stage2	accepted				accepted/s2-01208	
+s2-01211	delphi-stage2	accepted				accepted/s2-01211	
+s2-01215	delphi-stage2	accepted				accepted/s2-01215	
+s2-01217	delphi-stage2	accepted				accepted/s2-01217	
+s2-01221	delphi-stage2	accepted				accepted/s2-01221	
+s2-01222	delphi-stage2	accepted				accepted/s2-01222	
+s2-01224	delphi-stage2	accepted				accepted/s2-01224	
+s2-01226	delphi-stage2	accepted				accepted/s2-01226	
+s2-01230	delphi-stage2	accepted				accepted/s2-01230	
+s2-01231	delphi-stage2	accepted				accepted/s2-01231	
+s2-01233	delphi-stage2	accepted				accepted/s2-01233	
+s2-01234	delphi-stage2	accepted				accepted/s2-01234	
+s2-01236	delphi-stage2	accepted				accepted/s2-01236	
+s2-01237	delphi-stage2	accepted				accepted/s2-01237	
+s2-01241	delphi-stage2	accepted				accepted/s2-01241	
+s2-01243	delphi-stage2	accepted				accepted/s2-01243	
+s2-01244	delphi-stage2	accepted				accepted/s2-01244	
+s2-01246	delphi-stage2	accepted				accepted/s2-01246	
+s2-01249	delphi-stage2	accepted				accepted/s2-01249	
+s2-01250	delphi-stage2	accepted				accepted/s2-01250	
+s2-01251	delphi-stage2	accepted				accepted/s2-01251	
+s2-01253	delphi-stage2	accepted				accepted/s2-01253	
+s2-01255	delphi-stage2	accepted				accepted/s2-01255	
+s2-01257	delphi-stage2	accepted				accepted/s2-01257	
+s2-01258	delphi-stage2	accepted				accepted/s2-01258	
+s2-01262	delphi-stage2	accepted				accepted/s2-01262	
+s2-01263	delphi-stage2	accepted				accepted/s2-01263	
+s2-01264	delphi-stage2	accepted				accepted/s2-01264	
+s2-01266	delphi-stage2	accepted				accepted/s2-01266	
+s2-01267	delphi-stage2	accepted				accepted/s2-01267	
+s2-01268	delphi-stage2	accepted				accepted/s2-01268	
+s2-01269	delphi-stage2	accepted				accepted/s2-01269	
+s2-01270	delphi-stage2	accepted				accepted/s2-01270	
+s2-01271	delphi-stage2	accepted				accepted/s2-01271	
+s2-01276	delphi-stage2	accepted				accepted/s2-01276	
+s2-01277	delphi-stage2	accepted				accepted/s2-01277	
+s2-01280	delphi-stage2	accepted				accepted/s2-01280	
+s2-01281	delphi-stage2	accepted				accepted/s2-01281	
+s2-01285	delphi-stage2	accepted				accepted/s2-01285	
+s2-01288	delphi-stage2	accepted				accepted/s2-01288	
+s2-01290	delphi-stage2	accepted				accepted/s2-01290	
+s2-01291	delphi-stage2	accepted				accepted/s2-01291	
+s2-01294	delphi-stage2	accepted				accepted/s2-01294	
+s2-01296	delphi-stage2	accepted				accepted/s2-01296	
+s2-01301	delphi-stage2	accepted				accepted/s2-01301	
+s2-01302	delphi-stage2	accepted				accepted/s2-01302	
+s2-01304	delphi-stage2	accepted				accepted/s2-01304	
+s2-01305	delphi-stage2	accepted				accepted/s2-01305	
+s2-01306	delphi-stage2	accepted				accepted/s2-01306	
+s2-01307	delphi-stage2	accepted				accepted/s2-01307	
+s2-01308	delphi-stage2	accepted				accepted/s2-01308	
+s2-01309	delphi-stage2	accepted				accepted/s2-01309	
+s2-01310	delphi-stage2	accepted				accepted/s2-01310	
+s2-01311	delphi-stage2	accepted				accepted/s2-01311	
+s2-01314	delphi-stage2	accepted				accepted/s2-01314	
+s2-01315	delphi-stage2	accepted				accepted/s2-01315	
+s2-01318	delphi-stage2	accepted				accepted/s2-01318	
+s2-01321	delphi-stage2	accepted				accepted/s2-01321	
+s2-01322	delphi-stage2	accepted				accepted/s2-01322	
+s2-01329	delphi-stage2	accepted				accepted/s2-01329	
+s2-01330	delphi-stage2	accepted				accepted/s2-01330	
+s2-01333	delphi-stage2	accepted				accepted/s2-01333	
+s2-01334	delphi-stage2	accepted				accepted/s2-01334	
+s2-01335	delphi-stage2	accepted				accepted/s2-01335	
+s2-01337	delphi-stage2	accepted				accepted/s2-01337	
+s2-01338	delphi-stage2	accepted				accepted/s2-01338	
+s2-01339	delphi-stage2	accepted				accepted/s2-01339	
+s2-01342	delphi-stage2	accepted				accepted/s2-01342	
+s2-01354	delphi-stage2	accepted				accepted/s2-01354	
+s2-01357	delphi-stage2	accepted				accepted/s2-01357	
+s2-01361	delphi-stage2	accepted				accepted/s2-01361	
+s2-01364	delphi-stage2	accepted				accepted/s2-01364	
+s2-01365	delphi-stage2	accepted				accepted/s2-01365	
+s2-01366	delphi-stage2	accepted				accepted/s2-01366	
+s2-01367	delphi-stage2	accepted				accepted/s2-01367	
+s2-01368	delphi-stage2	accepted				accepted/s2-01368	
+s2-01369	delphi-stage2	accepted				accepted/s2-01369	
+s2-01370	delphi-stage2	accepted				accepted/s2-01370	
+s2-01372	delphi-stage2	accepted				accepted/s2-01372	
+s2-01373	delphi-stage2	accepted				accepted/s2-01373	
+s2-01374	delphi-stage2	accepted				accepted/s2-01374	
+s2-01375	delphi-stage2	accepted				accepted/s2-01375	
+s2-01377	delphi-stage2	accepted				accepted/s2-01377	
+s2-01378	delphi-stage2	accepted				accepted/s2-01378	
+s2-01382	delphi-stage2	accepted				accepted/s2-01382	
+s2-01385	delphi-stage2	accepted				accepted/s2-01385	
+s2-01387	delphi-stage2	accepted				accepted/s2-01387	
+s2-01389	delphi-stage2	accepted				accepted/s2-01389	
+s2-01392	delphi-stage2	accepted				accepted/s2-01392	
+s2-01393	delphi-stage2	accepted				accepted/s2-01393	
+s2-01394	delphi-stage2	accepted				accepted/s2-01394	
+s2-01395	delphi-stage2	accepted				accepted/s2-01395	
+s2-01399	delphi-stage2	accepted				accepted/s2-01399	
+s2-01403	delphi-stage2	accepted				accepted/s2-01403	
+s2-01405	delphi-stage2	accepted				accepted/s2-01405	
+s2-01410	delphi-stage2	accepted				accepted/s2-01410	
+s2-01411	delphi-stage2	accepted				accepted/s2-01411	
+s2-01412	delphi-stage2	accepted				accepted/s2-01412	
+s2-01413	delphi-stage2	accepted				accepted/s2-01413	
+s2-01415	delphi-stage2	accepted				accepted/s2-01415	
+s2-01418	delphi-stage2	accepted				accepted/s2-01418	
+s2-01419	delphi-stage2	accepted				accepted/s2-01419	
+s2-01423	delphi-stage2	accepted				accepted/s2-01423	
+s2-01424	delphi-stage2	accepted				accepted/s2-01424	
+s2-01425	delphi-stage2	accepted				accepted/s2-01425	
+s2-01426	delphi-stage2	accepted				accepted/s2-01426	
+s2-01427	delphi-stage2	accepted				accepted/s2-01427	
+s2-01429	delphi-stage2	accepted				accepted/s2-01429	
+s2-01430	delphi-stage2	accepted				accepted/s2-01430	
+s2-01432	delphi-stage2	accepted				accepted/s2-01432	
+s2-01434	delphi-stage2	accepted				accepted/s2-01434	
+s2-01437	delphi-stage2	accepted				accepted/s2-01437	
+s2-01445	delphi-stage2	accepted				accepted/s2-01445	
+s2-01446	delphi-stage2	accepted				accepted/s2-01446	
+s2-01447	delphi-stage2	accepted				accepted/s2-01447	
+s2-01448	delphi-stage2	accepted				accepted/s2-01448	
+s2-01451	delphi-stage2	accepted				accepted/s2-01451	
+s2-01453	delphi-stage2	accepted				accepted/s2-01453	
+s2-01454	delphi-stage2	accepted				accepted/s2-01454	
+s2-01457	delphi-stage2	accepted				accepted/s2-01457	
+s2-01459	delphi-stage2	accepted				accepted/s2-01459	
+s2-01460	delphi-stage2	accepted				accepted/s2-01460	
+s2-01461	delphi-stage2	accepted				accepted/s2-01461	
+s2-01462	delphi-stage2	accepted				accepted/s2-01462	
+s2-01463	delphi-stage2	accepted				accepted/s2-01463	
+s2-01465	delphi-stage2	accepted				accepted/s2-01465	
+s2-01466	delphi-stage2	accepted				accepted/s2-01466	
+s2-01470	delphi-stage2	accepted				accepted/s2-01470	
+s2-01471	delphi-stage2	accepted				accepted/s2-01471	
+s2-01472	delphi-stage2	accepted				accepted/s2-01472	
+s2-01474	delphi-stage2	accepted				accepted/s2-01474	
+s2-01478	delphi-stage2	accepted				accepted/s2-01478	
+s2-01480	delphi-stage2	accepted				accepted/s2-01480	
+s2-01481	delphi-stage2	accepted				accepted/s2-01481	
+s2-01482	delphi-stage2	accepted				accepted/s2-01482	
+s2-01483	delphi-stage2	accepted				accepted/s2-01483	
+s2-01484	delphi-stage2	accepted				accepted/s2-01484	
+s2-01485	delphi-stage2	accepted				accepted/s2-01485	
+s2-01486	delphi-stage2	accepted				accepted/s2-01486	
+s2-01489	delphi-stage2	accepted				accepted/s2-01489	
+s2-01490	delphi-stage2	accepted				accepted/s2-01490	
+s2-01492	delphi-stage2	accepted				accepted/s2-01492	
+s2-01493	delphi-stage2	accepted				accepted/s2-01493	
+s2-01494	delphi-stage2	accepted				accepted/s2-01494	
+s2-01495	delphi-stage2	accepted				accepted/s2-01495	
+s2-01502	delphi-stage2	accepted				accepted/s2-01502	
+s2-01504	delphi-stage2	accepted				accepted/s2-01504	
+s2-01505	delphi-stage2	accepted				accepted/s2-01505	
+s2-01506	delphi-stage2	accepted				accepted/s2-01506	
+s2-01511	delphi-stage2	accepted				accepted/s2-01511	
+s2-01512	delphi-stage2	accepted				accepted/s2-01512	
+s2-01513	delphi-stage2	accepted				accepted/s2-01513	
+s2-01514	delphi-stage2	accepted				accepted/s2-01514	
+s2-01515	delphi-stage2	accepted				accepted/s2-01515	
+s2-01516	delphi-stage2	accepted				accepted/s2-01516	
+s2-01518	delphi-stage2	accepted				accepted/s2-01518	
+s2-01521	delphi-stage2	accepted				accepted/s2-01521	
+s2-01522	delphi-stage2	accepted				accepted/s2-01522	
+s2-01525	delphi-stage2	accepted				accepted/s2-01525	
+s2-01526	delphi-stage2	accepted				accepted/s2-01526	
+s2-01530	delphi-stage2	accepted				accepted/s2-01530	
+s2-01531	delphi-stage2	accepted				accepted/s2-01531	
+s2-01532	delphi-stage2	accepted				accepted/s2-01532	
+s2-01533	delphi-stage2	accepted				accepted/s2-01533	
+s2-01534	delphi-stage2	accepted				accepted/s2-01534	
+s2-01535	delphi-stage2	accepted				accepted/s2-01535	
+s2-01536	delphi-stage2	accepted				accepted/s2-01536	
+s2-01537	delphi-stage2	accepted				accepted/s2-01537	
+s2-01538	delphi-stage2	accepted				accepted/s2-01538	
+s2-01541	delphi-stage2	accepted				accepted/s2-01541	
+s2-01542	delphi-stage2	accepted				accepted/s2-01542	
+s2-01543	delphi-stage2	accepted				accepted/s2-01543	
+s2-01546	delphi-stage2	accepted				accepted/s2-01546	
+s2-01547	delphi-stage2	accepted				accepted/s2-01547	
+s2-01549	delphi-stage2	accepted				accepted/s2-01549	
+s2-01553	delphi-stage2	accepted				accepted/s2-01553	
+s2-01554	delphi-stage2	accepted				accepted/s2-01554	
+s2-01557	delphi-stage2	accepted				accepted/s2-01557	
+s2-01558	delphi-stage2	accepted				accepted/s2-01558	
+s2-01561	delphi-stage2	accepted				accepted/s2-01561	
+s2-01567	delphi-stage2	accepted				accepted/s2-01567	
+s2-01568	delphi-stage2	accepted				accepted/s2-01568	
+s2-01569	delphi-stage2	accepted				accepted/s2-01569	
+s2-01570	delphi-stage2	accepted				accepted/s2-01570	
+s2-01572	delphi-stage2	accepted				accepted/s2-01572	
+s2-01573	delphi-stage2	accepted				accepted/s2-01573	
+s2-01574	delphi-stage2	accepted				accepted/s2-01574	
+s2-01575	delphi-stage2	accepted				accepted/s2-01575	
+s2-01579	delphi-stage2	accepted				accepted/s2-01579	
+s2-01585	delphi-stage2	accepted				accepted/s2-01585	
+s2-01586	delphi-stage2	accepted				accepted/s2-01586	
+s2-01587	delphi-stage2	accepted				accepted/s2-01587	
+s2-01588	delphi-stage2	accepted				accepted/s2-01588	
+s2-01589	delphi-stage2	accepted				accepted/s2-01589	
+s2-01590	delphi-stage2	accepted				accepted/s2-01590	
+s2-01591	delphi-stage2	accepted				accepted/s2-01591	
+s2-01593	delphi-stage2	accepted				accepted/s2-01593	
+s2-01594	delphi-stage2	accepted				accepted/s2-01594	
+s2-01598	delphi-stage2	accepted				accepted/s2-01598	
+s2-01600	delphi-stage2	accepted				accepted/s2-01600	
+s2-01602	delphi-stage2	accepted				accepted/s2-01602	
+s2-01604	delphi-stage2	accepted				accepted/s2-01604	
+s2-01605	delphi-stage2	accepted				accepted/s2-01605	
+s2-01607	delphi-stage2	accepted				accepted/s2-01607	
+s2-01615	delphi-stage2	accepted				accepted/s2-01615	
+s2-01617	delphi-stage2	accepted				accepted/s2-01617	
+s2-01619	delphi-stage2	accepted				accepted/s2-01619	
+s2-01621	delphi-stage2	accepted				accepted/s2-01621	
+s2-01622	delphi-stage2	accepted				accepted/s2-01622	
+s2-01624	delphi-stage2	accepted				accepted/s2-01624	
+s2-01629	delphi-stage2	accepted				accepted/s2-01629	
+s2-01630	delphi-stage2	accepted				accepted/s2-01630	
+s2-01631	delphi-stage2	accepted				accepted/s2-01631	
+s2-01632	delphi-stage2	accepted				accepted/s2-01632	
+s2-01633	delphi-stage2	accepted				accepted/s2-01633	
+s2-01634	delphi-stage2	accepted				accepted/s2-01634	
+s2-01638	delphi-stage2	accepted				accepted/s2-01638	
+s2-01639	delphi-stage2	accepted				accepted/s2-01639	
+s2-01640	delphi-stage2	accepted				accepted/s2-01640	
+s2-01641	delphi-stage2	accepted				accepted/s2-01641	
+s2-01654	delphi-stage2	accepted				accepted/s2-01654	
+s2-01657	delphi-stage2	accepted				accepted/s2-01657	
+s2-01660	delphi-stage2	accepted				accepted/s2-01660	
+s2-01674	delphi-stage2	accepted				accepted/s2-01674	
+s2-01677	delphi-stage2	accepted				accepted/s2-01677	
+s2-01678	delphi-stage2	accepted				accepted/s2-01678	
+s2-01680	delphi-stage2	accepted				accepted/s2-01680	
+s2-01698	delphi-stage2	accepted				accepted/s2-01698	
+s2-01699	delphi-stage2	accepted				accepted/s2-01699	
+s2-01716	delphi-stage2	accepted				accepted/s2-01716	
+s2-01717	delphi-stage2	accepted				accepted/s2-01717	
+s2-01718	delphi-stage2	accepted				accepted/s2-01718	
+s2-01719	delphi-stage2	accepted				accepted/s2-01719	
+s2-01720	delphi-stage2	accepted				accepted/s2-01720	
+s2-01735	delphi-stage2	accepted				accepted/s2-01735	
+s2-01737	delphi-stage2	accepted				accepted/s2-01737	
+s2-01738	delphi-stage2	accepted				accepted/s2-01738	
+s2-01754	delphi-stage2	accepted				accepted/s2-01754	
+s2-01756	delphi-stage2	accepted				accepted/s2-01756	
+s2-01759	delphi-stage2	accepted				accepted/s2-01759	
+s2-01760	delphi-stage2	accepted				accepted/s2-01760	
+s2-01774	delphi-stage2	accepted				accepted/s2-01774	
+s2-01775	delphi-stage2	accepted				accepted/s2-01775	
+s2-01776	delphi-stage2	accepted				accepted/s2-01776	
+s2-01778	delphi-stage2	accepted				accepted/s2-01778	
+s2-01780	delphi-stage2	accepted				accepted/s2-01780	
+s2-01794	delphi-stage2	accepted				accepted/s2-01794	
+s2-01795	delphi-stage2	accepted				accepted/s2-01795	
+s2-01797	delphi-stage2	accepted				accepted/s2-01797	
+s2-01799	delphi-stage2	accepted				accepted/s2-01799	
+s2-01814	delphi-stage2	accepted				accepted/s2-01814	
+s2-01816	delphi-stage2	accepted				accepted/s2-01816	
+s2-01818	delphi-stage2	accepted				accepted/s2-01818	
+s2-01819	delphi-stage2	accepted				accepted/s2-01819	
+s2-01820	delphi-stage2	accepted				accepted/s2-01820	
+s2-01835	delphi-stage2	accepted				accepted/s2-01835	
+s2-01837	delphi-stage2	accepted				accepted/s2-01837	
+s2-01857	delphi-stage2	accepted				accepted/s2-01857	
+s2-01858	delphi-stage2	accepted				accepted/s2-01858	
+s2-01874	delphi-stage2	accepted				accepted/s2-01874	
+s2-01899	delphi-stage2	accepted				accepted/s2-01899	
+s2-01915	delphi-stage2	accepted				accepted/s2-01915	
+s2-01936	delphi-stage2	accepted				accepted/s2-01936	
+s2-01940	delphi-stage2	accepted				accepted/s2-01940	
+s2-01959	delphi-stage2	accepted				accepted/s2-01959	
+s2-01975	delphi-stage2	accepted				accepted/s2-01975	
+s2-01994	delphi-stage2	accepted				accepted/s2-01994	
+s2-01995	delphi-stage2	accepted				accepted/s2-01995	
+s2-01996	delphi-stage2	accepted				accepted/s2-01996	
+s2-02014	delphi-stage2	accepted				accepted/s2-02014	
+s2-02019	delphi-stage2	accepted				accepted/s2-02019	
+s2-02034	delphi-stage2	accepted				accepted/s2-02034	
+s2-02035	delphi-stage2	accepted				accepted/s2-02035	
+s2-02039	delphi-stage2	accepted				accepted/s2-02039	
+s2-02054	delphi-stage2	accepted				accepted/s2-02054	
+s2-02056	delphi-stage2	accepted				accepted/s2-02056	
+s2-02074	delphi-stage2	accepted				accepted/s2-02074	
+s2-02076	delphi-stage2	accepted				accepted/s2-02076	
+s2-02095	delphi-stage2	accepted				accepted/s2-02095	
+s2-02114	delphi-stage2	accepted				accepted/s2-02114	
+s2-02119	delphi-stage2	accepted				accepted/s2-02119	
+s2-02120	delphi-stage2	accepted				accepted/s2-02120	
+s2-02139	delphi-stage2	accepted				accepted/s2-02139	
+s2-02140	delphi-stage2	accepted				accepted/s2-02140	
+s2-02160	delphi-stage2	accepted				accepted/s2-02160	
+s2-02179	delphi-stage2	accepted				accepted/s2-02179	
+s2-02199	delphi-stage2	accepted				accepted/s2-02199	
+s2-02239	delphi-stage2	accepted				accepted/s2-02239	
+s2-02260	delphi-stage2	accepted				accepted/s2-02260	
+s2-02279	delphi-stage2	accepted				accepted/s2-02279	
+s2-02299	delphi-stage2	accepted				accepted/s2-02299	
+s2-02300	delphi-stage2	accepted				accepted/s2-02300	
+s2-02339	delphi-stage2	accepted				accepted/s2-02339	
+s2-02360	delphi-stage2	accepted				accepted/s2-02360	
+s2-02440	delphi-stage2	accepted				accepted/s2-02440	
+s2-02479	delphi-stage2	accepted				accepted/s2-02479	
+s2-02499	delphi-stage2	accepted				accepted/s2-02499	
+s2-02539	delphi-stage2	accepted				accepted/s2-02539	
+s2-02547	delphi-stage2	accepted				accepted/s2-02547	
+s2-02553	delphi-stage2	accepted				accepted/s2-02553	
+s2-02565	delphi-stage2	accepted				accepted/s2-02565	
+s2-02574	delphi-stage2	accepted				accepted/s2-02574	
+s2-02577	delphi-stage2	accepted				accepted/s2-02577	
+s2-02598	delphi-stage2	accepted				accepted/s2-02598	
+s2-02601	delphi-stage2	accepted				accepted/s2-02601	
+s2-02607	delphi-stage2	accepted				accepted/s2-02607	
+s2-02613	delphi-stage2	accepted				accepted/s2-02613	
+s2-02616	delphi-stage2	accepted				accepted/s2-02616	
+s2-02634	delphi-stage2	accepted				accepted/s2-02634	
+s2-02640	delphi-stage2	accepted				accepted/s2-02640	
+s2-02643	delphi-stage2	accepted				accepted/s2-02643	
+s2-02646	delphi-stage2	accepted				accepted/s2-02646	
+s2-02649	delphi-stage2	accepted				accepted/s2-02649	
+s2-02664	delphi-stage2	accepted				accepted/s2-02664	
+s2-02673	delphi-stage2	accepted				accepted/s2-02673	
+s2-02676	delphi-stage2	accepted				accepted/s2-02676	
+s2-02679	delphi-stage2	accepted				accepted/s2-02679	
+s2-02682	delphi-stage2	accepted				accepted/s2-02682	
+p1-00003-a0	delphi-pilot	first	B	B-own	yes	hold/B-no-such-api/p1-00003-a0	main.pas(15,15) Error: Identifier not found "TProc"
+p1-00007-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00007-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+p1-00010	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00010	main.pas(13,30) Error: No matching implementation for interface method "Create:T;" found
+p1-00012-a0	delphi-pilot	first	A	A-rule		hold/A-grammar/p1-00012-a0	main.pas(17,22) Error: Method identifier expected
+p1-00016	delphi-pilot	final	A	A-rule		hold/A-grammar/p1-00016	main.pas(31,36) Error: Class or COM interface type expected, but got "TUnicodeStringArray"
+p2-00022	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00022	main.pas(17,27) Fatal: Syntax error, "." expected but ";" found
+p2-00024-a0	delphi-pilot2	first	C	C		hold/C-mixed-dialect/p2-00024-a0	main.pas(10,9) Error: Procedure or Function expected
+p2-00027-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00027-a0	main.pas(39,3) Error: Identifier not found "WriteLnToFile"
+p2-00029	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00029	main.pas(34,27) Error: Operator is not overloaded: "UnicodeString(1200)" = "^untyped"
+p2-00031	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00031	main.pas(16,26) Error: Identifier not found "Math"
+p2-00033	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00033	main.pas(56,22) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
+p2-00035	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00035	main.pas(26,36) Error: Incompatible types: got "TUnicodeStringArray" expected "AnsiString"
+p2-00036	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00036	main.pas(59,23) Error: Incompatible types: got "Boolean" expected "Int64"
+p2-00041	delphi-pilot2	final	C	C		hold/C-mixed-dialect/p2-00041	main.pas(28,25) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+p2-00042-a0	delphi-pilot2	first	B	B-own		hold/B-no-such-api/p2-00042-a0	main.pas(25,21) Error: Identifier idents no member "Create"
+p2-00046-a0	delphi-pilot2	first	B	B-lib		hold/B-no-such-api/p2-00046-a0	main.pas(9,43) Error: Identifier not found "IException"
+p2-00047	delphi-pilot2	final	A	A-rule		hold/A-grammar/p2-00047	main.pas(15,34) Error: Identifier not found "Matrix3x2"
+p2-00048	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00048	main.pas(61,8) Error: Identifier idents no member "CopyTo"
+p2-00052	delphi-pilot2	final	B	B-lib		hold/B-no-such-api/p2-00052	main.pas(57,37) Error: Identifier idents no member "Add"
+p3-00061-a0	delphi-pilot3	first	C	C	yes	hold/C-mixed-dialect/p3-00061-a0	main.pas(35,21) Error: Illegal expression
+p3-00063	delphi-pilot3	final	B	B-lib		hold/B-no-such-api/p3-00063	main.pas(29,7) Error: Wrong number of parameters specified for call to "Create"
+p3-00064	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00064	main.pas(18,21) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
+p3-00065	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00065	main.pas(93,70) Error: Incompatible type for arg no. 2: Got "Matrix<System.UnicodeString>", expected "Matrix<System.LongInt>"
+p3-00067-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00067-a0	main.pas(9,12) Error: Identifier not found "TStringDynArray"
+p3-00071-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00071-a0	main.pas(26,13) Error: Illegal qualifier
+p3-00072-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00072-a0	main.pas(10,20) Error: Class methods must be static in records
+p3-00074-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00074-a0	main.pas(34,20) Error: Identifier not found "Math"
+p3-00073-a0	delphi-pilot3	first	A	A-syntax	yes	hold/A-grammar/p3-00073-a0	main.pas(11,73) Error: Identifier not found "TFunc"
+p3-00077	delphi-pilot3	final	A	A-rule		hold/A-grammar/p3-00077	main.pas(20,28) Error: Generics without specialization cannot be used as a type for a variable
+p3-00082	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00082	main.pas(111,57) Error: Wrong number of parameters specified for call to "Parse"
+p3-00086-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00086-a0	main.pas(63,30) Error: Illegal qualifier
+p3-00087	delphi-pilot3	final	A	A-rule	yes	hold/A-grammar/p3-00087	main.pas(41,42) Error: Illegal expression
+p3-00090-a0	delphi-pilot3	first	A	A-uses		hold/A-grammar/p3-00090-a0	main.pas(35,16) Error: Identifier not found "TComparer"
+p3-00089	delphi-pilot3	final	A	A-syntax		hold/A-grammar/p3-00089	main.pas(12,50) Error: Type identifier expected
+p3-00091-a0	delphi-pilot3	first	A	A-rule		hold/A-grammar/p3-00091-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+p3-00096-a0	delphi-pilot3	first	B	B-lib		hold/B-no-such-api/p3-00096-a0	main.pas(11,39) Error: Identifier not found "TSet"
+p4-00108-a0	delphi-pilot4	first	A	A-syntax		hold/A-grammar/p4-00108-a0	main.pas(13,77) Error: Type identifier expected
+p4-00111	delphi-pilot4	final	C	C		hold/C-mixed-dialect/p4-00111	main.pas(23,12) Error: Identifier not found "block"
+p4-00113	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00113	main.pas(13,20) Error: Forward declaration not solved "class FindMax$1(TLIST$1$crc563D0791_crc1CEAE787):T;"
+p4-00117	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00117	main.pas(11,17) Error: Forward declaration not solved "constructor Create(const UnicodeString);"
+p4-00125-a0	delphi-pilot4	first	A	A-rule	yes	hold/A-grammar/p4-00125-a0	main.pas(17,41) Error: Identifier not found "TFunc"
+p4-00126	delphi-pilot4	final	B	B-lib		hold/B-no-such-api/p4-00126	main.pas(24,29) Error: Illegal qualifier
+p4-00127-a0	delphi-pilot4	first	A	A-rule		hold/A-grammar/p4-00127-a0	main.pas(13,12) Error: Identifier not found "TDaySet"
+p4-00129	delphi-pilot4	final	A	A-syntax		hold/A-grammar/p4-00129	main.pas(13,44) Error: Identifier not found "reference"
+p4-00136	delphi-pilot4	final	A	A-rule		hold/A-grammar/p4-00136	main.pas(37,12) Fatal: Syntax error, "DO" expected but "(" found
+s2-00141-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00141-a0	main.pas(28,23) Error: Operator is not overloaded: "Constant String" and "UnicodeString(1200)"
+s2-00152-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00152-a0	main.pas(25,21) Error: Illegal assignment to for-loop variable "Number"
+s2-00151	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00151	main.pas(15,34) Error: Type identifier expected
+s2-00154-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00154-a0	main.pas(21,9) Error: Duplicate identifier "RESULT"
+s2-00155-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00155-a0	main.pas(23,139) Error: Incompatible type for arg no. 2: Got "Extended", expected "Array Of Const"
+s2-00156-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00156-a0	main.pas(41,36) Fatal: Syntax error, ")" expected but ":" found
+s2-00161	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00161	main.pas(17,38) Error: Wrong number of parameters specified for call to "DaysBetween"
+s2-00162-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00162-a0	main.pas(44,26) Error: Operator is not overloaded: "^untyped" or "Int64"
+s2-00164	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00164	main.pas(37,21) Error: Argument cannot be assigned to
+s2-00165-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00165-a0	main.pas(10,3) Error: Class type expected, but got "UnicodeString"
+s2-00167	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00167	main.pas(11,38) Fatal: Syntax error, ";" expected but ":" found
+s2-00172	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00172	main.pas(31,24) Error: Not all declarations of "ToString" are declared with OVERLOAD
+s2-00173-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00173-a0	main.pas(12,9) Error: Procedure or Function expected
+s2-00174	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00174	main.pas(19,33) Error: Type identifier expected
+s2-00176-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00176-a0	main.pas(15,9) Error: Duplicate identifier "RESULT"
+s2-00185-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00185-a0	main.pas(37,30) Error: Identifier not found "GetEnumName"
+s2-00187	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00187	main.pas(20,22) Error: Type mismatch
+s2-00188-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00188-a0	main.pas(17,12) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00189-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00189-a0	main.pas(23,13) Error: Incompatible types: got "UnicodeString" expected "TArray$1$crcFA84C70B_crc39B5D60D"
+s2-00192-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00192-a0	main.pas(35,9) Error: Wrong number of parameters specified for call to "Move"
+s2-00194	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00194	main.pas(28,68) Error: Operator is not overloaded: "UnicodeString(1200)" + "LongInt"
+s2-00203	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00203	main.pas(31,22) Error: Identifier not found "TList"
+s2-00207	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00207	main.pas(22,10) Fatal: Syntax error, "CREATE" expected but "SORT" found
+s2-00209	delphi-stage2	final	D	D	yes	hold/D-fpc-unsupported/s2-00209	main.pas(12,54) Error: Identifier not found "TFunc"
+s2-00212-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00212-a0	main.pas(39,17) Error: Identifier not found "TComparer"
+s2-00215	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00215	main.pas(27,10) Error: Identifier not found "TStringList"
+s2-00216	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00216	main.pas(23,26) Error: Pointer to object expected
+s2-00223	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00223	main.pas(19,34) Error: Cannot find an enumerator for the type "TDayOfWeek"
+s2-00228-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00228-a0	main.pas(12,55) Error: Type identifier expected
+s2-00227	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00227	main.pas(24,13) Error: Illegal type conversion: "Extended" to "Int64"
+s2-00231-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00231-a0	main.pas(16,12) Error: Identifier not found "TProc"
+s2-00230	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00230	main.pas(44,9) Error: Duplicate identifier "RESULT"
+s2-00235-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00235-a0	main.pas(14,11) Error: Duplicate identifier "Value"
+s2-00241	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00241	main.pas(48,23) Error: Error in type definition
+s2-00242-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00242-a0	main.pas(73,31) Error: Ordinal or string expression expected
+s2-00244	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00244	main.pas(31,3) Error: Wrong number of parameters specified for call to "Randomize"
+s2-00245	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00245	main.pas(45,24) Error: Identifier idents no member "Create"
+s2-00246-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00246-a0	main.pas(24,27) Error: Identifier idents no member "Create"
+s2-00247-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00247-a0	main.pas(12,9) Fatal: Syntax error, "identifier" expected but ":" found
+s2-00252	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00252	main.pas(16,20) Error: Cannot find an enumerator for the type "T"
+s2-00253-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00253-a0	main.pas(27,62) Error: Incompatible type for arg no. 1: Got "{Array Of Const/Constant Open} Array of <enumeration type>", expected "TENUMERABLE<ParseKeyValue.TPair<System.UnicodeString,System.UnicodeS
+s2-00254-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00254-a0	main.pas(9,27) Error: Type identifier expected
+s2-00256-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00256-a0	main.pas(19,16) Error: Identifier not found "TComparer"
+s2-00257	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00257	main.pas(41,3) Fatal: Syntax error, "ON" expected but "FINALLY" found
+s2-00263	delphi-stage2	final	Q	Q		hold/Q-unsure/s2-00263	main.pas(48,13) Error: Duplicate identifier "CurrentItem"
+s2-00264	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00264	main.pas(20,24) Error: Type mismatch
+s2-00268	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00268	main.pas(31,18) Error: Wrong number of parameters specified for call to "ProcessString"
+s2-00272-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00272-a0	main.pas(6,13) Fatal: Can't find unit System.Linq used by CalculatorDemo
+s2-00277	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00277	main.pas(33,30) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+s2-00279	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00279	main.pas(25,15) Error: Identifier idents no member "Free"
+s2-00282-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00282-a0	main.pas(36,16) Error: Identifier not found "GCD"
+s2-00283-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00283-a0	main.pas(23,24) Error: Identifier not found "GetEnumName"
+s2-00284	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00284	main.pas(20,26) Error: Identifier not found "TArray"
+s2-00287-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00287-a0	main.pas(13,28) Error: Identifier not found "T"
+s2-00288	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00288	main.pas(10,33) Error: Illegal type declaration of set elements
+s2-00290-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00290-a0	main.pas(14,25) Error: Type identifier expected
+s2-00293	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00293	main.pas(21,13) Fatal: Syntax error, ";" expected but "(" found
+s2-00300	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00300	MatrixTools.pas(11,53) Error: Type identifier expected
+s2-00304	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00304	main.pas(11,26) Error: Duplicate identifier "ReverseDigits"
+s2-00307-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00307-a0	main.pas(17,13) Error: Identifier not found "DayToStr"
+s2-00309-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00309-a0	main.pas(22,29) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00308-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00308-a0	main.pas(25,20) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+s2-00311-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00311-a0	main.pas(17,25) Error: Identifier not found "TList"
+s2-00312-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00312-a0	main.pas(35,26) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00315	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00315	main.pas(23,39) Fatal: Syntax error, ";" expected but ":" found
+s2-00325-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00325-a0	main.pas(59,67) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+s2-00324	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00324	main.pas(13,42) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00327-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00327-a0	main.pas(29,11) Error: Duplicate identifier "RESULT"
+s2-00328	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00328	main.pas(46,17) Error: Incompatible types: got "TBox<System.UnicodeString>" expected "TBox<System.LongInt>"
+s2-00329	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00329	main.pas(26,5) Error: Identifier idents no member "Swap"
+s2-00330-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00330-a0	main.pas(16,13) Error: Identifier not found "IComparer"
+s2-00332-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00332-a0	main.pas(14,73) Error: Identifier not found "TComparer"
+s2-00333-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00333-a0	main.pas(21,23) Error: Can't read or write variables of this type
+s2-00334-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00334-a1	main.pas(57,70) Error: Incompatible type for arg no. 2: Got "Double", expected "Array Of Const"
+s2-00336	delphi-stage2	final	B	B-own		hold/B-no-such-api/s2-00336	main.pas(71,20) Error: Identifier idents no member "Create"
+s2-00339	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00339	main.pas(21,8) Error: Incompatible type for arg no. 1: Got "anonymous procedure(var Double);", expected "TPROC<System.Double>"
+s2-00343-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00343-a0	main.pas(22,19) Fatal: Syntax error, ":=" expected but "=" found
+s2-00345	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00345	main.pas(45,17) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+s2-00348	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00348	main.pas(12,26) Error: Identifier not found "E"
+s2-00349-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00349-a0	main.pas(32,29) Error: Identifier idents no member "Create"
+s2-00351	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00351	main.pas(17,35) Error: Identifier not found "TProc"
+s2-00352	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00352	main.pas(10,5) Error: Class type expected, but got "UnicodeString"
+s2-00354-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00354-a0	main.pas(14,3) Fatal: Syntax error, "BEGIN" expected but "FILE" found
+s2-00355	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00355	main.pas(55,3) Error: Wrong number of parameters specified for call to "Randomize"
+s2-00360	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00360	main.pas(10,13) Error: Identifier not found "TComparer"
+s2-00362-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00362-a0	main.pas(21,14) Error: There is no method in an ancestor class to be overridden: "Add(const Matrix):Matrix;"
+s2-00363	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00363	main.pas(19,14) Error: Forward declaration not solved "Add(Double;Double):System.Double;"
+s2-00364-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00364-a0	main.pas(17,29) Error: Identifier not found "TSplitOptions"
+s2-00365	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00365	main.pas(59,4) Fatal: Syntax error, ";" expected but "." found
+s2-00371-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00371-a0	main.pas(13,29) Fatal: Syntax error, "identifier" expected but "END" found
+s2-00373-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00373-a0	main.pas(55,47) Error: Incompatible type for arg no. 3: Got "Single", expected "LongInt"
+s2-00376-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00376-a0	main.pas(56,55) Error: Operator is not overloaded: "Int64" and "WideChar"
+s2-00381-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00381-a0	main.pas(41,9) Error: Duplicate identifier "Parser"
+s2-00380	delphi-stage2	final	C	C		hold/C-mixed-dialect/s2-00380	MathUtils.pas(19,7) Error: Identifier not found "each"
+s2-00384-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00384-a0	main.pas(16,36) Error: Type identifier expected
+s2-00387	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00387	main.pas(56,24) Error: Division by zero
+s2-00389	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00389	main.pas(26,9) Error: type identifier not allowed here
+s2-00390	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00390	main.pas(42,16) Error: Identifier not found "TComparer"
+s2-00392-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00392-a0	main.pas(11,59) Error: Identifier not found "TProc"
+s2-00393	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00393	main.pas(18,52) Error: Operator is not overloaded: "AnsiChar" or "WideChar"
+s2-00396-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00396-a0	main.pas(12,43) Error: Identifier not found "TSet"
+s2-00399	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00399	TokenizerUnit.pas(54,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
+s2-00401	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00401	main.pas(22,18) Error: Identifier not found "Sqrt"
+s2-00404	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00404	main.pas(15,45) Error: Identifier not found "TIntProc"
+s2-00406-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00406-a0	main.pas(79,45) Error: Identifier idents no member "ToString"
+s2-00407	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00407	main.pas(12,40) Error: Identifier not found "TKeyToStr"
+s2-00408-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00408-a0	main.pas(13,65) Error: Identifier not found "TSet"
+s2-00411	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00411	main.pas(26,19) Fatal: Syntax error, ";" expected but "(" found
+s2-00413-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00413-a0	main.pas(14,20) Error: Class methods must be static in records
+s2-00420	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00420	ReportGenerator.pas(29,57) Fatal: Internal error 2015052501
+s2-00423	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00423	main.pas(29,28) Error: Expression type must be class or record type, got Array[0..1] Of Array[0..1] Of Double
+s2-00424	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00424	main.pas(14,35) Error: Type identifier expected
+s2-00425	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00425	main.pas(26,35) Error: Illegal qualifier
+s2-00427-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00427-a0	main.pas(15,4) Error: Duplicate identifier "S"
+s2-00430-a0	delphi-stage2	first	Q	Q		hold/Q-unsure/s2-00430-a0	main.pas(14,21) Error: Identifier not found "IntToBin"
+s2-00433-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00433-a0	main.pas(22,40) Error: Illegal qualifier
+s2-00435-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00435-a0	main.pas(47,17) Error: Identifier idents no member "Free"
+s2-00437	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00437	main.pas(15,44) Error: Wrong number of parameters specified for call to "DaysBetween"
+s2-00444	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00444	main.pas(9,31) Error: Illegal type declaration of set elements
+s2-00446-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00446-a0	main.pas(22,15) Error: There is no method in an ancestor class to be overridden: "Print;"
+s2-00447-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00447-a0	main.pas(31,34) Error: Interface type IParser has no valid GUID
+s2-00450-a1	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00450-a1	main.pas(23,20) Error: Operator is not overloaded: "^untyped" or "Int64"
+s2-00452-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00452-a0	main.pas(11,36) Error: Identifier not found "TProc"
+s2-00459	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00459	main.pas(11,15) Error: Forward declaration not solved "RaiseException;"
+s2-00460	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00460	main.pas(9,16) Error: Generics without specialization cannot be used as a type for a variable
+s2-00462	delphi-stage2	final	A	A-uses		hold/A-grammar/s2-00462	main.pas(26,13) Error: Identifier not found "IComparer"
+s2-00465-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00465-a0	main.pas(53,31) Error: Identifier not found "GetEnumName"
+s2-00466	delphi-stage2	final	B	B-lib		hold/B-no-such-api/s2-00466	main.pas(33,35) Error: Incompatible type for arg no. 2: Got "Double", expected "TFormatSettings"
+s2-00467	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00467	main.pas(46,61) Error: Incompatible type for arg no. 2: Got "Double", expected "TCONVERTER<System.LongInt>"
+s2-00468-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00468-a0	main.pas(11,11) Error: Procedure or Function expected
+s2-00471-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00471-a0	main.pas(42,44) Error: Identifier not found "Math"
+s2-00472-a0	delphi-stage2	first	B	B-own		hold/B-no-such-api/s2-00472-a0	main.pas(77,32) Error: Identifier idents no member "Create"
+s2-00473	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00473	main.pas(20,35) Error: Wrong number of parameters specified for call to "Round"
+s2-00475-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00475-a0	main.pas(14,59) Error: Identifier not found "TLIST"
+s2-00474	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00474	main.pas(53,29) Error: Illegal assignment to for-loop variable "Row"
+s2-00476	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00476	main.pas(18,40) Error: Identifier not found "TProc"
+s2-00483-a0	delphi-stage2	first	A	A-uses		hold/A-grammar/s2-00483-a0	main.pas(10,33) Error: Identifier not found "TPoint"
+s2-00482	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00482	main.pas(19,15) Error: There is no method in an ancestor class to be overridden: "Add(LongInt);"
+s2-00484	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00484	main.pas(27,19) Fatal: Syntax error, "." expected but "(" found
+s2-00488-a0	delphi-stage2	first	A	A-syntax		hold/A-grammar/s2-00488-a0	main.pas(18,62) Error: Identifier not found "I"
+s2-00495-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00495-a0	main.pas(58,7) Error: Identifier not found "Result"
+s2-00501	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00501	main.pas(35,37) Error: Procedure directive "OVERRIDE" not allowed in implementation section
+s2-00505	delphi-stage2	final	Q	Q	yes	hold/Q-unsure/s2-00505	main.pas(27,23) Error: Identifier not found "TList"
+s2-00507	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00507	main.pas(68,52) Error: Incompatible type for arg no. 1: Got "TCountry", expected "ICountry"
+s2-00508	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00508	main.pas(5,19) Error: Duplicate identifier "SYSTEM"
+s2-00509	delphi-stage2	final	A	A-syntax		hold/A-grammar/s2-00509	main.pas(71,3) Fatal: Syntax error, "EXCEPT" expected but "END" found
+s2-00514	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00514	main.pas(21,17) Error: Forward declaration not solved "constructor Create;"
+s2-00515-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00515-a0	main.pas(43,70) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+s2-00523	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00523	main.pas(31,28) Error: Illegal type conversion: "TNumbers" to "LongWord"
+s2-00524-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00524-a0	main.pas(11,89) Error: Identifier not found "TFunc"
+s2-00527	delphi-stage2	final	A	A-rule	yes	hold/A-grammar/s2-00527	generics.defaults.pas(35,26) Fatal: Internal error 2024041201
+s2-00528-a0	delphi-stage2	first	A	A-rule		hold/A-grammar/s2-00528-a0	main.pas(9,29) Error: Illegal type declaration of set elements
+s2-00529-a0	delphi-stage2	first	Q	Q	yes	hold/Q-unsure/s2-00529-a0	main.pas(26,23) Error: Identifier not found "TList"
+s2-00531-a0	delphi-stage2	first	B	B-lib		hold/B-no-such-api/s2-00531-a0	main.pas(10,48) Error: Identifier not found "TFunction"
+s2-00533	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00533	main.pas(20,8) Error: Incompatible types: got "Boolean" expected "Int64"
+s2-00541	delphi-stage2	final	A	A-rule		hold/A-grammar/s2-00541	main.pas(19,24) Error: Incompatible types: got "ICOMPARER<System.UnicodeString>" expected "TComparer<System.UnicodeString>"
+s2-00543-a0	delphi-stage2	first	A	A-rule	yes	hold/A-grammar/s2-00543-a0	main.pas(9,68) Error: Identifier not found "TFunc"
+s2-00545-a0	delphi-stage2	first	C	C		hold/C-mixed-dialect/s2-00545-a0	main.pas(13,11) Error: Procedure or Function expected
+s2-00549-a0	delphi-stage2	first	D	D	yes	hold/D-fpc-unsupported/s2-00549-a0	main.pas(20,14) Error: There is no method in an ancestor class to be overridden: "ToString:System.UnicodeString;"
+cs-00101-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00101-a0	main.pas(15,17) Error: Parameterless constructors are not allowed in records or record/type helpers
+cs-00102-a0	devstral-self	first	A	A-uses		hold/A-grammar/cs-00102-a0	main.pas(14,11) Error: Identifier not found "TList"
+cs-00104-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00104-a0	main.pas(35,30) Error: Identifier not found "func"
+cs-00106-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00106-a0	main.pas(24,21) Error: Identifier idents no member "Sum"
+cs-00107	devstral-self	final	D	D	yes	hold/D-fpc-unsupported/cs-00107	main.pas(33,22) Error: Identifier not found "TList"
+cs-00111	devstral-self	final	A	A-rule		hold/A-grammar/cs-00111	main.pas(15,14) Error: Forward declaration not solved "CalculateAverage(const TARRAY$1$crc6A3BDA9A_crc39B5D60D):System.Double;"
+cs-00112	devstral-self	final	A	A-rule		hold/A-grammar/cs-00112	main.pas(26,21) Fatal: Syntax error, ";" expected but "(" found
+cs-00122-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00122-a0	main.pas(47,13) Error: Identifier not found "Math"
+cs-00123-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00123-a0	main.pas(59,15) Error: Only class methods, class properties and class variables can be referred with class references
+cs-00124	devstral-self	final	A	A-rule		hold/A-grammar/cs-00124	main.pas(24,31) Error: Incompatible type for arg no. 2: Got "TDateTime", expected "UnicodeString"
+cs-00125-a0	devstral-self	first	Q	Q	yes	hold/Q-unsure/cs-00125-a0	main.pas(11,55) Error: Identifier not found "TFunc"
+cs-00126-a0	devstral-self	first	C	C		hold/C-mixed-dialect/cs-00126-a0	main.pas(18,21) Error: Incompatible types: got "TUnicodeStringArray" expected "TStringArray"
+cs-00128-a0	devstral-self	first	A	A-rule	yes	hold/A-grammar/cs-00128-a0	main.pas(16,46) Error: Identifier not found "TProc"
+cs-00129-a0	devstral-self	first	B	B-lib		hold/B-no-such-api/cs-00129-a0	main.pas(57,33) Error: Illegal qualifier
+cs-00133-a0	devstral-self	first	A	A-syntax		hold/A-grammar/cs-00133-a0	main.pas(73,3) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cs-00132-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00132-a0	main.pas(9,20) Error: Class methods must be static in records
+cs-00134-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00134-a0	main.pas(31,12) Error: Duplicate identifier "Converter"
+cs-00135-a0	devstral-self	first	A	A-rule		hold/A-grammar/cs-00135-a0	main.pas(99,26) Error: Overloaded functions have the same parameter list
+cs-00138	devstral-self	final	A	A-rule		hold/A-grammar/cs-00138	main.pas(14,14) Error: Forward declaration not solved "Compare(const TPoint;const TPoint):System.LongInt;"
+cf-00101-a0	devstral-fixed	first	C	C		hold/C-mixed-dialect/cf-00101-a0	main.pas(14,11) Error: Procedure or Function expected
+cf-00103-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00103-a0	main.pas(12,31) Error: Type identifier expected
+cf-00104-a0	devstral-fixed	first	Q	Q	yes	hold/Q-unsure/cf-00104-a0	main.pas(11,22) Error: Identifier not found "TProc"
+cf-00105-a0	devstral-fixed	first	B	B-lib		hold/B-no-such-api/cf-00105-a0	main.pas(28,13) Error: Wrong number of parameters specified for call to "IntToStr"
+cf-00107-a0	devstral-fixed	first	A	A-uses		hold/A-grammar/cf-00107-a0	main.pas(17,60) Error: Identifier not found "TComparison"
+cf-00109-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00109-a0	main.pas(16,34) Error: Unknown class field or method identifier "GetCount"
+cf-00111-a0	devstral-fixed	first	A	A-rule	yes	hold/A-grammar/cf-00111-a0	main.pas(9,68) Error: Identifier not found "TFunc"
+cf-00114-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00114-a0	main.pas(33,44) Fatal: Syntax error, ")" expected but "," found
+cf-00116-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00116-a0	main.pas(66,55) Fatal: Syntax error, ":" expected but ")" found
+cf-00115	devstral-fixed	final	D	D	yes	hold/D-fpc-unsupported/cf-00115	main.pas(65,36) Error: Error in type definition
+cf-00124-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00124-a0	main.pas(24,36) Error: Call by var for arg no. 2 has to match exactly: Got "Word" expected "LongInt"
+cf-00125-a0	devstral-fixed	first	D	D	yes	hold/D-fpc-unsupported/cf-00125-a0	main.pas(13,76) Error: Identifier not found "TFunc"
+cf-00126-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00126-a0	main.pas(30,28) Error: Operator is not overloaded: "Int64" and "WideChar"
+cf-00128-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00128-a0	main.pas(20,38) Error: Identifier not found "TProc"
+cf-00129	devstral-fixed	final	A	A-uses	yes	hold/A-grammar/cf-00129	main.pas(56,62) Fatal: Internal error 2015052501
+cf-00130-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00130-a0	main.pas(28,29) Error: Operator is not overloaded: "Double" or "Double"
+cf-00131-a0	devstral-fixed	first	B	B-own		hold/B-no-such-api/cf-00131-a0	main.pas(39,50) Error: Identifier idents no member "Create"
+cf-00133-a0	devstral-fixed	first	A	A-syntax		hold/A-grammar/cf-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cf-00134-a0	devstral-fixed	first	A	A-rule		hold/A-grammar/cf-00134-a0	main.pas(33,13) Error: Incompatible types: got "{Open} Array Of Double" expected "TArray$1$crc6A3BDA9A_crc39B5D60D"
+cf-00136	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00136	main.pas(19,24) Error: constructors, destructors and class operators must be methods
+cf-00140	devstral-fixed	final	A	A-rule		hold/A-grammar/cf-00140	main.pas(24,32) Error: Incompatible types: got "Boolean" expected "Int64"
+cx-00102-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00102-a0	main.pas(26,27) Error: Identifier idents no member "Create"
+cx-00104-a0	devstral-fixed-ex	first	A	A-uses		hold/A-grammar/cx-00104-a0	main.pas(13,13) Error: Identifier not found "TList"
+cx-00105-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00105-a0	main.pas(28,13) Error: Identifier not found "IntToBin"
+cx-00107-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00107-a0	main.pas(58,21) Error: Identifier not found "Name"
+cx-00109-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00109-a0	main.pas(15,34) Error: Unknown class field or method identifier "GetCount"
+cx-00111-a0	devstral-fixed-ex	first	A	A-rule	yes	hold/A-grammar/cx-00111-a0	main.pas(10,38) Error: Identifier not found "TProc"
+cx-00110	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00110	main.pas(34,3) Error: Wrong number of parameters specified for call to "IncMonth"
+cx-00113-a0	devstral-fixed-ex	first	B	B-lib		hold/B-no-such-api/cx-00113-a0	main.pas(40,74) Error: Incompatible type for arg no. 1: Got "Constant String", expected "TFormatSettings"
+cx-00112	devstral-fixed-ex	final	A	A-syntax		hold/A-grammar/cx-00112	main.pas(18,33) Error: Type identifier expected
+cx-00114-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00114-a0	main.pas(33,55) Fatal: Syntax error, "identifier" expected but "ordinal const" found
+cx-00115	devstral-fixed-ex	final	D	D	yes	hold/D-fpc-unsupported/cx-00115	main.pas(66,33) Error: Error in type definition
+cx-00119	devstral-fixed-ex	final	B	B-own		hold/B-no-such-api/cx-00119	main.pas(16,23) Error: Identifier idents no member "Create"
+cx-00121-a0	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00121-a0	main.pas(56,27) Error: Incompatible types: got "Boolean" expected "Int64"
+cx-00126-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00126-a0	main.pas(46,25) Error: Identifier idents no member "Create"
+cx-00128	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00128	main.pas(19,48) Error: Identifier not found "TProcEdge"
+cx-00129	devstral-fixed-ex	final	B	B-lib		hold/B-no-such-api/cx-00129	main.pas(70,29) Error: Illegal qualifier
+cx-00131-a0	devstral-fixed-ex	first	B	B-own		hold/B-no-such-api/cx-00131-a0	main.pas(46,13) Error: Identifier idents no member "Create"
+cx-00133-a0	devstral-fixed-ex	first	A	A-syntax		hold/A-grammar/cx-00133-a0	main.pas(1,9) Fatal: Syntax error, "identifier" expected but "LIBRARY" found
+cx-00134-a1	devstral-fixed-ex	first	A	A-rule		hold/A-grammar/cx-00134-a1	main.pas(41,11) Error: Duplicate identifier "I"
+cx-00136-a0	devstral-fixed-ex	first	Q	Q		hold/Q-unsure/cx-00136-a0	main.pas(24,30) Error: Incompatible type for arg no. 1: Got "AnsiChar", expected "{Open} Array Of UnicodeString"
+cx-00137	devstral-fixed-ex	final	A	A-rule		hold/A-grammar/cx-00137	main.pas(49,38) Error: Incompatible types: got "ShortInt" expected "TPlace"

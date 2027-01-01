@@ -1,0 +1,5 @@
+Original list:
+5 2 5 3 1
+Modified list (descending, unique):
+5 3 2 1
+Average:2

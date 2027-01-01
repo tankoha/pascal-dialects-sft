@@ -1,0 +1,5 @@
+Top: 30
+Popped: 30
+Popped: 20
+Popped: 10
+Exception: Stack is empty

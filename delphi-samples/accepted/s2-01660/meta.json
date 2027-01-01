@@ -1,0 +1,13 @@
+{
+  "task_type" : "unit",
+  "run" : "delphi-stage2",
+  "outcome" : "accepted",
+  "topic" : "state",
+  "id" : "s2-01660",
+  "compiler" : "Free Pascal 3.3.1, Unleashed fork, x86_64-linux",
+  "units" : [ "StateMachine" ],
+  "options" : "-Mdelphiunicode -Manonymousfunctions -Mfunctionreferences -Minlinevars -gh -vew -l-",
+  "attempt" : 4,
+  "job" : "delphi-01660",
+  "model" : "devstral-small-2-64k:latest"
+}

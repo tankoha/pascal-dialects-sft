@@ -1,0 +1,5 @@
+Initial balance: 50.00
+After deposit of 20: 70.00
+After withdrawal of 40: 30.00
+After withdrawal of 20: 10.00
+After withdrawal of 50: -40.00

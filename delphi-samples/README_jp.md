@@ -4,10 +4,10 @@ English version: [README.md](README.md)
 
 devstral が書いた Delphi プログラムを、本物の Delphi で確かめるために集めたもの。
 Free Pascal で近似的に検査しただけなので、合格したものも Delphi で通るとは限らない。
-集計は [TALLY_jp.md](TALLY_jp.md)。
+集計は [TALLY_jp.md](TALLY_jp.md) (2026-12-31 16:25 時点の 633 件について)。
 
-- `accepted/`: 検査に合格した 368 件
-- `hold/`: コンパイルに失敗した 265 件。分類ごとに分けて保留している
+- `accepted/`: 検査に合格した 1,047 件 (うち本番 `s2` は 902 件で全部)
+- `hold/`: コンパイルに失敗した 265 件 (2026-12-31 16:25 時点)。分類ごとに分けて保留している
   - `A-grammar` 文法エラー、`B-no-such-api` 存在しない API、`C-mixed-dialect` 方言の混在、
     `D-fpc-unsupported` FPC が未対応、`Q-unsure` 要確認
 - `index.tsv`: 全件の一覧 (タブ区切り)
@@ -29,7 +29,7 @@ Free Pascal で近似的に検査しただけなので、合格したものも D
 | 記号 | 生成の回 |
 |---|---|
 | `p1`〜`p4` | `delphi-pilot`〜`delphi-pilot4` |
-| `s2` | `delphi-stage2` (本番。途中まで) |
+| `s2` | `delphi-stage2` (本番。合格は全部、失敗は 2026-12-31 16:25 まで) |
 | `cs` | `devstral-self` (比較用) |
 | `cf`、`cx` | `devstral-fixed`、`devstral-fixed-ex` (比較用) |
 
@@ -39,5 +39,5 @@ Free Pascal で近似的に検査しただけなので、合格したものも D
 ## 注意
 
 - ソースとテキストは、どの環境で取り出しても改行が CRLF になる (`.gitattributes`)。
-- 11 個のソースは ASCII 以外の文字を含む。UTF-8 で BOM は無いので、Delphi に文字コードを指定する必要がある。
+- 16 個のソースは ASCII 以外の文字を含む。UTF-8 で BOM は無いので、Delphi に文字コードを指定する必要がある。
 - 失敗した途中の試行の多くは、コードが元の記録に無いため入っていない。

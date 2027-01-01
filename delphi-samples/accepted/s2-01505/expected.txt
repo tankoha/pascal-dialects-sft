@@ -1,0 +1,5 @@
+Initial balance: 100.00
+After deposit: 150.00
+After withdrawal: 120.00
+Error: Insufficient funds. Current balance: 120
+Final balance: 120.00

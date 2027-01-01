@@ -1,0 +1,3 @@
+First
+Second
+Caught exception: The list is empty.

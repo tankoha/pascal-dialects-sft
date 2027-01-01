@@ -1,0 +1,3 @@
+Even: 4
+Odd: 3
+Error: Invalid number

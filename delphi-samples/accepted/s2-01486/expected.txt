@@ -1,0 +1,5 @@
+Add: 8
+Subtract: 2
+Multiply: 15
+Divide: 1
+Error: Cannot divide by zero

@@ -1,0 +1,2 @@
+Integer box contains: 42
+String box contains: Hello

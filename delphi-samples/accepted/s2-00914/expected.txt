@@ -1,0 +1,11 @@
+Initial balances:
+Alice: 1000.00
+Bob: 500.00
+After Alice deposits 200:
+Alice: 1200.00
+After Bob withdraws 100:
+Bob: 400.00
+After Alice withdraws 50:
+Alice: 1150.00
+After Bob deposits 300:
+Bob: 700.00

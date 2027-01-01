@@ -1,0 +1,2 @@
+Processed: Hello
+Exception: Empty string not allowed

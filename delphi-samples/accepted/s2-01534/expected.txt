@@ -1,0 +1,2 @@
+Initial State: StateA
+After Transition: StateB

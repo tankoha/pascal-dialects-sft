@@ -1,0 +1,3 @@
+Rectangle(Width=10, Height=5)
+Area: 50
+Perimeter: 30

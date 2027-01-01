@@ -1,0 +1,6 @@
+Result: 5.00
+Result: 2.00
+Result: 4.00
+Result: 1.00
+Memory cleared
+Memory: 0.00

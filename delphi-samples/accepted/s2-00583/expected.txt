@@ -1,0 +1,5 @@
+Withdrawal of 100: Balance = 900
+Deposit of 200: Balance = 1100
+Withdrawal of 100: Balance = 1000
+Deposit of 200: Balance = 1200
+Withdrawal of 100: Balance = 1100

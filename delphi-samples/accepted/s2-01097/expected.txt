@@ -1,0 +1,3 @@
+Balance after first deposit: 150.00
+Error: Invalid deposit amount: -20.00
+Balance after recovery: 180.00

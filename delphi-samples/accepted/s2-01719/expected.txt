@@ -1,0 +1,3 @@
+Found at index: 1
+Removed 10
+Container cleared

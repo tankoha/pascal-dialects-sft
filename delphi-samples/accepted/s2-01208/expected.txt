@@ -1,0 +1,7 @@
+Current balance: 1000
+Current balance: 1200
+Current balance: 1150
+Balance after interest: 1208
+Current balance: 1308
+Current balance: 1008
+Balance after interest: 1038

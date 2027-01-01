@@ -1,0 +1,4 @@
+String: Hello (5 characters)
+String: World (5 characters)
+String: Delphi (6 characters)
+Total characters: 16

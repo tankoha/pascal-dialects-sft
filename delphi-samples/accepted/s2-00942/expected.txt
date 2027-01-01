@@ -1,0 +1,2 @@
+Account 1001 new balance: 1250.00
+Account 1002 new balance: 650.00

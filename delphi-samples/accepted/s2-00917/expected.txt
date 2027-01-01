@@ -1,0 +1,4 @@
+Processed transaction: 100.50
+Processed transaction: -50.25
+Processed transaction: 75.75
+Final balance: 126.00

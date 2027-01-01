@@ -1,0 +1,1 @@
+Player made move: X at (0,0)

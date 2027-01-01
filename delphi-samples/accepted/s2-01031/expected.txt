@@ -1,0 +1,7 @@
+Product Report
+---------------
+Name       Price   Quantity   Total Value
+---------- ------- --------   ----------
+Apple   1.20       10       12.00
+Banana   0.50       20       10.00
+Cherry   2.00        5       10.00

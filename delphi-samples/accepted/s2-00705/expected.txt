@@ -1,0 +1,6 @@
+Time 5: Serving customer Alice
+Time 8: Serving customer Bob
+Time 12: Serving customer Charlie
+Time 14: Serving customer David
+Time 20: Serving customer Eve
+Total time: 20 minutes

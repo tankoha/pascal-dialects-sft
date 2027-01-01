@@ -1,0 +1,8 @@
+Alice 5
+Alice 4
+Alice 3
+Alice 2
+Alice 1
+Bob 3
+Bob 2
+Bob 1

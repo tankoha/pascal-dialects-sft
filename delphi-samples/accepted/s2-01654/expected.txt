@@ -1,0 +1,6 @@
+Invalid vote: abc
+Candidate 1: 2 votes
+Candidate 2: 2 votes
+Candidate 3: 0 votes
+Candidate 4: 0 votes
+Candidate 5: 0 votes

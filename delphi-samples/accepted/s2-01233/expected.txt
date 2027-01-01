@@ -1,0 +1,4 @@
+EMPLOYEE REPORT
+--------------
+Manager: Alice, Salary: 90000
+Developer: Bob, Salary: 75000

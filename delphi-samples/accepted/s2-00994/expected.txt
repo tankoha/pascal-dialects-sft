@@ -1,0 +1,3 @@
+Employee: Alice, Salary: 60000, Bonus: 6000
+Employee: Bob, Salary: 45000, Bonus: 2250
+Employee: Charlie, Salary: 55000, Bonus: 5500

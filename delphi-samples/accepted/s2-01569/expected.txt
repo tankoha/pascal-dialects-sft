@@ -1,0 +1,5 @@
+Point 1: 3, 4
+Slope of Point 1: 1.333
+Point 2: 6, 8
+Slope of Point 2: 1.333
+Distance between Point 1 and Point 2: 5.000

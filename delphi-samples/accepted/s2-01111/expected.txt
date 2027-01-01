@@ -1,0 +1,3 @@
+Name: Alice, Score: 45, Category: Low
+Name: Bob, Score: 72, Category: Medium
+Name: Charlie, Score: 90, Category: High

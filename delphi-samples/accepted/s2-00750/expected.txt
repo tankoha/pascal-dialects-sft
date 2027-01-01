@@ -1,0 +1,6 @@
+Account Holder: John Doe
+Current Balance: $1400.00
+Transactions:
+  Deposited: $500.00
+  Withdrew: $200.00
+  Deposited: $100.00

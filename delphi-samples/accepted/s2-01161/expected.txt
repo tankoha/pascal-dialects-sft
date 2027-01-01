@@ -1,0 +1,2 @@
+Leap years: 3
+Total of leap years: 6024

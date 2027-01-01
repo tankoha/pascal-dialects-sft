@@ -1,0 +1,3 @@
+Console: Hello from console
+File log.txt: Hello from file
+Exception: Filename cannot be empty

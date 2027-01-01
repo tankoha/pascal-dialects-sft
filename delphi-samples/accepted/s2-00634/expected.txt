@@ -1,0 +1,2 @@
+Result: 5.00
+Error: Division by zero

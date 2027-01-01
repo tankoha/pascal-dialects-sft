@@ -1,0 +1,4 @@
+Original value: 123.456789000
+Precision 2: 123.46
+Precision 4: 123.4568
+Precision 6: 123.456789

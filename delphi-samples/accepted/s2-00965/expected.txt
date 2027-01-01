@@ -1,0 +1,3 @@
+State changed to: InsertedMoney
+State changed to: Dispensing
+Error: Cannot cancel while dispensing

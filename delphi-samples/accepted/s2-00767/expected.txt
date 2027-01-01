@@ -1,0 +1,4 @@
+Report:
+Count: 3
+Sum: 90
+Average: 30.00

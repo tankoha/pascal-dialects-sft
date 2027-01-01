@@ -1,0 +1,7 @@
+After adding items:
+Red
+Green
+Blue
+After removing Green:
+Red
+Blue

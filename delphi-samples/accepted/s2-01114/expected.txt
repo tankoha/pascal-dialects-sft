@@ -1,0 +1,5 @@
+Doer initialized
+DoIt called
+DoIt called
+DoIt called
+InvalidOperationException: Counter exceeded!

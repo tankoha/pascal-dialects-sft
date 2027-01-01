@@ -1,0 +1,4 @@
+Sum of digits in "a1b2c3": 3
+Sum of digits in "12345": 10
+Sum of digits in "abc": 0
+Sum of digits in "0": 0

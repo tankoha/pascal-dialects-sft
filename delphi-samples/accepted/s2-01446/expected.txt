@@ -1,0 +1,6 @@
+Initial state: Off
+Input 1: state is now On
+Input 0: state is now On
+Input 1: state is now Off
+Input 0: state is now Off
+Input 1: state is now On

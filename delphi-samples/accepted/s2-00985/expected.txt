@@ -1,0 +1,3 @@
+Owner: Alice, Balance: 1000
+Owner: Bob, Balance: 500
+Owner: Charlie, Balance: 2000

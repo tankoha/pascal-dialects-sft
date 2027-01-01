@@ -1,0 +1,4 @@
+Current state: Idle
+Current state: InsertedMoney
+Current state: DispensingItem
+Current state: Idle

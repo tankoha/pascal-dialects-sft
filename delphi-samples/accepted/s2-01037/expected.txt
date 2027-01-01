@@ -1,0 +1,4 @@
+Processed value: 10
+Error: Negative value encountered: -5
+Processed value: 20
+Error: Negative value encountered: -10

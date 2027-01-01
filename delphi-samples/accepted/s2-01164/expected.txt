@@ -1,0 +1,5 @@
+Current state: Green
+Current state: Yellow
+Current state: Red
+Current state: Green
+Current state: Yellow

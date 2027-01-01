@@ -1,0 +1,2 @@
+Number 10 is FALSE
+Sum of primes below 10 is 17

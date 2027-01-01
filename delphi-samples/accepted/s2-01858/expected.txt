@@ -1,0 +1,6 @@
+Rolled: 6
+Score: 6
+Rolled: 4
+Score: 10
+Rolled: 5
+Score: 15

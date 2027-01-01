@@ -1,0 +1,6 @@
+Employee Report
+---------------
+Name     Salary    Bonus
+----     ------    -----
+Alice   50000.00  5000.00
+Bob   60000.00  6000.00

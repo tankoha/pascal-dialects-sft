@@ -1,0 +1,9 @@
+State after push 10: ssNotEmpty
+State after push 20: ssNotEmpty
+State after push 30: ssNotEmpty
+Popped: 30
+State after pop: ssNotEmpty
+Popped: 20
+State after pop: ssNotEmpty
+Popped: 10
+State after pop: ssEmpty

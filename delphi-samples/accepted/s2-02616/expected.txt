@@ -1,0 +1,3 @@
+Sum:  12.00
+Average:   3.00
+Standard Deviation:   1.29

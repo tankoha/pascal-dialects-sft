@@ -1,0 +1,1 @@
+Drawing failed: Invalid radius

@@ -1,0 +1,2 @@
+White piece moved to (2, 3)
+White piece cannot move to (8, 9)

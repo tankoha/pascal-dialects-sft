@@ -1,0 +1,7 @@
+Popped:30
+IsEmpty:FALSE
+Pushed 10
+Pushed 20
+Pushed 30
+Popped 30
+Checked IsEmpty

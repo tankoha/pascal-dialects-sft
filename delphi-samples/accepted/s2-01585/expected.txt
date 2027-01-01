@@ -1,0 +1,2 @@
+Error: Insufficient funds for withdrawal
+Remaining balance: 75.00

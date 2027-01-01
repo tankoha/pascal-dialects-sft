@@ -1,0 +1,2 @@
+Average:   4.27
+Standard Deviation:   0.65

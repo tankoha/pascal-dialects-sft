@@ -1,0 +1,2 @@
+Count of 1 in IntArr: 2
+Count of 'A' in CharArr: 2

@@ -1,0 +1,2 @@
+Distance: 5.00
+Error: Points are colinear

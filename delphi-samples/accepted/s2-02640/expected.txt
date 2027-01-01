@@ -1,0 +1,6 @@
+Token: if, IsKeyword: True
+Token: x, IsKeyword: False
+Token: then, IsKeyword: True
+Token: y, IsKeyword: False
+Token: else, IsKeyword: True
+Token: z, IsKeyword: False

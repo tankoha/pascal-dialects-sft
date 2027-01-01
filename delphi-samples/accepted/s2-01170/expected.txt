@@ -1,0 +1,4 @@
+Error: Coordinate (1001, 0) out of range
+Error: Coordinate (300, -1001) out of range
+Valid coordinates:
+(100, 200)

@@ -1,0 +1,6 @@
+Original: Hello World
+Processed: HELLO WORLD
+Original: Hello World
+Processed: dlroW olleH
+Original: Hello World
+Processed: HelloWorld

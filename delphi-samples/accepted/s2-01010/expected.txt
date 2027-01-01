@@ -1,0 +1,2 @@
+Error: Array is empty
+Average: 3.00

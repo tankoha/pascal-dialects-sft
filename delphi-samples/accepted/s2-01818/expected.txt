@@ -1,0 +1,3 @@
+Data: 10
+Data: 20
+Exception: EInvalidData Invalid data: 0

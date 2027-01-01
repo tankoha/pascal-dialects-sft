@@ -1,0 +1,6 @@
+Current state: Idle
+Coin inserted.
+Current state: HasCoin
+Please wait, already inserted a coin.
+Dispensing item...
+Current state: Idle

@@ -1,0 +1,2 @@
+Distance between A and B: 3.00
+Points A, B, C form a right angle at B: True

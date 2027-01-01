@@ -1,0 +1,5 @@
+Invalid vote: abc
+Invalid vote: 5
+Candidate 1: 2
+Candidate 2: 1
+Candidate 3: 1

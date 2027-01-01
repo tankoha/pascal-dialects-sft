@@ -1,0 +1,5 @@
+Employee Report
+----------------
+Total employees: 3
+Average salary: 40000.00
+Highest salary: 50000

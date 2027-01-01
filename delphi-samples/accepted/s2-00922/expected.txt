@@ -1,0 +1,4 @@
+Balance after deposit: 100
+Balance after withdrawal: 70
+Balance after deposit: 120
+Error: Insufficient funds

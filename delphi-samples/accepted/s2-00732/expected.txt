@@ -1,0 +1,3 @@
+Current State: State1
+Transition to State2: State2
+Transition to State3: State3

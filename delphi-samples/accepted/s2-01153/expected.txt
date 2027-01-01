@@ -1,0 +1,5 @@
+Name    Age  Grade 1  Grade 2  Grade 3
+--------------------------------------
+Alice  20  85  90  88
+Bob  21  78  82  85
+Charlie  19  92  88  90

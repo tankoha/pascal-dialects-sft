@@ -1,0 +1,3 @@
+Warning: Skipping invalid value "abc"
+Warning: Skipping invalid value "xyz"
+Sum of even numbers: 12

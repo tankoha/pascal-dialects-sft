@@ -1,0 +1,8 @@
+Matrix 1:
+ 1 2
+ 3 4
+Matrix 2:
+ 5 6
+ 7 8
+Determinant of Matrix 1: -2
+Determinant of Matrix 2: -2

@@ -1,0 +1,3 @@
+Coke available: True
+Water available: True
+Juice available: False

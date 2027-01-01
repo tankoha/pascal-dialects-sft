@@ -1,0 +1,2 @@
+Minimum integer: 1
+Minimum string: apple

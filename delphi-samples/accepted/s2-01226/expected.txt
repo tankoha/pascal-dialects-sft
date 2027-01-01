@@ -1,0 +1,1 @@
+A rectangle of 3 x 4: area=12, perimeter=14

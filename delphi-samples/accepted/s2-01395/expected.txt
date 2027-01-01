@@ -1,0 +1,3 @@
+State: HasMoney, Amount: 25
+State: HasMoney, Amount: 50
+State: Dispensing, Amount: 50

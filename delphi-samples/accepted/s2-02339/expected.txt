@@ -1,0 +1,1 @@
+lowercase: 4, uppercase: 1, digits: 3, other: 1

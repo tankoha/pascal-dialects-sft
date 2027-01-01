@@ -1,0 +1,2 @@
+15 cents: 1 five(s) and 1 ten(s)
+20 cents: 0 five(s) and 2 ten(s)

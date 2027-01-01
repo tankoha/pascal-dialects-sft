@@ -1,0 +1,4 @@
+Discounted price: 90.00
+Discounted price: 180.00
+Discounted price: 270.00
+Total: 540.00

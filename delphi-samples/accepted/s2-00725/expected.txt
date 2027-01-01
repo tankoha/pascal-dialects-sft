@@ -1,0 +1,3 @@
+Purchased 2 Snickers(s)
+Purchased 3 Coke(s)
+Error: Insufficient quantity for Coke

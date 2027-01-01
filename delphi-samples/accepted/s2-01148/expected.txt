@@ -1,0 +1,3 @@
+Roll 1: 6
+Roll 2: 10
+You won!

@@ -1,0 +1,2 @@
+Last valid: 42
+Invalid input: abc

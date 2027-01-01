@@ -1,0 +1,6 @@
+Monday is Mon
+Tue is Tue
+Friday is Fri
+Sat is Sat
+Sunday is Sun
+abc is invalid: Invalid day: abc

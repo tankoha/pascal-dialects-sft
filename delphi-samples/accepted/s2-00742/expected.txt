@@ -1,0 +1,4 @@
+Initial balance: 1000
+After deposit: 1500
+After withdrawal: 1300
+Error: Insufficient funds for withdrawal

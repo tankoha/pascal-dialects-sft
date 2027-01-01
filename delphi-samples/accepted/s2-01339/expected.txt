@@ -1,0 +1,4 @@
+CountBits(0) = 0
+CountBits(1) = 1
+CountBits(5) = 2
+CountBits(255) = 8
