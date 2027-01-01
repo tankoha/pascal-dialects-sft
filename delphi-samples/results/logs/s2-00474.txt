@@ -1,0 +1,13 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(53): E2081 for ループ制御変数 'Row' に代入しました
+[dcc32 エラー] main.dpr(62): E2029 'END' が必要な場所に 'FINALLY' があります
+[dcc32 エラー] main.dpr(64): E2125 except または finally が必要です
+[dcc32 エラー] main.dpr(84): E2029 'END' が必要な場所に 'FINALLY' があります
+[dcc32 エラー] main.dpr(86): E2029 '.' が必要な場所に ';' があります
+失敗
+経過時間: 00:00:01.8

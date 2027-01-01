@@ -1,0 +1,4 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Alice rolled 3 and 1. Sum: 4
+Alice rolled 2 and 6. Sum: 8

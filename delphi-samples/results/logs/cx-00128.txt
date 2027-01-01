@@ -1,0 +1,25 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'TProcEdge'
+[dcc32 エラー] main.dpr(22): E2004 識別子が再宣言されています: 'TProcEdge'
+[dcc32 エラー] main.dpr(22): E2029 識別子 が必要な場所に '(' があります
+[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'P2'
+[dcc32 エラー] main.dpr(24): E2070 不正なコンパイラ指令 : 'TPolygon'
+[dcc32 エラー] main.dpr(26): E2003 未定義の識別子 : 'FCount'
+[dcc32 エラー] main.dpr(27): E2003 未定義の識別子 : 'FPoints'
+[dcc32 エラー] main.dpr(27): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(22): E2004 識別子が再宣言されています: 'TPoint'
+[dcc32 エラー] main.dpr(33): E2029 ';' が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(35): E2005 'TProcEdge' は型ではありません
+[dcc32 エラー] main.dpr(55): E2005 'TPoint' は型ではありません
+[dcc32 エラー] main.dpr(57): E2029 ',' または ')' が必要な場所に 識別子 'X' があります
+[dcc32 エラー] main.dpr(58): E2029 ')' が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(59): E2029 'END' が必要な場所に ')' があります
+[dcc32 警告] main.dpr(63): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+[dcc32 エラー] main.dpr(18): E2065 forward または external 宣言された 'TPolygon.AddCorner' が見つかりません
+失敗
+経過時間: 00:00:01.7

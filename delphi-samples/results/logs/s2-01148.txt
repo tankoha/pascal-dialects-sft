@@ -1,0 +1,6 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Roll 1: 1
+Roll 2: 2
+Roll 3: 8
+You lost.

@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+10 / 2 = 5
+15 / 3 = 5
+Error: Cannot divide by zero

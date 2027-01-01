@@ -1,0 +1,18 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(28): E2003 未定義の識別子 : 'LineEnding'
+[dcc32 エラー] main.dpr(28): E2010 'string' と 'Integer' には互換性がありません
+[dcc32 エラー] main.dpr(28): E2010 'string' と 'Integer' には互換性がありません
+[dcc32 エラー] main.dpr(31): E2015 この型には指定した演算子は使えません
+[dcc32 エラー] main.dpr(42): E2064 代入できない左辺値です
+[dcc32 エラー] main.dpr(49): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(50): E2064 代入できない左辺値です
+[dcc32 エラー] main.dpr(51): E2064 代入できない左辺値です
+[dcc32 警告] main.dpr(68): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+[dcc32 エラー] main.dpr(15): E2065 forward または external 宣言された 'TLineLengthComparer.Compare' が見つかりません
+失敗
+経過時間: 00:00:01.6

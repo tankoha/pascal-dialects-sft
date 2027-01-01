@@ -1,0 +1,12 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 警告] TokenizerUnit.pas(40): W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'SysUtils' unit.
+[dcc32 警告] TokenizerUnit.pas(43): W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'SysUtils' unit.
+[dcc32 エラー] TokenizerUnit.pas(54): E2125 except または finally が必要です
+[dcc32 致命的エラー] main.dpr(6): F2063 'TokenizerUnit.pas' ユニットはコンパイルできませんでした
+失敗
+経過時間: 00:00:02.2

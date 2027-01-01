@@ -1,0 +1,16 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(99): E2037 'Create' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(101): E2003 未定義の識別子 : 'FStates'
+[dcc32 エラー] main.dpr(105): E2075 このメソッドは導出された型のメソッドからしか呼べません
+[dcc32 エラー] main.dpr(121): E2054 Write/Writeln 文に正しくない型が渡されました
+[dcc32 エラー] main.dpr(123): E2054 Write/Writeln 文に正しくない型が渡されました
+[dcc32 エラー] main.dpr(125): E2054 Write/Writeln 文に正しくない型が渡されました
+[dcc32 エラー] main.dpr(127): E2054 Write/Writeln 文に正しくない型が渡されました
+[dcc32 エラー] main.dpr(42): E2065 forward または external 宣言された 'TStateMachine.Destroy' が見つかりません
+失敗
+経過時間: 00:00:02.0

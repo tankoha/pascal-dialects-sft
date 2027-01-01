@@ -1,0 +1,25 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(15): E2003 未定義の識別子 : 'Matrix3x2'
+[dcc32 エラー] main.dpr(19): E2004 識別子が再宣言されています: 'Matrix3x2'
+[dcc32 エラー] main.dpr(23): E2433 メソッド宣言は匿名レコードやローカルレコード型で許可されません
+[dcc32 エラー] main.dpr(37): E2005 'Matrix3x2' は型ではありません
+[dcc32 エラー] main.dpr(41): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(42): E2035 実パラメータが足りません
+[dcc32 エラー] main.dpr(43): E2029 ';' が必要な場所に 'FOR' があります
+[dcc32 エラー] main.dpr(46): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(60): E2037 'Matrix3x2' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(60): E2029 '=' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(64): E2003 未定義の識別子 : 'FData'
+[dcc32 エラー] main.dpr(64): E2014 文が必要な場所に 'Integer' 型の式があります
+[dcc32 エラー] main.dpr(65): E2029 ';' が必要な場所に 'IF' があります
+[dcc32 警告] main.dpr(69): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+[dcc32 エラー] main.dpr(23): E2065 forward または external 宣言された ':2.Create' が見つかりません
+[dcc32 エラー] main.dpr(24): E2065 forward または external 宣言された ':2.Print' が見つかりません
+[dcc32 ヒント] main.dpr(21): H2219 FData：private 部で宣言されていますが、クラス内でまったく使用されていません
+失敗
+経過時間: 00:00:01.8

@@ -1,0 +1,7 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+10 / 2 = 5
+10 / 0 = 10 / 0 = ゼロによる除算
+10 / 5 = 2
+10 / 0 = 10 / 0 = ゼロによる除算
+10 / 10 = 1

@@ -1,0 +1,13 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] NumberToWords.pas(20): E2195 ローカル変数は初期化できません
+[dcc32 エラー] NumberToWords.pas(21): E2195 ローカル変数は初期化できません
+[dcc32 エラー] NumberToWords.pas(22): E2195 ローカル変数は初期化できません
+[dcc32 エラー] NumberToWords.pas(27): E2089 正しくない型キャスト
+[dcc32 致命的エラー] main.dpr(6): F2063 'NumberToWords.pas' ユニットはコンパイルできませんでした
+失敗
+経過時間: 00:00:01.2

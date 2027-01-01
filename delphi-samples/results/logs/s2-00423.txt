@@ -1,0 +1,15 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(29): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(30): E2003 未定義の識別子 : 'Data'
+[dcc32 エラー] main.dpr(33): E2015 この型には指定した演算子は使えません
+[dcc32 エラー] main.dpr(34): E2015 この型には指定した演算子は使えません
+[dcc32 警告] main.dpr(39): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+[dcc32 エラー] main.dpr(17): E2065 forward または external 宣言された 'TMatrix2x2.Create' が見つかりません
+[dcc32 エラー] main.dpr(18): E2065 forward または external 宣言された 'TMatrix2x2.Multiply' が見つかりません
+失敗
+経過時間: 00:00:02.1

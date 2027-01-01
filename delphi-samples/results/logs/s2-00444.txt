@@ -1,0 +1,12 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(9): E2028 集合型は 256 個以下の要素しか持てません
+[dcc32 エラー] main.dpr(25): E2010 'TColor' と 'Integer' には互換性がありません
+[dcc32 エラー] main.dpr(26): E2008 互換性の無い型です
+[dcc32 エラー] main.dpr(27): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+失敗
+経過時間: 00:00:01.4

@@ -1,0 +1,24 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'Result'
+[dcc32 エラー] main.dpr(19): E2029 '(' が必要な場所に ':=' があります
+[dcc32 エラー] main.dpr(20): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'ApplyStyle'
+[dcc32 エラー] main.dpr(25): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(25): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(28): E2003 未定義の識別子 : 'FormatText'
+[dcc32 エラー] main.dpr(32): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(33): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(35): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(37): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(39): E2003 未定義の識別子 : 'Result'
+[dcc32 エラー] main.dpr(45): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(46): E2003 未定義の識別子 : 'ApplyStyle'
+[dcc32 エラー] main.dpr(47): E2003 未定義の識別子 : 'FormatText'
+失敗
+経過時間: 00:00:01.7

@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+name=Alice
+city=New York
+age=30

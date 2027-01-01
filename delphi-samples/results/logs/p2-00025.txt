@@ -1,0 +1,35 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'AverageCalculator'
+[dcc32 エラー] main.dpr(21): E2037 'AverageCalculator' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'FNumbers'
+[dcc32 エラー] main.dpr(26): E2037 'AverageCalculator' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(28): E2003 未定義の識別子 : 'FNumbers'
+[dcc32 エラー] main.dpr(29): E2075 このメソッドは導出された型のメソッドからしか呼べません
+[dcc32 エラー] main.dpr(32): E2004 識別子が再宣言されています: 'AverageCalculator'
+[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'FNumbers'
+[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'Number'
+[dcc32 エラー] main.dpr(37): E2004 識別子が再宣言されています: 'AverageCalculator'
+[dcc32 エラー] main.dpr(42): E2003 未定義の識別子 : 'FNumbers'
+[dcc32 エラー] main.dpr(44): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(48): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(49): E2029 ';' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(50): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(52): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(53): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(54): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(55): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(56): E2029 ')' が必要な場所に 識別子 'CalculateAverage' があります
+[dcc32 エラー] main.dpr(56): E2125 except または finally が必要です
+[dcc32 エラー] main.dpr(59): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(13): E2065 forward または external 宣言された ':1.Create' が見つかりません
+[dcc32 エラー] main.dpr(14): E2065 forward または external 宣言された ':1.Destroy' が見つかりません
+[dcc32 エラー] main.dpr(15): E2065 forward または external 宣言された ':1.AddNumber' が見つかりません
+[dcc32 エラー] main.dpr(16): E2065 forward または external 宣言された ':1.CalculateAverage' が見つかりません
+[dcc32 ヒント] main.dpr(11): H2219 FNumbers：private 部で宣言されていますが、クラス内でまったく使用されていません
+失敗
+経過時間: 00:00:01.4

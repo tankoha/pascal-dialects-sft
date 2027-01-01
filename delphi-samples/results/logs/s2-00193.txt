@@ -1,0 +1,5 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Key: orange Value: 7
+Key: apple Value: 5
+Key: banana Value: 3

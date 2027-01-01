@@ -1,0 +1,13 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(13): E2003 未定義の識別子 : 'TSet<>'
+[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'TSet<>'
+[dcc32 エラー] main.dpr(20): E2015 この型には指定した演算子は使えません
+[dcc32 エラー] main.dpr(24): E2003 未定義の識別子 : 'TSet<>'
+[dcc32 エラー] main.dpr(25): E2003 未定義の識別子 : 'TSet<>'
+失敗
+経過時間: 00:00:01.8

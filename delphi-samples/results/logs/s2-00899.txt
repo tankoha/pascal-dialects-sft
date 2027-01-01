@@ -1,0 +1,11 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 警告] MatrixUnit.pas(44): W1035 関数 'MatrixUnit.TMatrix<T>.GetValue' の戻り値が定義されていない可能性があります
+[dcc32 エラー] MatrixUnit.pas(65): E2054 Write/Writeln 文に正しくない型が渡されました
+[dcc32 致命的エラー] main.dpr(6): F2063 'MatrixUnit.pas' ユニットはコンパイルできませんでした
+失敗
+経過時間: 00:00:01.4

@@ -1,0 +1,3 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+It's a tie!

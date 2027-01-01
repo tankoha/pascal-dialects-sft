@@ -1,0 +1,8 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Rolled: 1
+Score: 1
+Rolled: 1
+Score: 2
+Rolled: 6
+Score: 8

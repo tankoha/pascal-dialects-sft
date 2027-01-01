@@ -1,0 +1,10 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] FloatFormatter.pas(29): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Format' が定義されていません
+[dcc32 致命的エラー] main.dpr(6): F2063 'FloatFormatter.pas' ユニットはコンパイルできませんでした
+失敗
+経過時間: 00:00:01.0

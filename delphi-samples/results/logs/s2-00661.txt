@@ -1,0 +1,4 @@
+run: wrong-output, exit code: 0, output matches expected.txt: False
+--- stdout
+Days between 2023/01/01 and 2023/01/15: 14
+Days between 2023/01/15 and 2023/02/01: 17

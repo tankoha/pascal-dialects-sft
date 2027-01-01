@@ -1,0 +1,17 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(68): E2010 'ICountry' と 'TCountry' には互換性がありません
+[dcc32 エラー] main.dpr(69): E2010 'ICountry' と 'TCountry' には互換性がありません
+[dcc32 エラー] main.dpr(70): E2010 'ICountry' と 'TCountry' には互換性がありません
+[dcc32 エラー] main.dpr(71): E2010 'ICountry' と 'TCountry' には互換性がありません
+[dcc32 エラー] main.dpr(72): E2010 'ICountry' と 'TCountry' には互換性がありません
+[dcc32 エラー] main.dpr(74): E2003 未定義の識別子 : 'TComparer'
+[dcc32 エラー] main.dpr(74): E2232 インターフェイス 'ICountry' は interface 識別子を持っていません
+[dcc32 エラー] main.dpr(83): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Sort' が定義されていません
+[dcc32 エラー] main.dpr(85): E2003 未定義の識別子 : 'Min'
+失敗
+経過時間: 00:00:01.7
