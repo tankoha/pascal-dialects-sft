@@ -1,0 +1,17 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(13): E2029 識別子 が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(14): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(18): E2029 識別子 が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(18): E2029 ';' が必要な場所に ':' があります
+[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'Result'
+[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'Start'
+[dcc32 エラー] main.dpr(24): E2029 式 が必要な場所に 'END' があります
+[dcc32 警告] main.dpr(24): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+[dcc32 エラー] main.dpr(13): E2065 forward または external 宣言された 'TDateHelper.DaysBetween<T>' が見つかりません
+失敗
+経過時間: 00:00:02.3

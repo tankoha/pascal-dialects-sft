@@ -1,0 +1,54 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(17): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(18): E1030 間違ったコンパイル指令 : 'public'
+[dcc32 エラー] main.dpr(19): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(20): E2029 識別子 が必要な場所に 'PROCEDURE' があります
+[dcc32 エラー] main.dpr(27): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(28): E1030 間違ったコンパイル指令 : 'public'
+[dcc32 エラー] main.dpr(29): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(30): E2029 識別子 が必要な場所に 'PROCEDURE' があります
+[dcc32 エラー] main.dpr(37): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(38): E1030 間違ったコンパイル指令 : 'public'
+[dcc32 エラー] main.dpr(39): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(40): E2029 識別子 が必要な場所に 'PROCEDURE' があります
+[dcc32 エラー] main.dpr(47): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(48): E1030 間違ったコンパイル指令 : 'public'
+[dcc32 エラー] main.dpr(49): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(50): E2029 識別子 が必要な場所に 'PROCEDURE' があります
+[dcc32 エラー] main.dpr(55): E2004 識別子が再宣言されています: 'VendingMachine'
+[dcc32 エラー] main.dpr(68): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(69): E2029 識別子 が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(76): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(91): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(92): E2029 識別子 が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(99): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(114): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(115): E2029 識別子 が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(127): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(137): E2029 '.' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(138): E2029 識別子 が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(155): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(160): E2037 'VendingMachine' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(162): E2003 未定義の識別子 : 'FState'
+[dcc32 エラー] main.dpr(162): E2003 未定義の識別子 : 'Self'
+[dcc32 エラー] main.dpr(165): E2037 'VendingMachine' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(167): E2003 未定義の識別子 : 'FState'
+[dcc32 エラー] main.dpr(168): E2075 このメソッドは導出された型のメソッドからしか呼べません
+[dcc32 エラー] main.dpr(171): E2004 識別子が再宣言されています: 'VendingMachine'
+[dcc32 エラー] main.dpr(174): E2003 未定義の識別子 : 'FState'
+[dcc32 エラー] main.dpr(181): E2004 識別子が再宣言されています: 'VendingMachine'
+[dcc32 エラー] main.dpr(184): E2003 未定義の識別子 : 'FState'
+[dcc32 エラー] main.dpr(191): E2004 識別子が再宣言されています: 'VendingMachine'
+[dcc32 エラー] main.dpr(194): E2003 未定義の識別子 : 'FState'
+[dcc32 エラー] main.dpr(202): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(203): E2029 ';' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(204): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(206): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 致命的エラー] main.dpr(207): E2226 エラーが多発したためコンパイルを中止しました
+失敗
+経過時間: 00:00:01.8

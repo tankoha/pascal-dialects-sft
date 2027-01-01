@@ -1,0 +1,31 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(14): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です
+[dcc32 エラー] main.dpr(14): E2029 ',' または ':' が必要な場所に '<' があります
+[dcc32 エラー] main.dpr(14): E2029 ',' または ')' が必要な場所に '<' があります
+[dcc32 エラー] main.dpr(15): E2029 型 が必要な場所に 'END' があります
+[dcc32 エラー] main.dpr(19): E2357 PROCEDURE，FUNCTION，または CONSTRUCTOR が必要です
+[dcc32 エラー] main.dpr(21): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'Result'
+[dcc32 エラー] main.dpr(23): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(24): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(37): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(37): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(38): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(38): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(39): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(39): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(40): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(40): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(51): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(51): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(51): E2029 ',' または ')' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(52): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(52): E2029 '(' が必要な場所に '>' があります
+[dcc32 エラー] main.dpr(52): E2029 ',' または ')' が必要な場所に ';' があります
+失敗
+経過時間: 00:00:01.5

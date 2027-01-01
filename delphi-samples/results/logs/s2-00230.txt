@@ -1,0 +1,16 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 警告] main.dpr(17): W1010 メソッド 'ToString' で基底型 'TObject' の仮想メソッドが隠蔽されます
+[dcc32 エラー] main.dpr(44): E2004 識別子が再宣言されています: 'Result'
+[dcc32 エラー] main.dpr(50): E2035 実パラメータが足りません
+[dcc32 エラー] main.dpr(56): E2004 識別子が再宣言されています: 'Result'
+[dcc32 エラー] main.dpr(62): E2010 'Double' と 'Matrix' には互換性がありません
+[dcc32 エラー] main.dpr(78): E2003 未定義の識別子 : 'LineEnding'
+[dcc32 警告] main.dpr(78): W1058 データ損失の可能性がある文字列の暗黙のキャスト ('string' から 'ShortString')
+[dcc32 エラー] main.dpr(103): E2035 実パラメータが足りません
+失敗
+経過時間: 00:00:01.7

@@ -1,0 +1,22 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(12): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です
+[dcc32 エラー] main.dpr(12): E2029 ',' または ':' が必要な場所に '<' があります
+[dcc32 エラー] main.dpr(12): E2029 ',' または ')' が必要な場所に '<' があります
+[dcc32 エラー] main.dpr(12): E2029 '..' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(13): E2026 定数式が必要です
+[dcc32 エラー] main.dpr(17): E2357 PROCEDURE，FUNCTION，または CONSTRUCTOR が必要です
+[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'value'
+[dcc32 エラー] main.dpr(24): E2025 手続きは結果を返せません
+[dcc32 エラー] main.dpr(27): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(31): E2004 識別子が再宣言されています: 'arr'
+[dcc32 エラー] main.dpr(32): E2004 識別子が再宣言されています: 'i'
+[dcc32 エラー] main.dpr(35): E2008 互換性の無い型です
+[dcc32 エラー] main.dpr(40): E2096 メソッド識別子が必要です
+[dcc32 エラー] main.dpr(40): E2029 '(' が必要な場所に '>' があります
+失敗
+経過時間: 00:00:01.8

@@ -1,0 +1,10 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 ヒント] main.dpr(15): H2164 変数 'Ex' が宣言されていますが 'GenericExceptionDemo' の中では使われていません
+[dcc32 致命的エラー] main.dpr(26): F2084 内部エラー: AV67BFDD4C(67B80000)-R0000000C-0
+失敗
+経過時間: 00:00:02.0

@@ -1,0 +1,12 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(16): E2530 型パラメータはグローバル手続きや関数で許可されません
+[dcc32 エラー] main.dpr(16): E2003 未定義の識別子 : 'T'
+[dcc32 エラー] main.dpr(35): E2033 実変数パラメータと仮変数パラメータの型は同一でなければなりません: erroneous type と Integer
+[dcc32 エラー] main.dpr(40): E2033 実変数パラメータと仮変数パラメータの型は同一でなければなりません: erroneous type と Integer
+失敗
+経過時間: 00:00:01.4

@@ -1,0 +1,20 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(58): E2003 未定義の識別子 : 'Name'
+[dcc32 エラー] main.dpr(58): E2014 文が必要な場所に 'string' 型の式があります
+[dcc32 エラー] main.dpr(58): E2029 'END' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(64): E2029 '.' が必要な場所に 'TRY' があります
+[dcc32 エラー] main.dpr(66): E2029 識別子 が必要な場所に '(' があります
+[dcc32 エラー] main.dpr(66): E2029 ';' が必要な場所に ':' があります
+[dcc32 エラー] main.dpr(67): E2029 '(' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(66): E2004 識別子が再宣言されています: 'TTask'
+[dcc32 エラー] main.dpr(67): E2029 ';' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(68): E2029 'THEN' が必要な場所に 識別子 'Priority' があります
+[dcc32 エラー] main.dpr(76): E2029 'END' が必要な場所に 'FINALLY' があります
+[dcc32 警告] main.dpr(78): W1011 'END' 以降へのテキストの記述。コンパイラはこれらを無視する
+失敗
+経過時間: 00:00:01.7

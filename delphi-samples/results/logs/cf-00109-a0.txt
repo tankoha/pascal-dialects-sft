@@ -1,0 +1,15 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(16): E2168 フィールドまたはメソッド識別子が必要です
+[dcc32 エラー] main.dpr(17): E2168 フィールドまたはメソッド識別子が必要です
+[dcc32 エラー] main.dpr(70): E2130 書き込み専用プロパティから読み取ることはできません
+[dcc32 エラー] main.dpr(73): E2130 書き込み専用プロパティから読み取ることはできません
+[dcc32 エラー] main.dpr(77): E2130 書き込み専用プロパティから読み取ることはできません
+[dcc32 ヒント] main.dpr(20): H2219 GetCount：private 部で宣言されていますが、クラス内でまったく使用されていません
+[dcc32 ヒント] main.dpr(21): H2219 GetItem：private 部で宣言されていますが、クラス内でまったく使用されていません
+失敗
+経過時間: 00:00:01.6

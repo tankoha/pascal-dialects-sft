@@ -1,6 +1,71 @@
 id	path	compile	first_error	run	exit_code
 p1-00001	accepted/p1-00001	ok		ok	0
+p1-00003	accepted/p1-00003	ok		ok	0
+p1-00006	accepted/p1-00006	ok		ok	0
+p1-00007	accepted/p1-00007	ok		ok	0
+p1-00008	accepted/p1-00008	ok		ok	0
+p1-00011	accepted/p1-00011	ok		ok	0
+p1-00012	accepted/p1-00012	ok		ok	0
+p1-00014	accepted/p1-00014	ok		ok	0
+p1-00017	accepted/p1-00017	ok		ok	0
+p1-00019	accepted/p1-00019	ok		ok	0
+p2-00021	accepted/p2-00021	ok		ok	0
+p2-00023	accepted/p2-00023	fail	[dcc32 エラー] main.dpr(33): E2089 正しくない型キャスト	skipped	
+p2-00025	accepted/p2-00025	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'AverageCalculator'	skipped	
+p2-00024	accepted/p2-00024	ok		ok	0
+p2-00026	accepted/p2-00026	ok		ok	0
+p2-00028	accepted/p2-00028	ok		ok	0
+p2-00027	accepted/p2-00027	ok		ok	0
+p2-00030	accepted/p2-00030	ok		ok	0
+p2-00032	accepted/p2-00032	fail	[dcc32 エラー] main.dpr(39): E2010 'System.Classes.TNotifyEvent' と 'Procedure' には互換性がありません	skipped	
+p2-00034	accepted/p2-00034	ok		ok	0
+p2-00037	accepted/p2-00037	fail	[dcc32 エラー] main.dpr(14): E2003 未定義の識別子 : 'DateUtils'	skipped	
+p2-00038	accepted/p2-00038	ok		ok	0
+p2-00040	accepted/p2-00040	ok		ok	0
+p2-00042	accepted/p2-00042	fail	[dcc32 エラー] main.dpr(39): E2004 識別子が再宣言されています: 'V'	skipped	
+p2-00043	accepted/p2-00043	ok		ok	0
+p2-00044	accepted/p2-00044	ok		ok	0
+p2-00046	accepted/p2-00046	ok		ok	0
+p2-00051	accepted/p2-00051	ok		ok	0
+p2-00054	accepted/p2-00054	ok		ok	0
+p2-00057	accepted/p2-00057	ok		ok	0
+p2-00058	accepted/p2-00058	ok		ok	0
+p3-00061	accepted/p3-00061	ok		ok	0
+p3-00068	accepted/p3-00068	fail	[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'reference'	skipped	
+p3-00067	accepted/p3-00067	ok		ok	0
+p3-00071	accepted/p3-00071	ok		ok	0
+p3-00072	accepted/p3-00072	ok		ok	0
+p3-00074	accepted/p3-00074	fail	[dcc32 エラー] main.dpr(63): E2004 識別子が再宣言されています: 'Shapes'	skipped	
+p3-00073	accepted/p3-00073	ok		ok	0
+p3-00075	accepted/p3-00075	ok		ok	0
+p3-00078	accepted/p3-00078	ok		ok	0
 p3-00079	accepted/p3-00079	ok		ok	0
+p3-00081	accepted/p3-00081	ok		ok	0
+p3-00080	accepted/p3-00080	ok		ok	0
+p3-00084	accepted/p3-00084	ok		ok	0
+p3-00085	accepted/p3-00085	ok		ok	0
+p3-00086	accepted/p3-00086	fail	[dcc32 エラー] main.dpr(64): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+p3-00088	accepted/p3-00088	fail	[dcc32 エラー] main.dpr(32): E2004 識別子が再宣言されています: 'Mark'	skipped	
+p3-00090	accepted/p3-00090	fail	[dcc32 エラー] main.dpr(41): E2004 識別子が再宣言されています: 'Book'	skipped	
+p3-00091	accepted/p3-00091	ok		ok	0
+p3-00093	accepted/p3-00093	ok		ok	0
+p3-00096	accepted/p3-00096	ok		ok	0
+p3-00098	accepted/p3-00098	ok		ok	0
+p3-00100	accepted/p3-00100	ok		ok	0
+p4-00101	accepted/p4-00101	ok		ok	0
+p4-00106	accepted/p4-00106	ok		ok	0
+p4-00107	accepted/p4-00107	ok		ok	0
+p4-00109	accepted/p4-00109	ok		ok	0
+p4-00108	accepted/p4-00108	fail	[dcc32 エラー] main.dpr(28): E2008 互換性の無い型です	skipped	
+p4-00114	accepted/p4-00114	ok		ok	0
+p4-00118	accepted/p4-00118	ok		ok	0
+p4-00122	accepted/p4-00122	ok		ok	0
+p4-00125	accepted/p4-00125	ok		ok	0
+p4-00127	accepted/p4-00127	ok		ok	0
+p4-00133	accepted/p4-00133	ok		ok	0
+p4-00135	accepted/p4-00135	ok		ok	0
+p4-00140	accepted/p4-00140	ok		ok	0
+p4-00139	accepted/p4-00139	ok		ok	0
 s2-00141	accepted/s2-00141	ok		ok	0
 s2-00143	accepted/s2-00143	fail	[dcc32 エラー] main.dpr(19): E2015 この型には指定した演算子は使えません	skipped	
 s2-00145	accepted/s2-00145	ok		ok	0
@@ -224,9 +289,84 @@ s2-00548	accepted/s2-00548	ok		ok	0
 s2-00549	accepted/s2-00549	ok		ok	0
 s2-00551	accepted/s2-00551	ok		ok	0
 s2-00552	accepted/s2-00552	ok		ok	0
+cs-00101	accepted/cs-00101	ok		ok	0
+cs-00102	accepted/cs-00102	ok		ok	0
+cs-00104	accepted/cs-00104	ok		ok	0
+cs-00105	accepted/cs-00105	ok		ok	0
+cs-00106	accepted/cs-00106	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'AverageCalculator'	skipped	
+cs-00109	accepted/cs-00109	ok		ok	0
+cs-00114	accepted/cs-00114	ok		ok	0
+cs-00116	accepted/cs-00116	ok		ok	0
+cs-00117	accepted/cs-00117	ok		ok	0
+cs-00122	accepted/cs-00122	ok		ok	0
+cs-00123	accepted/cs-00123	fail	[dcc32 エラー] main.dpr(68): E2004 識別子が再宣言されています: 'shape'	skipped	
+cs-00125	accepted/cs-00125	ok		ok	0
+cs-00126	accepted/cs-00126	ok		ok	0
+cs-00127	accepted/cs-00127	ok		ok	0
+cs-00128	accepted/cs-00128	ok		ok	0
+cs-00129	accepted/cs-00129	fail	[dcc32 エラー] main.dpr(44): E2010 'string' と 'T' には互換性がありません	skipped	
+cs-00133	accepted/cs-00133	ok		ok	0
+cs-00132	accepted/cs-00132	ok		ok	0
 cs-00134	accepted/cs-00134	ok		ok	0
+cs-00135	accepted/cs-00135	ok		ok	0
+cs-00137	accepted/cs-00137	fail	[dcc32 エラー] main.dpr(26): E2070 不正なコンパイラ指令 : 'static'	skipped	
 cs-00140	accepted/cs-00140	fail	[dcc32 エラー] MyDateUtils.pas(15): E2070 不正なコンパイラ指令 : 'static'	skipped	
+cf-00102	accepted/cf-00102	ok		ok	0
+cf-00101	accepted/cf-00101	ok		ok	0
+cf-00103	accepted/cf-00103	ok		ok	0
+cf-00104	accepted/cf-00104	fail	[dcc32 エラー] main.dpr(38): E2004 識別子が再宣言されています: 'Pipeline'	skipped	
+cf-00106	accepted/cf-00106	ok		ok	0
+cf-00105	accepted/cf-00105	ok		ok	0
+cf-00107	accepted/cf-00107	fail	[dcc32 エラー] main.dpr(57): E2033 実変数パラメータと仮変数パラメータの型は同一でなければなりません: TArray<TTask> と array of TTask	skipped	
+cf-00108	accepted/cf-00108	fail	[dcc32 エラー] main.dpr(38): E2010 'TArray<Integer>' と 'array of Integer' には互換性がありません	skipped	
+cf-00109	accepted/cf-00109	ok		ok	0
+cf-00111	accepted/cf-00111	ok		ok	0
+cf-00112	accepted/cf-00112	ok		ok	0
+cf-00114	accepted/cf-00114	ok		ok	0
+cf-00113	accepted/cf-00113	ok		ok	0
+cf-00116	accepted/cf-00116	ok		ok	0
+cf-00117	accepted/cf-00117	ok		ok	0
+cf-00118	accepted/cf-00118	ok		ok	0
 cf-00121	accepted/cf-00121	ok		ok	0
+cf-00122	accepted/cf-00122	fail	[dcc32 エラー] main.dpr(76): E2004 識別子が再宣言されています: 'shapes'	skipped	
+cf-00124	accepted/cf-00124	ok		ok	0
+cf-00125	accepted/cf-00125	ok		ok	0
+cf-00127	accepted/cf-00127	ok		ok	0
+cf-00126	accepted/cf-00126	ok		ok	0
+cf-00128	accepted/cf-00128	ok		ok	0
+cf-00130	accepted/cf-00130	ok		ok	0
+cf-00131	accepted/cf-00131	ok		ok	0
+cf-00133	accepted/cf-00133	ok		ok	0
+cf-00134	accepted/cf-00134	ok		ok	0
+cf-00137	accepted/cf-00137	ok		ok	0
+cf-00138	accepted/cf-00138	ok		ok	0
+cx-00101	accepted/cx-00101	ok		ok	0
+cx-00102	accepted/cx-00102	ok		ok	0
+cx-00104	accepted/cx-00104	ok		ok	0
+cx-00105	accepted/cx-00105	ok		ok	0
+cx-00106	accepted/cx-00106	ok		ok	0
+cx-00107	accepted/cx-00107	ok		ok	0
+cx-00108	accepted/cx-00108	ok		ok	0
+cx-00109	accepted/cx-00109	ok		ok	0
+cx-00111	accepted/cx-00111	ok		ok	0
+cx-00113	accepted/cx-00113	ok		ok	0
+cx-00114	accepted/cx-00114	ok		ok	0
+cx-00116	accepted/cx-00116	ok		ok	0
+cx-00118	accepted/cx-00118	ok		ok	0
+cx-00117	accepted/cx-00117	ok		ok	0
+cx-00120	accepted/cx-00120	ok		ok	0
+cx-00121	accepted/cx-00121	ok		ok	0
+cx-00124	accepted/cx-00124	ok		ok	0
+cx-00125	accepted/cx-00125	ok		ok	0
+cx-00126	accepted/cx-00126	ok		ok	0
+cx-00127	accepted/cx-00127	ok		ok	0
+cx-00131	accepted/cx-00131	ok		ok	0
+cx-00133	accepted/cx-00133	ok		ok	0
+cx-00135	accepted/cx-00135	ok		ok	0
+cx-00134	accepted/cx-00134	ok		ok	0
+cx-00136	accepted/cx-00136	ok		ok	0
+cx-00138	accepted/cx-00138	ok		ok	0
+cx-00140	accepted/cx-00140	ok		ok	0
 s2-00553	accepted/s2-00553	ok		ok	0
 s2-00554	accepted/s2-00554	fail	[dcc32 エラー] main.dpr(50): E2004 識別子が再宣言されています: 'S'	skipped	
 s2-00555	accepted/s2-00555	ok		ok	0
@@ -908,6 +1048,266 @@ s2-02679	accepted/s2-02679	ok		ok	0
 s2-02682	accepted/s2-02682	ok		ok	0
 p1-00003-a0	hold/B-no-such-api/p1-00003-a0	fail	[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'OnProcess'	skipped	
 p1-00007-a0	hold/A-grammar/p1-00007-a0	fail	[dcc32 エラー] main.dpr(9): E2028 集合型は 256 個以下の要素しか持てません	skipped	
+p1-00010	hold/A-grammar/p1-00010	fail	[dcc32 エラー] main.dpr(13): E2211 'Create' の宣言が interface 'IFactory<T>' での宣言と異なっています	skipped	
+p1-00012-a0	hold/A-grammar/p1-00012-a0	fail	[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'Create'	skipped	
+p1-00016	hold/A-grammar/p1-00016	fail	[dcc32 エラー] main.dpr(28): E2003 未定義の識別子 : 'LineEnding'	skipped	
+p2-00022	hold/A-grammar/p2-00022	fail	[dcc32 エラー] main.dpr(17): E2029 '.' が必要な場所に ';' があります	skipped	
 p2-00024-a0	hold/C-mixed-dialect/p2-00024-a0	fail	[dcc32 エラー] main.dpr(10): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+p2-00027-a0	hold/B-no-such-api/p2-00027-a0	fail	[dcc32 エラー] main.dpr(39): E2003 未定義の識別子 : 'WriteLnToFile'	skipped	
+p2-00029	hold/A-grammar/p2-00029	fail	[dcc32 エラー] main.dpr(34): E2571 型パラメータ 'T' にクラス制約またはインターフェイス制約がありません	skipped	
+p2-00031	hold/B-no-such-api/p2-00031	fail	[dcc32 エラー] main.dpr(16): E2003 未定義の識別子 : 'Round'	skipped	
+p2-00033	hold/A-grammar/p2-00033	fail	[dcc32 エラー] main.dpr(56): E2015 この型には指定した演算子は使えません	skipped	
+p2-00035	hold/C-mixed-dialect/p2-00035	fail	[dcc32 エラー] main.dpr(21): E2003 未定義の識別子 : 'TStringArray'	skipped	
+p2-00036	hold/A-grammar/p2-00036	fail	[dcc32 エラー] main.dpr(59): E2008 互換性の無い型です	skipped	
+p2-00041	hold/C-mixed-dialect/p2-00041	fail	[dcc32 エラー] main.dpr(20): E2003 未定義の識別子 : 'TStringArray'	skipped	
+p2-00042-a0	hold/B-no-such-api/p2-00042-a0	fail	[dcc32 エラー] main.dpr(25): E2003 未定義の識別子 : 'Create'	skipped	
+p2-00046-a0	hold/B-no-such-api/p2-00046-a0	fail	[dcc32 エラー] main.dpr(9): E2003 未定義の識別子 : 'IException'	skipped	
+p2-00047	hold/A-grammar/p2-00047	fail	[dcc32 エラー] main.dpr(15): E2003 未定義の識別子 : 'Matrix3x2'	skipped	
+p2-00048	hold/B-no-such-api/p2-00048	fail	[dcc32 エラー] main.dpr(50): E2010 'T' と 'Integer' には互換性がありません	skipped	
+p2-00052	hold/B-no-such-api/p2-00052	fail	[dcc32 エラー] main.dpr(32): E2008 互換性の無い型です	skipped	
+p3-00061-a0	hold/C-mixed-dialect/p3-00061-a0	fail	[dcc32 エラー] main.dpr(35): E2058 Class、interface および object 型は型宣言部でのみ宣言できます	skipped	
+p3-00063	hold/B-no-such-api/p3-00063	fail	[dcc32 エラー] main.dpr(25): E2034 実パラメータが多すぎます	skipped	
+p3-00064	hold/A-grammar/p3-00064	fail	[dcc32 エラー] main.dpr(18): E2015 この型には指定した演算子は使えません	skipped	
+p3-00065	hold/A-grammar/p3-00065	fail	[dcc32 エラー] main.dpr(33): E2015 この型には指定した演算子は使えません	skipped	
+p3-00067-a0	hold/A-grammar/p3-00067-a0	fail	[dcc32 エラー] main.dpr(9): E2003 未定義の識別子 : 'TStringDynArray'	skipped	
+p3-00071-a0	hold/A-grammar/p3-00071-a0	fail	[dcc32 エラー] main.dpr(26): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です	skipped	
+p3-00072-a0	hold/A-grammar/p3-00072-a0	fail	[dcc32 エラー] main.dpr(10): E2398 レコード型内のクラスメソッドは static でなければなりません	skipped	
+p3-00074-a0	hold/B-no-such-api/p3-00074-a0	fail	[dcc32 エラー] main.dpr(34): E2003 未定義の識別子 : 'Math'	skipped	
+p3-00073-a0	hold/A-grammar/p3-00073-a0	fail	[dcc32 エラー] main.dpr(59): E2010 'Integer' と 'Boolean' には互換性がありません	skipped	
+p3-00077	hold/A-grammar/p3-00077	fail	[dcc32 致命的エラー] main.dpr(26): F2084 内部エラー: AV67BFDD4C(67B80000)-R0000000C-0	skipped	
+p3-00082	hold/A-grammar/p3-00082	fail	[dcc32 エラー] main.dpr(111): E2197 変数パラメータに定数オブジェクトを渡すことはできません	skipped	
+p3-00086-a0	hold/B-no-such-api/p3-00086-a0	fail	[dcc32 エラー] main.dpr(63): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です	skipped	
+p3-00087	hold/A-grammar/p3-00087	fail	[dcc32 エラー] main.dpr(44): E2015 この型には指定した演算子は使えません	skipped	
+p3-00090-a0	hold/A-grammar/p3-00090-a0	fail	[dcc32 エラー] main.dpr(35): E2003 未定義の識別子 : 'TComparer'	skipped	
+p3-00089	hold/A-grammar/p3-00089	fail	[dcc32 エラー] main.dpr(12): E2029 識別子 が必要な場所に 'ARRAY' があります	skipped	
+p3-00091-a0	hold/A-grammar/p3-00091-a0	fail	[dcc32 エラー] main.dpr(9): E2001 順序型が必要です	skipped	
+p3-00096-a0	hold/B-no-such-api/p3-00096-a0	fail	[dcc32 エラー] main.dpr(11): E2003 未定義の識別子 : 'TSet<>'	skipped	
+p4-00108-a0	hold/A-grammar/p4-00108-a0	fail	[dcc32 エラー] main.dpr(13): E2029 識別子 が必要な場所に 'ARRAY' があります	skipped	
+p4-00111	hold/C-mixed-dialect/p4-00111	fail	[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'block'	skipped	
+p4-00113	hold/A-grammar/p4-00113	fail	[dcc32 エラー] main.dpr(13): E2065 forward または external 宣言された 'TListHelper.FindMax<T>' が見つかりません	skipped	
+p4-00117	hold/A-grammar/p4-00117	fail	[dcc32 エラー] main.dpr(11): E2065 forward または external 宣言された 'Task.Create' が見つかりません	skipped	
+p4-00125-a0	hold/A-grammar/p4-00125-a0	fail	[dcc32 エラー] main.dpr(60): E2010 'TFunc<Integer,Boolean>' と 'Procedure' には互換性がありません	skipped	
+p4-00126	hold/B-no-such-api/p4-00126	fail	[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'TStringArray'	skipped	
+p4-00127-a0	hold/A-grammar/p4-00127-a0	fail	[dcc32 エラー] main.dpr(13): E2003 未定義の識別子 : 'TDaySet'	skipped	
+p4-00129	hold/A-grammar/p4-00129	fail	[dcc32 エラー] main.dpr(11): E2003 未定義の識別子 : 'reference'	skipped	
+p4-00136	hold/A-grammar/p4-00136	fail	[dcc32 エラー] main.dpr(37): E2066 演算子またはセミコロン (';') が必要です	skipped	
+s2-00141-a0	hold/A-grammar/s2-00141-a0	fail	[dcc32 エラー] main.dpr(28): E2015 この型には指定した演算子は使えません	skipped	
 s2-00152-a0	hold/Q-unsure/s2-00152-a0	ok		ok	0
+s2-00151	hold/A-grammar/s2-00151	fail	[dcc32 エラー] main.dpr(15): E2029 識別子 が必要な場所に 'FUNCTION' があります	skipped	
+s2-00154-a0	hold/A-grammar/s2-00154-a0	fail	[dcc32 エラー] main.dpr(21): E2004 識別子が再宣言されています: 'result'	skipped	
+s2-00155-a0	hold/A-grammar/s2-00155-a0	fail	[dcc32 エラー] main.dpr(23): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Format' が定義されていません	skipped	
+s2-00156-a0	hold/A-grammar/s2-00156-a0	fail	[dcc32 エラー] main.dpr(41): E2029 ')' が必要な場所に ':' があります	skipped	
+s2-00161	hold/A-grammar/s2-00161	fail	[dcc32 エラー] main.dpr(15): E2015 この型には指定した演算子は使えません	skipped	
+s2-00162-a0	hold/A-grammar/s2-00162-a0	fail	[dcc32 エラー] main.dpr(44): E2015 この型には指定した演算子は使えません	skipped	
+s2-00164	hold/A-grammar/s2-00164	fail	[dcc32 エラー] main.dpr(37): E2064 代入できない左辺値です	skipped	
+s2-00165-a0	hold/A-grammar/s2-00165-a0	fail	[dcc32 エラー] main.dpr(10): E2021 クラス型が必要です	skipped	
+s2-00167	hold/A-grammar/s2-00167	fail	[dcc32 エラー] main.dpr(11): E2025 手続きは結果を返せません	skipped	
+s2-00172	hold/A-grammar/s2-00172	fail	[dcc32 エラー] main.dpr(15): E2254 オーバーロードされた手続き 'ToString' には overload 指令をつけなければなりません	skipped	
+s2-00173-a0	hold/C-mixed-dialect/s2-00173-a0	fail	[dcc32 エラー] main.dpr(12): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+s2-00174	hold/A-grammar/s2-00174	fail	[dcc32 エラー] main.dpr(19): E2029 識別子 が必要な場所に 'FUNCTION' があります	skipped	
+s2-00176-a0	hold/A-grammar/s2-00176-a0	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'FindMinMax'	skipped	
+s2-00185-a0	hold/A-grammar/s2-00185-a0	fail	[dcc32 エラー] main.dpr(37): E2003 未定義の識別子 : 'GetEnumName'	skipped	
+s2-00187	hold/A-grammar/s2-00187	fail	[dcc32 エラー] main.dpr(20): E2015 この型には指定した演算子は使えません	skipped	
+s2-00188-a0	hold/A-grammar/s2-00188-a0	fail	[dcc32 エラー] main.dpr(17): E2029 識別子 が必要な場所に 'END' があります	skipped	
+s2-00189-a0	hold/A-grammar/s2-00189-a0	fail	[dcc32 エラー] main.dpr(9): E2004 識別子が再宣言されています: 'RomanNumeralConverter'	skipped	
+s2-00192-a0	hold/A-grammar/s2-00192-a0	fail	[dcc32 エラー] main.dpr(16): E2530 型パラメータはグローバル手続きや関数で許可されません	skipped	
+s2-00194	hold/A-grammar/s2-00194	fail	[dcc32 エラー] main.dpr(19): E2007 定数または型が必要です	skipped	
+s2-00203	hold/Q-unsure/s2-00203	fail	[dcc32 エラー] main.dpr(23): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-00207	hold/A-grammar/s2-00207	fail	[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'TArray'	skipped	
 s2-00209	hold/D-fpc-unsupported/s2-00209	ok		ok	0
+s2-00212-a0	hold/A-grammar/s2-00212-a0	fail	[dcc32 エラー] main.dpr(39): E2003 未定義の識別子 : 'TComparer'	skipped	
+s2-00215	hold/A-grammar/s2-00215	fail	[dcc32 エラー] main.dpr(16): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-00216	hold/A-grammar/s2-00216	fail	[dcc32 エラー] main.dpr(23): E2124 インスタンス メンバ 'MySet' は，ここから参照できません	skipped	
+s2-00223	hold/A-grammar/s2-00223	fail	[dcc32 エラー] main.dpr(19): E2430 for-in ステートメントはコレクション型 'TDayOfWeek' で動作できません	skipped	
+s2-00228-a0	hold/A-grammar/s2-00228-a0	fail	[dcc32 エラー] main.dpr(12): E2029 識別子 が必要な場所に 'SET' があります	skipped	
+s2-00227	hold/A-grammar/s2-00227	fail	[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'Year'	skipped	
+s2-00231-a0	hold/A-grammar/s2-00231-a0	fail	[dcc32 エラー] main.dpr(34): E2010 'Double' と 'procedure, untyped pointer or untyped parameter' には互換性がありません	skipped	
+s2-00230	hold/A-grammar/s2-00230	fail	[dcc32 エラー] main.dpr(44): E2004 識別子が再宣言されています: 'Result'	skipped	
+s2-00235-a0	hold/A-grammar/s2-00235-a0	fail	[dcc32 エラー] main.dpr(14): E2004 識別子が再宣言されています: 'Value'	skipped	
+s2-00241	hold/Q-unsure/s2-00241	ok		ok	0
+s2-00242-a0	hold/A-grammar/s2-00242-a0	fail	[dcc32 エラー] main.dpr(73): E2001 順序型が必要です	skipped	
+s2-00244	hold/B-no-such-api/s2-00244	fail	[dcc32 エラー] main.dpr(11): E2530 型パラメータはグローバル手続きや関数で許可されません	skipped	
+s2-00245	hold/B-no-such-api/s2-00245	fail	[dcc32 エラー] main.dpr(27): E2010 'Integer' と 'T' には互換性がありません	skipped	
+s2-00246-a0	hold/B-no-such-api/s2-00246-a0	fail	[dcc32 エラー] main.dpr(24): E2003 未定義の識別子 : 'Create'	skipped	
+s2-00247-a0	hold/A-grammar/s2-00247-a0	fail	[dcc32 エラー] main.dpr(12): E2029 識別子 が必要な場所に ':' があります	skipped	
+s2-00252	hold/A-grammar/s2-00252	fail	[dcc32 エラー] main.dpr(13): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-00253-a0	hold/B-no-such-api/s2-00253-a0	fail	[dcc32 エラー] main.dpr(27): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Create' が定義されていません	skipped	
+s2-00254-a0	hold/C-mixed-dialect/s2-00254-a0	fail	[dcc32 エラー] main.dpr(9): E2029 識別子 が必要な場所に 'OBJECT' があります	skipped	
+s2-00256-a0	hold/A-grammar/s2-00256-a0	fail	[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'TComparer'	skipped	
+s2-00257	hold/A-grammar/s2-00257	fail	[dcc32 エラー] main.dpr(21): E2003 未定義の識別子 : 'ToString'	skipped	
+s2-00263	hold/Q-unsure/s2-00263	fail	[dcc32 エラー] main.dpr(48): E2004 識別子が再宣言されています: 'CurrentItem'	skipped	
+s2-00264	hold/A-grammar/s2-00264	fail	[dcc32 エラー] main.dpr(20): E2008 互換性の無い型です	skipped	
+s2-00268	hold/A-grammar/s2-00268	fail	[dcc32 エラー] main.dpr(11): E2530 型パラメータはグローバル手続きや関数で許可されません	skipped	
+s2-00272-a0	hold/B-no-such-api/s2-00272-a0	fail	[dcc32 致命的エラー] main.dpr(6): F2613 ユニット 'System.Linq' が見つかりません。	skipped	
+s2-00277	hold/A-grammar/s2-00277	fail	[dcc32 エラー] main.dpr(33): E2070 不正なコンパイラ指令 : 'override'	skipped	
+s2-00279	hold/B-no-such-api/s2-00279	fail	[dcc32 エラー] main.dpr(25): E2003 未定義の識別子 : 'Free'	skipped	
+s2-00282-a0	hold/B-no-such-api/s2-00282-a0	fail	[dcc32 エラー] main.dpr(36): E2003 未定義の識別子 : 'GCD'	skipped	
+s2-00283-a0	hold/A-grammar/s2-00283-a0	fail	[dcc32 エラー] main.dpr(23): E2003 未定義の識別子 : 'GetEnumName'	skipped	
+s2-00284	hold/A-grammar/s2-00284	fail	[dcc32 エラー] main.dpr(20): E2010 'TArray<Integer>' と 'Integer' には互換性がありません	skipped	
+s2-00287-a0	hold/A-grammar/s2-00287-a0	fail	[dcc32 エラー] main.dpr(13): E2003 未定義の識別子 : 'T'	skipped	
+s2-00288	hold/A-grammar/s2-00288	fail	[dcc32 エラー] main.dpr(10): E2028 集合型は 256 個以下の要素しか持てません	skipped	
+s2-00290-a0	hold/A-grammar/s2-00290-a0	fail	[dcc32 エラー] main.dpr(14): E2029 識別子 が必要な場所に 'ARRAY' があります	skipped	
+s2-00293	hold/A-grammar/s2-00293	fail	[dcc32 エラー] main.dpr(21): E2066 演算子またはセミコロン (';') が必要です	skipped	
+s2-00300	hold/A-grammar/s2-00300	fail	[dcc32 エラー] MatrixTools.pas(11): E2029 識別子 が必要な場所に 'ARRAY' があります	skipped	
+s2-00304	hold/A-grammar/s2-00304	fail	[dcc32 エラー] main.dpr(11): E2530 型パラメータはグローバル手続きや関数で許可されません	skipped	
+s2-00307-a0	hold/B-no-such-api/s2-00307-a0	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'meetingDays'	skipped	
+s2-00309-a0	hold/A-grammar/s2-00309-a0	fail	[dcc32 エラー] main.dpr(22): E2008 互換性の無い型です	skipped	
+s2-00308-a0	hold/C-mixed-dialect/s2-00308-a0	fail	[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'TStringArray'	skipped	
+s2-00311-a0	hold/D-fpc-unsupported/s2-00311-a0	ok		ok	0
+s2-00312-a0	hold/A-grammar/s2-00312-a0	fail	[dcc32 エラー] main.dpr(35): E2008 互換性の無い型です	skipped	
+s2-00315	hold/A-grammar/s2-00315	fail	[dcc32 エラー] main.dpr(23): E2025 手続きは結果を返せません	skipped	
+s2-00325-a0	hold/B-no-such-api/s2-00325-a0	fail	[dcc32 エラー] main.dpr(59): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'ToString' が定義されていません	skipped	
+s2-00324	hold/A-grammar/s2-00324	fail	[dcc32 エラー] main.dpr(13): E2029 識別子 が必要な場所に 'END' があります	skipped	
+s2-00327-a0	hold/A-grammar/s2-00327-a0	fail	[dcc32 エラー] main.dpr(24): E2003 未定義の識別子 : 'reference'	skipped	
+s2-00328	hold/A-grammar/s2-00328	fail	[dcc32 エラー] main.dpr(37): E2010 'string' と 'T' には互換性がありません	skipped	
+s2-00329	hold/B-no-such-api/s2-00329	fail	[dcc32 エラー] main.dpr(26): E2003 未定義の識別子 : 'Swap'	skipped	
+s2-00330-a0	hold/A-grammar/s2-00330-a0	fail	[dcc32 エラー] main.dpr(16): E2003 未定義の識別子 : 'IComparer<>'	skipped	
+s2-00332-a0	hold/A-grammar/s2-00332-a0	fail	[dcc32 エラー] main.dpr(14): E2003 未定義の識別子 : 'TComparer<>'	skipped	
+s2-00333-a0	hold/A-grammar/s2-00333-a0	fail	[dcc32 エラー] main.dpr(21): E2035 実パラメータが足りません	skipped	
+s2-00334-a1	hold/A-grammar/s2-00334-a1	fail	[dcc32 エラー] main.dpr(57): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Format' が定義されていません	skipped	
+s2-00336	hold/B-no-such-api/s2-00336	fail	[dcc32 エラー] main.dpr(58): E2003 未定義の識別子 : 'Id'	skipped	
+s2-00339	hold/A-grammar/s2-00339	fail	[dcc32 エラー] ErrorHandling.pas(50): E2054 Write/Writeln 文に正しくない型が渡されました	skipped	
+s2-00343-a0	hold/A-grammar/s2-00343-a0	fail	[dcc32 エラー] main.dpr(17): E2004 識別子が再宣言されています: 'ImportantDays'	skipped	
+s2-00345	hold/C-mixed-dialect/s2-00345	fail	[dcc32 エラー] main.dpr(42): E2003 未定義の識別子 : 'TStringArray'	skipped	
+s2-00348	hold/A-grammar/s2-00348	fail	[dcc32 エラー] main.dpr(12): E2508 型パラメータはこの型で許可されません	skipped	
+s2-00349-a0	hold/B-no-such-api/s2-00349-a0	fail	[dcc32 エラー] main.dpr(32): E2003 未定義の識別子 : 'Create'	skipped	
+s2-00351	hold/A-grammar/s2-00351	fail	[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'Row'	skipped	
+s2-00352	hold/A-grammar/s2-00352	fail	[dcc32 エラー] main.dpr(10): E2021 クラス型が必要です	skipped	
+s2-00354-a0	hold/A-grammar/s2-00354-a0	fail	[dcc32 エラー] main.dpr(14): E2029 宣言 が必要な場所に 'FILE' があります	skipped	
+s2-00355	hold/B-no-such-api/s2-00355	fail	[dcc32 エラー] main.dpr(55): E2034 実パラメータが多すぎます	skipped	
+s2-00360	hold/A-grammar/s2-00360	fail	[dcc32 エラー] Students.pas(14): E2004 識別子が再宣言されています: 'Students'	skipped	
+s2-00362-a0	hold/A-grammar/s2-00362-a0	fail	[dcc32 エラー] main.dpr(21): E2170 非仮想メソッドはオーバーライドできません	skipped	
+s2-00363	hold/A-grammar/s2-00363	fail	[dcc32 エラー] main.dpr(19): E2065 forward または external 宣言された 'Calculator.Add' が見つかりません	skipped	
+s2-00364-a0	hold/B-no-such-api/s2-00364-a0	fail	[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'TSplitOptions'	skipped	
+s2-00365	hold/A-grammar/s2-00365	fail	[dcc32 エラー] main.dpr(15): E2530 型パラメータはグローバル手続きや関数で許可されません	skipped	
+s2-00371-a0	hold/A-grammar/s2-00371-a0	fail	[dcc32 エラー] main.dpr(13): E2029 識別子 が必要な場所に 'END' があります	skipped	
+s2-00373-a0	hold/A-grammar/s2-00373-a0	fail	[dcc32 エラー] main.dpr(55): E2008 互換性の無い型です	skipped	
+s2-00376-a0	hold/A-grammar/s2-00376-a0	fail	[dcc32 エラー] main.dpr(56): E2015 この型には指定した演算子は使えません	skipped	
+s2-00381-a0	hold/A-grammar/s2-00381-a0	fail	[dcc32 エラー] main.dpr(41): E2004 識別子が再宣言されています: 'Parser'	skipped	
+s2-00380	hold/C-mixed-dialect/s2-00380	fail	[dcc32 エラー] MathUtils.pas(19): E2003 未定義の識別子 : 'each'	skipped	
+s2-00384-a0	hold/A-grammar/s2-00384-a0	fail	[dcc32 エラー] main.dpr(16): E2029 識別子 が必要な場所に 'SET' があります	skipped	
+s2-00387	hold/A-grammar/s2-00387	fail	[dcc32 エラー] main.dpr(56): E2098 ゼロによる除算	skipped	
+s2-00389	hold/A-grammar/s2-00389	fail	[dcc32 エラー] main.dpr(26): E2571 型パラメータ 'T' にクラス制約またはインターフェイス制約がありません	skipped	
+s2-00390	hold/A-grammar/s2-00390	fail	[dcc32 エラー] main.dpr(42): E2003 未定義の識別子 : 'TComparer'	skipped	
+s2-00392-a0	hold/A-grammar/s2-00392-a0	fail	[dcc32 エラー] main.dpr(25): E2015 この型には指定した演算子は使えません	skipped	
+s2-00393	hold/A-grammar/s2-00393	fail	[dcc32 エラー] main.dpr(18): E2015 この型には指定した演算子は使えません	skipped	
+s2-00396-a0	hold/B-no-such-api/s2-00396-a0	fail	[dcc32 エラー] main.dpr(12): E2003 未定義の識別子 : 'TSet<>'	skipped	
+s2-00399	hold/A-grammar/s2-00399	fail	[dcc32 エラー] TokenizerUnit.pas(54): E2125 except または finally が必要です	skipped	
+s2-00401	hold/B-no-such-api/s2-00401	fail	[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'Math'	skipped	
+s2-00404	hold/A-grammar/s2-00404	fail	[dcc32 エラー] main.dpr(15): E2003 未定義の識別子 : 'TIntProc'	skipped	
+s2-00406-a0	hold/B-no-such-api/s2-00406-a0	fail	[dcc32 エラー] main.dpr(79): E2003 未定義の識別子 : 'ToString'	skipped	
+s2-00407	hold/A-grammar/s2-00407	fail	[dcc32 エラー] main.dpr(12): E2003 未定義の識別子 : 'TKeyToStr<>'	skipped	
+s2-00408-a0	hold/B-no-such-api/s2-00408-a0	fail	[dcc32 エラー] main.dpr(13): E2003 未定義の識別子 : 'TSet<>'	skipped	
+s2-00411	hold/A-grammar/s2-00411	fail	[dcc32 エラー] main.dpr(26): E2066 演算子またはセミコロン (';') が必要です	skipped	
+s2-00413-a0	hold/A-grammar/s2-00413-a0	fail	[dcc32 エラー] main.dpr(14): E2398 レコード型内のクラスメソッドは static でなければなりません	skipped	
+s2-00420	hold/Q-unsure/s2-00420	fail	[dcc32 エラー] ReportGenerator.pas(26): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'Format' が定義されていません	skipped	
+s2-00423	hold/A-grammar/s2-00423	fail	[dcc32 エラー] main.dpr(29): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です	skipped	
+s2-00424	hold/A-grammar/s2-00424	fail	[dcc32 エラー] main.dpr(14): E2029 識別子 が必要な場所に 'FUNCTION' があります	skipped	
+s2-00425	hold/A-grammar/s2-00425	fail	[dcc32 エラー] main.dpr(26): E2003 未定義の識別子 : 'ToString'	skipped	
+s2-00427-a0	hold/A-grammar/s2-00427-a0	fail	[dcc32 エラー] main.dpr(15): E2004 識別子が再宣言されています: 'S'	skipped	
+s2-00430-a0	hold/Q-unsure/s2-00430-a0	fail	[dcc32 エラー] main.dpr(14): E2003 未定義の識別子 : 'IntToBin'	skipped	
+s2-00433-a0	hold/B-no-such-api/s2-00433-a0	fail	[dcc32 エラー] main.dpr(22): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です	skipped	
+s2-00435-a0	hold/B-no-such-api/s2-00435-a0	fail	[dcc32 エラー] main.dpr(47): E2003 未定義の識別子 : 'Free'	skipped	
+s2-00437	hold/A-grammar/s2-00437	fail	[dcc32 エラー] main.dpr(15): E2034 実パラメータが多すぎます	skipped	
+s2-00444	hold/A-grammar/s2-00444	fail	[dcc32 エラー] main.dpr(9): E2028 集合型は 256 個以下の要素しか持てません	skipped	
+s2-00446-a0	hold/A-grammar/s2-00446-a0	fail	[dcc32 エラー] main.dpr(22): E2170 非仮想メソッドはオーバーライドできません	skipped	
+s2-00447-a0	hold/A-grammar/s2-00447-a0	ok		ok	0
+s2-00450-a1	hold/A-grammar/s2-00450-a1	fail	[dcc32 エラー] main.dpr(23): E2015 この型には指定した演算子は使えません	skipped	
+s2-00452-a0	hold/D-fpc-unsupported/s2-00452-a0	ok		ok	0
+s2-00459	hold/A-grammar/s2-00459	fail	[dcc32 エラー] main.dpr(11): E2065 forward または external 宣言された 'TExceptionDemo.RaiseException' が見つかりません	skipped	
+s2-00460	hold/A-grammar/s2-00460	fail	[dcc32 エラー] main.dpr(9): E2003 未定義の識別子 : 'TPair'	skipped	
+s2-00462	hold/A-grammar/s2-00462	fail	[dcc32 エラー] main.dpr(26): E2003 未定義の識別子 : 'IComparer<>'	skipped	
+s2-00465-a0	hold/A-grammar/s2-00465-a0	fail	[dcc32 エラー] main.dpr(53): E2003 未定義の識別子 : 'GetEnumName'	skipped	
+s2-00466	hold/B-no-such-api/s2-00466	fail	[dcc32 エラー] main.dpr(33): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'StrToFloat' が定義されていません	skipped	
+s2-00467	hold/A-grammar/s2-00467	fail	[dcc32 エラー] main.dpr(46): E2029 '(' が必要な場所に ')' があります	skipped	
+s2-00468-a0	hold/C-mixed-dialect/s2-00468-a0	fail	[dcc32 エラー] main.dpr(11): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+s2-00471-a0	hold/B-no-such-api/s2-00471-a0	fail	[dcc32 エラー] main.dpr(42): E2003 未定義の識別子 : 'Math'	skipped	
+s2-00472-a0	hold/B-no-such-api/s2-00472-a0	fail	[dcc32 エラー] main.dpr(77): E2003 未定義の識別子 : 'Create'	skipped	
+s2-00473	hold/A-grammar/s2-00473	fail	[dcc32 エラー] main.dpr(19): E2029 式 が必要な場所に '*' があります	skipped	
+s2-00475-a0	hold/A-grammar/s2-00475-a0	fail	[dcc32 エラー] main.dpr(14): E2003 未定義の識別子 : 'TList<>'	skipped	
+s2-00474	hold/A-grammar/s2-00474	fail	[dcc32 エラー] main.dpr(53): E2081 for ループ制御変数 'Row' に代入しました	skipped	
+s2-00476	hold/A-grammar/s2-00476	fail	[dcc32 エラー] main.dpr(24): E2037 'PrintAll' の宣言がすでに定義されているものと異なります	skipped	
+s2-00483-a0	hold/A-grammar/s2-00483-a0	fail	[dcc32 エラー] main.dpr(10): E2003 未定義の識別子 : 'TPoint'	skipped	
+s2-00482	hold/A-grammar/s2-00482	fail	[dcc32 エラー] main.dpr(19): E2037 'Add' の宣言がすでに定義されているものと異なります	skipped	
+s2-00484	hold/A-grammar/s2-00484	fail	[dcc32 エラー] main.dpr(27): E2029 '.' が必要な場所に '(' があります	skipped	
+s2-00488-a0	hold/A-grammar/s2-00488-a0	fail	[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'I'	skipped	
+s2-00495-a0	hold/A-grammar/s2-00495-a0	fail	[dcc32 エラー] main.dpr(58): E2003 未定義の識別子 : 'Result'	skipped	
+s2-00501	hold/A-grammar/s2-00501	fail	[dcc32 エラー] main.dpr(35): E2070 不正なコンパイラ指令 : 'override'	skipped	
+s2-00505	hold/Q-unsure/s2-00505	ok		run-error	1
+s2-00507	hold/A-grammar/s2-00507	fail	[dcc32 エラー] main.dpr(68): E2010 'ICountry' と 'TCountry' には互換性がありません	skipped	
+s2-00508	hold/A-grammar/s2-00508	fail	[dcc32 エラー] main.dpr(5): E2004 識別子が再宣言されています: 'System'	skipped	
+s2-00509	hold/A-grammar/s2-00509	fail	[dcc32 エラー] main.dpr(71): E2125 except または finally が必要です	skipped	
+s2-00514	hold/A-grammar/s2-00514	fail	[dcc32 エラー] main.dpr(21): E2065 forward または external 宣言された 'TTicTacToe.Create' が見つかりません	skipped	
+s2-00515-a0	hold/B-no-such-api/s2-00515-a0	fail	[dcc32 エラー] main.dpr(43): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'ToString' が定義されていません	skipped	
+s2-00523	hold/A-grammar/s2-00523	fail	[dcc32 エラー] main.dpr(20): E2008 互換性の無い型です	skipped	
+s2-00524-a0	hold/A-grammar/s2-00524-a0	fail	[dcc32 エラー] main.dpr(30): E2010 'TFunc<TDateTime,TDateTime,Integer>' と 'Procedure' には互換性がありません	skipped	
+s2-00527	hold/A-grammar/s2-00527	fail	[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'reference'	skipped	
+s2-00528-a0	hold/A-grammar/s2-00528-a0	fail	[dcc32 エラー] main.dpr(9): E2028 集合型は 256 個以下の要素しか持てません	skipped	
+s2-00529-a0	hold/Q-unsure/s2-00529-a0	ok		ok	0
+s2-00531-a0	hold/B-no-such-api/s2-00531-a0	fail	[dcc32 エラー] main.dpr(10): E2003 未定義の識別子 : 'TFunction<,>'	skipped	
+s2-00533	hold/A-grammar/s2-00533	fail	[dcc32 エラー] main.dpr(16): E2070 不正なコンパイラ指令 : 'static'	skipped	
+s2-00541	hold/A-grammar/s2-00541	fail	[dcc32 エラー] main.dpr(19): E2010 'TComparer<string>' と 'IComparer<string>' には互換性がありません	skipped	
+s2-00543-a0	hold/A-grammar/s2-00543-a0	fail	[dcc32 エラー] main.dpr(41): E2010 'TFunc<Integer,Integer>' と 'Procedure' には互換性がありません	skipped	
+s2-00545-a0	hold/C-mixed-dialect/s2-00545-a0	fail	[dcc32 エラー] main.dpr(13): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+s2-00549-a0	hold/D-fpc-unsupported/s2-00549-a0	ok		ok	0
+cs-00101-a0	hold/A-grammar/cs-00101-a0	fail	[dcc32 エラー] main.dpr(15): E2394 パラメータのないコンストラクタはレコード型では使用できません	skipped	
+cs-00102-a0	hold/A-grammar/cs-00102-a0	fail	[dcc32 エラー] main.dpr(14): E2003 未定義の識別子 : 'TList<>'	skipped	
+cs-00104-a0	hold/C-mixed-dialect/cs-00104-a0	fail	[dcc32 エラー] main.dpr(35): E2003 未定義の識別子 : 'func'	skipped	
+cs-00106-a0	hold/B-no-such-api/cs-00106-a0	fail	[dcc32 エラー] main.dpr(13): E2004 識別子が再宣言されています: 'AverageCalculator'	skipped	
+cs-00107	hold/D-fpc-unsupported/cs-00107	ok		ok	0
+cs-00111	hold/A-grammar/cs-00111	fail	[dcc32 エラー] main.dpr(15): E2065 forward または external 宣言された 'TCalculatorImpl.CalculateAverage' が見つかりません	skipped	
+cs-00112	hold/A-grammar/cs-00112	fail	[dcc32 エラー] main.dpr(26): E2066 演算子またはセミコロン (';') が必要です	skipped	
+cs-00122-a0	hold/B-no-such-api/cs-00122-a0	fail	[dcc32 エラー] main.dpr(47): E2003 未定義の識別子 : 'Math'	skipped	
+cs-00123-a0	hold/B-no-such-api/cs-00123-a0	fail	[dcc32 エラー] main.dpr(59): E2035 実パラメータが足りません	skipped	
+cs-00124	hold/A-grammar/cs-00124	fail	[dcc32 エラー] main.dpr(20): E2003 未定義の識別子 : 'DefaultFormatSettings'	skipped	
+cs-00125-a0	hold/Q-unsure/cs-00125-a0	fail	[dcc32 エラー] main.dpr(19): E2035 実パラメータが足りません	skipped	
+cs-00126-a0	hold/C-mixed-dialect/cs-00126-a0	fail	[dcc32 エラー] main.dpr(12): E2003 未定義の識別子 : 'TStringArray'	skipped	
+cs-00128-a0	hold/A-grammar/cs-00128-a0	fail	[dcc32 エラー] main.dpr(30): E2124 インスタンス メンバ 'FWidth' は，ここから参照できません	skipped	
+cs-00129-a0	hold/B-no-such-api/cs-00129-a0	fail	[dcc32 エラー] main.dpr(44): E2010 'string' と 'T' には互換性がありません	skipped	
+cs-00133-a0	hold/A-grammar/cs-00133-a0	fail	[dcc32 エラー] main.dpr(73): E2029 識別子 が必要な場所に 'LIBRARY' があります	skipped	
+cs-00132-a0	hold/A-grammar/cs-00132-a0	fail	[dcc32 エラー] main.dpr(9): E2398 レコード型内のクラスメソッドは static でなければなりません	skipped	
+cs-00134-a0	hold/A-grammar/cs-00134-a0	fail	[dcc32 エラー] main.dpr(31): E2004 識別子が再宣言されています: 'Converter'	skipped	
+cs-00135-a0	hold/A-grammar/cs-00135-a0	fail	[dcc32 エラー] main.dpr(99): E2037 'Create' の宣言がすでに定義されているものと異なります	skipped	
+cs-00138	hold/A-grammar/cs-00138	fail	[dcc32 エラー] main.dpr(14): E2065 forward または external 宣言された 'TPointComparer.Compare' が見つかりません	skipped	
+cf-00101-a0	hold/C-mixed-dialect/cf-00101-a0	fail	[dcc32 エラー] main.dpr(14): E2123 PROCEDURE，FUNCTION，PROPERTY，または VAR が必要です	skipped	
+cf-00103-a0	hold/A-grammar/cf-00103-a0	fail	[dcc32 エラー] main.dpr(12): E2029 識別子 が必要な場所に 'ARRAY' があります	skipped	
+cf-00104-a0	hold/Q-unsure/cf-00104-a0	fail	[dcc32 エラー] main.dpr(36): E2004 識別子が再宣言されています: 'Pipeline'	skipped	
+cf-00105-a0	hold/B-no-such-api/cf-00105-a0	fail	[dcc32 エラー] main.dpr(28): E2034 実パラメータが多すぎます	skipped	
+cf-00107-a0	hold/A-grammar/cf-00107-a0	fail	[dcc32 エラー] main.dpr(17): E2003 未定義の識別子 : 'TComparison<>'	skipped	
+cf-00109-a0	hold/A-grammar/cf-00109-a0	fail	[dcc32 エラー] main.dpr(16): E2168 フィールドまたはメソッド識別子が必要です	skipped	
+cf-00111-a0	hold/A-grammar/cf-00111-a0	fail	[dcc32 エラー] main.dpr(30): E2008 互換性の無い型です	skipped	
+cf-00114-a0	hold/A-grammar/cf-00114-a0	fail	[dcc32 エラー] main.dpr(33): E2072 要素数 (6) が宣言されているもの (3) と異なります	skipped	
+cf-00116-a0	hold/A-grammar/cf-00116-a0	fail	[dcc32 エラー] main.dpr(66): E2067 パラメータの型が必要です	skipped	
+cf-00115	hold/D-fpc-unsupported/cf-00115	ok		ok	0
+cf-00124-a0	hold/A-grammar/cf-00124-a0	fail	[dcc32 エラー] main.dpr(24): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'TryStrToInt' が定義されていません	skipped	
+cf-00125-a0	hold/D-fpc-unsupported/cf-00125-a0	ok		ok	0
+cf-00126-a0	hold/A-grammar/cf-00126-a0	fail	[dcc32 エラー] main.dpr(30): E2015 この型には指定した演算子は使えません	skipped	
+cf-00128-a0	hold/A-grammar/cf-00128-a0	fail	[dcc32 エラー] main.dpr(20): E2029 ',' または '>' が必要な場所に ';' があります	skipped	
+cf-00129	hold/A-grammar/cf-00129	fail	[dcc32 エラー] main.dpr(73): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です	skipped	
+cf-00130-a0	hold/A-grammar/cf-00130-a0	fail	[dcc32 エラー] main.dpr(28): E2015 この型には指定した演算子は使えません	skipped	
+cf-00131-a0	hold/B-no-such-api/cf-00131-a0	fail	[dcc32 エラー] main.dpr(39): E2003 未定義の識別子 : 'Create'	skipped	
+cf-00133-a0	hold/A-grammar/cf-00133-a0	fail	[dcc32 エラー] main.dpr(1): E2029 ';' が必要な場所に 'LIBRARY' があります	skipped	
+cf-00134-a0	hold/A-grammar/cf-00134-a0	fail	[dcc32 エラー] main.dpr(33): E2010 'TArray<Double>' と 'array of Double' には互換性がありません	skipped	
+cf-00136	hold/A-grammar/cf-00136	fail	[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'TPair<,>'	skipped	
+cf-00140	hold/A-grammar/cf-00140	fail	[dcc32 エラー] main.dpr(24): E2008 互換性の無い型です	skipped	
+cx-00102-a0	hold/B-no-such-api/cx-00102-a0	fail	[dcc32 エラー] main.dpr(26): E2003 未定義の識別子 : 'Create'	skipped	
+cx-00104-a0	hold/A-grammar/cx-00104-a0	fail	[dcc32 エラー] main.dpr(13): E2003 未定義の識別子 : 'TList<>'	skipped	
+cx-00105-a0	hold/Q-unsure/cx-00105-a0	fail	[dcc32 エラー] main.dpr(28): E2003 未定義の識別子 : 'IntToBin'	skipped	
+cx-00107-a0	hold/A-grammar/cx-00107-a0	fail	[dcc32 エラー] main.dpr(58): E2003 未定義の識別子 : 'Name'	skipped	
+cx-00109-a0	hold/A-grammar/cx-00109-a0	fail	[dcc32 エラー] main.dpr(15): E2168 フィールドまたはメソッド識別子が必要です	skipped	
+cx-00111-a0	hold/A-grammar/cx-00111-a0	fail	[dcc32 エラー] main.dpr(20): E2037 'Integrate' の宣言がすでに定義されているものと異なります	skipped	
+cx-00110	hold/B-no-such-api/cx-00110	fail	[dcc32 エラー] main.dpr(34): E2034 実パラメータが多すぎます	skipped	
+cx-00113-a0	hold/B-no-such-api/cx-00113-a0	fail	[dcc32 エラー] main.dpr(26): E2015 この型には指定した演算子は使えません	skipped	
+cx-00112	hold/A-grammar/cx-00112	fail	[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'TSetting'	skipped	
+cx-00114-a0	hold/A-grammar/cx-00114-a0	fail	[dcc32 エラー] main.dpr(33): E2029 ')' が必要な場所に 数値 があります	skipped	
+cx-00115	hold/D-fpc-unsupported/cx-00115	ok		ok	0
+cx-00119	hold/B-no-such-api/cx-00119	fail	[dcc32 エラー] main.dpr(16): E2003 未定義の識別子 : 'Create'	skipped	
+cx-00121-a0	hold/A-grammar/cx-00121-a0	fail	[dcc32 エラー] main.dpr(57): E2008 互換性の無い型です	skipped	
+cx-00126-a0	hold/B-no-such-api/cx-00126-a0	fail	[dcc32 エラー] main.dpr(46): E2003 未定義の識別子 : 'Create'	skipped	
+cx-00128	hold/A-grammar/cx-00128	fail	[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'TProcEdge'	skipped	
+cx-00129	hold/B-no-such-api/cx-00129	fail	[dcc32 エラー] main.dpr(70): E2250 指定された引数で呼び出すことのできるオーバーロード関数 'UpperCase' が定義されていません	skipped	
+cx-00131-a0	hold/B-no-such-api/cx-00131-a0	fail	[dcc32 エラー] main.dpr(46): E2003 未定義の識別子 : 'Create'	skipped	
+cx-00133-a0	hold/A-grammar/cx-00133-a0	fail	[dcc32 エラー] main.dpr(1): E2029 ';' が必要な場所に 'LIBRARY' があります	skipped	
+cx-00134-a1	hold/A-grammar/cx-00134-a1	fail	[dcc32 エラー] main.dpr(41): E2004 識別子が再宣言されています: 'I'	skipped	
+cx-00136-a0	hold/Q-unsure/cx-00136-a0	fail	[dcc32 エラー] main.dpr(24): E2192 定数をオープン配列引数として渡すことはできません	skipped	
+cx-00137	hold/A-grammar/cx-00137	fail	[dcc32 エラー] main.dpr(49): E2010 'TPlace' と 'Integer' には互換性がありません	skipped	

@@ -1,0 +1,14 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(11): E2530 型パラメータはグローバル手続きや関数で許可されません
+[dcc32 エラー] main.dpr(11): E2003 未定義の識別子 : 'T'
+[dcc32 エラー] main.dpr(31): E2034 実パラメータが多すぎます
+[dcc32 エラー] main.dpr(36): E2035 実パラメータが足りません
+[dcc32 エラー] main.dpr(36): E2010 'string' と 'TChoice' には互換性がありません
+[dcc32 警告] main.dpr(36): W1058 データ損失の可能性がある文字列の暗黙のキャスト ('string' から 'ShortString')
+失敗
+経過時間: 00:00:01.2

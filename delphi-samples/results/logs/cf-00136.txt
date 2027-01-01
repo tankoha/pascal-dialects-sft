@@ -1,0 +1,28 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'TPair<,>'
+[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'A'
+[dcc32 エラー] main.dpr(19): E2003 未定義の識別子 : 'B'
+[dcc32 エラー] main.dpr(21): E2003 未定義の識別子 : 'FFirst'
+[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'FSecond'
+[dcc32 エラー] main.dpr(25): E2005 'TPair`2' は型ではありません
+[dcc32 エラー] main.dpr(35): E2003 未定義の識別子 : 'TPair'
+[dcc32 エラー] main.dpr(35): E2029 '(' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(35): E2029 ')' が必要な場所に 識別子 'Create' があります
+[dcc32 エラー] main.dpr(49): E2029 '(' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(49): E2029 ')' が必要な場所に 識別子 'Create' があります
+[dcc32 エラー] main.dpr(53): E2005 'TPair`2' は型ではありません
+[dcc32 エラー] main.dpr(54): E2004 識別子が再宣言されています: 'Sentence'
+[dcc32 エラー] main.dpr(56): E2003 未定義の識別子 : 'TPair'
+[dcc32 エラー] main.dpr(56): E2029 '(' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(56): E2029 ')' が必要な場所に 識別子 'Create' があります
+[dcc32 エラー] main.dpr(58): E2029 ',' または ')' が必要な場所に 識別子 'First' があります
+[dcc32 エラー] main.dpr(63): E2029 宣言 が必要な場所に 識別子 'Sentence' があります
+[dcc32 エラー] main.dpr(69): E2029 '.' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(12): E2065 forward または external 宣言された 'PairDemo.TPair<A,B>.Create' が見つかりません
+失敗
+経過時間: 00:00:01.7

@@ -1,0 +1,36 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(15): E2003 未定義の識別子 : 'TIntProc'
+[dcc32 エラー] main.dpr(18): E2004 識別子が再宣言されています: 'TIntProc'
+[dcc32 エラー] main.dpr(18): E2029 識別子 が必要な場所に '(' があります
+[dcc32 エラー] main.dpr(18): E2025 手続きは結果を返せません
+[dcc32 エラー] main.dpr(22): E2003 未定義の識別子 : 'TContainer'
+[dcc32 エラー] main.dpr(24): E2003 未定義の識別子 : 'FItems'
+[dcc32 エラー] main.dpr(27): E2037 'TContainer' の宣言がすでに定義されているものと異なります
+[dcc32 エラー] main.dpr(29): E2003 未定義の識別子 : 'FItems'
+[dcc32 エラー] main.dpr(30): E2075 このメソッドは導出された型のメソッドからしか呼べません
+[dcc32 エラー] main.dpr(33): E2004 識別子が再宣言されています: 'TContainer'
+[dcc32 エラー] main.dpr(35): E2003 未定義の識別子 : 'FItems'
+[dcc32 エラー] main.dpr(38): E2004 識別子が再宣言されています: 'TContainer'
+[dcc32 エラー] main.dpr(38): E2007 定数または型が必要です
+[dcc32 エラー] main.dpr(40): E2003 未定義の識別子 : 'FItems'
+[dcc32 エラー] main.dpr(45): E2007 定数または型が必要です
+[dcc32 エラー] main.dpr(47): E2018 レコード，オブジェクトまたはクラスのいずれかが必要です
+[dcc32 エラー] main.dpr(49): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(50): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(51): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(53): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(59): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(61): E2029 ';' が必要な場所に '.' があります
+[dcc32 エラー] main.dpr(63): E2029 宣言 が必要な場所に ファイルの末尾 があります
+[dcc32 エラー] main.dpr(12): E2065 forward または external 宣言された 'TContainer.Create' が見つかりません
+[dcc32 エラー] main.dpr(13): E2065 forward または external 宣言された 'TContainer.Destroy' が見つかりません
+[dcc32 エラー] main.dpr(14): E2065 forward または external 宣言された 'TContainer.Add' が見つかりません
+[dcc32 エラー] main.dpr(15): E2065 forward または external 宣言された 'TContainer.ForEach' が見つかりません
+[dcc32 ヒント] main.dpr(10): H2219 FItems：private 部で宣言されていますが、クラス内でまったく使用されていません
+失敗
+経過時間: 00:00:02.3

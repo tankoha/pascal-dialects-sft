@@ -1,0 +1,15 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(58): E2003 未定義の識別子 : 'Id'
+[dcc32 エラー] main.dpr(71): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(72): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(73): E2003 未定義の識別子 : 'Create'
+[dcc32 エラー] main.dpr(76): E2531 メソッド 'Find' では型引数を明示的に指定する必要があります
+[dcc32 エラー] main.dpr(76): E2029 ')' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(79): E2029 '.' が必要な場所に ';' があります
+失敗
+経過時間: 00:00:01.4

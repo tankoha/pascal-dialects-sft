@@ -1,0 +1,16 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(12): E2508 型パラメータはこの型で許可されません
+[dcc32 エラー] main.dpr(15): E2530 型パラメータはグローバル手続きや関数で許可されません
+[dcc32 エラー] main.dpr(15): E2003 未定義の識別子 : 'E'
+[dcc32 エラー] main.dpr(18): E2003 未定義の識別子 : 'TSetCounter'
+[dcc32 エラー] main.dpr(21): E2003 未定義の識別子 : 's'
+[dcc32 エラー] main.dpr(30): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(30): E2035 実パラメータが足りません
+[dcc32 エラー] main.dpr(30): E2008 互換性の無い型です
+失敗
+経過時間: 00:00:01.6

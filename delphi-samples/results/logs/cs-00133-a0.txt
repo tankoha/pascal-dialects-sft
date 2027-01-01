@@ -1,0 +1,16 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(73): E2029 識別子 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(76): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(78): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(79): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(80): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(83): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(86): E2029 式 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(92): E2029 文 が必要な場所に 'LIBRARY' があります
+失敗
+経過時間: 00:00:01.8

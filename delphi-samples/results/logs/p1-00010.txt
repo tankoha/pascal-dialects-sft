@@ -1,0 +1,14 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(13): E2211 'Create' の宣言が interface 'IFactory<T>' での宣言と異なっています
+  main.dpr(1): 関連メンバ: function Create: T;
+[dcc32 エラー] main.dpr(32): E2568 型パラメータ宣言でコンストラクタ制約のない新しいインスタンスを作成できません
+[dcc32 エラー] main.dpr(55): E2010 'IFactory<Dog>' と 'class of TAnimalFactory<Dog>' には互換性がありません
+[dcc32 エラー] main.dpr(63): E2010 'IFactory<Cat>' と 'class of TAnimalFactory<Cat>' には互換性がありません
+[dcc32 エラー] main.dpr(72): E2511 型パラメータ 'T' はクラス型が必要です
+失敗
+経過時間: 00:00:01.6

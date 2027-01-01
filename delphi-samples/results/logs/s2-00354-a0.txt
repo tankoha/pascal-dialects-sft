@@ -1,0 +1,24 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(14): E2029 宣言 が必要な場所に 'FILE' があります
+[dcc32 エラー] main.dpr(27): E2029 '(' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(27): E2089 正しくない型キャスト
+[dcc32 エラー] main.dpr(29): E2029 '(' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(31): E2029 '(' が必要な場所に ')' があります
+[dcc32 エラー] main.dpr(32): E2029 式 が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(34): E2029 '(' が必要な場所に ',' があります
+[dcc32 エラー] main.dpr(35): E2003 未定義の識別子 : 'I'
+[dcc32 エラー] main.dpr(37): E2003 未定義の識別子 : 'N'
+[dcc32 エラー] main.dpr(40): E2003 未定義の識別子 : 'EOFError'
+[dcc32 エラー] main.dpr(43): E2029 ')' が必要な場所に ';' があります
+[dcc32 エラー] main.dpr(45): E2430 for-in ステートメントはコレクション型 'TList<TNumber>' で動作できません
+[dcc32 エラー] main.dpr(46): E2029 ',' または ')' が必要な場所に 識別子 'Value' があります
+[dcc32 エラー] main.dpr(49): E2008 互換性の無い型です
+[dcc32 エラー] main.dpr(50): E2029 'END' が必要な場所に 'FINALLY' があります
+[dcc32 エラー] main.dpr(52): E2029 '.' が必要な場所に ';' があります
+失敗
+経過時間: 00:00:01.7

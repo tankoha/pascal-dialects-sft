@@ -1,0 +1,29 @@
+プロジェクトの依存関係を確認中...
+main.dproj をビルド中 (Base, Win32)
+brcc32 の "main.vrc" コマンド ライン
+  (command line left out; see environment.md)
+dcc32 の "main.dpr" コマンド ライン
+  (command line left out; see environment.md)
+[dcc32 エラー] main.dpr(1): E2029 ';' が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(21): E2029 識別子 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(21): E2003 未定義の識別子 : 'TObjectList<>'
+[dcc32 エラー] main.dpr(28): E2029 式 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(30): E2029 式 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(30): E2029 'THEN' が必要な場所に 識別子 'Title' があります
+[dcc32 エラー] main.dpr(32): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(32): E2066 演算子またはセミコロン (';') が必要です
+[dcc32 エラー] main.dpr(40): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(40): E2003 未定義の識別子 : 'TObjectList'
+[dcc32 エラー] main.dpr(40): E2029 式 が必要な場所に '.' があります
+[dcc32 エラー] main.dpr(40): E2014 文が必要な場所に 'Boolean' 型の式があります
+[dcc32 エラー] main.dpr(44): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(48): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(52): E2029 文 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(57): E2029 式 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(58): E2029 'DO' が必要な場所に 'BEGIN' があります
+[dcc32 エラー] main.dpr(59): E2003 未定義の識別子 : 'ifthen'
+[dcc32 エラー] main.dpr(63): E2029 式 が必要な場所に 'LIBRARY' があります
+[dcc32 エラー] main.dpr(64): E2029 'DO' が必要な場所に 'IF' があります
+[dcc32 エラー] main.dpr(68): E2029 文 が必要な場所に 'LIBRARY' があります
+失敗
+経過時間: 00:00:01.8
